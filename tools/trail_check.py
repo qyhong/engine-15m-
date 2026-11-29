@@ -44,11 +44,8 @@ except OSError:
     pass
 def compact(t):
     return (t or "").replace("-", "").replace(":", "")
-first_stop = {}
-for r in sig:                                     # the stop each signal opened with (its first line with a stop)
-    k = (r.get("symbol"), r.get("opened_utc") or r.get("entry_utc"))
-    if r.get("stop") is not None and k not in first_stop:
-        first_stop[k] = r.get("stop")
+def minute(t):
+    return (t or "")[:16].replace("T", " ")
 print("TRAIL CHECK", (setups.get("generated_utc") or "?")[5:16].replace("T", " "), "UTC")
 for m in setups.get("markets") or []:
     sym = m.get("symbol")
@@ -73,10 +70,14 @@ for m in setups.get("markets") or []:
         print("   move_stop %s stop %s side %s status %s" % (k.rsplit(".", 1)[-1], b.get("stop_price"), b.get("side"), x.get("status")))
         if x.get("status") in ("refused", "expired"):
             problems.append("%s: move_stop %s was %s" % (sym, k, x.get("status")))
-    moves = [r for r in sig if r.get("symbol") == sym and r.get("type") == "stop_moved"
-             and (r.get("opened_utc") or r.get("entry_utc")) in (None, opened)]
-    for r in moves[-5:]:
-        print("   card: stop moved (%s) to %s at %s" % (r.get("kind"), r.get("stop"), (r.get("utc") or r.get("bar_utc") or "")[5:16]))
+    key = "%s|%s" % (sym, minute(opened))             # the signals log names a signal "<asset>|YYYY-MM-DD HH:MM" (field k)
+    rows = [r for r in sig if r.get("k") == key]
+    if not rows:
+        print("   no Telegram signal for this setup (no card is due)")
+    elif any(r.get("ev") == "no_fill" for r in rows):
+        print("   the Telegram signal never filled (no card is due)")
+    for r in [r for r in rows if r.get("ev") == "stop_moved"][-5:]:
+        print("   card: stop moved (%s) to %s at %s" % (r.get("kind"), r.get("px"), minute(r.get("bar_utc"))[5:]))
     if not mine:
         print("   no move_stop yet%s" % (" (the trail is not armed: it arms at %s)" % m.get("trail_from") if not m.get("trail_active") else ""))
     try:
