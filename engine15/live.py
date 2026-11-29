@@ -549,11 +549,11 @@ def step(log=print, fetch=True):
 
 def start_zh(log=print):
     """Start engine15.zh_live as its own process and do not wait (owner, 28 Nov 2026: the site's Chinese pages fully
-    translated). Nothing happens without the key file; a failure to start is one log line and stops nothing."""
+    translated, from a phrase book). A failure to start is one log line and stops nothing."""
     try:
         from . import zh_live
-        if not zh_live.ready():
-            return False
+        if not zh_live.ready() or not os.environ.get(zh_live.WEB_ENV) or "PYTEST_CURRENT_TEST" in os.environ:
+            return False                                           # only on the server (its served folder is set)
         import subprocess
         import sys
         subprocess.Popen([sys.executable, "-m", "engine15.zh_live"], cwd=os.path.dirname(os.path.dirname(__file__)),

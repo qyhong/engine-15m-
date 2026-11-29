@@ -451,24 +451,23 @@ Plan, contract and order: `docs/TRAIL_SWITCH_PLAN.md`; the forward read: H119.
   owner chose to leave history as it is, 28 Nov).
 - Tests: `tests/test_cards6.py`, `tests/test_rolls.py`.
 
-## Chinese maps for the website (28 Nov 2026)
+## Chinese maps for the website (28-29 Nov 2026)
 
-Owner: "Ensure all other locale in the website are fully translate", then "Automatic" and "Translate them" (headlines too).
-Every label on the site was already in 繁中/简中; what stayed English was the text inside the data files.
-`engine15/zh.py` (self-contained: copy it unchanged to other jobs) writes `X.zh.json` beside a data file:
-`{"schema": 1, "generated_utc", "source_md5", "strings", "translated", "zh-TW": {english: chinese}, "zh-CN": {...}}`.
-Strings are cut at "; " and " · ", numbers are masked ("lead of [[0]] pts"), each pattern is translated once by Claude
-(`claude-opus-5-5`, effort low, server-side fallbacks, JSON schema output) and kept in a cache (`data/zh_cache.json`).
-Checks: every [[n]] kept, Chinese present, no banned word. Limits: 600 new patterns a run, 400k output tokens a UTC day.
-Keys use the brand in place of the model's old name (the Mind 15 page renames it before reading page.json).
-`engine15/zh_live.py` runs after each step as its own process (`live.start_zh`, never waited for) and only when the key
-file exists: `/etc/mind15/anthropic.key` (owner places it, root:mind15 0640; read at run time, never printed). It writes
-page/setups/stocks/b_trail_book/landing `.zh.json` in out/live and copies all five into MIND15_SETUPS_WEB_DIR
-(page.zh.json is served from there by an SG nested alias /mind15/page.zh.json: the web box's push gate accepts page.json's
-exact command only, so the map is not pushed). Names (name, tags, source, ...) are never sent; "USD" and the
-"$N paper book" wording must survive or the line is not kept (the Mind 15 page scales book money by 15). Log: out/live/zh.log.
-Needs the `anthropic` package in /data/venv. The pages read the maps on branch `zh-data-maps` of the page repo (the AI
-Trading Bot session merges and deploys); nginx needs the new names served beside their files.
+Owner: "Ensure all other locale in the website are fully translate"; then, on the API key, "Don't use a key" and "Use
+current claude code session". So a FIXED PHRASE BOOK, translated once in a session: `engine15/zh_phrases.json`
+({pattern: {"zh-TW", "zh-CN"}}, 2,289 patterns on 29 Nov). No model, no key, no network anywhere.
+`engine15/zh.py` (standard library only) writes `X.zh.json` beside a data file: {"schema": 1, "generated_utc",
+"source_md5", "strings", "translated", "zh-TW": {english: chinese}, "zh-CN": {...}}. A string is cut at "; ", " · ",
+" | " and between sentences; numbers, tickers, dates and weekdays are masked ([[0]]) and filled back in (dates the
+Chinese way); a piece the book lacks is tried in comma / colon parts. A string with any unknown part stays English.
+Names (name, tags, source, ...) and news headlines are left out. `zh.good()` is the rule every entry keeps (marks, "USD",
+the "$N paper book" wording, no banned word); `tests/test_zh.py` checks the whole book.
+`engine15/zh_live.py` runs after each step as its own process (`live.start_zh`, only on the server: MIND15_SETUPS_WEB_DIR
+set), writes page/setups/stocks/b_trail_book/landing `.zh.json` in out/live and copies them into that folder (the site's
+routes read them there). Log: out/live/zh.log. Patterns the book lacks: out/live/zh_missing.json (counts): top the book up
+from there. Coverage measured with a book from 23-26 Nov on 27 Nov: about 98%. A change of the engine's wording needs new
+entries. The Books page's engine.json / strategies.json are not in the book. The pages are on branch `zh-data-maps` of the
+page repo (the AI Trading session deploys).
 
 ## Open items
 See the task tables and the dated status notes at the end of `docs/CHARTER.md`.
