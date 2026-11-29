@@ -49,7 +49,8 @@ URLISH = re.compile(r"^(https?://|/|\./|\.\./)\S*$")
 IDENT = re.compile(r"^[A-Za-z0-9]+(?:[_.][A-Za-z0-9]+)+$")          # field and book names: risk_to_all_stops_usd, b_trend30
 SEP = re.compile(r"(; | \u00b7 | \| |(?<=[a-z)%\d])\. (?=[A-Z\d]))")
 FINE = re.compile(r"(, |: )")                       # only for a piece the book does not hold whole (technical readings)
-SEP_OUT = {"; ": "\uff1b", ". ": "\u3002", ", ": "\uff0c", ": ": "\uff1a"}
+FINER = re.compile(r"( \+ | \()")                   # then brackets and sums: "resistance at 5 (round number + pivot zone)"
+SEP_OUT = {" + ": " + ", " (": "\uff08", "; ": "\uff1b", ". ": "\u3002", ", ": "\uff0c", ": ": "\uff1a"}
 # a number with its sign, currency, thousands, decimals and a short unit glued to it: -1.4%, $108k, 6.7, 15m, 2x, 1R
 NUM = (r"(?<![A-Za-z0-9\[])[-+\u2212]?\$?\d+(?:,\d{3})*(?:\.\d+)?(?:%|bp|(?:st|nd|rd|th)(?![A-Za-z])|[kKMBxR](?![A-Za-z])|[mhdw](?![A-Za-z]))?(?![\w\]])")
 TICKER = r"\b(?:BTCUSDT|ETHUSDT|XAUUSD|XAGUSD|USDJPY|BRENT|BTC|ETH|WTI|SPX)\b"
@@ -212,16 +213,16 @@ def _one(core, t, lang):
     hit = t.get(pat)
     if isinstance(hit, dict) and hit.get(lang):
         return unmask(hit[lang], nums, lang)
-    parts = FINE.split(core)
-    if len(parts) < 2:
-        return None
-    out = []
-    for i, x in enumerate(parts):
-        z = SEP_OUT[x] if i % 2 else _one(x, t, lang) if x else x
-        if z is None:
-            return None
-        out.append(z)
-    return "".join(out)
+    if core.endswith(")") and core.count(")") > core.count("("):      # a part that only closes a bracket
+        z = _one(core[:-1], t, lang)
+        return None if z is None else z + "\uff09"
+    for cut in (FINE, FINER):
+        parts = cut.split(core)
+        if len(parts) < 2:
+            continue
+        out = [SEP_OUT[x] if i % 2 else _one(x, t, lang) if x else x for i, x in enumerate(parts)]
+        return None if None in out else "".join(out)
+    return None
 
 
 def translate(s, t, lang):

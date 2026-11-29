@@ -455,11 +455,11 @@ Plan, contract and order: `docs/TRAIL_SWITCH_PLAN.md`; the forward read: H119.
 
 Owner: "Ensure all other locale in the website are fully translate"; then, on the API key, "Don't use a key" and "Use
 current claude code session". So a FIXED PHRASE BOOK, translated once in a session: `engine15/zh_phrases.json`
-({pattern: {"zh-TW", "zh-CN"}}, 2,289 patterns on 29 Nov). No model, no key, no network anywhere.
+({pattern: {"zh-TW", "zh-CN"}}, 2,302 patterns on 29 Nov). No model, no key, no network anywhere.
 `engine15/zh.py` (standard library only) writes `X.zh.json` beside a data file: {"schema": 1, "generated_utc",
 "source_md5", "strings", "translated", "zh-TW": {english: chinese}, "zh-CN": {...}}. A string is cut at "; ", " · ",
 " | " and between sentences; numbers, tickers, dates and weekdays are masked ([[0]]) and filled back in (dates the
-Chinese way); a piece the book lacks is tried in comma / colon parts. A string with any unknown part stays English.
+Chinese way); a piece the book lacks is tried in comma / colon parts, then at brackets and " + ". A string with any unknown part stays English.
 Names (name, tags, source, ...) and news headlines are left out. `zh.good()` is the rule every entry keeps (marks, "USD",
 the "$N paper book" wording, no banned word); `tests/test_zh.py` checks the whole book.
 `engine15/zh_live.py` runs after each step as its own process (`live.start_zh`, only on the server: MIND15_SETUPS_WEB_DIR

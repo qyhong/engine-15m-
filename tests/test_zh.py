@@ -63,6 +63,14 @@ def test_translate_whole_pieces_then_comma_parts_and_chinese_marks():
     assert zh.translate("1.5 percentile. 87th percentile", BOOK, CN) == "第 1.5 百分位。第 87 百分位"
 
 
+def test_level_names_combine_freely():
+    t = zh.load_phrases()
+    s = "ETH at 1,650 is testing support at 1,650 (round number + pivot zone). Will it hold (long) or break (short)?"
+    z = zh.translate(s, t, TW)
+    assert z is not None and "整數關卡 + 樞軸區）" in z and "ETH" in z and "1,650" in z
+    assert zh.translate("ETH at 1,650 is testing support at 1,650 (a name nobody knows)", t, TW) is None
+
+
 def test_dates_and_weekdays_are_values_written_the_chinese_way():
     assert zh.mask("prices of 26 Nov 2026")[0] == zh.mask("prices of 1 Dec 2026")[0] == "prices of [[0]]"
     for v, tw in (("26 Nov 2026", "2026 年 11 月 26 日"), ("Wed 09 Dec", "12 月 9 日週三"), ("Oct 2020", "2020 年 10 月"),

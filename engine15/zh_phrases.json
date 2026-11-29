@@ -1937,6 +1937,14 @@
 "zh-TW": "每個幣累積 [[0]] 筆已平倉的前瞻交易之前不給評定",
 "zh-CN": "每个币累计 [[0]] 笔已平仓的前瞻交易之前不给评定"
 },
+"Non-Farm Employment Change": {
+"zh-TW": "非農就業人數變化",
+"zh-CN": "非农就业人数变化"
+},
+"Non-Farm Employment Change in [[0]]": {
+"zh-TW": "[[0]] 後公布非農就業人數變化",
+"zh-CN": "[[0]] 后公布非农就业人数变化"
+},
 "None of these books has passed": {
 "zh-TW": "這些帳本沒有一個已通過",
 "zh-CN": "这些账本没有一个已通过"
@@ -2469,6 +2477,10 @@
 "zh-TW": "阻力",
 "zh-CN": "阻力"
 },
+"Resistance [[0]]": {
+"zh-TW": "阻力 [[0]]",
+"zh-CN": "阻力 [[0]]"
+},
 "Respect record": {
 "zh-TW": "守住紀錄",
 "zh-CN": "守住记录"
@@ -2984,6 +2996,10 @@
 "Support": {
 "zh-TW": "支撐",
 "zh-CN": "支撑"
+},
+"Support [[0]]": {
+"zh-TW": "支撐 [[0]]",
+"zh-CN": "支撑 [[0]]"
 },
 "Support [[0]] (flipped zone": {
 "zh-TW": "支撐 [[0]]（轉換區",
@@ -4437,6 +4453,10 @@
 "zh-TW": "[[0]] 位於 [[1]]",
 "zh-CN": "[[0]] 位于 [[1]]"
 },
+"[[0]] at [[1]] is testing resistance at [[2]]": {
+"zh-TW": "[[0]] 於 [[1]] 正在測試 [[2]] 的阻力",
+"zh-CN": "[[0]] 在 [[1]] 正在测试 [[2]] 的阻力"
+},
 "[[0]] at [[1]] is testing resistance at [[2]] (pivot zone + prior-day close)": {
 "zh-TW": "[[0]] 位於 [[1]]，正在測試 [[2]] 的阻力（樞軸區 + 前一日收盤價）",
 "zh-CN": "[[0]] 位于 [[1]]，正在测试 [[2]] 的阻力（枢轴区 + 前一日收盘价）"
@@ -4464,6 +4484,10 @@
 "[[0]] at [[1]] is testing resistance at [[2]] (round number)": {
 "zh-TW": "[[0]] 位於 [[1]]，正在測試 [[2]] 的阻力（整數關卡）",
 "zh-CN": "[[0]] 位于 [[1]]，正在测试 [[2]] 的阻力（整数关口）"
+},
+"[[0]] at [[1]] is testing support at [[2]]": {
+"zh-TW": "[[0]] 於 [[1]] 正在測試 [[2]] 的支撐",
+"zh-CN": "[[0]] 在 [[1]] 正在测试 [[2]] 的支撑"
 },
 "[[0]] at [[1]] is testing support at [[2]] (flipped zone + prior-day close + round number)": {
 "zh-TW": "[[0]] 位於 [[1]]，正在測試 [[2]] 的支撐（轉換區 + 前一日收盤價 + 整數關卡）",
@@ -6093,6 +6117,10 @@
 "zh-TW": "汽油 [[0]] 百萬桶",
 "zh-CN": "汽油 [[0]] 百万桶"
 },
+"gold at [[0]] is testing resistance at [[1]]": {
+"zh-TW": "黃金於 [[0]] 正在測試 [[1]] 的阻力",
+"zh-CN": "黄金在 [[0]] 正在测试 [[1]] 的阻力"
+},
 "gold at [[0]] is testing resistance at [[1]] (pivot zone)": {
 "zh-TW": "黃金在 [[0]]，正測試 [[1]] 的阻力（樞軸區）",
 "zh-CN": "黄金在 [[0]]，正测试 [[1]] 的阻力（枢轴区）"
@@ -6112,6 +6140,10 @@
 "gold at [[0]] is testing resistance at [[1]] (round number + prior-day close)": {
 "zh-TW": "黃金在 [[0]]，正測試 [[1]] 的阻力（整數關卡 + 前一日收盤價）",
 "zh-CN": "黄金在 [[0]]，正测试 [[1]] 的阻力（整数关口 + 前一日收盘价）"
+},
+"gold at [[0]] is testing support at [[1]]": {
+"zh-TW": "黃金於 [[0]] 正在測試 [[1]] 的支撐",
+"zh-CN": "黄金在 [[0]] 正在测试 [[1]] 的支撑"
 },
 "gold at [[0]] is testing support at [[1]] (pivot zone)": {
 "zh-TW": "黃金在 [[0]]，正測試 [[1]] 的支撐（樞軸區）",
@@ -7617,6 +7649,10 @@
 "zh-TW": "前日低點 + 整數關卡",
 "zh-CN": "前日低点 + 整数关口"
 },
+"prior-week high": {
+"zh-TW": "前週高點",
+"zh-CN": "前周高点"
+},
 "prior-week low": {
 "zh-TW": "前週低點",
 "zh-CN": "前周低点"
@@ -7744,6 +7780,10 @@
 "resistance SMA [[0]] at [[1]] ([[2]] ATR": {
 "zh-TW": "阻力 SMA [[0]] 在 [[1]]（[[2]] ATR",
 "zh-CN": "阻力 SMA [[0]] 在 [[1]]（[[2]] ATR"
+},
+"resistance [[0]]": {
+"zh-TW": "阻力 [[0]]",
+"zh-CN": "阻力 [[0]]"
 },
 "resistance [[0]] (flipped zone": {
 "zh-TW": "阻力 [[0]]（轉換區",
@@ -8065,6 +8105,10 @@
 "zh-TW": "訊號 [[0]]）",
 "zh-CN": "信号 [[0]]）"
 },
+"silver at [[0]] is testing resistance at [[1]]": {
+"zh-TW": "白銀於 [[0]] 正在測試 [[1]] 的阻力",
+"zh-CN": "白银在 [[0]] 正在测试 [[1]] 的阻力"
+},
 "silver at [[0]] is testing resistance at [[1]] (prior-day close + flipped zone)": {
 "zh-TW": "白銀在 [[0]]，正測試 [[1]] 的阻力（前一日收盤價 + 轉換區）",
 "zh-CN": "白银在 [[0]]，正测试 [[1]] 的阻力（前一日收盘价 + 转换区）"
@@ -8080,6 +8124,10 @@
 "silver at [[0]] is testing resistance at [[1]] (round number)": {
 "zh-TW": "白銀在 [[0]]，正測試 [[1]] 的阻力（整數關卡）",
 "zh-CN": "白银在 [[0]]，正测试 [[1]] 的阻力（整数关口）"
+},
+"silver at [[0]] is testing support at [[1]]": {
+"zh-TW": "白銀於 [[0]] 正在測試 [[1]] 的支撐",
+"zh-CN": "白银在 [[0]] 正在测试 [[1]] 的支撑"
 },
 "silver at [[0]] is testing support at [[1]] (flipped zone + round number)": {
 "zh-TW": "白銀在 [[0]]，正測試 [[1]] 的支撐（轉換區 + 整數關卡）",
@@ -8260,6 +8308,10 @@
 "support SMA [[0]] at [[1]] ([[2]] ATR": {
 "zh-TW": "支撐 SMA [[0]] 在 [[1]]（[[2]] ATR",
 "zh-CN": "支撑 SMA [[0]] 在 [[1]]（[[2]] ATR"
+},
+"support [[0]]": {
+"zh-TW": "支撐 [[0]]",
+"zh-CN": "支撑 [[0]]"
 },
 "support is close": {
 "zh-TW": "支撐接近",
