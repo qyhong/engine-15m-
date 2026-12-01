@@ -367,8 +367,9 @@ def test_a_prep_without_the_voices_is_skipped_not_raised():
     view, _ = shadows.advance(prep, "crypto", ASSETS, 400, sst, start_lo=300, log=said.append)
     assert rt.NAME not in sst["books"] and rt.NAME not in view["books"]
     assert len([s for s in said if rt.NAME in s]) == 1
-    assert [r["book"] for r in shadows.scoreboard({"crypto": view})["rows"]] == list(shadows.CHALLENGERS) + \
-        list(shadows.FOLLOWERS) + ["b_rebound", "m_year", "m_year_trail"]               # (H117's and H125's guarded books go on)
+    order = [r["book"] for r in shadows.scoreboard({"crypto": view})["rows"]]             # (H117's and H125's guarded books go on;
+    head = list(shadows.CHALLENGERS) + list(shadows.FOLLOWERS)                            # their order: other tests re-sort the registry)
+    assert order[:len(head)] == head and sorted(order[len(head):]) == ["b_rebound", "m_year", "m_year_trail"]
 
 
 # ------------------------------------------------------------------ the scoreboard and the verdict words
