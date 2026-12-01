@@ -8044,3 +8044,18 @@ running sum of R, first half (before 2023-06-08), second half, holdout (2025-11-
 of R above the whole book's in BOTH halves; mean R above zero in BOTH halves; worst fall not deeper. Anything else: "does not
 survive". A pass here is a reason to ask the owner about a paper shadow book with the rule in the engine, not a change
 to the live book; three rules are looked at, all found on this same history (said, not hidden).
+
+**H124 result (1 Dec 2026; research/h124_trail_filters.py, research/out/h124_trail_filters/result.json).** BTC and ETH pooled, sum of R
+(trades) all / A trend filter / B wait / C both: all -85.8 (3,770) / +35.8 (2,905) / +43.1 (1,706) / +137.9 (1,230); first half -41.5
+/ +33.2 / +21.0 / +74.7; second half -44.3 / +2.6 / +22.1 / +63.2; holdout (2025-11-11 on, 576 trades) -12.8 / +0.5 / -12.5 / -0.2;
+worst fall of R 120.6 / 54.7 / 36.7 / 23.6; share won 50.5 / 52.0 / 52.2 / 56.2%%. **By the registered bar A, B and C each
+SURVIVE on the trail book (all five checks hold).** Monthly R difference against the whole book (bootstrap of months, descriptive,
+no correction for having picked these rules on this same history): A +1.48 [+0.83, +2.12], B +1.57 [+0.50, +2.61], C +2.73
+[+1.52, +3.94]. Other six markets: A and B better than the whole book, C not better than B (+15.8 against +20.3).
+**Read with these limits.** (1) The rules were found on this history (H65-H68) and the trail book is the same entry engine, so this is a
+check that they carry over, not a blind test. (2) In the holdout year none of A, B, C beats the book by much: A +13.3R, B +0.3R, C
++12.6R over 576 trades, and all three are at or under zero there (H72 found the same on the targets book). (3) Each rule is a
+subset of recorded trades: the changed book's own re-entries, sizes, funding and the fee changes of real execution are not
+modelled. C keeps a third of the trades, so it is flat most of the time. (4) Fees are the paper 0.10%%.
+**What follows.** The evidence supports asking the owner for one paper shadow book on BTC and ETH, the trail rule with A + B (C),
+beside the live book; nothing in the live book, the Setups page or the vault.
