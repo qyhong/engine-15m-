@@ -8118,3 +8118,14 @@ sum of R is at or above the base's in the first half (before 8 Jun 2023) and in 
 above the base's in each half, and its worst fall of the summed marked equity is no deeper than 1.10 times the base's. Otherwise
 "not shown to be better". Reported beside it: the holdout (2025-11-11 on), BTC and ETH alone, trades, how often the stop was
 changed, and the fills' share by year. A pass would be a reason to ask the owner about a paper shadow book, nothing more.
+
+**H123, FULL REPLAY result (1 Dec 2026; research/h123_full_replay.py, research/out/h123_full_replay/; run on the server at nice 19 in a
+scratch copy, 356 refits, none from the cache).** BTC+ETH, 2020-02-05 to 2026-11-30: base 3,801 trades -72.3R (-0.0190R a trade, worst
+fall 94.7%); stop_ema10 2,070 trades +29.8R (+0.0144R, worst fall 62.4%). First half -43.4R -> -7.3R; second half -28.9R -> +37.1R; holdout
++2.6R (607) -> +30.2R (224). All five registered checks hold: **"not worse than today's stop"** by the bar fixed beforehand.
+Read beside it: the stop sat at the EMA10 on 63% of entries (both coins); median stop distance BTC 2.46% -> 4.03%, ETH 3.26% -> 5.43%.
+Before costs the books made +220.7R (base) and +138.6R (stop_ema10): the gain is costs, 293.0R -> 108.9R, because the position is smaller
+and trades fewer. BTC alone in the FIRST half is worse (+6.7R -> -10.3R); ETH in the first half is better (-50.1R -> +3.0R). A resample
+by calendar month of the stop_ema10 total gives -54R to +111R (5th to 95th percentile; 72% above zero), so above zero is not shown. The
+earlier trade-level replay pointed the other way (-114.2R against -85.8R) but cut most wide-stop trades at the next recorded entry.
+One pre-registered comparison; the history was used by earlier studies (the holdout too). A pass is a reason to ask the owner, nothing more.
