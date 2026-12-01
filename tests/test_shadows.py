@@ -377,8 +377,9 @@ def test_two_steps_equal_one_long_step(tmp_path):
     view2 = shadows.step(prep, "crypto", ["BTCUSDT"], 700, path=path, out_dir=str(tmp_path), log=lambda *_: None)
     assert shadows.load_state(path)["books"] == two["books"]
     board = shadows.scoreboard({"crypto": view2})
-    assert [r["book"] for r in board["rows"]] == list(shadows.CHALLENGERS) + list(shadows.FOLLOWERS) + [
-        "b_rebound", "m_year", "m_year_trail"]
+    order = [r["book"] for r in board["rows"]]                    # (the shadow minds' order follows the registry, which other tests re-sort)
+    head = list(shadows.CHALLENGERS) + list(shadows.FOLLOWERS)
+    assert order[:len(head)] == head and set(order[len(head):]) == {"b_rebound", "m_year", "m_year_trail"}
     assert board["buy_and_hold"]["assets"] == 1
 
 

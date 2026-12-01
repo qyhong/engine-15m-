@@ -35,7 +35,7 @@ def run(inp, rule, move=None, lo=1, hi=None, state=None, cfg=None):
 
 def test_the_book_is_b_targets_plus_one_key_and_nothing_else_uses_it():
     assert RULE == dict(BASE, trend_days=30) and shadows.CHALLENGERS["b_trend30"]["cfg"] == {}
-    assert [k for k, v in shadows.CHALLENGERS.items() if v["rule"].get("trend_days")] == ["b_trend30"]
+    assert [k for k, v in shadows.CHALLENGERS.items() if v["rule"].get("trend_days")] == ["b_trend30", "b_trail_tw"]   # + H124
     assert "trend_days" not in BASE
 
 

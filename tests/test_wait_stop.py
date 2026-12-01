@@ -41,7 +41,7 @@ def pairs(tr):
 
 def test_the_book_is_b_targets_plus_one_key_and_nothing_else_uses_it():
     assert RULE == dict(BASE, wait_after_stop=True) and shadows.CHALLENGERS["b_wait_stop"]["cfg"] == {}
-    assert [k for k, v in shadows.CHALLENGERS.items() if v["rule"].get("wait_after_stop")] == ["b_wait_stop"]
+    assert [k for k, v in shadows.CHALLENGERS.items() if v["rule"].get("wait_after_stop")] == ["b_wait_stop", "b_trail_tw"]   # + H124
     assert "wait_after_stop" not in BASE
 
 
@@ -97,7 +97,7 @@ def test_the_state_key_is_only_in_this_book_and_b_targets_is_untouched():
         if spec["rule"].get("swing") or spec["rule"].get("h5") or spec["rule"].get("daily_close"):
             continue
         st = run(inp, spec["rule"])["state"]
-        assert ("wait_stop" in st) == (name == "b_wait_stop"), name
+        assert ("wait_stop" in st) == (name in ("b_wait_stop", "b_trail_tw")), name
     a = run(inp, BASE)
     b = run(inp, dict(BASE, wait_after_stop=False))                  # the flag off: the very same book
     assert list(a["state"]) == list(b["state"]) and len(a["trades"]) == len(b["trades"])
