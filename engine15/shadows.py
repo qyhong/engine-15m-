@@ -172,6 +172,15 @@ try:
         MINDS[_b.NAME] = {"title": _b.TITLE, "module": _b, "label": _b.LABEL}
 except Exception:                                                # ... nor on these
     pass
+try:
+    # H125 (registered 1 Dec 2026; owner: paper on all eight markets, "10%"): the year-range card's two paper minds
+    # (m_year on b_targets' rule, all eight markets; m_year_trail on the trail rule, BTC and ETH). NOT passed, paper only;
+    # the live engine, the Setups page and the vault never read them.
+    from . import year_range  # noqa: E402  (it imports shadows only inside its functions)
+    for _b in year_range.BOOKS:
+        MINDS[_b.NAME] = {"title": _b.TITLE, "module": _b, "label": _b.LABEL}
+except Exception:                                                # ... nor on these
+    pass
 TARGET_COLS = ["fib_1h_dir", "fib_1h_t1_px", "fib_1h_t2_px", "fib_4h_dir", "fib_4h_t1_px", "fib_4h_t2_px",
                "reach_24h_med_pct"]
 TRADE_COLS = ["t_in_ms", "t_out_ms", "i_in", "i_out", "side", "p_in", "p_out", "why_in", "why_out", "pnl_pct",

@@ -262,6 +262,7 @@ NAMES = {"main": "Main engine", "b_trail": "B trail (shadow)", "b_targets": "B t
          "b_trend30": "Trend 30d (shadow)", "b_wait_stop": "Wait after stop (shadow)",
          "b_rebound": "Setups + rebound long (shadow, NOT passed)",
          "m_cards6": "Commodity cards mind (H122, NOT passed)", "m_cards6_nf": "Commodity cards mind, no forced (H122)",
+         "m_year": "Year-range card mind (H125, NOT passed)", "m_year_trail": "Year-range mind on the trail rule (H125)",
          "b_ema20_1h_t1": "EMA20 trail (shadow)", "b_sma20_1h_t1": "SMA20 trail (shadow)", "b_be_t1": "Break-even trail",
          "a_pullback": "A pullback (shadow)", "h3_flip_limit": "H3 flip limit", "h5_damp": "H5 damped", "v4": "v4 (old rules)",
          "y_4h": "4h yardstick", "y_1d": "Daily yardstick", "m_swing_1h": "1h swing mind", "m_swing_4h": "4h swing mind",

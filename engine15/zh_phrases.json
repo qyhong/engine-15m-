@@ -2909,6 +2909,10 @@
 "zh-TW": "時段交易",
 "zh-CN": "时段交易"
 },
+"Setups trailing stop with the [[0]]-day filter and the wait after a stop-out (H124": {
+"zh-TW": "交易設定移動停損：含 [[0]] 日濾網與停損後等待（H124",
+"zh-CN": "交易设定移动止损：含 [[0]] 日过滤与止损后等待（H124"
+},
 "Setups waiting for a signal after a stop-out (H68)": {
 "zh-TW": "停損出場後等待訊號的交易設定（H68）",
 "zh-CN": "止损出场后等待信号的交易设定（H68）"
@@ -4017,6 +4021,14 @@
 "zh-TW": "標尺：同期等權重持有相同的帳本",
 "zh-CN": "标尺：同期等权重持有相同的账本"
 },
+"Year-range card mind (H125)": {
+"zh-TW": "年度區間卡片心智（H125）",
+"zh-CN": "年度区间卡片心智（H125）"
+},
+"Year-range card mind on the trail rule": {
+"zh-TW": "移動停損規則上的年度區間卡片心智",
+"zh-CN": "移动止损规则上的年度区间卡片心智"
+},
 "Yen May Strengthen Vs": {
 "zh-TW": "日圓可能升值，兌",
 "zh-CN": "日元可能升值，兑"
@@ -4704,6 +4716,10 @@
 "[[0]] against its [[1]]-year average level": {
 "zh-TW": "[[0]] 對比其 [[1]] 年平均水準",
 "zh-CN": "[[0]] 对比其 [[1]] 年平均水平"
+},
+"[[0]] and [[1]] (H125)": {
+"zh-TW": "[[0]] 與 [[1]]（H125）",
+"zh-CN": "[[0]] 与 [[1]]（H125）"
 },
 "[[0]] and [[1]])": {
 "zh-TW": "[[0]] 與 [[1]]）",
@@ -7941,6 +7957,10 @@
 "zh-TW": "僅為模擬",
 "zh-CN": "仅为模拟"
 },
+"paper only)": {
+"zh-TW": "僅為模擬）",
+"zh-CN": "仅为模拟）"
+},
 "paper only, NOT passed)": {
 "zh-TW": "僅限模擬，未通過）",
 "zh-CN": "仅限模拟，未通过）"
@@ -9040,6 +9060,10 @@
 "the S&P [[0]] has pulled back into the [[1]] Fibonacci golden zone ([[2]]-[[3]]) of its down-leg": {
 "zh-TW": "S&P [[0]] 已反彈至其下跌波段的 [[1]] 斐波那契黃金區（[[2]]-[[3]]）",
 "zh-CN": "S&P [[0]] 已反弹至其下跌波段的 [[1]] 斐波那契黄金区（[[2]]-[[3]]）"
+},
+"the Setups rule with a vote for longs near the year's low (low side only)": {
+"zh-TW": "交易設定規則，接近年度低點時為做多投票（僅低點側）",
+"zh-CN": "交易设定规则，接近年度低点时为做多投票（仅低点侧）"
 },
 "the Setups rule with the commodity cards": {
 "zh-TW": "採用商品卡片的交易設定規則",

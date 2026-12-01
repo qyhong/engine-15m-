@@ -8093,3 +8093,16 @@ the share of the yardstick's short entries made while the card said +1 (near low
 above zero in both halves of its trades (time order), its worst fall not deeper. Anything else: "does not pass". A pass is a
 reason to propose the card to the owner for the live engine (a new version) and to the AI Trading session for the members'
 filter; nothing else follows from it.
+
+**H125, AMENDED before any forward vote (1 Dec 2026, 04:38 UTC).** After the registration and before any deploy, the AI Trading session's
+replay of the two-sided card on BTC and ETH (b_trail_setups, 2020-02 to 24 Nov 2026, the members' 5-point filter, 0.07% a side; its
+rules written first, its numbers, not recomputed here) failed its bar, mainly through the HIGH side: longs dropped near the high averaged
++0.38R (BTC, 49) and +0.57R (ETH, 32); net against today's rule +31.3R -> +11.1R (BTC) and -9.0R -> -19.3R (ETH). Near the LOW few joined
+shorts exist (BTC dropped 26 trades, +0.06R; ETH 13 trades, -0.63R). The owner, in this project, shown this: **"Low side only"**.
+So the rule becomes: vote +1 within 10% of the 365-day LOW, 0 otherwise (no vote near the high, whether or not the low is near too).
+Everything else stays as registered (share 0.10, the two minds, their yardsticks, M1, the 30-trade read and bar). The restriction was made
+after seeing history, so a forward pass counts for less than it would from a fresh rule.
+
+**H125 code note (1 Dec 2026, before any forward vote).** `engine15/year_range.py`, `tests/test_year_range.py`. Counts only, on the laptop's bars of the
+last 60 days: BTC 0%, ETH 0%, WTI 0%, SPX 0% of bars near the year's low; gold 55%; USDJPY 98% (its year's range is narrow). On USDJPY the
+card is on nearly always and so adds a steady long lean there; the read at 30 trades is by market, as registered.

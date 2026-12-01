@@ -36,6 +36,8 @@ gold, silver, WTI and Brent outside the live engine (not in `sources.MODULES`); 
 c6_c1 to c6_c6 per card, the minds m_cards6 and m_cards6_nf) are `shadows.MINDS` entries and never reach the page's
 Setups, the signals or the vault. `engine15/rolls.py` is the futures contract-switch calendar they read (the stored
 bars are NOT adjusted at a switch). C1, C2, C5 since 28 Nov 2026; C3, C4, C6 built 1 Dec 2026.
+The H124 shadow `b_trail_tw` (`shadows.CHALLENGERS`: the trail book with H67's 30-day filter and H68's wait; 1 Dec 2026) and the
+H125 year-range minds `m_year`, `m_year_trail` (`engine15/year_range.py`, low side only) are paper only, NOT passed.
 The engine version is `CFG["version"]` in `engine15/config.py` (think15-v5.2.12 on 27 Nov 2026); what each version changed
 is in `VERSION_NOTE` there and in THOUGHT_PROCESS.md "Now". It runs on the Singapore box, not on this laptop (HANDOFF.md).
 `out/live/scoreboard.json` judges every book on live trades only.
