@@ -82,9 +82,25 @@ def test_m1_stops_a_mind_and_the_names_are_registered():
     assert yr.BOOKS[1].assets == ("BTCUSDT", "ETHUSDT") and yr.BOOKS[1].rule == {"trail": True, "early": True}
     b = yr.BOOKS[0]
     sst = {"books": {"m_year": {"XAUUSD": {"stats": {"r_sum": -5.0}}}, "b_targets": {"XAUUSD": {"stats": {"r_sum": 3.0}}}},
-           "late_starts": {"m_year": {"XAUUSD": {"yard_r_sum": 1.0}}}, "year_range": {"stopped": {}}}
+           "late_starts": {"m_year": {"XAUUSD": {"yard_r_sum": 1.0, "own_r_sum": 0.0}}}, "year_range": {"stopped": {}}}
     b._kill(sst)
     assert sst["year_range"]["stopped"]["m_year"].startswith("M1")
+    sst["year_range"]["stopped"] = {}
+    sst["late_starts"]["m_year"]["XAUUSD"] = {"yard_r_sum": 1.0}          # no baseline yet (first step): nothing is stopped
+    b._kill(sst)
+    assert not sst["year_range"]["stopped"]
+
+
+def test_a_book_run_in_two_steps_equals_one_long_step():
+    from test_shadows import fake_prep
+    prep = fake_prep()
+    one, two = {"version": 1, "groups": {}, "books": {}}, {"version": 1, "groups": {}, "books": {}}
+    shadows.advance(prep, "crypto", ["BTCUSDT"], 700, one, start_lo=100)
+    shadows.advance(prep, "crypto", ["BTCUSDT"], 420, two, start_lo=100)
+    shadows.advance(prep, "crypto", ["BTCUSDT"], 700, two)
+    assert not two["year_range"]["stopped"]                                # no false M1 stop between the steps
+    for nm in ("m_year", "m_year_trail"):
+        assert one["books"][nm] == two["books"][nm], nm
 
 
 def test_nothing_published_reads_it():

@@ -98,6 +98,8 @@ class YearBook(object):
                 st["mind"] = {"last_ms": int(tms[n - 1]), "card_now": float(v[-1]),
                               "spoke": [sp[0] + nl, sp[1] + len(v)]}                 # bars near the low, bars read
                 books[a] = st
+                if old is None:                                   # M1 counts from the end of the book's first step (both books)
+                    sst["late_starts"][self.NAME][a]["own_r_sum"] = float(((st.get("stats") or {}).get("r_sum")) or 0.0)
                 if len(b["trades"]):
                     closed[(self.NAME, a)] = b["trades"]
                 said.append("%s %s" % (a, {1: "LONG", -1: "SHORT"}.get(st.get("pos", 0), "FLAT")))
@@ -112,8 +114,10 @@ class YearBook(object):
         mine, yard = (sst.get("books") or {}).get(self.NAME) or {}, (sst.get("books") or {}).get(self.yard) or {}
         d = 0.0
         for a, ls in late.items():
+            if "own_r_sum" not in ls:                             # its first step is still running: nothing to compare yet
+                continue
             m, y = mine.get(a) or {}, yard.get(a) or {}
-            d += float((m.get("stats") or {}).get("r_sum") or 0.0) - (
+            d += (float((m.get("stats") or {}).get("r_sum") or 0.0) - float(ls["own_r_sum"])) - (
                 float((y.get("stats") or {}).get("r_sum") or 0.0) - float(ls.get("yard_r_sum") or 0.0))
         if d <= -cards6.M1_R:
             sst["year_range"]["stopped"][self.NAME] = "M1: behind %s by %.1fR" % (self.yard, -d)
