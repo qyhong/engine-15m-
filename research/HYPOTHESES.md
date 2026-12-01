@@ -7930,3 +7930,29 @@ three cards' votes on the stored gold and WTI bars; it checks only that votes be
 vote exists. No hit rate or return of any card was computed or looked at. Measured on pure noise (synthetic): C5 speaks
 on 3-10% of bars by chance (240 slots; the multiple-testing risk H122 named; K3 pauses it above 60%). The card books'
 Telegram trade alerts are quiet (alerts at 30 trades and verdicts only); the minds' are not.
+
+**H122, C3, C4 and C6: the details the registration left open (1 Dec 2026, 01:24 UTC, written before their code; the owner,
+29 Nov: "Build on tuesday").** Said first: C1, C2 and C5 have been running since 29 Nov 23:15 UTC. What was seen of them
+before this note: C5 two closed trades (+0.04R gold, +0.02R silver), C1 silent, C2 silent. No vote, hit rate or return
+of C3, C4 or C6 has been computed. Every choice below is the first one written down; none was compared with another.
+- **C3.** A weekend gap: two stored bars next to each other, 40 hours or more apart, with a Saturday (New York) between.
+  P = the last close before, k = the first bar after, G = (open of k - P) / ATR1h at the last close before. Votes at the
+  closes of k .. k+15 while the bars are back to back. Filled = any bar from k on has traded at P. Runaway = any of the
+  bars k .. k+3 trades more than 0.5 ATR1h beyond the open of k, away from P. Either one silences the card for good. WTI
+  is stepped with Brent, so its first stored group bar is 01:00 UTC (00:00 in summer), not its own 23:00 reopening.
+  OPEC+ weekends are silent on oil only: calhistory's list to its last date (1 Mar 2026), and after it, because the list
+  stops, every weekend whose Sunday is day 1-7 of a month or day 28 and later (the pattern of the listed 2025-26 meetings;
+  it silences more weekends than there are meetings, on purpose).
+- **C4.** The run-in is the three 15-minute bars that end at the fix; M = (last close - first open) / ATR1h at the close
+  before them. Votes at the fix's own close and the next 3, back to back; silent for good once a close is beyond the run-in's
+  high (M > 0) or low (M < 0). Times follow London or New York clocks with their own daylight saving. No vote on a weekend,
+  a UK bank holiday by rule (gold, silver, Brent), a US non-business day (WTI), or a CME early-close day (oil). Silent
+  within 1 business day of a contract switch (not in the registration; added because the stored bars step there).
+- **C6.** A day's S is used from the engine's own "known" time for that day (oil.CURVE_KNOWN), never before. dS5 = S of the
+  newest known day minus S five rows earlier, all six rows on the same two contracts. Silent when the newest known day
+  is more than 4 calendar days old (counted as missing data for K3), and within 1 business day of a contract switch
+  (added for the same reason). It speaks at every close while the condition holds; K3's limit for it stays 60%.
+- **The minds change when these are deployed:** m_cards6 and m_cards6_nf then mix six cards instead of three. Their
+  trades opened before that are three-card trades; the deploy time is written here, and both parts are reported.
+  The three new card books start flat then. K3's "want of data" counter covers C6's curve as it covers C2's leader.
+
