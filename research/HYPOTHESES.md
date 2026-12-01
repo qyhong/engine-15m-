@@ -7962,3 +7962,46 @@ of C3, C4 or C6 has been computed. Every choice below is the first one written d
 21 Oct (WTI) and 2 Nov (Brent). No hit rate or return. Correction to the note above: the three live books' first bar was
 27 Nov 18:15 UTC (the last stored bars at their deploy), not 29 Nov 23:15. K3's open bars for C6 are oil's bars only.
 
+## H123. The trail book's stop never inside the daily EMA10 (registered 1 Dec 2026, 03:30 UTC, before any H123 code existed or any H123 number was computed)
+
+**Prompted by:** the owner, 1 Dec 2026, in this project: "Stop loss should not put below daily ema10. Even is 15min time
+frame. I can accept 0.5R". Asked what it means: a short's stop goes at or above the daily EMA10, a long's at or below it
+("Yes, both sides"), only when the EMA10 is on the stop's side of the entry; "0.5R" means the same money at risk with a
+smaller position and a win worth less ("Smaller reward is fine"); "Paper test first".
+
+**Seen before this registration (honestly).** The 12 recent BTC and ETH trail trades on the live box (26-30 Nov): six losing
+trades stopped on their plain stop, all shorts with that stop INSIDE the daily EMA10; two winners (trail exits) had it
+too. On those trades the stop would be up to 2.47 times as far. H62 (the Setups book with the main book's wider stop):
+"not shown to be better"; the owner kept the stop as is (22 Nov). No H123 number has been computed.
+
+**Data.** The recorded trades of the replay book b_trail (research/out/b_trail_history/trades.csv, 5 Feb 2020 to 11 Nov 2026,
+the same entry rule as b_trail_setups without the early fill), BTCUSDT and ETHUSDT. The bars are the laptop's 15-minute
+files. A trade-level replay: the entries, sides and original stops are fixed and taken as recorded.
+
+**The daily EMA10.** UTC daily closes, alpha 2/11, seeded with the mean of the first ten closes, read only once the day
+has closed (the last closed UTC day before the entry). Fees: the recorded fee share of each trade.
+
+**What is replayed (both sides of each comparison through the same simulator, so the only difference is the stop).**
+- **Base:** the original stop; the trail arms once the price is 1R (original distance) in favour, then trails the last
+  confirmed 15-minute swing or 2 x ATR(14, 15m), whichever is tighter. The ATR trail is taken as recorded by the engine; if
+  the swing level cannot be reproduced exactly on the laptop the simulator uses the 2 x ATR part alone (said in the result).
+- **V1 (PRIMARY): the owner's rule.** The stop is the further of the original stop and the daily EMA10 (the EMA10 only when it lies
+  on the stop's side and beyond the original stop). Same money at risk: the position shrinks by original/new distance, so
+  an R is the same money as before; the trail still arms at the original distance (so a win can be worth about 0.5R of
+  the new distance).
+- **V2:** as V1, but the trail arms at 1R of the NEW distance.
+- **V3:** as V1, but the trade is skipped when the EMA10 is more than 2 times the original distance away (the owner's 0.5R
+  taken literally as a limit on how small the reward may become).
+- A trade recorded as ended by something else than its stop or trail (a flip, a step aside) ends at its recorded time
+  and price in every version. Otherwise it runs until its stop, or the book's next recorded entry at the latest (there it
+  closes at that entry's price).
+
+**Read-outs, fixed now, per variant, BTC and ETH pooled and each:** trades, sum of R, share won, mean R, worst fall of the running
+sum of R (drawdown in R), and how many trades the stop changed; first half (before 8 Jun 2023), second half, and the trades after
+11 Nov 2025 separately.
+
+**Verdict rule, fixed now.** V1 is "not worse than today's stop" only if, pooled, its sum of R is not below Base's in the first
+half and not below Base's in the second half, and its worst drawdown is not deeper than Base's by more than 10% of it. Anything
+else: "not shown to be better". V2 and V3 are descriptive and can pass nothing. The trade-level limits (the book's
+re-entries after a changed exit and its own sizing are not replayed) are said beside the result. A pass here would be a
+reason to ask the owner whether to run the full replay and a paper book, not to change anything live.
