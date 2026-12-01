@@ -5,7 +5,7 @@ Each Book below is one MINDS entry: shadows.advance calls `advance` after every 
 try/except, and the book writes only its own state (sst["books"][NAME], sst["late_starts"][NAME], sst["cards6"]).
 The card votes are computed once per group step and shared by the books of that step (a small cache).
 
-    c6_c1, c6_c2, c6_c5   one book per card (cards6.card_book), advanced first so the kill rules are current
+    c6_c1 .. c6_c6        one book per card (cards6.card_book), advanced first so the kill rules are current
     m_cards6              the Setups rule ({"targets": True, "early": True}) on the mind odds; yardstick b_targets
     m_cards6_nf           the same with idle_max out of reach;                            yardstick b_no_forced
 Markets: XAUUSD, XAGUSD (metals) and WTI, BRENT (energy) only; other groups return at once. Each book starts flat at
@@ -39,6 +39,7 @@ def _group_votes(prep, group, assets, r0, n, log):
             px, ev = prep["px"][a], prep["ev"][a]
             ms = ms_all[:n]
             o, c = np.asarray(px["open"][:n], float), np.asarray(px["close"][:n], float)
+            h, l = np.asarray(px["high"][:n], float), np.asarray(px["low"][:n], float)
             atr = np.asarray(ev["atr1h"].values[:n], float)
             rel = cards6.release_times(a, until_ms=int(ms[-1]) + cards6.BAR_MS)
             v1 = cards6.c1_votes(ms, o, c, atr, rel, r0, n)
@@ -48,7 +49,11 @@ def _group_votes(prep, group, assets, r0, n, log):
             s5 = int(np.searchsorted(ms, ms[r0] - C5_BACK_WEEKS * cards6.WEEK_MS))
             p5 = cards6.c5_prepare(a, ms[s5:], c[s5:])
             v5 = cards6.c5_votes(p5, r0 - s5, n - s5)
-            out[a] = {"c1": v1, "c2": v2, "c5": v5, "_lead_missing": int(np.isnan(lead[r0 - s2:]).sum())}
+            v3 = cards6.c3_votes(a, ms, o, h, l, c, atr, r0, n)
+            v4 = cards6.c4_votes(a, ms, o, h, l, c, atr, r0, n)
+            v6, gone = cards6.c6_votes(a, ms, cards6.load_curve(a) if a in ("WTI", "BRENT") else None, r0, n)
+            out[a] = {"c1": v1, "c2": v2, "c3": v3, "c4": v4, "c5": v5, "c6": v6,
+                      "_lead_missing": int(np.isnan(lead[r0 - s2:]).sum()), "_curve_missing": int(gone)}
         except Exception as e:
             (log or (lambda *_: None))("%s: cards6 votes failed on %s: %r" % (group, a, e))
     if len(_CACHE) > 16:
@@ -115,9 +120,10 @@ class Book(object):
                     books[a] = st
                     sp = s6["speak"].setdefault(self.card, [0, 0, 0])
                     sp[0] += int(np.count_nonzero(v))
-                    sp[1] += len(v)
-                    if self.card == "c2":
-                        sp[2] += int(V[a].get("_lead_missing", 0))
+                    if self.card != "c6" or a in ("WTI", "BRENT"):           # C6 reads oil only: only oil's bars are its open bars
+                        sp[1] += len(v)
+                    if self.card in ("c2", "c6"):
+                        sp[2] += int(V[a].get("_lead_missing" if self.card == "c2" else "_curve_missing", 0))
                     if rows:
                         df = pd.DataFrame(rows, columns=shadows.TRADE_COLS)
                         closed[(self.NAME, a)] = df
@@ -154,8 +160,9 @@ class Book(object):
             sp = s6["speak"].get(self.card) or [0, 0, 0]
             share = sp[0] / float(sp[1]) if sp[1] >= 400 else None          # read once there are 100 bars a market
             muted, why = cards6.kill_state(s6["r"].get(self.card) or [], share, self.card)
-            if not muted and self.card == "c2" and sp[1] >= 400 and sp[2] / float(sp[1]) > 0.10:
-                muted, why = True, "K3: the leader's bars missing on %.0f%% of open bars" % (100 * sp[2] / float(sp[1]))
+            if not muted and self.card in ("c2", "c6") and sp[1] >= 400 and sp[2] / float(sp[1]) > 0.10:
+                muted, why = True, "K3: the %s missing on %.0f%% of open bars" % (
+                    "leader's bars" if self.card == "c2" else "oil curve", 100 * sp[2] / float(sp[1]))
             if muted and not s6["muted"].get(self.card):
                 s6["muted"][self.card] = why
         else:

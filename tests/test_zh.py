@@ -71,6 +71,14 @@ def test_level_names_combine_freely():
     assert zh.translate("ETH at 1,650 is testing support at 1,650 (a name nobody knows)", t, TW) is None
 
 
+def test_stacked_levels_and_model_names():
+    t = zh.load_phrases()
+    z = zh.translate("it sits with the 4h SMA 50 (59,484) and the prior-week high (59,500) (2 levels stacked within 0.25 ATR)", t, TW)
+    assert z == "與 4h SMA 50（59,484）重疊 / 前週高點（59,500）（0.25 ATR 內堆疊 2 個價位）", z
+    assert zh.mask("-1.0 (model m5_20261130T000802Z")[0] == "[[0]] (model [[1]]"
+    assert zh.translate("this and that (a name)", t, TW) is None             # "and" is cut only in a list of levels
+
+
 def test_dates_and_weekdays_are_values_written_the_chinese_way():
     assert zh.mask("prices of 26 Nov 2026")[0] == zh.mask("prices of 1 Dec 2026")[0] == "prices of [[0]]"
     for v, tw in (("26 Nov 2026", "2026 年 11 月 26 日"), ("Wed 09 Dec", "12 月 9 日週三"), ("Oct 2020", "2020 年 10 月"),

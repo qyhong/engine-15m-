@@ -127,6 +127,144 @@ def test_c5_a_planted_weekly_drift_is_found_and_needs_both_halves(monkeypatch):
     assert not any(vb[i - r0] for i in idx if i >= r0)
 
 
+# ------------------------------------------------------------------ C3
+def weekend(gap, n_after=40, asset_open=100.0):
+    """Friday bars to 21:45 UTC (16:45 New York), then Sunday 23:00 UTC: the first bar opens `gap` above the last close."""
+    a = pd.date_range("2026-11-13 12:00", "2026-11-13 21:45", freq="15min", tz="UTC")
+    b = pd.date_range("2026-11-15 23:00", periods=n_after, freq="15min", tz="UTC")
+    t = a.append(b)
+    n, k = len(t), len(a)
+    o, c = np.full(n, asset_open), np.full(n, asset_open)
+    o[k:], c[k:] = asset_open + gap, asset_open + gap
+    return cards6._ms(t), o, np.maximum(o, c) + 0.05, np.minimum(o, c) - 0.05, c, np.ones(n), k, n
+
+
+def test_c3_fades_the_weekend_gap_until_it_fills_or_runs(monkeypatch):
+    monkeypatch.setattr(cards6.rolls, "near_switch", lambda *a, **k: False)
+    ms, o, h, l, c, atr, k, n = weekend(1.6)
+    v = cards6.c3_votes("XAUUSD", ms, o, h, l, c, atr, 0, n)
+    assert (v[k:k + 16] == -1.0).all() and not v[k + 16:].any() and not v[:k].any()   # full, against the gap
+    assert (cards6.c3_votes("XAUUSD", ms, o, h, l, c, atr, k + 5, n) == v[k + 5:]).all()
+    ms, o, h, l, c, atr, k, n = weekend(-1.0)
+    assert (cards6.c3_votes("XAUUSD", ms, o, h, l, c, atr, 0, n)[k:k + 16] == 0.5).all()   # a half gap down: up
+    assert not cards6.c3_votes("XAUUSD", *weekend(0.7)[:6], 0, n).any()                    # under 0.75: silent
+    ms, o, h, l, c, atr, k, n = weekend(1.6)
+    l[k + 6] = 100.0                                             # traded back at the old close: filled, silent for good
+    v = cards6.c3_votes("XAUUSD", ms, o, h, l, c, atr, 0, n)
+    assert (v[k:k + 6] == -1.0).all() and not v[k + 6:].any()
+    ms, o, h, l, c, atr, k, n = weekend(1.6)
+    h[k + 2] = o[k] + 0.6                                        # ran 0.6 ATR further within 4 bars: silent for good
+    v = cards6.c3_votes("XAUUSD", ms, o, h, l, c, atr, 0, n)
+    assert (v[k:k + 2] == -1.0).all() and not v[k + 2:].any()
+    h[k + 2], h[k + 5] = o[k] + 0.05, o[k] + 0.6                 # the same run after the 4 bars does not count
+    assert (cards6.c3_votes("XAUUSD", ms, o, h, l, c, atr, 0, n)[k:k + 16] == -1.0).all()
+
+
+def test_c3_is_silent_on_opec_weekends_on_oil_only_near_a_switch_and_on_a_weekday_hole(monkeypatch):
+    monkeypatch.setattr(cards6.rolls, "near_switch", lambda *a, **k: False)
+    ms, o, h, l, c, atr, k, n = weekend(1.6)
+    assert cards6.c3_votes("WTI", ms, o, h, l, c, atr, 0, n).any()          # Sunday 15 Nov: not an OPEC+ weekend
+    monkeypatch.setattr(cards6, "opec_weekend", lambda d: True)
+    assert not cards6.c3_votes("WTI", ms, o, h, l, c, atr, 0, n).any()
+    assert cards6.c3_votes("XAUUSD", ms, o, h, l, c, atr, 0, n).any()       # gold does not read OPEC+
+    monkeypatch.setattr(cards6.rolls, "near_switch", lambda *a, **k: True)
+    assert not cards6.c3_votes("XAUUSD", ms, o, h, l, c, atr, 0, n).any()
+    monkeypatch.setattr(cards6.rolls, "near_switch", lambda *a, **k: False)
+    shift = ms - 3 * 86400000                                    # the same hole from Tuesday to Thursday: no weekend
+    assert not cards6.c3_votes("XAUUSD", shift, o, h, l, c, atr, 0, n).any()
+
+
+def test_opec_weekends_by_the_list_then_by_the_rule():
+    import datetime as dt
+    assert cards6.opec_weekend(dt.date(2025, 11, 30)) and cards6.opec_weekend(dt.date(2026, 3, 1))     # listed
+    assert not cards6.opec_weekend(dt.date(2025, 11, 23))
+    assert cards6.opec_weekend(dt.date(2025, 5, 4))              # listed on the Saturday (3 May 2025)
+    assert cards6.opec_weekend(dt.date(2026, 12, 6)) and cards6.opec_weekend(dt.date(2026, 11, 29))    # by the rule
+    assert not cards6.opec_weekend(dt.date(2026, 12, 13))
+
+
+# ------------------------------------------------------------------ C4
+def fixday(asset, move, start="2026-11-10 00:00"):
+    t, ms = grid(96, start)
+    fix = cards6.fix_times(asset, int(ms[0]), int(ms[-1]))[0]
+    i = int(np.searchsorted(ms, fix - BAR))
+    o, c = np.full(96, 100.0), np.full(96, 100.0)
+    c[i - 2:i + 1] = 100.0 + move * np.array([1, 2, 3]) / 3.0
+    o[i - 1:i + 1] = c[i - 2:i]
+    o[i + 1:], c[i + 1:] = c[i], c[i]
+    return ms, o, np.maximum(o, c), np.minimum(o, c), c, np.ones(96), i
+
+
+@pytest.mark.parametrize("asset,utc", [("XAUUSD", "15:00"), ("XAGUSD", "12:00"), ("WTI", "19:30"), ("BRENT", "19:30")])
+def test_c4_fades_the_run_in_for_four_closes(asset, utc, monkeypatch):
+    monkeypatch.setattr(cards6.rolls, "near_switch", lambda *a, **k: False)
+    ms, o, h, l, c, atr, i = fixday(asset, 1.8)
+    assert str(pd.Timestamp(int(ms[i]) + BAR, unit="ms"))[11:16] == utc
+    v = cards6.c4_votes(asset, ms, o, h, l, c, atr, 0, 96)
+    assert (v[i:i + 4] == -1.0).all() and np.count_nonzero(v) == 4          # known at the fix's own close, not before
+    assert (cards6.c4_votes(asset, ms, o, h, l, c, atr, i + 2, 96) == v[i + 2:]).all()
+    assert (cards6.c4_votes(asset, *fixday(asset, -1.2)[:6], 0, 96)[i:i + 4] == 0.5).all()
+    assert not cards6.c4_votes(asset, *fixday(asset, 0.9)[:6], 0, 96).any()
+    c[i + 2] = h[i - 2:i + 1].max() + 0.01                       # a close beyond the run-in's high: silent for good
+    v = cards6.c4_votes(asset, ms, o, h, l, c, atr, 0, 96)
+    assert (v[i:i + 2] == -1.0).all() and not v[i + 2:].any()
+    monkeypatch.setattr(cards6.rolls, "near_switch", lambda *a, **k: True)
+    assert not cards6.c4_votes(asset, *fixday(asset, 1.8)[:6], 0, 96).any()
+
+
+def test_fix_times_follow_the_clocks_and_skip_holidays():
+    def days(asset, a, b):
+        return [str(pd.Timestamp(x, unit="ms"))[:16] for x in cards6.fix_times(
+            asset, int(pd.Timestamp(a).value // 10 ** 6), int(pd.Timestamp(b).value // 10 ** 6))]
+    assert days("XAUUSD", "2026-10-23", "2026-10-27") == ["2026-10-23 14:00", "2026-10-26 15:00"]   # London's clocks
+    assert days("WTI", "2026-10-30", "2026-11-03") == ["2026-10-30 18:30", "2026-11-02 19:30"]      # New York's clocks
+    assert days("XAUUSD", "2026-12-24", "2026-12-30") == ["2026-12-24 15:00", "2026-12-29 15:00"]   # 25 and 28 Dec off
+    assert days("WTI", "2026-11-25", "2026-12-01") == ["2026-11-25 19:30", "2026-11-30 19:30"]      # Thanksgiving, early Friday
+
+
+# ------------------------------------------------------------------ C6
+def curve(S, start="2026-11-02", pair=("A", "B"), switch_at=None):
+    days = pd.bdate_range(start, periods=len(S)).strftime("%Y-%m-%d")
+    from engine15.sources import _util, oil
+    d = pd.DataFrame({"date": days, "m2": 100.0, "m1": 100.0 + np.asarray(S, float), "m1_sym": pair[0], "m2_sym": pair[1]})
+    if switch_at is not None:
+        d.loc[switch_at:, "m1_sym"] = "B"
+    d["known_ms"] = _util.ny_ms_vec(d["date"].values, *oil.CURVE_KNOWN)
+    return d
+
+
+def test_c6_follows_the_five_day_change_from_the_time_it_is_known(monkeypatch):
+    monkeypatch.setattr(cards6.rolls, "near_switch", lambda *a, **k: False)
+    t, ms = grid(96 * 9, "2026-11-06 00:00")
+    n = len(ms)
+    cv = curve([1.0, 1.0, 1.0, 1.0, 1.0, 2.1, 1.6, 1.6, 0.4])    # sixth day (Mon 9 Nov): +1.1, then +0.6, +0.6, -0.6
+    v, gone = cards6.c6_votes("WTI", ms, cv, 0, n)
+    close = ms + BAR
+    k5, k6, k8 = (int(cv["known_ms"][i]) for i in (5, 6, 8))
+    assert not v[close < k5].any() and (v[(close >= k5) & (close < k6)] == 1.0).all()       # never before its known time
+    assert (v[(close >= k6) & (close < k8)] == 0.5).all()
+    assert (v[(close >= k8) & (close <= k8 + 86400000)] == -0.5).all()
+    assert (cards6.c6_votes("WTI", ms, cv, 300, n)[0] == v[300:]).all()
+    old = close > k8 + cards6.C6_MAX_AGE_MS                      # older than four days: missing data, silent
+    assert gone == int(old.sum()) and not v[old].any()
+    cv2 = curve([1.0, 1.0, 1.0, 1.0, 1.0, 2.1, 1.6, 1.6, 0.4], switch_at=4)
+    assert not cards6.c6_votes("WTI", ms, cv2, 0, n)[0].any()    # never across two contract pairs
+    assert not cards6.c6_votes("XAUUSD", ms, cv, 0, n)[0].any() and cards6.c6_votes("XAUUSD", ms, None, 0, n)[1] == 0
+    assert cards6.c6_votes("BRENT", ms, None, 10, n) [1] == n - 10               # no file: every row is missing data
+    monkeypatch.setattr(cards6.rolls, "near_switch", lambda *a, **k: True)
+    assert not cards6.c6_votes("WTI", ms, cv, 0, n)[0].any()
+
+
+def test_c6_is_paused_when_its_curve_is_missing_and_counts_oil_bars_only():
+    b = [x for x in cards6_books.BOOKS if x.NAME == "c6_c6"][0]
+    sst = {"cards6": {"muted": {}, "r": {}, "speak": {"c6": [0, 500, 60]}, "stopped": {}}}
+    b._kills(sst)
+    assert sst["cards6"]["muted"]["c6"].startswith("K3: the oil curve missing")
+    sst = {"cards6": {"muted": {}, "r": {}, "speak": {"c6": [0, 500, 40]}, "stopped": {}}}
+    b._kills(sst)
+    assert not sst["cards6"]["muted"]
+
+
 # ------------------------------------------------------------------ no look-ahead, on the stored bars
 def _real(asset, tail):
     path = os.path.join(DATA_DIR, "%s_15m.csv" % asset.lower())
@@ -151,6 +289,10 @@ def test_no_card_reads_the_future(asset):
         assert np.array_equal(full[k][:cut - r0], part[k]), k
     said = dict((k, int(np.count_nonzero(full[k]))) for k in cards6.CARDS)
     assert said["c1"] + said["c2"] + said["c5"] > 0, said
+    r1 = n - 900                                                 # rows from r0 only: the same values
+    late = cards6.votes(asset, t, px, ev, r1, n)
+    for k in ("c3", "c4", "c6"):
+        assert np.array_equal(full[k][r1 - r0:], late[k]), k
 
 
 # ------------------------------------------------------------------ a card's book
@@ -212,21 +354,22 @@ def planted_metals(n=1200, seed=4):
     return prep, assets
 
 
-def test_a_step_starts_the_five_books_flat_on_metals_and_changes_no_other_book(monkeypatch):
+def test_a_step_starts_the_books_flat_on_metals_and_changes_no_other_book(monkeypatch):
     prep, assets = planted_metals()
     rng = np.random.RandomState(9)
-    fake = dict((a, {"c1": np.zeros(1200), "c2": np.zeros(1200), "c5": np.zeros(1200)}) for a in assets)
+    fake = dict((a, dict((k, np.zeros(1200)) for k in cards6.CARDS)) for a in assets)
     for a in assets:
         for k in cards6.CARDS:
             fake[a][k][rng.rand(1200) < 0.15] = rng.choice([-1.0, -0.5, 0.5, 1.0], size=1)
 
     def votes(prep_, group, todo, r0, n, log):
-        return dict((a, dict(dict((k, fake[a][k][r0:n]) for k in cards6.CARDS), _lead_missing=0)) for a in todo)
+        return dict((a, dict(dict((k, fake[a][k][r0:n]) for k in cards6.CARDS), _lead_missing=0, _curve_missing=0)) for a in todo)
     monkeypatch.setattr(cards6_books, "_group_votes", votes)
     monkeypatch.setattr(shadows, "swing_odds", lambda *a, **k: {})
     with_cards = {"version": 1, "groups": {}, "books": {}}
     shadows.advance(prep, "metals", assets, 1200, with_cards, start_lo=600)
     names = [b.NAME for b in cards6_books.BOOKS]
+    assert names == ["c6_c1", "c6_c2", "c6_c3", "c6_c4", "c6_c5", "c6_c6", "m_cards6", "m_cards6_nf"]
     for nm in names:
         assert set(with_cards["books"][nm]) == set(assets), nm
         assert with_cards["late_starts"][nm][assets[0]]["ms"] == shadows._ms(prep["times"][600])

@@ -29,6 +29,10 @@
 "zh-TW": "替代指標",
 "zh-CN": "替代指标"
 },
+"A pullback to trade with the trend (answer long) or the start of a turn (answer short)?": {
+"zh-TW": "是順勢交易的回檔（回答做多），還是反轉的開始（回答做空）？",
+"zh-CN": "是顺势交易的回调（回答做多），还是反转的开始（回答做空）？"
+},
 "A pullback to trade with the trend (answer short) or the start of a turn (answer long)?": {
 "zh-TW": "這是可順著趨勢交易的回檔（回答做空），還是轉折的開始（回答做多）？",
 "zh-CN": "这是可顺着趋势交易的回调（回答做空），还是转折的开始（回答做多）？"
@@ -141,6 +145,10 @@
 "zh-TW": "亞洲股市在慘澹的一個月後回穩",
 "zh-CN": "亚洲股市在惨淡的一个月后企稳"
 },
+"Asian-range breakout": {
+"zh-TW": "亞洲區間突破",
+"zh-CN": "亚洲区间突破"
+},
 "Asian-range breakout (gold, [[0]]): the first [[1]] close outside the Asian range in the first [[2]] London hours is traded at the next open": {
 "zh-TW": "亞洲時段區間突破（黃金，[[0]]）：倫敦時段前 [[2]] 小時內第一根收在亞洲時段區間之外的 [[1]] K 線，於下一根開盤進場",
 "zh-CN": "亚洲时段区间突破（黄金，[[0]]）：伦敦时段前 [[2]] 小时内第一根收在亚洲时段区间之外的 [[1]] K 线，在下一根开盘入场"
@@ -168,6 +176,10 @@
 "At the [[0]]-[[1]]-[[2]] [[3]]:[[4]] UTC close the daily [[5]]-day momentum rule asked for [[6]]": {
 "zh-TW": "在 [[0]]-[[1]]-[[2]] [[3]]:[[4]] UTC 收盤時，每日 [[5]] 日動能規則要求 [[6]]",
 "zh-CN": "在 [[0]]-[[1]]-[[2]] [[3]]:[[4]] UTC 收盘时，每日 [[5]] 日动量规则要求 [[6]]"
+},
+"At the [[0]]-[[1]]-[[2]] [[3]]:[[4]] UTC close the three seed agents asked for [[5]]": {
+"zh-TW": "於 [[0]]-[[1]]-[[2]] [[3]]:[[4]] UTC 收盤時，三個種子代理要求 [[5]]",
+"zh-CN": "在 [[0]]-[[1]]-[[2]] [[3]]:[[4]] UTC 收盘时，三个种子智能体要求 [[5]]"
 },
 "At the [[0]]-[[1]]-[[2]] [[3]]:[[4]] UTC close the three seed agents asked for [[5]], [[6]], [[7]] (a 'do no harm' fold is flat)": {
 "zh-TW": "在 [[0]]-[[1]]-[[2]] [[3]]:[[4]] UTC 收盤時，三個種子代理分別要求 [[5]]、[[6]]、[[7]]（「不造成傷害」的折為空手）",
@@ -208,6 +220,10 @@
 "BE: stop to break-even after Target [[0]] (history: [[1]] vs hold [[2]])": {
 "zh-TW": "BE：到達目標 [[0]] 後停損移至損益兩平（歷史：[[1]]，持有為 [[2]]）",
 "zh-CN": "BE：到达目标 [[0]] 后止损移至盈亏平衡（历史：[[1]]，持有为 [[2]]）"
+},
+"BOJ Gov Ueda Speaks in [[0]] hours": {
+"zh-TW": "[[0]] 小時後日本央行總裁植田和男發言",
+"zh-CN": "[[0]] 小时后日本央行行长植田和男发言"
 },
 "Bank of Japan likely to lift rate to [[0]] by mid-[[1]]": {
 "zh-TW": "日本央行可能於 [[1]] 年中前將利率上調至 [[0]]",
@@ -309,9 +325,17 @@
 "zh-TW": "布蘭特減 [[0]] 為 [[1]]（[[3]] 天 z 分數 [[2]]",
 "zh-CN": "布伦特减 [[0]] 为 [[1]]（[[3]] 天 z 分数 [[2]]"
 },
+"Brent oil at [[0]] is testing resistance at [[1]]": {
+"zh-TW": "布蘭特原油位於 [[0]]，正在測試 [[1]] 的阻力",
+"zh-CN": "布伦特原油位于 [[0]]，正在测试 [[1]] 的阻力"
+},
 "Brent oil at [[0]] is testing resistance at [[1]] (flipped zone)": {
 "zh-TW": "布蘭特原油在 [[0]]，正測試 [[1]] 的阻力（轉換區）",
 "zh-CN": "布伦特原油在 [[0]]，正测试 [[1]] 的阻力（转换区）"
+},
+"Brent oil at [[0]] is testing support at [[1]]": {
+"zh-TW": "布蘭特原油位於 [[0]]，正在測試 [[1]] 的支撐",
+"zh-CN": "布伦特原油位于 [[0]]，正在测试 [[1]] 的支撑"
 },
 "Brent oil at [[0]] is testing support at [[1]] (flipped zone)": {
 "zh-TW": "布蘭特原油在 [[0]]，正測試 [[1]] 的支撐（轉換區）",
@@ -448,6 +472,38 @@
 "Capitulation rebound long, rule B: A when shorts pay funding (H107 rule B, forward paper)": {
 "zh-TW": "恐慌拋售反彈做多，規則 B：空方支付資金費率時採用 A（H107 規則 B，前瞻模擬）",
 "zh-CN": "恐慌抛售反弹做多，规则 B：空方支付资金费率时采用 A（H107 规则 B，前瞻模拟）"
+},
+"Card book C1 (H122 commodity card C1)": {
+"zh-TW": "卡片帳本 C1（H122 商品卡片 C1）",
+"zh-CN": "卡片账本 C1（H122 商品卡片 C1）"
+},
+"Card book C2 (H122 commodity card C2)": {
+"zh-TW": "卡片帳本 C2（H122 商品卡片 C2）",
+"zh-CN": "卡片账本 C2（H122 商品卡片 C2）"
+},
+"Card book C3 (H122 commodity card C3)": {
+"zh-TW": "卡片帳本 C3（H122 商品卡片 C3）",
+"zh-CN": "卡片账本 C3（H122 商品卡片 C3）"
+},
+"Card book C4 (H122 commodity card C4)": {
+"zh-TW": "卡片帳本 C4（H122 商品卡片 C4）",
+"zh-CN": "卡片账本 C4（H122 商品卡片 C4）"
+},
+"Card book C5 (H122 commodity card C5)": {
+"zh-TW": "卡片帳本 C5（H122 商品卡片 C5）",
+"zh-CN": "卡片账本 C5（H122 商品卡片 C5）"
+},
+"Card book C6 (H122 commodity card C6)": {
+"zh-TW": "卡片帳本 C6（H122 商品卡片 C6）",
+"zh-CN": "卡片账本 C6（H122 商品卡片 C6）"
+},
+"Cards6 mind (H122)": {
+"zh-TW": "Cards6 商品卡片心智（H122）",
+"zh-CN": "Cards6 商品卡片心智（H122）"
+},
+"Cards6 mind without forced entries (H122)": {
+"zh-TW": "Cards6 無強制進場的商品卡片心智（H122）",
+"zh-CN": "Cards6 无强制入场的商品卡片心智（H122）"
 },
 "Cascade ([[0]], [[1]]): price moves at least [[2]] hourly ATRs (ATR before the move) from the [[3]]-bar extreme to the close, volume of those [[4]] bars at least [[5]] the previous day's average, taker buying at most [[6]] (drop) / at least [[7]] (rise) of it": {
 "zh-TW": "連環強平（[[0]]，[[1]]）：價格從 [[3]] 根 K 線的極值到收盤至少移動 [[2]] 個小時 ATR（移動前的 ATR），這 [[4]] 根 K 線的成交量至少為前一日平均的 [[5]]，其中主動買盤至多佔 [[6]]（下跌）/ 至少佔 [[7]]（上漲）",
@@ -697,6 +753,10 @@
 "zh-TW": "EIA 原油庫存",
 "zh-CN": "EIA 原油库存"
 },
+"EMA [[0]] broke from above [[1]] bar ago": {
+"zh-TW": "EMA [[0]] 於 [[1]] 根 K 線前自上方被突破",
+"zh-CN": "EMA [[0]] 在 [[1]] 根 K 线前自上方被突破"
+},
 "EMA [[0]] broke from above [[1]] bars ago": {
 "zh-TW": "EMA [[0]] 於 [[1]] 根 K 線前自上方被跌破",
 "zh-CN": "EMA [[0]] 在 [[1]] 根 K 线前自上方被跌破"
@@ -829,6 +889,22 @@
 "zh-TW": "進場",
 "zh-CN": "入场"
 },
+"ENTER -> LONG": {
+"zh-TW": "進場 -> 做多",
+"zh-CN": "入场 -> 做多"
+},
+"ENTER -> SHORT": {
+"zh-TW": "進場 -> 做空",
+"zh-CN": "入场 -> 做空"
+},
+"ENTER LONG at the next open BY MANDATE": {
+"zh-TW": "依規定於下一個開盤進場做多",
+"zh-CN": "按规定在下一个开盘入场做多"
+},
+"ENTER SHORT at the next open BY MANDATE": {
+"zh-TW": "依規定於下一個開盤進場做空",
+"zh-CN": "按规定在下一个开盘入场做空"
+},
 "ENTER SHORT at the next open: its edge of [[0]] pts clears the [[1]]-pt bar": {
 "zh-TW": "下一根開盤進場做空：其 [[0]] 點的領先幅度超過 [[1]] 點的門檻",
 "zh-CN": "下一根开盘入场做空：其 [[0]] 点的领先幅度超过 [[1]] 点的门槛"
@@ -921,6 +997,14 @@
 "zh-TW": "空手",
 "zh-CN": "空仓"
 },
+"FORCED -> LONG": {
+"zh-TW": "強制 -> 做多",
+"zh-CN": "强制 -> 做多"
+},
+"FORCED -> SHORT": {
+"zh-TW": "強制 -> 做空",
+"zh-CN": "强制 -> 做空"
+},
 "FORWARD ONLY: found in the playbook2 session breakdown": {
 "zh-TW": "僅限前瞻：在 playbook2 時段分解中發現",
 "zh-CN": "仅限前瞻：在 playbook2 时段分解中发现"
@@ -944,6 +1028,10 @@
 "Failed breakout (short)": {
 "zh-TW": "假突破（做空）",
 "zh-CN": "假突破（做空）"
+},
+"Fair value gap": {
+"zh-TW": "公允價值缺口",
+"zh-CN": "公允价值缺口"
 },
 "Fair value gap / order block": {
 "zh-TW": "公允價值缺口 / 訂單塊",
@@ -1104,6 +1192,14 @@
 "Gasoline / distillate change": {
 "zh-TW": "汽油 / 餾分油變化",
 "zh-CN": "汽油 / 馏分油变化"
+},
+"Gold": {
+"zh-TW": "黃金",
+"zh-CN": "黄金"
+},
+"Gold ([[0]])": {
+"zh-TW": "黃金（[[0]]）",
+"zh-CN": "黄金（[[0]]）"
 },
 "Gold ([[0]]) & Silver Price Forecast": {
 "zh-TW": "黃金（[[0]]）與白銀價格預測",
@@ -1325,21 +1421,57 @@
 "zh-TW": "Hull 移動平均線",
 "zh-CN": "Hull 移动平均线"
 },
+"I lean long on Brent oil": {
+"zh-TW": "我偏向做多布蘭特原油",
+"zh-CN": "我偏向做多布伦特原油"
+},
+"I lean long on [[0]]": {
+"zh-TW": "我偏向做多 [[0]]",
+"zh-CN": "我偏向做多 [[0]]"
+},
+"I lean long on [[0]] oil": {
+"zh-TW": "我偏向做多 [[0]] 原油",
+"zh-CN": "我偏向做多 [[0]] 原油"
+},
 "I lean long on [[0]] oil, but Trend quality and squeeze points the other way ([[1]] pts)": {
 "zh-TW": "我偏向做多 [[0]] 原油，但趨勢品質與擠壓指向相反方向（[[1]] 點）",
 "zh-CN": "我偏向做多 [[0]] 原油，但趋势质量与挤压指向相反方向（[[1]] 点）"
+},
+"I lean long on gold": {
+"zh-TW": "我偏向做多黃金",
+"zh-CN": "我偏向做多黄金"
 },
 "I lean long on gold, but Chaikin money flow and OBV ([[0]] to daily) points the other way ([[1]] pts)": {
 "zh-TW": "我偏向做多黃金，但 Chaikin 資金流與 OBV（[[0]] 至日線）指向相反方向（[[1]] 點）",
 "zh-CN": "我偏向做多黄金，但 Chaikin 资金流与 OBV（[[0]] 至日线）指向相反方向（[[1]] 点）"
 },
+"I lean long on silver": {
+"zh-TW": "我偏向做多白銀",
+"zh-CN": "我偏向做多白银"
+},
 "I lean long on silver, but Chaikin money flow and OBV ([[0]] to daily) points the other way ([[1]] pts)": {
 "zh-TW": "我偏向做多白銀，但 Chaikin 資金流與 OBV（[[0]] 至日線）指向相反方向（[[1]] 點）",
 "zh-CN": "我偏向做多白银，但 Chaikin 资金流与 OBV（[[0]] 至日线）指向相反方向（[[1]] 点）"
 },
+"I lean long on the S&P [[0]]": {
+"zh-TW": "我偏向做多 S&P [[0]]",
+"zh-CN": "我偏向做多 S&P [[0]]"
+},
+"I lean short on Brent oil": {
+"zh-TW": "我偏向做空布蘭特原油",
+"zh-CN": "我偏向做空布伦特原油"
+},
 "I lean short on Brent oil, but Support and resistance points the other way ([[0]] pts)": {
 "zh-TW": "我偏向做空布蘭特原油，但支撐與阻力指向相反方向（[[0]] 點）",
 "zh-CN": "我偏向做空布伦特原油，但支撑与阻力指向相反方向（[[0]] 点）"
+},
+"I lean short on [[0]]": {
+"zh-TW": "我偏向做空 [[0]]",
+"zh-CN": "我偏向做空 [[0]]"
+},
+"I lean short on [[0]] oil": {
+"zh-TW": "我偏向做空 [[0]] 原油",
+"zh-CN": "我偏向做空 [[0]] 原油"
 },
 "I lean short on [[0]] oil, but Support and resistance points the other way ([[1]] pts)": {
 "zh-TW": "我偏向做空 [[0]] 原油，但支撐與阻力指向相反方向（[[1]] 點）",
@@ -1365,6 +1497,10 @@
 "zh-TW": "我偏向做空 [[0]]，但趨勢品質與擠壓指向相反方向（[[1]] 點）",
 "zh-CN": "我偏向做空 [[0]]，但趋势质量与挤压指向相反方向（[[1]] 点）"
 },
+"I lean short on gold": {
+"zh-TW": "我偏向做空黃金",
+"zh-CN": "我偏向做空黄金"
+},
 "I lean short on gold, but Time and session points the other way ([[0]] pts)": {
 "zh-TW": "我偏向做空黃金，但時間與時段指向相反方向（[[0]] 點）",
 "zh-CN": "我偏向做空黄金，但时间与时段指向相反方向（[[0]] 点）"
@@ -1372,6 +1508,10 @@
 "I lean short on gold, but Trend quality and squeeze points the other way ([[0]] pts)": {
 "zh-TW": "我偏向做空黃金，但趨勢品質與擠壓指向相反方向（[[0]] 點）",
 "zh-CN": "我偏向做空黄金，但趋势质量与挤压指向相反方向（[[0]] 点）"
+},
+"I lean short on silver": {
+"zh-TW": "我偏向做空白銀",
+"zh-CN": "我偏向做空白银"
 },
 "I lean short on silver, but Linear-regression channel ([[0]] to daily) points the other way ([[1]] pts)": {
 "zh-TW": "我偏向做空白銀，但線性迴歸通道（[[0]] 至日線）指向相反方向（[[1]] 點）",
@@ -1384,6 +1524,10 @@
 "I lean short on silver, but Trend quality and squeeze points the other way ([[0]] pts)": {
 "zh-TW": "我偏向做空白銀，但趨勢品質與擠壓指向相反方向（[[0]] 點）",
 "zh-CN": "我偏向做空白银，但趋势质量与挤压指向相反方向（[[0]] 点）"
+},
+"I lean short on the S&P [[0]]": {
+"zh-TW": "我偏向做空 S&P [[0]]",
+"zh-CN": "我偏向做空 S&P [[0]]"
 },
 "ICE Brent": {
 "zh-TW": "ICE 布蘭特原油",
@@ -1493,6 +1637,14 @@
 "zh-TW": "做多",
 "zh-CN": "做多"
 },
+"LONG [[0]]": {
+"zh-TW": "做多 [[0]]",
+"zh-CN": "做多 [[0]]"
+},
+"LONG at the next open (about) [[0]]": {
+"zh-TW": "下一個開盤做多（約）[[0]]",
+"zh-CN": "下一个开盘做多（约）[[0]]"
+},
 "Label": {
 "zh-TW": "標籤",
 "zh-CN": "标签"
@@ -1537,6 +1689,10 @@
 "zh-TW": "線性迴歸通道（[[0]] 至日線）",
 "zh-CN": "线性回归通道（[[0]] 至日线）"
 },
+"Liquidation cascade": {
+"zh-TW": "連環強平",
+"zh-CN": "连环强平"
+},
 "Liquidation cascade, [[0]]: price fell [[1]] hourly ATRs within [[2]] bars on [[3]] volume": {
 "zh-TW": "連環強平，[[0]]：價格在 [[2]] 根 K 線內下跌 [[1]] 個小時 ATR，成交量 [[3]]",
 "zh-CN": "连环强平，[[0]]：价格在 [[2]] 根 K 线内下跌 [[1]] 个小时 ATR，成交量 [[3]]"
@@ -1580,6 +1736,10 @@
 "London [[0]]:[[1]] for gold, silver, [[2]]": {
 "zh-TW": "黃金、白銀、[[2]] 為倫敦 [[0]]:[[1]]",
 "zh-CN": "黄金、白银、[[2]] 为伦敦 [[0]]:[[1]]"
+},
+"London open": {
+"zh-TW": "倫敦開盤",
+"zh-CN": "伦敦开盘"
 },
 "London+NY overlap": {
 "zh-TW": "倫敦+紐約重疊",
@@ -1825,6 +1985,10 @@
 "zh-TW": "天然氣",
 "zh-CN": "天然气"
 },
+"Neither side cleared the [[0]]-pt bar (the edge is [[1]] pts)": {
+"zh-TW": "雙方皆未越過 [[0]] 點門檻（領先為 [[1]] 點）",
+"zh-CN": "双方均未越过 [[0]] 点门槛（领先为 [[1]] 点）"
+},
 "Net as % of open interest": {
 "zh-TW": "淨部位占未平倉量百分比",
 "zh-CN": "净持仓占未平仓量百分比"
@@ -1884,6 +2048,10 @@
 "No average is being tested on this bar": {
 "zh-TW": "這根 K 線沒有測試任何均線",
 "zh-CN": "这根 K 线没有测试任何均线"
+},
+"No card leans clearly": {
+"zh-TW": "沒有卡片明確偏向",
+"zh-CN": "没有卡片明确偏向"
 },
 "No card leans clearly: the combined reading is [[0]] points, inside the [[1]]-point bar": {
 "zh-TW": "沒有卡片明確偏向一方：綜合讀數為 [[0]] 點，在 [[1]] 點的門檻之內",
@@ -2104,6 +2272,10 @@
 "Only this forward record is unseen": {
 "zh-TW": "只有這份前向紀錄是未曾見過的",
 "zh-CN": "只有这份前向记录是未曾见过的"
+},
+"Open": {
+"zh-TW": "未平倉",
+"zh-CN": "未平仓"
 },
 "Open interest": {
 "zh-TW": "未平倉量",
@@ -2489,6 +2661,10 @@
 "zh-TW": "[[0]] 內的掛單量",
 "zh-CN": "[[0]] 内的挂单量"
 },
+"Result": {
+"zh-TW": "結果",
+"zh-CN": "结果"
+},
 "Result: T2 reached, average exit [[0]], [[1]], [[2]] USD after [[3]] USD fees": {
 "zh-TW": "結果：達到 T2，平均出場價 [[0]]，[[1]]，扣除 [[3]] USD 手續費後 [[2]] USD",
 "zh-CN": "结果：达到 T2，平均出场价 [[0]]，[[1]]，扣除 [[3]] USD 手续费后 [[2]] USD"
@@ -2565,6 +2741,14 @@
 "zh-TW": "套用於個股的 S&P [[0]] 模型",
 "zh-CN": "应用于个股的 S&P [[0]] 模型"
 },
+"S&P [[0]] opened [[1]] above yesterday's close [[2]] ([[3]] hourly ATRs)": {
+"zh-TW": "S&P [[0]] 開盤較昨日收盤價 [[2]] 高 [[1]]（[[3]] 個小時 ATR）",
+"zh-CN": "S&P [[0]] 开盘较昨日收盘价 [[2]] 高 [[1]]（[[3]] 个小时 ATR）"
+},
+"S&P [[0]] opened [[1]] below yesterday's close [[2]] ([[3]] hourly ATRs)": {
+"zh-TW": "S&P [[0]] 開盤較昨日收盤價 [[2]] 低 [[1]]（[[3]] 個小時 ATR）",
+"zh-CN": "S&P [[0]] 开盘较昨日收盘价 [[2]] 低 [[1]]（[[3]] 个小时 ATR）"
+},
 "S&P [[0]] overnight gap fill": {
 "zh-TW": "S&P [[0]] 隔夜缺口回補",
 "zh-CN": "S&P [[0]] 隔夜缺口回补"
@@ -2588,6 +2772,14 @@
 "SHORT": {
 "zh-TW": "做空",
 "zh-CN": "做空"
+},
+"SHORT [[0]]": {
+"zh-TW": "做空 [[0]]",
+"zh-CN": "做空 [[0]]"
+},
+"SHORT at the next open (about) [[0]]": {
+"zh-TW": "下一個開盤做空（約）[[0]]",
+"zh-CN": "下一个开盘做空（约）[[0]]"
 },
 "SIT OUT, session [[0]] of [[1]]: the better side leads by only [[2]] pts against a [[3]]-pt bar": {
 "zh-TW": "場外觀望，第 [[0]] 個時段（共 [[1]] 個）：較佳的一方僅領先 [[2]] 點，而門檻為 [[3]] 點",
@@ -2812,6 +3004,10 @@
 "Sign": {
 "zh-TW": "正負號",
 "zh-CN": "正负号"
+},
+"Silver": {
+"zh-TW": "白銀",
+"zh-CN": "白银"
 },
 "Silver Price Forecast": {
 "zh-TW": "白銀價格預測",
@@ -3153,6 +3349,14 @@
 "zh-TW": "支撐與阻力",
 "zh-CN": "支撑与阻力"
 },
+"T1 (half-way) [[0]]": {
+"zh-TW": "T1（中點）[[0]]",
+"zh-CN": "T1（中点）[[0]]"
+},
+"T1 (impulse extreme) [[0]]": {
+"zh-TW": "T1（衝擊段極值）[[0]]",
+"zh-CN": "T1（冲击段极值）[[0]]"
+},
 "T1 [[0]], T2 [[1]], everything at T2": {
 "zh-TW": "T1 [[0]]，T2 [[1]]，全部於 T2 出場",
 "zh-CN": "T1 [[0]]，T2 [[1]]，全部在 T2 出场"
@@ -3160,6 +3364,18 @@
 "T1 half-way, T2 yesterday's close, everything at T2": {
 "zh-TW": "T1 為半程，T2 為昨日收盤價，全部於 T2 出場",
 "zh-CN": "T1 为半程，T2 为昨日收盘价，全部在 T2 出场"
+},
+"T2 ([[0]] / extreme + [[1]]) [[2]]": {
+"zh-TW": "T2（[[0]] / 極值 + [[1]]）[[2]]",
+"zh-CN": "T2（[[0]] / 极值 + [[1]]）[[2]]"
+},
+"T2 (yesterday's close) [[0]]": {
+"zh-TW": "T2（昨日收盤價）[[0]]",
+"zh-CN": "T2（昨日收盘价）[[0]]"
+},
+"TRAIL_MA -> FLAT": {
+"zh-TW": "TRAIL_MA -> 空手",
+"zh-CN": "TRAIL_MA -> 空仓"
 },
 "TRANSITION (daily)": {
 "zh-TW": "過渡（日線）",
@@ -3253,9 +3469,21 @@
 "zh-TW": "布蘭特原油的 [[0]] 與日線趨勢向下，但 [[1]] 結構已轉為向上",
 "zh-CN": "布伦特原油的 [[0]] 与日线趋势向下，但 [[1]] 结构已转为向上"
 },
+"The [[0]] and daily trend on [[1]] oil point down": {
+"zh-TW": "[[1]] 原油的 [[0]] 與日線趨勢指向下方",
+"zh-CN": "[[1]] 原油的 [[0]] 与日线趋势指向下方"
+},
+"The [[0]] and daily trend on [[1]] oil point up": {
+"zh-TW": "[[1]] 原油的 [[0]] 與日線趨勢指向上方",
+"zh-CN": "[[1]] 原油的 [[0]] 与日线趋势指向上方"
+},
 "The [[0]] and daily trend on [[1]] point down, but the [[2]] structure has turned up": {
 "zh-TW": "[[1]] 的 [[0]] 與日線趨勢向下，但 [[2]] 結構已轉為向上",
 "zh-CN": "[[1]] 的 [[0]] 与日线趋势向下，但 [[2]] 结构已转为向上"
+},
+"The [[0]] and daily trend on [[1]] point up": {
+"zh-TW": "[[1]] 的 [[0]] 與日線趨勢指向上方",
+"zh-CN": "[[1]] 的 [[0]] 与日线趋势指向上方"
 },
 "The [[0]] and daily trend on silver point down, but the [[1]] structure has turned up": {
 "zh-TW": "白銀的 [[0]] 與日線趨勢向下，但 [[1]] 結構已轉為向上",
@@ -3481,6 +3709,10 @@
 "zh-TW": "美元可望連續第三個月上漲",
 "zh-CN": "美元有望连续第三个月上涨"
 },
+"US equity open": {
+"zh-TW": "美股開盤",
+"zh-CN": "美股开盘"
+},
 "US equity open and [[0]]:[[1]] UTC for [[2]], [[3]]) take the first [[4]] minutes' range": {
 "zh-TW": "美股開盤與 [[0]]:[[1]] UTC，適用於 [[2]]、[[3]]）取最初 [[4]] 分鐘的區間",
 "zh-CN": "美股开盘与 [[0]]:[[1]] UTC，适用于 [[2]]、[[3]]）取最初 [[4]] 分钟的区间"
@@ -3500,6 +3732,10 @@
 "US-Japan [[0]]-year gap [[1]] points on the Treasury date": {
 "zh-TW": "美日 [[0]] 年期利差在公債資料日為 [[1]] 點",
 "zh-CN": "美日 [[0]] 年期利差在国债数据日为 [[1]] 点"
+},
+"US-open range": {
+"zh-TW": "美股開盤區間",
+"zh-CN": "美股开盘区间"
 },
 "US-open range ([[0]], [[1]]): the first [[2]] minutes from the US cash open ([[3]]:[[4]] New York, NYSE days)": {
 "zh-TW": "美股開盤區間（[[0]]、[[1]]）：自美國現貨開盤起的最初 [[2]] 分鐘（紐約時間 [[3]]:[[4]]，NYSE 交易日）",
@@ -3561,6 +3797,10 @@
 "zh-TW": "VIX9D/VIX [[0]]（高於 [[1]]",
 "zh-CN": "VIX9D/VIX [[0]]（高于 [[1]]"
 },
+"VWAP reclaim": {
+"zh-TW": "收復 VWAP",
+"zh-CN": "收复 VWAP"
+},
 "VWAP reclaim, S&P [[0]]: with the higher-timeframe bias SHORT, the [[1]]:[[2]] bar tagged the daily VWAP [[3]] and closed back below it at [[4]]: SHORT [[5]], stop [[6]], T1 ([[7]]) [[8]], T2 ([[9]]) [[10]], everything at T2": {
 "zh-TW": "VWAP 收復，S&P [[0]]：在較高時間週期偏向為做空的情況下，[[1]]:[[2]] 的 K 線觸及日線 VWAP [[3]] 後收回其下方，收在 [[4]]：做空 [[5]]，停損 [[6]]，T1（[[7]]）[[8]]，T2（[[9]]）[[10]]，全部於 T2 出場",
 "zh-CN": "VWAP 收复，S&P [[0]]：在较高时间周期偏向为做空的情况下，[[1]]:[[2]] 的 K 线触及日线 VWAP [[3]] 后收回其下方，收在 [[4]]：做空 [[5]]，止损 [[6]]，T1（[[7]]）[[8]]，T2（[[9]]）[[10]]，全部在 T2 出场"
@@ -3609,6 +3849,10 @@
 "zh-TW": "白銀的波動率被緊緊壓縮（擠壓）",
 "zh-CN": "白银的波动率被紧紧压缩（挤压）"
 },
+"Volatility on the S&P [[0]] is squeezed tight (a squeeze)": {
+"zh-TW": "S&P [[0]] 的波動率已緊縮（擠壓）",
+"zh-CN": "S&P [[0]] 的波动率已收紧（挤压）"
+},
 "Volume": {
 "zh-TW": "成交量",
 "zh-CN": "成交量"
@@ -3632,6 +3876,10 @@
 "WRONG side": {
 "zh-TW": "錯誤的一方",
 "zh-CN": "错误的一方"
+},
+"Waiting for the next open": {
+"zh-TW": "等待下一個開盤",
+"zh-CN": "等待下一个开盘"
 },
 "Wall Street ends higher as battered AI stocks gain in volatile week": {
 "zh-TW": "華爾街收高，受挫的 AI 股在震盪的一週中上漲",
@@ -3673,6 +3921,14 @@
 "zh-TW": "週線狀態做空",
 "zh-CN": "周线状态做空"
 },
+"Weekly review": {
+"zh-TW": "每週回顧",
+"zh-CN": "每周回顾"
+},
+"What did you see in it that I could not read": {
+"zh-TW": "您從中看到了什麼我無法讀取的訊息",
+"zh-CN": "您从中看到了什么我无法读取的信息"
+},
 "Where BofA thinks Brent is headed next": {
 "zh-TW": "BofA 認為布蘭特原油下一步走向何方",
 "zh-CN": "BofA 认为布伦特原油下一步走向何方"
@@ -3697,6 +3953,10 @@
 "zh-TW": "接下來 [[0]] 小時你看好哪一方，為什麼？",
 "zh-CN": "接下来 [[0]] 小时你看好哪一方，为什么？"
 },
+"Which way do you expect it to break": {
+"zh-TW": "您預期它往哪個方向突破",
+"zh-CN": "您预期它往哪个方向突破"
+},
 "Which way do you expect it to break, and how sure are you?": {
 "zh-TW": "你預期它會往哪個方向突破，你有多大把握？",
 "zh-CN": "你预期它会往哪个方向突破，你有多大把握？"
@@ -3720,6 +3980,10 @@
 "Will it reach the target (answer long) or turn back first (answer short)?": {
 "zh-TW": "它會到達目標（回答做多）還是先行折返（回答做空）？",
 "zh-CN": "它会到达目标（回答做多）还是先行折返（回答做空）？"
+},
+"Will it reach the target (answer short) or turn back first (answer long)?": {
+"zh-TW": "它會到達目標（回答做空），還是先反轉（回答做多）？",
+"zh-CN": "它会到达目标（回答做空），还是先反转（回答做多）？"
 },
 "Will the move against me go on (answer long) or turn back my way (answer short)?": {
 "zh-TW": "對我不利的走勢會持續（回答做多）還是轉回對我有利的方向（回答做空）？",
@@ -3852,6 +4116,10 @@
 "[[0]] (last closed bar)": {
 "zh-TW": "[[0]]（最近一根已收 K 線）",
 "zh-CN": "[[0]]（最近一根已收 K 线）"
+},
+"[[0]] (model [[1]]": {
+"zh-TW": "[[0]]（模型 [[1]]",
+"zh-CN": "[[0]]（模型 [[1]]"
 },
 "[[0]] (pivot zone": {
 "zh-TW": "[[0]]（樞軸區",
@@ -4044,6 +4312,10 @@
 "[[0]] / [[1]] (MACD histogram": {
 "zh-TW": "[[0]] / [[1]]（MACD 柱狀圖",
 "zh-CN": "[[0]] / [[1]]（MACD 柱状图"
+},
+"[[0]] / [[1]] (Non-Farm Employment Change)": {
+"zh-TW": "[[0]] / [[1]]（非農就業人數變化）",
+"zh-CN": "[[0]] / [[1]]（非农就业人数变化）"
 },
 "[[0]] / [[1]] (Prelim GDP q/q)": {
 "zh-TW": "[[0]] / [[1]]（GDP 季增率初值）",
@@ -4268,6 +4540,10 @@
 "[[0]] UP. Uptrend on every horizon": {
 "zh-TW": "[[0]] 向上。各週期皆為上升趨勢",
 "zh-CN": "[[0]] 向上。各周期均为上升趋势"
+},
+"[[0]] USD after [[1]] USD fees": {
+"zh-TW": "扣除 [[1]] USD 手續費後 [[0]] USD",
+"zh-CN": "扣除 [[1]] USD 手续费后 [[0]] USD"
 },
 "[[0]] [[1]] ([[2]]) in either direction": {
 "zh-TW": "任一方向 [[0]] [[1]]（[[2]]）",
@@ -4593,6 +4869,10 @@
 "zh-TW": "[[1]] 個美國交易日內 [[0]] 個基點（收窄）",
 "zh-CN": "[[1]] 个美国交易日内 [[0]] 个基点（收窄）"
 },
+"[[0]] bp over [[1]] US trading days (widening)": {
+"zh-TW": "[[1]] 個美國交易日內 [[0]] bp（擴大）",
+"zh-CN": "[[1]] 个美国交易日内 [[0]] bp（扩大）"
+},
 "[[0]] bp over [[1]] days)": {
 "zh-TW": "[[1]] 天內 [[0]] 個基點）",
 "zh-CN": "[[1]] 天内 [[0]] 个基点）"
@@ -4608,6 +4888,10 @@
 "[[0]] closed at [[1]]": {
 "zh-TW": "[[0]] 收於 [[1]]",
 "zh-CN": "[[0]] 收于 [[1]]"
+},
+"[[0]] closed the last hour [[1]] basis points higher on Coinbase than on Binance": {
+"zh-TW": "[[0]] 最近一小時在 Coinbase 的收盤比 Binance 高 [[1]] 個基點",
+"zh-CN": "[[0]] 最近一小时在 Coinbase 的收盘比 Binance 高 [[1]] 个基点"
 },
 "[[0]] closed the last hour [[1]] basis points lower on Coinbase than on Binance": {
 "zh-TW": "[[0]] 上一小時收盤在 Coinbase 比 Binance 低 [[1]] 個基點",
@@ -4765,6 +5049,10 @@
 "zh-TW": "[[0]] 波段",
 "zh-CN": "[[0]] 波段"
 },
+"[[0]] levels stacked within [[1]] ATR": {
+"zh-TW": "[[1]] ATR 內堆疊 [[0]] 個價位",
+"zh-CN": "[[1]] ATR 内叠加 [[0]] 个价位"
+},
 "[[0]] lines": {
 "zh-TW": "[[0]] 條線",
 "zh-CN": "[[0]] 条线"
@@ -4805,6 +5093,10 @@
 "zh-TW": "[[1]] 條路徑中有 [[0]] 條收在更高處",
 "zh-CN": "[[1]] 条路径中有 [[0]] 条收在更高处"
 },
+"[[0]] of [[1]] seeds holding the daily momentum position ('do no harm'": {
+"zh-TW": "[[1]] 個種子中有 [[0]] 個持有每日動能部位（「不造成傷害」",
+"zh-CN": "[[1]] 个种子中有 [[0]] 个持有每日动量仓位（“不造成伤害”"
+},
 "[[0]] of [[1]] seeds holding the daily momentum position ('do no harm': validation net Sharpe under [[2]]))": {
 "zh-TW": "[[1]] 個種子中有 [[0]] 個持有日線動能部位（「不造成傷害」：驗證淨夏普值低於 [[2]]））",
 "zh-CN": "[[1]] 个种子中有 [[0]] 个持有日线动能仓位（“不造成伤害”：验证净夏普比率低于 [[2]]））"
@@ -4833,17 +5125,33 @@
 "zh-TW": "位於其 [[1]] 日區間由下往上的 [[0]] 處",
 "zh-CN": "位于其 [[1]] 日区间由下往上的 [[0]] 处"
 },
+"[[0]] oil at [[1]] is testing resistance at [[2]]": {
+"zh-TW": "[[0]] 原油位於 [[1]]，正在測試 [[2]] 的阻力",
+"zh-CN": "[[0]] 原油位于 [[1]]，正在测试 [[2]] 的阻力"
+},
 "[[0]] oil at [[1]] is testing resistance at [[2]] (round number)": {
 "zh-TW": "[[0]] 原油位於 [[1]]，正在測試 [[2]] 的阻力（整數關卡）",
 "zh-CN": "[[0]] 原油位于 [[1]]，正在测试 [[2]] 的阻力（整数关口）"
+},
+"[[0]] oil at [[1]] is testing support at [[2]]": {
+"zh-TW": "[[0]] 原油位於 [[1]]，正在測試 [[2]] 的支撐",
+"zh-CN": "[[0]] 原油位于 [[1]]，正在测试 [[2]] 的支撑"
 },
 "[[0]] oil at [[1]] is testing support at [[2]] (prior-week low)": {
 "zh-TW": "[[0]] 原油位於 [[1]]，正在測試 [[2]] 的支撐（前一週低點）",
 "zh-CN": "[[0]] 原油位于 [[1]]，正在测试 [[2]] 的支撑（前一周低点）"
 },
+"[[0]] oil has pulled back into the [[1]] Fibonacci golden zone ([[2]]-[[3]]) of its down-leg": {
+"zh-TW": "[[0]] 原油已回檔至其下跌段的 [[1]] 斐波那契黃金區（[[2]]-[[3]]）",
+"zh-CN": "[[0]] 原油已回撤至其下跌段的 [[1]] 斐波那契黄金区（[[2]]-[[3]]）"
+},
 "[[0]] oil has pulled back into the [[1]] Fibonacci golden zone ([[2]]-[[3]]) of its up-leg": {
 "zh-TW": "[[0]] 原油已回檔至其上漲波段的 [[1]] 斐波那契黃金區（[[2]]-[[3]]）",
 "zh-CN": "[[0]] 原油已回调至其上涨波段的 [[1]] 斐波那契黄金区（[[2]]-[[3]]）"
+},
+"[[0]] oil is testing a [[1]] moving average as resistance": {
+"zh-TW": "[[0]] 原油正在測試作為阻力的 [[1]] 移動平均線",
+"zh-CN": "[[0]] 原油正在测试作为阻力的 [[1]] 移动平均线"
 },
 "[[0]] oil is testing a [[1]] moving average as support": {
 "zh-TW": "[[0]] 原油正在測試 [[1]] 移動平均線作為支撐",
@@ -5129,6 +5437,10 @@
 "zh-TW": "[[0]] 日報酬",
 "zh-CN": "[[0]] 日收益"
 },
+"[[0]]-day taker flow leans to calls": {
+"zh-TW": "[[0]] 日主動成交偏向買權",
+"zh-CN": "[[0]] 日主动成交偏向看涨期权"
+},
 "[[0]]-day taker flow leans to puts": {
 "zh-TW": "[[0]] 日主動成交流向偏向賣權",
 "zh-CN": "[[0]] 日主动成交流向偏向看跌期权"
@@ -5237,6 +5549,10 @@
 "zh-TW": "超過 [[0]] 小時的資金費率讀數視為過期，規則 B 不會據此觸發",
 "zh-CN": "超过 [[0]] 小时的资金费率读数视为过期，规则 B 不会据此触发"
 },
+"a headline": {
+"zh-TW": "新聞標題",
+"zh-CN": "新闻标题"
+},
 "a higher high but a lower low (widening)": {
 "zh-TW": "高點更高但低點更低（擴張）",
 "zh-CN": "高点更高但低点更低（扩张）"
@@ -5244,6 +5560,10 @@
 "a higher high but a lower low (widening) (highs [[0]] then [[1]]": {
 "zh-TW": "高點更高但低點更低（擴張）（高點先 [[0]] 後 [[1]]",
 "zh-CN": "高点更高但低点更低（扩张）（高点先 [[0]] 后 [[1]]"
+},
+"a horizontal resistance": {
+"zh-TW": "水平阻力",
+"zh-CN": "水平阻力"
 },
 "a horizontal resistance ([[0]]) and the [[1]] EMA [[2]] ([[3]]) ([[4]] levels stacked within [[5]] ATR)": {
 "zh-TW": "水平阻力（[[0]]）與 [[1]] EMA [[2]]（[[3]]）（[[5]] ATR 內堆疊 [[4]] 個價位）",
@@ -5269,6 +5589,10 @@
 "zh-TW": "水平阻力（[[0]]）與整數關卡（[[1]]）（[[3]] ATR 內堆疊 [[2]] 個價位）",
 "zh-CN": "水平阻力（[[0]]）与整数关口（[[1]]）（[[3]] ATR 内叠加 [[2]] 个价位）"
 },
+"a horizontal support": {
+"zh-TW": "水平支撐",
+"zh-CN": "水平支撑"
+},
 "a horizontal support ([[0]]) and the [[1]] EMA [[2]] ([[3]]) ([[4]] levels stacked within [[5]] ATR)": {
 "zh-TW": "水平支撐（[[0]]）與 [[1]] EMA [[2]]（[[3]]）（[[5]] ATR 內堆疊 [[4]] 個價位）",
 "zh-CN": "水平支撑（[[0]]）与 [[1]] EMA [[2]]（[[3]]）（[[5]] ATR 内叠加 [[4]] 个价位）"
@@ -5292,6 +5616,14 @@
 "a horizontal support ([[0]]) and the round number ([[1]]) ([[2]] levels stacked within [[3]] ATR)": {
 "zh-TW": "水平支撐（[[0]]）與整數關卡（[[1]]）（[[3]] ATR 內堆疊 [[2]] 個價位）",
 "zh-CN": "水平支撑（[[0]]）与整数关口（[[1]]）（[[3]] ATR 内叠加 [[2]] 个价位）"
+},
+"a level": {
+"zh-TW": "價位",
+"zh-CN": "价位"
+},
+"a level just held": {
+"zh-TW": "某價位剛守住",
+"zh-CN": "某价位刚守住"
 },
 "a lower high but a higher low (narrowing)": {
 "zh-TW": "高點更低但低點更高（收窄）",
@@ -5381,6 +5713,10 @@
 "zh-TW": "目標 [[0]] 之後",
 "zh-CN": "目标 [[0]] 之后"
 },
+"after [[0]] minutes price was back toward the fill": {
+"zh-TW": "[[0]] 分鐘後價格已朝回補方向移動",
+"zh-CN": "[[0]] 分钟后价格已朝回补方向移动"
+},
 "after [[0]] minutes price was back toward the fill: LONG [[1]], stop [[2]], T1 (half-way) [[3]], T2 (yesterday's close) [[4]], everything at T2": {
 "zh-TW": "[[0]] 分鐘後價格回到朝缺口回補的方向：做多 [[1]]，停損 [[2]]，T1（半程）[[3]]，T2（昨日收盤價）[[4]]，全部於 T2",
 "zh-CN": "[[0]] 分钟后价格回到朝缺口回补的方向：做多 [[1]]，止损 [[2]]，T1（半程）[[3]]，T2（昨日收盘价）[[4]]，全部在 T2"
@@ -5448,6 +5784,10 @@
 "an exit is done at once": {
 "zh-TW": "出場一次完成",
 "zh-CN": "出场一次完成"
+},
+"and how sure are you?": {
+"zh-TW": "您有多大把握？",
+"zh-CN": "您有多大把握？"
 },
 "annualised": {
 "zh-TW": "年化",
@@ -5569,6 +5909,14 @@
 "zh-TW": "兩組排列皆完全看漲",
 "zh-CN": "两组排列均完全看涨"
 },
+"bounce inside a downtrend": {
+"zh-TW": "下降趨勢中的反彈",
+"zh-CN": "下降趋势中的反弹"
+},
+"bounced off [[0]]": {
+"zh-TW": "自 [[0]] 反彈",
+"zh-CN": "自 [[0]] 反弹"
+},
 "bounced off [[0]] (flipped zone)": {
 "zh-TW": "自 [[0]] 反彈（轉換區）",
 "zh-CN": "自 [[0]] 反弹（转换区）"
@@ -5589,6 +5937,10 @@
 "zh-TW": "損益兩平（目標 [[0]] 已成交）",
 "zh-CN": "保本（目标 [[0]] 已成交）"
 },
+"broke above [[0]]": {
+"zh-TW": "突破 [[0]]",
+"zh-CN": "突破 [[0]]"
+},
 "broke above [[0]] (prior-week low)": {
 "zh-TW": "向上突破 [[0]]（前一週低點）",
 "zh-CN": "向上突破 [[0]]（前一周低点）"
@@ -5596,6 +5948,10 @@
 "broke above [[0]] (round number)": {
 "zh-TW": "向上突破 [[0]]（整數關卡）",
 "zh-CN": "向上突破 [[0]]（整数关口）"
+},
+"broke below [[0]]": {
+"zh-TW": "跌破 [[0]]",
+"zh-CN": "跌破 [[0]]"
 },
 "broke below [[0]] (flipped zone)": {
 "zh-TW": "跌破 [[0]]（轉換區）",
@@ -5628,6 +5984,50 @@
 "bullish divergence (lower price low": {
 "zh-TW": "看漲背離（價格低點更低",
 "zh-CN": "看涨背离（价格低点更低"
+},
+"but Aroon and Vortex ([[0]] to daily) points the other way ([[1]] pts)": {
+"zh-TW": "但 Aroon 與 Vortex（[[0]] 至日線）指向相反方向（[[1]] 點）",
+"zh-CN": "但 Aroon 与 Vortex（[[0]] 至日线）指向相反方向（[[1]] 点）"
+},
+"but Elder-Ray ([[0]] to daily) points the other way ([[1]] pts)": {
+"zh-TW": "但 Elder-Ray（[[0]] 至日線）指向相反方向（[[1]] 點）",
+"zh-CN": "但 Elder-Ray（[[0]] 至日线）指向相反方向（[[1]] 点）"
+},
+"but Fisher Transform ([[0]] to [[1]]) points the other way ([[2]] pts)": {
+"zh-TW": "但 Fisher Transform（[[0]] 至 [[1]]）指向相反方向（[[2]] 點）",
+"zh-CN": "但 Fisher Transform（[[0]] 至 [[1]]）指向相反方向（[[2]] 点）"
+},
+"but Heikin-Ashi trend ([[0]] to [[1]]) points the other way ([[2]] pts)": {
+"zh-TW": "但 Heikin-Ashi 趨勢（[[0]] 至 [[1]]）指向相反方向（[[2]] 點）",
+"zh-CN": "但 Heikin-Ashi 趋势（[[0]] 至 [[1]]）指向相反方向（[[2]] 点）"
+},
+"but Linear-regression channel ([[0]] to daily) points the other way ([[1]] pts)": {
+"zh-TW": "但線性迴歸通道（[[0]] 至日線）指向相反方向（[[1]] 點）",
+"zh-CN": "但线性回归通道（[[0]] 至日线）指向相反方向（[[1]] 点）"
+},
+"but Options": {
+"zh-TW": "但選擇權",
+"zh-CN": "但期权"
+},
+"but Pivot points (daily and weekly) points the other way ([[0]] pts)": {
+"zh-TW": "但樞軸點（日線與週線）指向相反方向（[[0]] 點）",
+"zh-CN": "但枢轴点（日线与周线）指向相反方向（[[0]] 点）"
+},
+"but Support and resistance points the other way ([[0]] pts)": {
+"zh-TW": "但支撐與阻力指向相反方向（[[0]] 點）",
+"zh-CN": "但支撑与阻力指向相反方向（[[0]] 点）"
+},
+"but Time and session points the other way ([[0]] pts)": {
+"zh-TW": "但時間與時段指向相反方向（[[0]] 點）",
+"zh-CN": "但时间与时段指向相反方向（[[0]] 点）"
+},
+"but the [[0]] structure has turned down": {
+"zh-TW": "但 [[0]] 結構已轉為向下",
+"zh-CN": "但 [[0]] 结构已转为向下"
+},
+"but the [[0]] structure has turned up": {
+"zh-TW": "但 [[0]] 結構已轉為向上",
+"zh-CN": "但 [[0]] 结构已转为向上"
 },
 "buying": {
 "zh-TW": "買盤",
@@ -5681,6 +6081,10 @@
 "zh-TW": "收盤低於通道下線",
 "zh-CN": "收盘低于通道下线"
 },
+"closed at the time limit after T1": {
+"zh-TW": "T1 後於時間上限平倉",
+"zh-CN": "T1 后在时间上限平仓"
+},
 "closed through the EMA [[0]] ([[1]])": {
 "zh-TW": "收盤穿越 EMA [[0]]（[[1]]）",
 "zh-CN": "收盘穿越 EMA [[0]]（[[1]]）"
@@ -5732,6 +6136,10 @@
 "contango": {
 "zh-TW": "正價差",
 "zh-CN": "期货升水"
+},
+"continuation at the [[0]]:[[1]] close [[2]]": {
+"zh-TW": "於 [[0]]:[[1]] 收盤 [[2]] 延續",
+"zh-CN": "在 [[0]]:[[1]] 收盘 [[2]] 延续"
 },
 "continuation at the [[0]]:[[1]] close [[2]]: SHORT [[3]], stop [[4]], T1 ([[5]]) [[6]], T2 ([[7]]) [[8]], everything at T2": {
 "zh-TW": "[[0]]:[[1]] 收盤 [[2]] 延續：做空 [[3]]，停損 [[4]]，T1（[[5]]）[[6]]，T2（[[7]]）[[8]]，全部於 T2",
@@ -5945,9 +6353,17 @@
 "zh-TW": "所有帳本仍維持未通過",
 "zh-CN": "所有账本仍为未通过"
 },
+"everything at T2": {
+"zh-TW": "全部於 T2 出場",
+"zh-CN": "全部在 T2 出场"
+},
 "ex-board member says": {
 "zh-TW": "前董事表示",
 "zh-CN": "前董事表示"
+},
+"exit [[0]]": {
+"zh-TW": "出場 [[0]]",
+"zh-CN": "出场 [[0]]"
 },
 "exit after [[0]] bars": {
 "zh-TW": "[[0]] 根 K 線後出場",
@@ -6036,6 +6452,10 @@
 "flat by the session end (S&P [[0]]:[[1]] New York, else [[2]] hours)": {
 "zh-TW": "交易時段結束前空手（S&P 為紐約時間 [[0]]:[[1]]，其餘為 [[2]] 小時）",
 "zh-CN": "交易时段结束前空仓（S&P 为纽约时间 [[0]]:[[1]]，其余为 [[2]] 小时）"
+},
+"flat for [[0]] sessions": {
+"zh-TW": "已空手 [[0]] 個時段",
+"zh-CN": "已空仓 [[0]] 个时段"
 },
 "flat until one side clears the entry bar (no forced entry)": {
 "zh-TW": "空手，直到其中一方越過進場門檻（不強制進場）",
@@ -6205,6 +6625,10 @@
 "zh-TW": "各組交織（交叉中）",
 "zh-CN": "各组交织（交叉中）"
 },
+"half at T1": {
+"zh-TW": "一半於 T1 出場",
+"zh-CN": "一半在 T1 出场"
+},
 "half at Target [[0]]": {
 "zh-TW": "一半在目標 [[0]]",
 "zh-CN": "一半在目标 [[0]]"
@@ -6297,6 +6721,10 @@
 "zh-TW": "隱含波動率與偏斜",
 "zh-CN": "隐含波动率与偏斜"
 },
+"implied volatility and skew points the other way ([[0]] pts)": {
+"zh-TW": "隱含波動率與偏斜指向相反方向（[[0]] 點）",
+"zh-CN": "隐含波动率与偏斜指向相反方向（[[0]] 点）"
+},
 "in extension ([[0]] of the leg beyond it)": {
 "zh-TW": "處於延伸段（超出波段的 [[0]]）",
 "zh-CN": "处于延伸段（超出波段的 [[0]]）"
@@ -6309,6 +6737,10 @@
 "zh-TW": "位於黃金區內",
 "zh-CN": "位于黄金区内"
 },
+"in the last bar it can see": {
+"zh-TW": "在其可見的最後一根 K 線中",
+"zh-CN": "在其可见的最后一根 K 线中"
+},
 "index": {
 "zh-TW": "指數",
 "zh-CN": "指数"
@@ -6316,6 +6748,10 @@
 "index options [[0]]": {
 "zh-TW": "指數選擇權 [[0]]",
 "zh-CN": "指数期权 [[0]]"
+},
+"inside the [[0]]-point bar for high risk": {
+"zh-TW": "在高風險的 [[0]] 點門檻之內",
+"zh-CN": "在高风险的 [[0]] 点门槛之内"
 },
 "inside the golden zone [[0]]-[[1]]": {
 "zh-TW": "位於黃金區 [[0]]-[[1]] 內",
@@ -6389,9 +6825,17 @@
 "zh-TW": "它本身絕不會進入金庫、Setups 帳本或主帳本，且該帳本維持未通過",
 "zh-CN": "它本身绝不会进入金库、Setups 账本或主账本，且该账本仍为未通过"
 },
+"it never loosens": {
+"zh-TW": "絕不放寬",
+"zh-CN": "绝不放宽"
+},
 "it never reaches the vault": {
 "zh-TW": "它絕不會進入金庫",
 "zh-CN": "它绝不会进入金库"
+},
+"it sits with a horizontal resistance": {
+"zh-TW": "與水平阻力重疊",
+"zh-CN": "与水平阻力重合"
 },
 "it sits with a horizontal resistance ([[0]])": {
 "zh-TW": "與水平阻力（[[0]]）重疊",
@@ -6408,6 +6852,10 @@
 "it sits with a horizontal resistance ([[0]]) and the prior-day close ([[1]]) ([[2]] levels stacked within [[3]] ATR)": {
 "zh-TW": "與水平阻力（[[0]]）及前一日收盤價（[[1]]）重疊（[[3]] ATR 內堆疊 [[2]] 個價位）",
 "zh-CN": "与水平阻力（[[0]]）及前一日收盘价（[[1]]）重合（[[3]] ATR 内叠加 [[2]] 个价位）"
+},
+"it sits with a horizontal support": {
+"zh-TW": "與水平支撐重疊",
+"zh-CN": "与水平支撑重合"
 },
 "it sits with a horizontal support ([[0]])": {
 "zh-TW": "與水平支撐（[[0]]）重疊",
@@ -6428,6 +6876,10 @@
 "it sits with a horizontal support ([[0]]) and the prior-day low ([[1]]) ([[2]] levels stacked within [[3]] ATR)": {
 "zh-TW": "與水平支撐（[[0]]）及前一日低點（[[1]]）重疊（[[3]] ATR 內堆疊 [[2]] 個價位）",
 "zh-CN": "与水平支撑（[[0]]）及前一日低点（[[1]]）重合（[[3]] ATR 内叠加 [[2]] 个价位）"
+},
+"it sits with the [[0]] EMA [[1]]": {
+"zh-TW": "與 [[0]] EMA [[1]] 重疊",
+"zh-CN": "与 [[0]] EMA [[1]] 重合"
 },
 "it sits with the [[0]] EMA [[1]] ([[2]])": {
 "zh-TW": "與 [[0]] EMA [[1]]（[[2]]）重疊",
@@ -6465,6 +6917,10 @@
 "zh-TW": "與 [[0]] EMA [[1]]（[[2]]）及整數關卡（[[3]]）重疊（[[5]] ATR 內堆疊 [[4]] 個價位）",
 "zh-CN": "与 [[0]] EMA [[1]]（[[2]]）及整数关口（[[3]]）重合（[[5]] ATR 内叠加 [[4]] 个价位）"
 },
+"it sits with the [[0]] SMA [[1]]": {
+"zh-TW": "與 [[0]] SMA [[1]] 重疊",
+"zh-CN": "与 [[0]] SMA [[1]] 重合"
+},
 "it sits with the [[0]] SMA [[1]] ([[2]])": {
 "zh-TW": "與 [[0]] SMA [[1]]（[[2]]）重疊",
 "zh-CN": "与 [[0]] SMA [[1]]（[[2]]）重合"
@@ -6493,6 +6949,10 @@
 "zh-TW": "與 [[0]] SMA [[1]]（[[2]]）及整數關卡（[[3]]）重疊（[[5]] ATR 內堆疊 [[4]] 個價位）",
 "zh-CN": "与 [[0]] SMA [[1]]（[[2]]）及整数关口（[[3]]）重合（[[5]] ATR 内叠加 [[4]] 个价位）"
 },
+"it sits with the [[0]] [[1]] Fib": {
+"zh-TW": "與 [[0]] [[1]] 斐波那契位重疊",
+"zh-CN": "与 [[0]] [[1]] 斐波那契位重合"
+},
 "it sits with the [[0]] [[1]] Fib ([[2]])": {
 "zh-TW": "與 [[0]] [[1]] 斐波那契（[[2]]）重疊",
 "zh-CN": "与 [[0]] [[1]] 斐波那契（[[2]]）重合"
@@ -6513,6 +6973,18 @@
 "zh-TW": "與 [[0]] [[1]] 斐波那契（[[2]]）及 [[3]] [[4]] 斐波那契（[[5]]）重疊（[[7]] ATR 內堆疊 [[6]] 個價位）",
 "zh-CN": "与 [[0]] [[1]] 斐波那契（[[2]]）及 [[3]] [[4]] 斐波那契（[[5]]）重合（[[7]] ATR 内叠加 [[6]] 个价位）"
 },
+"it sits with the flipped zone": {
+"zh-TW": "與轉換區重疊",
+"zh-CN": "与转换区重合"
+},
+"it sits with the pivot zone": {
+"zh-TW": "與樞軸區重疊",
+"zh-CN": "与枢轴区重合"
+},
+"it sits with the prior-day close": {
+"zh-TW": "與前日收盤價重疊",
+"zh-CN": "与前日收盘价重合"
+},
 "it sits with the prior-day close ([[0]])": {
 "zh-TW": "與前一日收盤價（[[0]]）重疊",
 "zh-CN": "与前一日收盘价（[[0]]）重合"
@@ -6525,9 +6997,17 @@
 "zh-TW": "與前一日收盤價（[[0]]）及 [[1]] [[2]] 斐波那契（[[3]]）重疊（[[5]] ATR 內堆疊 [[4]] 個價位）",
 "zh-CN": "与前一日收盘价（[[0]]）及 [[1]] [[2]] 斐波那契（[[3]]）重合（[[5]] ATR 内叠加 [[4]] 个价位）"
 },
+"it sits with the prior-day high": {
+"zh-TW": "與前日高點重疊",
+"zh-CN": "与前日高点重合"
+},
 "it sits with the prior-day high ([[0]])": {
 "zh-TW": "與前一日高點（[[0]]）重疊",
 "zh-CN": "与前一日高点（[[0]]）重合"
+},
+"it sits with the prior-day low": {
+"zh-TW": "與前日低點重疊",
+"zh-CN": "与前日低点重合"
 },
 "it sits with the prior-day low ([[0]])": {
 "zh-TW": "與前一日低點（[[0]]）重疊",
@@ -6541,9 +7021,25 @@
 "zh-TW": "與前一日低點（[[0]]）及 [[1]] [[2]] 斐波那契（[[3]]）重疊（[[5]] ATR 內堆疊 [[4]] 個價位）",
 "zh-CN": "与前一日低点（[[0]]）及 [[1]] [[2]] 斐波那契（[[3]]）重合（[[5]] ATR 内叠加 [[4]] 个价位）"
 },
+"it sits with the prior-week close": {
+"zh-TW": "與前週收盤價重疊",
+"zh-CN": "与前周收盘价重合"
+},
+"it sits with the prior-week high": {
+"zh-TW": "與前週高點重疊",
+"zh-CN": "与前周高点重合"
+},
+"it sits with the prior-week low": {
+"zh-TW": "與前週低點重疊",
+"zh-CN": "与前周低点重合"
+},
 "it sits with the prior-week low ([[0]])": {
 "zh-TW": "與前一週低點（[[0]]）重疊",
 "zh-CN": "与前一周低点（[[0]]）重合"
+},
+"it sits with the round number": {
+"zh-TW": "與整數關卡重疊",
+"zh-CN": "与整数关口重合"
 },
 "it sits with the round number ([[0]])": {
 "zh-TW": "與整數關卡（[[0]]）重疊",
@@ -6565,6 +7061,10 @@
 "zh-TW": "日本",
 "zh-CN": "日本"
 },
+"just bounced off [[0]]": {
+"zh-TW": "剛自 [[0]] 反彈",
+"zh-CN": "刚自 [[0]] 反弹"
+},
 "just bounced off [[0]] (flipped zone)": {
 "zh-TW": "剛自 [[0]] 反彈（轉換區）",
 "zh-CN": "刚自 [[0]] 反弹（转换区）"
@@ -6577,6 +7077,10 @@
 "zh-TW": "剛自 [[0]] 反彈（整數關卡）",
 "zh-CN": "刚自 [[0]] 反弹（整数关口）"
 },
+"just broke above [[0]]": {
+"zh-TW": "剛突破 [[0]]",
+"zh-CN": "刚突破 [[0]]"
+},
 "just broke above [[0]] (prior-week low)": {
 "zh-TW": "剛向上突破 [[0]]（前一週低點）",
 "zh-CN": "刚向上突破 [[0]]（前一周低点）"
@@ -6584,6 +7088,10 @@
 "just broke above [[0]] (round number)": {
 "zh-TW": "剛向上突破 [[0]]（整數關卡）",
 "zh-CN": "刚向上突破 [[0]]（整数关口）"
+},
+"just broke below [[0]]": {
+"zh-TW": "剛跌破 [[0]]",
+"zh-CN": "刚跌破 [[0]]"
 },
 "just broke below [[0]] (flipped zone)": {
 "zh-TW": "剛跌破 [[0]]（轉換區）",
@@ -6608,6 +7116,10 @@
 "just crossed up": {
 "zh-TW": "剛向上穿越",
 "zh-CN": "刚向上穿越"
+},
+"just rejected at [[0]]": {
+"zh-TW": "剛在 [[0]] 遭拒",
+"zh-CN": "刚在 [[0]] 遭拒"
 },
 "just rejected at [[0]] (flipped zone)": {
 "zh-TW": "剛在 [[0]] 受阻回落（轉換區）",
@@ -6652,6 +7164,10 @@
 "last [[0]] days POC [[1]]": {
 "zh-TW": "最近 [[0]] 天 POC [[1]]",
 "zh-CN": "最近 [[0]] 天 POC [[1]]"
+},
+"last [[0]] days no read": {
+"zh-TW": "最近 [[0]] 天無讀數",
+"zh-CN": "最近 [[0]] 天无读数"
 },
 "last [[0]] days' move": {
 "zh-TW": "最近 [[0]] 天的波動",
@@ -6853,6 +7369,14 @@
 "zh-TW": "管理資金交易人淨做多 [[0]] 口合約（佔未平倉量的 [[1]]）",
 "zh-CN": "管理资金交易者净做多 [[0]] 张合约（占未平仓量的 [[1]]）"
 },
+"managed-money traders were net short [[0]] contracts ([[1]] of open interest)": {
+"zh-TW": "管理資金交易者淨做空 [[0]] 口合約（佔未平倉量 [[1]]）",
+"zh-CN": "管理资金交易者净做空 [[0]] 张合约（占未平仓量 [[1]]）"
+},
+"marked at [[0]]": {
+"zh-TW": "以 [[0]] 計價",
+"zh-CN": "按 [[0]] 计价"
+},
 "market value is [[0]] realised value": {
 "zh-TW": "市場價值為已實現價值的 [[0]]",
 "zh-CN": "市场价值为已实现价值的 [[0]]"
@@ -6913,6 +7437,10 @@
 "zh-TW": "接近 [[0]] 高點",
 "zh-CN": "接近 [[0]] 高点"
 },
+"near [[0]] low": {
+"zh-TW": "接近 [[0]] 低點",
+"zh-CN": "接近 [[0]] 低点"
+},
 "near a round number": {
 "zh-TW": "接近整數關卡",
 "zh-CN": "接近整数关口"
@@ -6953,6 +7481,10 @@
 "zh-TW": "上方最近為 L3 [[0]]（[[1]] 日線 ATR），下方為 L4 [[2]]（[[3]] 日線 ATR）",
 "zh-CN": "上方最近为 L3 [[0]]（[[1]] 日线 ATR），下方为 L4 [[2]]（[[3]] 日线 ATR）"
 },
+"nearest above L3 [[0]] ([[1]] daily ATR) and below P [[2]] ([[3]] daily ATR)": {
+"zh-TW": "上方最近為 L3 [[0]]（[[1]] 日線 ATR），下方為 P [[2]]（[[3]] 日線 ATR）",
+"zh-CN": "上方最近为 L3 [[0]]（[[1]] 日线 ATR），下方为 P [[2]]（[[3]] 日线 ATR）"
+},
 "nearest above L3 [[0]] ([[1]] daily ATR) and below S1 [[2]] ([[3]] daily ATR)": {
 "zh-TW": "上方最近為 L3 [[0]]（[[1]] 日線 ATR），下方為 S1 [[2]]（[[3]] 日線 ATR）",
 "zh-CN": "上方最近为 L3 [[0]]（[[1]] 日线 ATR），下方为 S1 [[2]]（[[3]] 日线 ATR）"
@@ -6972,6 +7504,10 @@
 "nearest above P [[0]] ([[1]] daily ATR) and below L3 [[2]] ([[3]] daily ATR)": {
 "zh-TW": "上方最近為 P [[0]]（[[1]] 日線 ATR），下方為 L3 [[2]]（[[3]] 日線 ATR）",
 "zh-CN": "上方最近为 P [[0]]（[[1]] 日线 ATR），下方为 L3 [[2]]（[[3]] 日线 ATR）"
+},
+"nearest above P [[0]] ([[1]] daily ATR) and below L4 [[2]] ([[3]] daily ATR)": {
+"zh-TW": "上方最近為 P [[0]]（[[1]] 日線 ATR），下方為 L4 [[2]]（[[3]] 日線 ATR）",
+"zh-CN": "上方最近为 P [[0]]（[[1]] 日线 ATR），下方为 L4 [[2]]（[[3]] 日线 ATR）"
 },
 "nearest above R1 [[0]] ([[1]] daily ATR) and below H3 [[2]] ([[3]] daily ATR)": {
 "zh-TW": "上方最近為 R1 [[0]]（[[1]] 日線 ATR），下方為 H3 [[2]]（[[3]] 日線 ATR）",
@@ -7061,6 +7597,10 @@
 "zh-TW": "日圓期貨淨做空 [[0]] 口合約",
 "zh-CN": "日元期货净做空 [[0]] 张合约"
 },
+"new": {
+"zh-TW": "新",
+"zh-CN": "新"
+},
 "new [[0]]-bar closing high not confirmed by OBV [[1]] bar ago": {
 "zh-TW": "[[1]] 根 K 線前創 [[0]] 根 K 線收盤新高，未獲 OBV 確認",
 "zh-CN": "[[1]] 根 K 线前创 [[0]] 根 K 线收盘新高，未获 OBV 确认"
@@ -7093,9 +7633,17 @@
 "zh-TW": "新聞",
 "zh-CN": "新闻"
 },
+"news volume": {
+"zh-TW": "新聞量",
+"zh-CN": "新闻量"
+},
 "next BoJ decision [[0]] ([[1]] days)": {
 "zh-TW": "下一次日本央行決議 [[0]]（[[1]] 天）",
 "zh-CN": "下一次日本央行决议 [[0]]（[[1]] 天）"
+},
+"next JPY high-impact release 'BOJ Gov Ueda Speaks' in [[0]] hours": {
+"zh-TW": "下一項日圓重大事件「日本央行總裁植田和男發言」在 [[0]] 小時後",
+"zh-CN": "下一项日元重大事件“日本央行行长植田和男发言”在 [[0]] 小时后"
 },
 "next [[0]] hours": {
 "zh-TW": "未來 [[0]] 小時",
@@ -7229,6 +7777,10 @@
 "zh-TW": "未到期",
 "zh-CN": "未到期"
 },
+"not enough bars with volume": {
+"zh-TW": "有成交量的 K 線不足",
+"zh-CN": "有成交量的 K 线不足"
+},
 "not known until [[0]]:[[1]] UTC": {
 "zh-TW": "要到 UTC [[0]]:[[1]] 才知道",
 "zh-CN": "要到 UTC [[0]]:[[1]] 才知道"
@@ -7313,6 +7865,14 @@
 "zh-TW": "未平倉量 [[1]] 內 [[0]]",
 "zh-CN": "未平仓量 [[1]] 内 [[0]]"
 },
+"open interest fell [[0]] during a [[1]]-sigma down bar": {
+"zh-TW": "在 [[1]] 個標準差的下跌 K 線中，未平倉量下降 [[0]]",
+"zh-CN": "在 [[1]] 个标准差的下跌 K 线中，未平仓量下降 [[0]]"
+},
+"open interest fell [[0]] during a [[1]]-sigma up bar": {
+"zh-TW": "在 [[1]] 個標準差的上漲 K 線中，未平倉量下降 [[0]]",
+"zh-CN": "在 [[1]] 个标准差的上涨 K 线中，未平仓量下降 [[0]]"
+},
 "open interest over [[0]] hours Bybit [[1]]": {
 "zh-TW": "Bybit [[0]] 小時未平倉量 [[1]]",
 "zh-CN": "Bybit [[0]] 小时未平仓量 [[1]]"
@@ -7336,6 +7896,10 @@
 "options": {
 "zh-TW": "選擇權",
 "zh-CN": "期权"
+},
+"options traders turn to puts": {
+"zh-TW": "選擇權交易者轉向賣權",
+"zh-CN": "期权交易者转向看跌期权"
 },
 "or the last is over two weeks old)": {
 "zh-TW": "或最近一筆已超過兩週）",
@@ -7372,6 +7936,10 @@
 "owner": {
 "zh-TW": "擁有者",
 "zh-CN": "所有者"
+},
+"paper only": {
+"zh-TW": "僅為模擬",
+"zh-CN": "仅为模拟"
 },
 "paper only, NOT passed)": {
 "zh-TW": "僅限模擬，未通過）",
@@ -7513,6 +8081,14 @@
 "zh-TW": "價格在價值區下方",
 "zh-CN": "价格在价值区下方"
 },
+"price came back into a bearish zone [[0]] to [[1]] and the [[2]]:[[3]] bar held it at [[4]]": {
+"zh-TW": "價格回到看跌區 [[0]] 至 [[1]]，[[2]]:[[3]] 的 K 線在 [[4]] 守住",
+"zh-CN": "价格回到看跌区 [[0]] 至 [[1]]，[[2]]:[[3]] 的 K 线在 [[4]] 守住"
+},
+"price came back into a bullish zone [[0]] to [[1]] and the [[2]]:[[3]] bar held it at [[4]]": {
+"zh-TW": "價格回到看漲區 [[0]] 至 [[1]]，[[2]]:[[3]] 的 K 線在 [[4]] 守住",
+"zh-CN": "价格回到看涨区 [[0]] 至 [[1]]，[[2]]:[[3]] 的 K 线在 [[4]] 守住"
+},
 "price crossed above the [[0]] SMA [[1]] bar ago at [[2]]": {
 "zh-TW": "價格在 [[1]] 根 K 線前於 [[2]] 上穿 [[0]] SMA",
 "zh-CN": "价格在 [[1]] 根 K 线前于 [[2]] 上穿 [[0]] SMA"
@@ -7536,6 +8112,10 @@
 "price crossed below the [[0]] SMA on the last closed bar at [[1]]": {
 "zh-TW": "價格在最後一根已收 K 線於 [[1]] 下穿 [[0]] SMA",
 "zh-CN": "价格在最后一根已收 K 线于 [[1]] 下穿 [[0]] SMA"
+},
+"price fell [[0]] hourly ATRs within [[1]] bars on [[2]] volume": {
+"zh-TW": "價格在 [[1]] 根 K 線內下跌 [[0]] 個小時 ATR，成交量 [[2]]",
+"zh-CN": "价格在 [[1]] 根 K 线内下跌 [[0]] 个小时 ATR，成交量 [[2]]"
 },
 "price inside the cloud ([[0]] to [[1]])": {
 "zh-TW": "價格在雲層內（[[0]] 至 [[1]]）",
@@ -7568,6 +8148,10 @@
 "price past the leg origin": {
 "zh-TW": "價格已越過波段起點",
 "zh-CN": "价格已越过波段起点"
+},
+"price rose [[0]] hourly ATRs within [[1]] bars on [[2]] volume": {
+"zh-TW": "價格在 [[1]] 根 K 線內上漲 [[0]] 個小時 ATR，成交量 [[2]]",
+"zh-CN": "价格在 [[1]] 根 K 线内上涨 [[0]] 个小时 ATR，成交量 [[2]]"
 },
 "price typically travelled [[0]] [[1]] ([[2]])": {
 "zh-TW": "價格通常移動 [[0]] [[1]]（[[2]]）",
@@ -7648,6 +8232,10 @@
 "prior-day low + round number": {
 "zh-TW": "前日低點 + 整數關卡",
 "zh-CN": "前日低点 + 整数关口"
+},
+"prior-week close": {
+"zh-TW": "前週收盤價",
+"zh-CN": "前周收盘价"
 },
 "prior-week high": {
 "zh-TW": "前週高點",
@@ -7752,6 +8340,10 @@
 "regime TREND_UP": {
 "zh-TW": "市場狀態 TREND_UP",
 "zh-CN": "市场状态 TREND_UP"
+},
+"rejected at [[0]]": {
+"zh-TW": "在 [[0]] 遭拒",
+"zh-CN": "在 [[0]] 遭拒"
 },
 "rejected at [[0]] (flipped zone)": {
 "zh-TW": "在 [[0]] 遭拒（轉換區）",
@@ -7941,6 +8533,10 @@
 "zh-TW": "阻力接近",
 "zh-CN": "阻力接近"
 },
+"reversal bulge completed [[0]] bar ago during a down-move": {
+"zh-TW": "[[0]] 根 K 線前在下跌中完成反轉隆起",
+"zh-CN": "[[0]] 根 K 线前在下跌中完成反转隆起"
+},
 "reversal bulge completed [[0]] bar ago during an up-move": {
 "zh-TW": "隆起於 [[0]] 根 K 線前在上漲走勢中完成",
 "zh-CN": "隆起于 [[0]] 根 K 线前在上涨走势中完成"
@@ -7952,6 +8548,14 @@
 "reversal bulge completed [[0]] bars ago during an up-move": {
 "zh-TW": "隆起於 [[0]] 根 K 線前在上漲走勢中完成",
 "zh-CN": "隆起于 [[0]] 根 K 线前在上涨走势中完成"
+},
+"reversal bulge completed on the last closed bar during a down-move": {
+"zh-TW": "最後一根已收 K 線在下跌中完成反轉隆起",
+"zh-CN": "最后一根已收 K 线在下跌中完成反转隆起"
+},
+"reversal bulge completed on the last closed bar during an up-move": {
+"zh-TW": "最後一根已收 K 線在上漲中完成反轉隆起",
+"zh-CN": "最后一根已收 K 线在上涨中完成反转隆起"
 },
 "reward/risk to the [[0]] would be [[1]] to [[2]]": {
 "zh-TW": "到 [[0]] 的報酬風險比為 [[1]] 比 [[2]]",
@@ -7988,6 +8592,10 @@
 "room up/down over [[0]]": {
 "zh-TW": "上/下方空間超過 [[0]]",
 "zh-CN": "上/下方空间超过 [[0]]"
+},
+"rose": {
+"zh-TW": "上漲",
+"zh-CN": "上涨"
 },
 "round number": {
 "zh-TW": "整數關卡",
@@ -8181,6 +8789,10 @@
 "zh-TW": "因此隱含比已實現低 [[0]] 點",
 "zh-CN": "因此隐含比已实现低 [[0]] 点"
 },
+"so it takes the side of the [[0]] and daily trend": {
+"zh-TW": "因此採取 [[0]] 與日線趨勢的方向",
+"zh-CN": "因此采取 [[0]] 与日线趋势的方向"
+},
 "spot proxy": {
 "zh-TW": "現貨替代指標",
 "zh-CN": "现货替代指标"
@@ -8216,6 +8828,10 @@
 "stop": {
 "zh-TW": "停損",
 "zh-CN": "止损"
+},
+"stop [[0]]": {
+"zh-TW": "停損 [[0]]",
+"zh-CN": "止损 [[0]]"
 },
 "stop [[0]] hourly ATR beyond VWAP": {
 "zh-TW": "停損設於 VWAP 之外 [[0]] 倍小時級 ATR",
@@ -8260,6 +8876,18 @@
 "stop the same distance behind ([[0]])": {
 "zh-TW": "停損設於後方相同距離處（[[0]]）",
 "zh-CN": "止损设在后方相同距离处（[[0]]）"
+},
+"stop to entry after T1": {
+"zh-TW": "T1 後停損移至進場價",
+"zh-CN": "T1 后止损移至入场价"
+},
+"stopped": {
+"zh-TW": "已停損",
+"zh-CN": "已止损"
+},
+"stopped at break-even after T1": {
+"zh-TW": "T1 後於損益兩平處停損",
+"zh-CN": "T1 后在盈亏平衡处止损"
 },
 "strategies": {
 "zh-TW": "策略",
@@ -8397,6 +9025,14 @@
 "zh-TW": "該比率 [[1]] 小時內 [[0]]）",
 "zh-CN": "该比率 [[1]] 小时内 [[0]]）"
 },
+"the S&P [[0]] at [[1]] is testing resistance at [[2]]": {
+"zh-TW": "S&P [[0]] 位於 [[1]]，正在測試 [[2]] 的阻力",
+"zh-CN": "S&P [[0]] 位于 [[1]]，正在测试 [[2]] 的阻力"
+},
+"the S&P [[0]] at [[1]] is testing support at [[2]]": {
+"zh-TW": "S&P [[0]] 位於 [[1]]，正在測試 [[2]] 的支撐",
+"zh-CN": "S&P [[0]] 位于 [[1]]，正在测试 [[2]] 的支撑"
+},
 "the S&P [[0]] at [[1]] is testing support at [[2]] (flipped zone)": {
 "zh-TW": "S&P [[0]] 在 [[1]]，正測試 [[2]] 的支撐（轉換區）",
 "zh-CN": "S&P [[0]] 在 [[1]]，正测试 [[2]] 的支撑（转换区）"
@@ -8405,6 +9041,10 @@
 "zh-TW": "S&P [[0]] 已反彈至其下跌波段的 [[1]] 斐波那契黃金區（[[2]]-[[3]]）",
 "zh-CN": "S&P [[0]] 已反弹至其下跌波段的 [[1]] 斐波那契黄金区（[[2]]-[[3]]）"
 },
+"the Setups rule with the commodity cards": {
+"zh-TW": "採用商品卡片的交易設定規則",
+"zh-CN": "采用商品卡片的交易设定规则"
+},
 "the US cash open is [[0]] hours away": {
 "zh-TW": "距美國現貨開盤還有 [[0]] 小時",
 "zh-CN": "距美国现货开盘还有 [[0]] 小时"
@@ -8412,6 +9052,10 @@
 "the US cash open is now": {
 "zh-TW": "美國現貨現在開盤",
 "zh-CN": "美国现货现在开盘"
+},
+"the [[0]] EMA [[1]]": {
+"zh-TW": "[[0]] 的 EMA [[1]]",
+"zh-CN": "[[0]] 的 EMA [[1]]"
 },
 "the [[0]] EMA [[1]] ([[2]]) and a horizontal resistance ([[3]]) ([[4]] levels stacked within [[5]] ATR)": {
 "zh-TW": "[[0]] EMA [[1]]（[[2]]）與一條水平阻力（[[3]]）（[[5]] ATR 內堆疊 [[4]] 個價位）",
@@ -8449,6 +9093,10 @@
 "zh-TW": "[[0]] EMA [[1]]（[[2]]）與整數關卡（[[3]]）（[[5]] ATR 內堆疊 [[4]] 個價位）",
 "zh-CN": "[[0]] EMA [[1]]（[[2]]）与整数关口（[[3]]）（[[5]] ATR 内堆叠 [[4]] 个价位）"
 },
+"the [[0]] SMA [[1]]": {
+"zh-TW": "[[0]] 的 SMA [[1]]",
+"zh-CN": "[[0]] 的 SMA [[1]]"
+},
 "the [[0]] SMA [[1]] ([[2]]) and a horizontal resistance ([[3]]) ([[4]] levels stacked within [[5]] ATR)": {
 "zh-TW": "[[0]] SMA [[1]]（[[2]]）與一條水平阻力（[[3]]）（[[5]] ATR 內堆疊 [[4]] 個價位）",
 "zh-CN": "[[0]] SMA [[1]]（[[2]]）与一条水平阻力（[[3]]）（[[5]] ATR 内堆叠 [[4]] 个价位）"
@@ -8480,6 +9128,10 @@
 "the [[0]] SMA [[1]] ([[2]]) and the round number ([[3]]) ([[4]] levels stacked within [[5]] ATR)": {
 "zh-TW": "[[0]] SMA [[1]]（[[2]]）與整數關卡（[[3]]）（[[5]] ATR 內堆疊 [[4]] 個價位）",
 "zh-CN": "[[0]] SMA [[1]]（[[2]]）与整数关口（[[3]]）（[[5]] ATR 内堆叠 [[4]] 个价位）"
+},
+"the [[0]] [[1]] Fib": {
+"zh-TW": "[[0]] [[1]] 斐波那契位",
+"zh-CN": "[[0]] [[1]] 斐波那契位"
 },
 "the [[0]] [[1]] Fib ([[2]]) and a horizontal resistance ([[3]]) ([[4]] levels stacked within [[5]] ATR)": {
 "zh-TW": "[[0]] [[1]] 斐波那契位（[[2]]）與一條水平阻力（[[3]]）（[[5]] ATR 內堆疊 [[4]] 個價位）",
@@ -8573,9 +9225,17 @@
 "zh-TW": "[[0]] 小時合計為 [[1]]",
 "zh-CN": "[[0]] 小时合计为 [[1]]"
 },
+"the [[0]]:[[1]] bar closed above it at [[2]]": {
+"zh-TW": "[[0]]:[[1]] 的 K 線收在其上方，收於 [[2]]",
+"zh-CN": "[[0]]:[[1]] 的 K 线收在其上方，收于 [[2]]"
+},
 "the [[0]]:[[1]] bar closed above it at [[2]]: LONG [[3]], stop [[4]], T1 ([[5]]) [[6]], T2 ([[7]]) [[8]], everything at T2": {
 "zh-TW": "[[0]]:[[1]] 的 K 線收在其上方，收於 [[2]]：做多 [[3]]，停損 [[4]]，T1（[[5]]）[[6]]，T2（[[7]]）[[8]]，全部於 T2",
 "zh-CN": "[[0]]:[[1]] 的 K 线收在其上方，收于 [[2]]：做多 [[3]]，止损 [[4]]，T1（[[5]]）[[6]]，T2（[[7]]）[[8]]，全部在 T2"
+},
+"the [[0]]:[[1]] bar closed above the Asian range [[2]] to [[3]] at [[4]]": {
+"zh-TW": "[[0]]:[[1]] 的 K 線收在亞洲區間 [[2]] 至 [[3]] 上方，收於 [[4]]",
+"zh-CN": "[[0]]:[[1]] 的 K 线收在亚洲区间 [[2]] 至 [[3]] 上方，收于 [[4]]"
 },
 "the [[0]]:[[1]] bar closed above the range at [[2]]: LONG [[3]], stop [[4]], T1 ([[5]]) [[6]], T2 ([[7]]) [[8]], everything at T2": {
 "zh-TW": "[[0]]:[[1]] 的 K 線收在區間上方，收於 [[2]]：做多 [[3]]，停損 [[4]]，T1（[[5]]）[[6]]，T2（[[7]]）[[8]]，全部於 T2",
@@ -8589,17 +9249,45 @@
 "zh-TW": "[[0]]:[[1]] 的 K 線收於 [[2]]：做空 [[3]]，停損 [[4]]，T1（[[5]]）[[6]]，T2（整數關卡）[[7]]，全部於 T2",
 "zh-CN": "[[0]]:[[1]] 的 K 线收于 [[2]]：做空 [[3]]，止损 [[4]]，T1（[[5]]）[[6]]，T2（整数关口）[[7]]，全部在 T2"
 },
+"the [[0]]:[[1]] bar closed below it at [[2]]": {
+"zh-TW": "[[0]]:[[1]] 的 K 線收在其下方，收於 [[2]]",
+"zh-CN": "[[0]]:[[1]] 的 K 线收在其下方，收于 [[2]]"
+},
 "the [[0]]:[[1]] bar closed below it at [[2]]: SHORT [[3]], stop [[4]], T1 ([[5]]) [[6]], T2 ([[7]]) [[8]], everything at T2": {
 "zh-TW": "[[0]]:[[1]] 的 K 線收在其下方，收於 [[2]]：做空 [[3]]，停損 [[4]]，T1（[[5]]）[[6]]，T2（[[7]]）[[8]]，全部於 T2",
 "zh-CN": "[[0]]:[[1]] 的 K 线收在其下方，收于 [[2]]：做空 [[3]]，止损 [[4]]，T1（[[5]]）[[6]]，T2（[[7]]）[[8]]，全部在 T2"
+},
+"the [[0]]:[[1]] bar closed below the Asian range [[2]] to [[3]] at [[4]]": {
+"zh-TW": "[[0]]:[[1]] 的 K 線收在亞洲區間 [[2]] 至 [[3]] 下方，收於 [[4]]",
+"zh-CN": "[[0]]:[[1]] 的 K 线收在亚洲区间 [[2]] 至 [[3]] 下方，收于 [[4]]"
 },
 "the [[0]]:[[1]] bar closed below the range at [[2]]: SHORT [[3]], stop [[4]], T1 ([[5]]) [[6]], T2 ([[7]]) [[8]], everything at T2": {
 "zh-TW": "[[0]]:[[1]] 的 K 線收在區間下方，收於 [[2]]：做空 [[3]]，停損 [[4]]，T1（[[5]]）[[6]]，T2（[[7]]）[[8]]，全部於 T2",
 "zh-CN": "[[0]]:[[1]] 的 K 线收在区间下方，收于 [[2]]：做空 [[3]]，止损 [[4]]，T1（[[5]]）[[6]]，T2（[[7]]）[[8]]，全部在 T2"
 },
+"the [[0]]:[[1]] bar tagged the daily VWAP [[2]] and closed back above it at [[3]]": {
+"zh-TW": "[[0]]:[[1]] 的 K 線觸及日 VWAP [[2]] 後收回其上方，收於 [[3]]",
+"zh-CN": "[[0]]:[[1]] 的 K 线触及日 VWAP [[2]] 后收回其上方，收于 [[3]]"
+},
+"the [[0]]:[[1]] bar tagged the daily VWAP [[2]] and closed back below it at [[3]]": {
+"zh-TW": "[[0]]:[[1]] 的 K 線觸及日 VWAP [[2]] 後收回其下方，收於 [[3]]",
+"zh-CN": "[[0]]:[[1]] 的 K 线触及日 VWAP [[2]] 后收回其下方，收于 [[3]]"
+},
+"the [[0]]:[[1]]-[[2]]:[[3]] UTC range was [[4]] to [[5]]": {
+"zh-TW": "[[0]]:[[1]]-[[2]]:[[3]] UTC 區間為 [[4]] 至 [[5]]",
+"zh-CN": "[[0]]:[[1]]-[[2]]:[[3]] UTC 区间为 [[4]] 至 [[5]]"
+},
 "the better side leads by only [[0]] pts against a [[1]]-pt bar": {
 "zh-TW": "較佳一方僅領先 [[0]] 點，而門檻為 [[1]] 點",
 "zh-CN": "较好一方仅领先 [[0]] 点，而门槛为 [[1]] 点"
+},
+"the biggest surprise last week was [[0]] falling [[1]] in [[2]] hour from [[3]]-[[4]]-[[5]] [[6]]:[[7]] UTC": {
+"zh-TW": "上週最大的意外是 [[0]] 自 [[3]]-[[4]]-[[5]] [[6]]:[[7]] UTC 起在 [[2]] 小時內下跌 [[1]]",
+"zh-CN": "上周最大的意外是 [[0]] 自 [[3]]-[[4]]-[[5]] [[6]]:[[7]] UTC 起在 [[2]] 小时内下跌 [[1]]"
+},
+"the biggest surprise last week was [[0]] rising [[1]] in [[2]] hour from [[3]]-[[4]]-[[5]] [[6]]:[[7]] UTC": {
+"zh-TW": "上週最大的意外是 [[0]] 自 [[3]]-[[4]]-[[5]] [[6]]:[[7]] UTC 起在 [[2]] 小時內上漲 [[1]]",
+"zh-CN": "上周最大的意外是 [[0]] 自 [[3]]-[[4]]-[[5]] [[6]]:[[7]] UTC 起在 [[2]] 小时内上涨 [[1]]"
 },
 "the book enters when one side clears the entry bar": {
 "zh-TW": "當其中一方越過進場門檻時，帳本即進場",
@@ -8629,6 +9317,10 @@
 "zh-TW": "雲層為紅色（先行帶 A 在 B 之下）",
 "zh-CN": "云层为红色（先行带 A 在 B 之下）"
 },
+"the combined reading is [[0]] points": {
+"zh-TW": "綜合讀數為 [[0]] 點",
+"zh-CN": "综合读数为 [[0]] 点"
+},
 "the entry price: Target [[0]] has traded (break-even rule)": {
 "zh-TW": "進場價：目標 [[0]] 已成交（損益兩平規則）",
 "zh-CN": "入场价：目标 [[0]] 已成交（保本规则）"
@@ -8649,9 +9341,17 @@
 "zh-TW": "首小時區間尚未可知，且位於今日區間（[[1]] 至 [[2]]）由下往上的 [[0]] 處",
 "zh-CN": "首小时区间尚未可知，且位于今日区间（[[1]] 至 [[2]]）自下而上的 [[0]] 处"
 },
+"the flipped zone": {
+"zh-TW": "轉換區",
+"zh-CN": "转换区"
+},
 "the floor: a third of the best closed profit": {
 "zh-TW": "下限：最高已收盤獲利的三分之一",
 "zh-CN": "下限：最高已收盘盈利的三分之一"
+},
+"the flow?": {
+"zh-TW": "資金流向？",
+"zh-CN": "资金流向？"
 },
 "the gap has filled (price traded back to [[0]] within [[1]] bars of the open)": {
 "zh-TW": "缺口已回補（開盤後 [[1]] 根 K 線內價格回到 [[0]]）",
@@ -8761,6 +9461,10 @@
 "zh-TW": "該波段已被破壞，待新的擺動點確認後重畫",
 "zh-CN": "该波段已被破坏，待新的摆动点确认后重画"
 },
+"the limit": {
+"zh-TW": "上限",
+"zh-CN": "上限"
+},
 "the live record is kept": {
 "zh-TW": "即時紀錄予以保留",
 "zh-CN": "实时记录予以保留"
@@ -8780,6 +9484,14 @@
 "the overnight range was [[0]] to [[1]] ([[2]]) and the open sat [[3]] of the way up it": {
 "zh-TW": "隔夜區間為 [[0]] 至 [[1]]（[[2]]），開盤位於其由下往上的 [[3]] 處",
 "zh-CN": "隔夜区间为 [[0]] 至 [[1]]（[[2]]），开盘位于其自下而上的 [[3]] 处"
+},
+"the pivot zone": {
+"zh-TW": "樞軸區",
+"zh-CN": "枢轴区"
+},
+"the prior-day close": {
+"zh-TW": "前日收盤價",
+"zh-CN": "前日收盘价"
 },
 "the prior-day close ([[0]]) and a horizontal support ([[1]]) ([[2]] levels stacked within [[3]] ATR)": {
 "zh-TW": "前日收盤價（[[0]]）與一條水平支撐（[[1]]）（[[3]] ATR 內堆疊 [[2]] 個價位）",
@@ -8801,6 +9513,10 @@
 "zh-TW": "前日收盤價（[[0]]）與整數關卡（[[1]]）（[[3]] ATR 內堆疊 [[2]] 個價位）",
 "zh-CN": "前日收盘价（[[0]]）与整数关口（[[1]]）（[[3]] ATR 内堆叠 [[2]] 个价位）"
 },
+"the prior-day high": {
+"zh-TW": "前日高點",
+"zh-CN": "前日高点"
+},
 "the prior-day high ([[0]]) and the [[1]] EMA [[2]] ([[3]]) ([[4]] levels stacked within [[5]] ATR)": {
 "zh-TW": "前日高點（[[0]]）與 [[1]] EMA [[2]]（[[3]]）（[[5]] ATR 內堆疊 [[4]] 個價位）",
 "zh-CN": "前日高点（[[0]]）与 [[1]] EMA [[2]]（[[3]]）（[[5]] ATR 内堆叠 [[4]] 个价位）"
@@ -8816,6 +9532,10 @@
 "the prior-day high ([[0]]) and the round number ([[1]]) ([[2]] levels stacked within [[3]] ATR)": {
 "zh-TW": "前日高點（[[0]]）與整數關卡（[[1]]）（[[3]] ATR 內堆疊 [[2]] 個價位）",
 "zh-CN": "前日高点（[[0]]）与整数关口（[[1]]）（[[3]] ATR 内堆叠 [[2]] 个价位）"
+},
+"the prior-day low": {
+"zh-TW": "前日低點",
+"zh-CN": "前日低点"
 },
 "the prior-day low ([[0]]) and a horizontal resistance ([[1]]) ([[2]] levels stacked within [[3]] ATR)": {
 "zh-TW": "前日低點（[[0]]）與一條水平阻力（[[1]]）（[[3]] ATR 內堆疊 [[2]] 個價位）",
@@ -8833,6 +9553,18 @@
 "zh-TW": "前日低點（[[0]]）與 [[1]] [[2]] 斐波那契位（[[3]]）（[[5]] ATR 內堆疊 [[4]] 個價位）",
 "zh-CN": "前日低点（[[0]]）与 [[1]] [[2]] 斐波那契位（[[3]]）（[[5]] ATR 内堆叠 [[4]] 个价位）"
 },
+"the prior-week close": {
+"zh-TW": "前週收盤價",
+"zh-CN": "前周收盘价"
+},
+"the prior-week high": {
+"zh-TW": "前週高點",
+"zh-CN": "前周高点"
+},
+"the prior-week low": {
+"zh-TW": "前週低點",
+"zh-CN": "前周低点"
+},
 "the prior-week low ([[0]]) and the [[1]] EMA [[2]] ([[3]]) ([[4]] levels stacked within [[5]] ATR)": {
 "zh-TW": "前週低點（[[0]]）與 [[1]] EMA [[2]]（[[3]]）（[[5]] ATR 內堆疊 [[4]] 個價位）",
 "zh-CN": "前周低点（[[0]]）与 [[1]] EMA [[2]]（[[3]]）（[[5]] ATR 内堆叠 [[4]] 个价位）"
@@ -8849,6 +9581,10 @@
 "zh-TW": "公布時的 K 線尚未出現",
 "zh-CN": "公布时的 K 线尚未出现"
 },
+"the rest at T2": {
+"zh-TW": "其餘於 T2 出場",
+"zh-CN": "其余在 T2 出场"
+},
 "the rest out at Target [[0]] ([[1]]) or at the close [[2]] hours after the signal": {
 "zh-TW": "其餘在目標 [[0]]（[[1]]）出場，或在訊號後 [[2]] 小時的收盤出場",
 "zh-CN": "其余在目标 [[0]]（[[1]]）出场，或在信号后 [[2]] 小时的收盘出场"
@@ -8856,6 +9592,10 @@
 "the rest runs with its stop at the entry": {
 "zh-TW": "其餘部位續抱，停損設於進場價",
 "zh-CN": "其余仓位继续持有，止损设在入场价"
+},
+"the round number": {
+"zh-TW": "整數關卡",
+"zh-CN": "整数关口"
 },
 "the round number ([[0]]) and a horizontal support ([[1]]) ([[2]] levels stacked within [[3]] ATR)": {
 "zh-TW": "整數關卡（[[0]]）與一條水平支撐（[[1]]）（[[3]] ATR 內堆疊 [[2]] 個價位）",
@@ -8892,6 +9632,10 @@
 "the stop stays live": {
 "zh-TW": "停損持續有效",
 "zh-CN": "止损持续有效"
+},
+"the tighter of the last confirmed [[0]]-minute swing and [[1]] x ATR([[2]]) behind the close": {
+"zh-TW": "取最近確認的 [[0]] 分鐘擺動點與收盤後方 [[1]] x ATR([[2]]) 中較緊者",
+"zh-CN": "取最近确认的 [[0]] 分钟摆动点与收盘后方 [[1]] x ATR([[2]]) 中较紧者"
 },
 "the usual calm shape)": {
 "zh-TW": "通常的平靜形態）",
@@ -9001,6 +9745,10 @@
 "zh-TW": "移動停損",
 "zh-CN": "移动止损"
 },
+"trailing": {
+"zh-TW": "移動停損中",
+"zh-CN": "移动止损中"
+},
 "trailing (the trade has been [[0]] in profit)": {
 "zh-TW": "移動停損中（交易曾獲利達 [[0]]）",
 "zh-CN": "移动止损中（交易曾盈利达 [[0]]）"
@@ -9101,6 +9849,10 @@
 "zh-TW": "v4：無較高時間週期偏向（H4）",
 "zh-CN": "v4：无较高时间周期偏向（H4）"
 },
+"validation net Sharpe under [[0]]))": {
+"zh-TW": "驗證淨夏普值低於 [[0]]））",
+"zh-CN": "验证净夏普值低于 [[0]]））"
+},
 "value area [[0]]-[[1]]": {
 "zh-TW": "價值區 [[0]]-[[1]]",
 "zh-CN": "价值区 [[0]]-[[1]]"
@@ -9117,9 +9869,17 @@
 "zh-TW": "vprofile",
 "zh-CN": "vprofile"
 },
+"waiting for the phase5 refit": {
+"zh-TW": "等待第 5 階段重新訓練",
+"zh-CN": "等待第 5 阶段重新训练"
+},
 "was [[0]] days ago (the meeting calendar in calhistory may need its newer dates)": {
 "zh-TW": "是在 [[0]] 天前（calhistory 中的會議行事曆可能需要補上較新的日期）",
 "zh-CN": "是在 [[0]] 天前（calhistory 中的会议日历可能需要补上较新的日期）"
+},
+"weekend": {
+"zh-TW": "週末",
+"zh-CN": "周末"
 },
 "weekly P [[0]] with price above it in P-R1": {
 "zh-TW": "週線 P [[0]]，價格在其上方，位於 P-R1",
@@ -9149,6 +9909,22 @@
 "zh-TW": "當日已用掉其 ATR 的 [[0]] 時（尚有空間）",
 "zh-CN": "当日已用掉其 ATR 的 [[0]] 时（尚有空间）"
 },
+"which is read as longs being closed out ([[0]])": {
+"zh-TW": "解讀為多單被平倉（[[0]]）",
+"zh-CN": "解读为多单被平仓（[[0]]）"
+},
+"which is read as shorts being closed out ([[0]])": {
+"zh-TW": "解讀為空單被平倉（[[0]]）",
+"zh-CN": "解读为空单被平仓（[[0]]）"
+},
+"while I was long (WRONG side)": {
+"zh-TW": "當時我正在做多（方向錯誤）",
+"zh-CN": "当时我正在做多（方向错误）"
+},
+"while I was short (WRONG side)": {
+"zh-TW": "當時我正在做空（方向錯誤）",
+"zh-CN": "当时我正在做空（方向错误）"
+},
 "while U.S. futures gain": {
 "zh-TW": "同時美國期貨上漲",
 "zh-CN": "同时美国期货上涨"
@@ -9165,6 +9941,10 @@
 "zh-TW": "[[1]] 根 K 線的寬度為 [[0]] ATR",
 "zh-CN": "[[1]] 根 K 线的宽度为 [[0]] ATR"
 },
+"wild": {
+"zh-TW": "劇烈",
+"zh-CN": "剧烈"
+},
 "willr": {
 "zh-TW": "willr",
 "zh-CN": "willr"
@@ -9172,6 +9952,14 @@
 "with": {
 "zh-TW": "順向",
 "zh-CN": "顺向"
+},
+"with the higher-timeframe bias LONG": {
+"zh-TW": "順較高時間框架的做多偏向",
+"zh-CN": "顺较高时间框架的做多偏向"
+},
+"with the higher-timeframe bias SHORT": {
+"zh-TW": "順較高時間框架的做空偏向",
+"zh-CN": "顺较高时间框架的做空偏向"
 },
 "within [[0]]": {
 "zh-TW": "[[0]] 以內",

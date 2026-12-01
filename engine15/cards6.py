@@ -3,7 +3,8 @@
 
 Owner, 28 Nov 2026, in this project: "Yes, build all six" (separate paper test, the contract-switch calendar first).
 Registered in research/HYPOTHESES.md H122 before this file existed: the rules below are H122's, never tuned here.
-Built so far: C1 (release impulse), C2 (leader lag), C5 (time-of-week drift). C3, C4 and C6 follow.
+C1 (release impulse), C2 (leader lag) and C5 (time-of-week drift) on 28 Nov; C3 (weekly reopen gap), C4 (fix and
+settlement fade) and C6 (curve momentum, oil) on 1 Dec 2026 (their details registered that day, before their code).
 
 The live engine NEVER reads this module (it is not in sources.MODULES). Its votes reach only its own paper books, which
 are shadow MINDS (shadows.MINDS): advanced after every other book, inside a try/except, writing only their own state.
@@ -18,6 +19,7 @@ are shadow MINDS (shadows.MINDS): advanced after every other book, inside a try/
                                   engine's stop or at the next open after the card leaves that side; 2% risk
 Kill rules K1-K3 and M1 are checked on the books' own records each step (K4 at the checkpoints, from the journal).
 """
+import datetime as dt
 import os
 import time
 
@@ -27,7 +29,7 @@ import pandas as pd
 from . import rolls
 
 ASSETS = ("XAUUSD", "XAGUSD", "WTI", "BRENT")
-CARDS = ("c1", "c2", "c5")                               # built; "c3", "c4", "c6" to come (H122)
+CARDS = ("c1", "c2", "c3", "c4", "c5", "c6")
 LABEL = "NOT passed, paper only"
 HYPOTHESIS = "H122"
 SHARE, P_BASE, P_STEP, P_NEITHER = 0.10, 0.35, 0.10, 0.30
@@ -41,6 +43,13 @@ C1_METAL_KINDS = ("FOMC", "CPI", "PCE", "GDP")
 C2_WINDOW, C2_RHO, C2_Z, C2_FULL, C2_HALF, C2_BARS, C2_DONE = 20 * 92, 0.20, 2.0, 0.25, 0.5, 4, 0.8
 C2_LEADER = {"XAUUSD": "USDJPY", "XAGUSD": "USDJPY", "WTI": "ES", "BRENT": "ES"}
 C2_MIN_PAIRS = 500                                       # fewer valid pairs in the window: no estimate, silent
+# ---- C3 weekly reopen gap (H122)
+C3_FULL, C3_HALF, C3_BARS, C3_RUN, C3_RUN_BARS, C3_GAP_MS = 1.5, 0.75, 16, 0.5, 4, 40 * 3600 * 1000
+# ---- C4 fix and settlement fade (H122): (zone, hour, minute) of each market's fix or settlement
+C4_FULL, C4_HALF, C4_BARS, C4_RUN = 1.5, 1.0, 4, 3
+C4_FIX = {"XAUUSD": ("LON", 15, 0), "XAGUSD": ("LON", 12, 0), "WTI": ("NY", 14, 30), "BRENT": ("LON", 19, 30)}
+# ---- C6 curve momentum (H122, oil only)
+C6_FULL, C6_HALF, C6_DAYS, C6_MAX_AGE_MS = 1.0, 0.5, 5, 4 * 86400 * 1000
 # ---- C5 time-of-week drift (H122)
 C5_WEEKS, C5_FULL, C5_HALF, C5_AHEAD = 104, 3.0, 2.5, 16
 C5_MIN_HALF = 26                                         # samples needed in each 52-week half (fixed with H122's code)
@@ -257,6 +266,178 @@ def c2_votes(asset, ms, o, c, lead_c, r0, n):
     return out
 
 
+# ---- C3
+def opec_weekend(sunday):
+    """True when this weekend (its Sunday, a date) is an OPEC+ weekend for C3: calhistory's list to its last date, and
+    after it every weekend whose Sunday is day 1-7 or day 28 and later of a month (H122's details, 1 Dec 2026)."""
+    from . import calhistory
+    days = [dt.date.fromisoformat(d) for d, _ in calhistory.OPEC_MEETINGS]
+    if sunday <= max(days):
+        return any(0 <= (sunday - d).days <= 2 for d in days)         # Friday, Saturday or Sunday
+    return sunday.day <= 7 or sunday.day >= 28
+
+
+def _sunday_between(a_ms, b_ms):
+    """The (New York) Sunday date in a closed stretch that holds a whole-day Saturday, or None."""
+    a, b = _ny([a_ms])[0], _ny([b_ms])[0]
+    d = a.normalize()
+    while d <= b:
+        if d.weekday() == 5 and a <= d + pd.Timedelta(hours=12) <= b:
+            return (d + pd.Timedelta(days=1)).date()
+        d += pd.Timedelta(days=1)
+    return None
+
+
+def c3_votes(asset, ms, o, h, l, c, atr, r0, n):
+    """C3 weekly reopen gap (H122): fade the gap toward the last close before the weekend."""
+    out = np.zeros(n - r0)
+    first = max(r0 - C3_BARS, 1)
+    for k in first + np.where(ms[first:n] - ms[first - 1:n - 1] >= C3_GAP_MS)[0]:
+        k = int(k)
+        sun = _sunday_between(int(ms[k - 1]) + BAR_MS, int(ms[k]))
+        a, p = atr[k - 1], c[k - 1]
+        if sun is None or not (a == a and a > 0) or not p > 0:
+            continue
+        g = (o[k] - p) / a
+        size = float(_sizes(np.array([g]), C3_FULL, C3_HALF)[0])
+        if not size or rolls.near_switch(asset, int(ms[k])) or (asset in ("WTI", "BRENT") and opec_weekend(sun)):
+            continue
+        s = 1.0 if g > 0 else -1.0                                # the gap's side; the vote is the other way
+        for j in range(k, min(k + C3_BARS, n)):
+            if j > k and not _consecutive(ms, j - 1, j):
+                break
+            if (l[j] <= p) if s > 0 else (h[j] >= p):             # filled
+                break
+            if j < k + C3_RUN_BARS and ((h[j] - o[k]) if s > 0 else (o[k] - l[j])) > C3_RUN * a:   # ran away
+                break
+            if j >= r0:
+                out[j - r0] = -s * size
+    return out
+
+
+# ---- C4
+_UK = {}
+
+
+def uk_holidays(y):
+    """UK bank holidays by rule (England): New Year, Good Friday, Easter Monday, the May, late May and August Mondays,
+    Christmas and Boxing Day, moved to the next weekday when they fall on a weekend."""
+    if y not in _UK:
+        one = dt.timedelta(days=1)
+
+        def monday(m, last):
+            d = dt.date(y, m, 1) if not last else (dt.date(y + (m == 12), m % 12 + 1, 1) - one)
+            step = one if not last else -one
+            while d.weekday() != 0:
+                d += step
+            return d
+        e = rolls._easter(y)
+        days = {e - 2 * one, e + one, monday(5, False), monday(5, True), monday(8, True)}
+        for d in (dt.date(y, 1, 1), dt.date(y, 12, 25), dt.date(y, 12, 26)):
+            while d.weekday() >= 5 or d in days:
+                d += one
+            days.add(d)
+        _UK[y] = frozenset(days)
+    return _UK[y]
+
+
+def fix_times(asset, start_ms, end_ms):
+    """Epoch ms of this market's fix or settlement between two moments (H122's clocks), on its business days."""
+    from . import extdata, market_calendar
+    zone, hh, mm = C4_FIX[asset]
+    z = extdata.NY if zone == "NY" else extdata.LONDON
+    out = []
+    d = pd.Timestamp(int(start_ms), unit="ms").normalize() - pd.Timedelta(days=1)
+    while d.value // 10 ** 6 <= end_ms + 86400000:
+        day = d.date()
+        ok = day.weekday() < 5 and (rolls.is_bday(day) if zone == "NY" else day not in uk_holidays(day.year))
+        if ok and asset in ("WTI", "BRENT"):
+            ok = day not in market_calendar.CME_EARLY and day not in market_calendar.ICE_CLOSED
+        if ok:
+            naive = (d + pd.Timedelta(hours=hh, minutes=mm)).value // 10 ** 6
+            off = int(extdata._manual_offset_ms(np.array([naive], dtype="int64"), z)[0])   # no clock changes near these hours
+            t = naive - off
+            if start_ms <= t <= end_ms:
+                out.append(int(t))
+        d += pd.Timedelta(days=1)
+    return out
+
+
+def c4_votes(asset, ms, o, h, l, c, atr, r0, n):
+    """C4 fix and settlement fade (H122): fade the 45 minutes into the fix, for four closes from the fix's own."""
+    out = np.zeros(n - r0)
+    for t in fix_times(asset, int(ms[r0]) - (C4_BARS + 1) * BAR_MS, int(ms[n - 1]) + BAR_MS):
+        i = int(np.searchsorted(ms, t - BAR_MS))                  # the bar that ends at the fix
+        b = i - C4_RUN + 1                                        # the run-in's first bar
+        if i >= n or ms[i] != t - BAR_MS or b < 1 or not _consecutive(ms, b, i):
+            continue
+        a = atr[b - 1]
+        if not (a == a and a > 0):
+            continue
+        m = (c[i] - o[b]) / a
+        size = float(_sizes(np.array([m]), C4_FULL, C4_HALF)[0])
+        if not size or rolls.near_switch(asset, t):
+            continue
+        s = 1.0 if m > 0 else -1.0
+        edge = h[b:i + 1].max() if s > 0 else l[b:i + 1].min()
+        for j in range(i, min(i + C4_BARS, n)):
+            if j > i and (not _consecutive(ms, j - 1, j) or s * (c[j] - edge) > 0):
+                break
+            if j >= r0:
+                out[j - r0] = -s * size
+    return out
+
+
+# ---- C6
+def load_curve(asset, src_dir=None):
+    """The engine's own curve file (sources/oil.py) -> DataFrame(known_ms, m1_sym, m1, m2_sym, m2) by day, or None."""
+    from .config import DATA_DIR
+    from .sources import _util, oil
+    path = os.path.join(src_dir or os.path.join(DATA_DIR, "sources"), "oil_curve_%s.csv" % asset.lower())
+    try:
+        d = pd.read_csv(path).dropna(subset=["m1", "m2"]).sort_values("date").drop_duplicates("date", keep="last")
+        d = d[(d["m1"] > 0) & (d["m2"] > 0)].reset_index(drop=True)
+        if not len(d):
+            return None
+        d["known_ms"] = _util.ny_ms_vec(d["date"].values, *oil.CURVE_KNOWN)
+    except (OSError, ValueError, KeyError):
+        return None
+    return d
+
+
+def c6_votes(asset, ms, curve, r0, n):
+    """C6 curve momentum (H122) -> (votes, the number of rows r0 .. n-1 without fresh curve data). Metals: silent, 0."""
+    out = np.zeros(n - r0)
+    if asset not in ("WTI", "BRENT"):
+        return out, 0
+    if curve is None or not len(curve):
+        return out, n - r0
+    known = curve["known_ms"].values.astype(np.int64)
+    S = ((curve["m1"] - curve["m2"]) / curve["m2"] * 100.0).values.astype(float)
+    pair = (curve["m1_sym"].astype(str) + "|" + curve["m2_sym"].astype(str)).values
+    missing = 0
+    near = {}
+    for k in range(r0, n):
+        t = int(ms[k]) + BAR_MS
+        j = int(np.searchsorted(known, t, side="right")) - 1
+        if j < 0 or t - known[j] > C6_MAX_AGE_MS:
+            missing += 1
+            continue
+        if j < C6_DAYS or len(set(pair[j - C6_DAYS:j + 1])) != 1:
+            continue
+        d = S[j] - S[j - C6_DAYS]
+        size = float(_sizes(np.array([d]), C6_FULL, C6_HALF)[0])
+        if not size:
+            continue
+        day = t // 86400000
+        key = (day, t % 86400000 // 3600000)
+        if key not in near:
+            near[key] = rolls.near_switch(asset, t)
+        if not near[key]:
+            out[k - r0] = (1.0 if d > 0 else -1.0) * size
+    return out, missing
+
+
 def _clock_change_week(dates):
     """True for New York dates in the 7 days from a US clock-change Sunday (second Sunday of March, first of Nov)."""
     out = []
@@ -335,17 +516,21 @@ def c5_votes(prep5, r0, n):
 # =====================================================================================
 # all cards of one asset, and the mind odds
 # =====================================================================================
-def votes(asset, times, px, ev, r0, n, leader=None, rel=None, c5=None):
+def votes(asset, times, px, ev, r0, n, leader=None, rel=None, c5=None, curve=None):
     """{card: votes for rows r0 .. n-1} for one asset of a group prep (times, px dict, ev frame)."""
     ms = _ms(times)
     o, c = np.asarray(px["open"], float), np.asarray(px["close"], float)
+    h, l = np.asarray(px["high"], float), np.asarray(px["low"], float)
     atr = np.asarray(ev["atr1h"].values, float)
     rel = release_times(asset, until_ms=int(ms[n - 1]) + BAR_MS) if rel is None else rel
     lead_c = _leader_close(C2_LEADER[asset], ms, leader)
     c5 = c5_prepare(asset, ms[:n], c[:n]) if c5 is None else c5
     return {"c1": c1_votes(ms, o, c, atr, rel, r0, n),
             "c2": c2_votes(asset, ms, o, c, lead_c, r0, n),
-            "c5": c5_votes(c5, r0, n)}
+            "c3": c3_votes(asset, ms, o, h, l, c, atr, r0, n),
+            "c4": c4_votes(asset, ms, o, h, l, c, atr, r0, n),
+            "c5": c5_votes(c5, r0, n),
+            "c6": c6_votes(asset, ms, load_curve(asset) if curve is None and asset in ("WTI", "BRENT") else curve, r0, n)[0]}
 
 
 def mind_odds(live, card_votes, muted=()):

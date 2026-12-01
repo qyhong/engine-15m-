@@ -7956,3 +7956,9 @@ of C3, C4 or C6 has been computed. Every choice below is the first one written d
   trades opened before that are three-card trades; the deploy time is written here, and both parts are reported.
   The three new card books start flat then. K3's "want of data" counter covers C6's curve as it covers C2's leader.
 
+**H122, code of C3, C4 and C6 (1 Dec 2026, before any forward vote).** In `engine15/cards6.py` and `cards6_books.py`
+(c6_c3, c6_c4, c6_c6). Said honestly: the only thing computed on stored bars was how often each card speaks over the last
+60 days of the laptop's bars (to 13-16 Nov): C3 0.5-1.2% of bars, C4 0.3-0.8%, C6 about 3% on oil while its curve file starts
+21 Oct (WTI) and 2 Nov (Brent). No hit rate or return. Correction to the note above: the three live books' first bar was
+27 Nov 18:15 UTC (the last stored bars at their deploy), not 29 Nov 23:15. K3's open bars for C6 are oil's bars only.
+

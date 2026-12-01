@@ -441,9 +441,10 @@ Plan, contract and order: `docs/TRAIL_SWITCH_PLAN.md`; the forward read: H119.
 
 ## H122 commodity cards (28 Nov 2026; paper only, NOT passed)
 - Registration and rules: research/HYPOTHESES.md H122 (and its code note). Owner: "Yes, build all six" (separate paper
-  test, the switch calendar first). Built: C1 release impulse, C2 leader lag, C5 time-of-week drift. To build: C3 weekly
-  reopen gap, C4 fix and settlement fade, C6 curve momentum (oil).
-- `engine15/cards6.py`: the votes (pure functions) and the mind mixing; `engine15/cards6_books.py`: the five books as
+  test, the switch calendar first). C1 release impulse, C2 leader lag and C5 time-of-week drift since 28 Nov; C3 weekly
+  reopen gap, C4 fix and settlement fade and C6 curve momentum (oil) built 1 Dec 2026 (details registered first). From
+  their deploy the two minds mix six cards: report their earlier three-card trades apart.
+- `engine15/cards6.py`: the votes (pure functions) and the mind mixing; `engine15/cards6_books.py`: the eight books as
   `shadows.MINDS` entries (card books first, then m_cards6 / m_cards6_nf); kill state in `sst["cards6"]`
   (`data/shadow_state.json`). Metals and energy groups only.
 - `engine15/rolls.py`: contract switches seen (CL, BZ 18 Nov; GC, SI 25 Nov 2026) and forecast by rule (next: ES 10 Dec,
@@ -455,11 +456,11 @@ Plan, contract and order: `docs/TRAIL_SWITCH_PLAN.md`; the forward read: H119.
 
 Owner: "Ensure all other locale in the website are fully translate"; then, on the API key, "Don't use a key" and "Use
 current claude code session". So a FIXED PHRASE BOOK, translated once in a session: `engine15/zh_phrases.json`
-({pattern: {"zh-TW", "zh-CN"}}, 2,302 patterns on 29 Nov). No model, no key, no network anywhere.
+({pattern: {"zh-TW", "zh-CN"}}, 2,499 patterns on 1 Dec). No model, no key, no network anywhere.
 `engine15/zh.py` (standard library only) writes `X.zh.json` beside a data file: {"schema": 1, "generated_utc",
 "source_md5", "strings", "translated", "zh-TW": {english: chinese}, "zh-CN": {...}}. A string is cut at "; ", " · ",
 " | " and between sentences; numbers, tickers, dates and weekdays are masked ([[0]]) and filled back in (dates the
-Chinese way); a piece the book lacks is tried in comma / colon parts, then at brackets and " + ". A string with any unknown part stays English.
+Chinese way); a piece the book lacks is tried in comma / colon parts, then at brackets and " + " (and " and " in a list of stacked levels). A string with any unknown part stays English.
 Names (name, tags, source, ...) and news headlines are left out. `zh.good()` is the rule every entry keeps (marks, "USD",
 the "$N paper book" wording, no banned word); `tests/test_zh.py` checks the whole book.
 `engine15/zh_live.py` runs after each step as its own process (`live.start_zh`, only on the server: MIND15_SETUPS_WEB_DIR

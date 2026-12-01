@@ -50,7 +50,8 @@ IDENT = re.compile(r"^[A-Za-z0-9]+(?:[_.][A-Za-z0-9]+)+$")          # field and 
 SEP = re.compile(r"(; | \u00b7 | \| |(?<=[a-z)%\d])\. (?=[A-Z\d]))")
 FINE = re.compile(r"(, |: )")                       # only for a piece the book does not hold whole (technical readings)
 FINER = re.compile(r"( \+ | \()")                   # then brackets and sums: "resistance at 5 (round number + pivot zone)"
-SEP_OUT = {" + ": " + ", " (": "\uff08", "; ": "\uff1b", ". ": "\u3002", ", ": "\uff0c", ": ": "\uff1a"}
+STACKED = re.compile(r"( and )")                    # only in a list of levels ("... levels stacked within 0.25 ATR")
+SEP_OUT = {" and ": " / ", " + ": " + ", " (": "\uff08", "; ": "\uff1b", ". ": "\u3002", ", ": "\uff0c", ": ": "\uff1a"}
 # a number with its sign, currency, thousands, decimals and a short unit glued to it: -1.4%, $108k, 6.7, 15m, 2x, 1R
 NUM = (r"(?<![A-Za-z0-9\[])[-+\u2212]?\$?\d+(?:,\d{3})*(?:\.\d+)?(?:%|bp|(?:st|nd|rd|th)(?![A-Za-z])|[kKMBxR](?![A-Za-z])|[mhdw](?![A-Za-z]))?(?![\w\]])")
 TICKER = r"\b(?:BTCUSDT|ETHUSDT|XAUUSD|XAGUSD|USDJPY|BRENT|BTC|ETH|WTI|SPX)\b"
@@ -60,7 +61,8 @@ _WD = {"Mon": "\u4e00", "Tue": "\u4e8c", "Wed": "\u4e09", "Thu": "\u56db", "Fri"
 _M = "(?:%s)" % "|".join(_MON)
 DATE = (r"\b(?:(?:%s) )?\d{1,2} %s(?: \d{4})?\b|\b%s \d{4}\b|\b%s \d{1,2}\b(?!:)|\b(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b"
         % ("|".join(_WD), _M, _M, _M))
-TOKEN = re.compile(DATE + "|" + NUM + "|" + TICKER)
+MODEL_ID = r"\bm\d_\d{8}T\d{6}Z\b"                    # the RL agents' model names (a new one each day)
+TOKEN = re.compile(MODEL_ID + "|" + DATE + "|" + NUM + "|" + TICKER)
 MARK = re.compile(r"\[\[(\d+)\]\]")
 # the pages show the model's old name as the brand (the Mind 15 page replaces it in page.json's text before reading it):
 # the map's keys are written the same way, so they match what the page holds, and the banned word never reaches the map
@@ -208,15 +210,15 @@ def write_json(path, doc):
 def _one(core, t, lang):
     """The Chinese of one piece: the whole piece from the book, else its comma / colon parts, else None."""
     pat, nums = mask(core)
-    if not wants(core) or re.fullmatch(r"[\W\d]*(?:\[\[\d+\]\][\W\d]*)*", pat):     # only values, codes or names
-        return unmask(pat, nums, lang) if "[[" in pat else core
     hit = t.get(pat)
     if isinstance(hit, dict) and hit.get(lang):
         return unmask(hit[lang], nums, lang)
     if core.endswith(")") and core.count(")") > core.count("("):      # a part that only closes a bracket
         z = _one(core[:-1], t, lang)
         return None if z is None else z + "\uff09"
-    for cut in (FINE, FINER):
+    if not wants(core) or re.fullmatch(r"[\W\d]*(?:\[\[\d+\]\][\W\d]*)*", pat):     # only values, codes or names
+        return unmask(pat, nums, lang) if "[[" in pat else core
+    for cut in (FINE, STACKED, FINER) if "levels stacked" in core else (FINE, FINER):
         parts = cut.split(core)
         if len(parts) < 2:
             continue
