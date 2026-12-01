@@ -8005,3 +8005,16 @@ half and not below Base's in the second half, and its worst drawdown is not deep
 else: "not shown to be better". V2 and V3 are descriptive and can pass nothing. The trade-level limits (the book's
 re-entries after a changed exit and its own sizing are not replayed) are said beside the result. A pass here would be a
 reason to ask the owner whether to run the full replay and a paper book, not to change anything live.
+
+**H123 result (1 Dec 2026; research/h123_stop_ema10.py, research/out/h123_stop_ema10/).** Gate: the simulator reproduced 3,661
+of 3,661 recorded stop and trail exits (the swing part included, so the ATR-only fallback was not needed). The stop
+changed on 2,046 of 3,770 trades (54%), at the median 1.86 times as far; 43% of those more than 2 times.
+**Verdict for V1 (PRIMARY): NOT SHOWN TO BE BETTER.** Pooled sum of R, Base / V1 / V2 / V3: all -85.8 / -114.2 / -118.8 / -122.2;
+first half -41.5 / -61.7 / -62.5 / -73.2; second half -44.3 / -52.5 / -56.3 / -48.9; worst fall 120.6 / 122.6 / 127.7 / 131.5 R;
+after 11 Nov 2025 -12.8 / -7.6 / -8.8 / -2.5 (V1 better there, 576 trades, inside the second half). BTC alone: second half
+-40.5 against V1 -37.9, first half +9.2 against -7.6; ETH worse in both halves.
+**Why.** On the 957 trades the base stopped out, V1 lost 587R against 1,028R; on the 1,089 others it won 596R against 1,065R:
+the same money at risk on a stop about twice as far also halves the winners. **Limits, said plainly:** 803 of those 957 V1
+trades were still open when the book's next recorded trade began and were closed there, so what the wide stop would have
+done later is not measured; the book's re-entries and its own sizing are not replayed. Only a full replay with the rule in
+the book can settle that. No live change follows.

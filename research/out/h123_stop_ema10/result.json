@@ -1,0 +1,395 @@
+{
+ "gate": {
+  "BTCUSDT": {
+   "trail_or_stop_trades": 1752,
+   "reproduced": 1752,
+   "share": 1.0
+  },
+  "ETHUSDT": {
+   "trail_or_stop_trades": 1909,
+   "reproduced": 1909,
+   "share": 1.0
+  }
+ },
+ "info": {
+  "trades": 3770,
+  "stop_changed": 2046,
+  "share_changed": 0.543,
+  "median_wider": 1.86,
+  "share_wider_than_2x": 0.43
+ },
+ "table": {
+  "pooled": {
+   "all": {
+    "base": {
+     "n": 3770,
+     "sum_R": -85.8,
+     "won": 0.505,
+     "mean_R": -0.0228,
+     "worst_dd_R": 120.6
+    },
+    "V1": {
+     "n": 3770,
+     "sum_R": -114.2,
+     "won": 0.507,
+     "mean_R": -0.0303,
+     "worst_dd_R": 122.6
+    },
+    "V2": {
+     "n": 3770,
+     "sum_R": -118.8,
+     "won": 0.499,
+     "mean_R": -0.0315,
+     "worst_dd_R": 127.7
+    },
+    "V3": {
+     "n": 2891,
+     "sum_R": -122.2,
+     "won": 0.499,
+     "mean_R": -0.0423,
+     "worst_dd_R": 131.5
+    }
+   },
+   "first half": {
+    "base": {
+     "n": 1853,
+     "sum_R": -41.5,
+     "won": 0.499,
+     "mean_R": -0.0224,
+     "worst_dd_R": 68.3
+    },
+    "V1": {
+     "n": 1853,
+     "sum_R": -61.7,
+     "won": 0.501,
+     "mean_R": -0.0333,
+     "worst_dd_R": 68.3
+    },
+    "V2": {
+     "n": 1853,
+     "sum_R": -62.5,
+     "won": 0.491,
+     "mean_R": -0.0337,
+     "worst_dd_R": 68.8
+    },
+    "V3": {
+     "n": 1414,
+     "sum_R": -73.2,
+     "won": 0.489,
+     "mean_R": -0.0518,
+     "worst_dd_R": 82.4
+    }
+   },
+   "second half": {
+    "base": {
+     "n": 1917,
+     "sum_R": -44.3,
+     "won": 0.51,
+     "mean_R": -0.0231,
+     "worst_dd_R": 65.1
+    },
+    "V1": {
+     "n": 1917,
+     "sum_R": -52.5,
+     "won": 0.513,
+     "mean_R": -0.0274,
+     "worst_dd_R": 64.4
+    },
+    "V2": {
+     "n": 1917,
+     "sum_R": -56.3,
+     "won": 0.507,
+     "mean_R": -0.0294,
+     "worst_dd_R": 68.5
+    },
+    "V3": {
+     "n": 1477,
+     "sum_R": -48.9,
+     "won": 0.509,
+     "mean_R": -0.0331,
+     "worst_dd_R": 60.5
+    }
+   },
+   "holdout": {
+    "base": {
+     "n": 576,
+     "sum_R": -12.8,
+     "won": 0.523,
+     "mean_R": -0.0222,
+     "worst_dd_R": 45.9
+    },
+    "V1": {
+     "n": 576,
+     "sum_R": -7.6,
+     "won": 0.524,
+     "mean_R": -0.0132,
+     "worst_dd_R": 32.8
+    },
+    "V2": {
+     "n": 576,
+     "sum_R": -8.8,
+     "won": 0.521,
+     "mean_R": -0.0153,
+     "worst_dd_R": 33.8
+    },
+    "V3": {
+     "n": 441,
+     "sum_R": -2.5,
+     "won": 0.528,
+     "mean_R": -0.0058,
+     "worst_dd_R": 28.1
+    }
+   }
+  },
+  "BTC": {
+   "all": {
+    "base": {
+     "n": 1804,
+     "sum_R": -31.3,
+     "won": 0.509,
+     "mean_R": -0.0173,
+     "worst_dd_R": 61.9
+    },
+    "V1": {
+     "n": 1804,
+     "sum_R": -45.5,
+     "won": 0.511,
+     "mean_R": -0.0252,
+     "worst_dd_R": 55.7
+    },
+    "V2": {
+     "n": 1804,
+     "sum_R": -47.7,
+     "won": 0.503,
+     "mean_R": -0.0264,
+     "worst_dd_R": 59.8
+    },
+    "V3": {
+     "n": 1401,
+     "sum_R": -56.1,
+     "won": 0.505,
+     "mean_R": -0.04,
+     "worst_dd_R": 59.9
+    }
+   },
+   "first half": {
+    "base": {
+     "n": 855,
+     "sum_R": 9.2,
+     "won": 0.515,
+     "mean_R": 0.0108,
+     "worst_dd_R": 23.5
+    },
+    "V1": {
+     "n": 855,
+     "sum_R": -7.6,
+     "won": 0.517,
+     "mean_R": -0.0089,
+     "worst_dd_R": 22.3
+    },
+    "V2": {
+     "n": 855,
+     "sum_R": -9.3,
+     "won": 0.505,
+     "mean_R": -0.0108,
+     "worst_dd_R": 22.9
+    },
+    "V3": {
+     "n": 663,
+     "sum_R": -20.0,
+     "won": 0.505,
+     "mean_R": -0.0302,
+     "worst_dd_R": 28.3
+    }
+   },
+   "second half": {
+    "base": {
+     "n": 949,
+     "sum_R": -40.5,
+     "won": 0.504,
+     "mean_R": -0.0427,
+     "worst_dd_R": 61.9
+    },
+    "V1": {
+     "n": 949,
+     "sum_R": -37.9,
+     "won": 0.506,
+     "mean_R": -0.0399,
+     "worst_dd_R": 50.9
+    },
+    "V2": {
+     "n": 949,
+     "sum_R": -38.4,
+     "won": 0.502,
+     "mean_R": -0.0405,
+     "worst_dd_R": 51.3
+    },
+    "V3": {
+     "n": 738,
+     "sum_R": -36.0,
+     "won": 0.504,
+     "mean_R": -0.0488,
+     "worst_dd_R": 44.6
+    }
+   },
+   "holdout": {
+    "base": {
+     "n": 288,
+     "sum_R": -25.1,
+     "won": 0.497,
+     "mean_R": -0.087,
+     "worst_dd_R": 36.0
+    },
+    "V1": {
+     "n": 288,
+     "sum_R": -18.2,
+     "won": 0.5,
+     "mean_R": -0.0631,
+     "worst_dd_R": 27.6
+    },
+    "V2": {
+     "n": 288,
+     "sum_R": -18.1,
+     "won": 0.5,
+     "mean_R": -0.0628,
+     "worst_dd_R": 27.9
+    },
+    "V3": {
+     "n": 222,
+     "sum_R": -16.9,
+     "won": 0.495,
+     "mean_R": -0.0762,
+     "worst_dd_R": 25.1
+    }
+   }
+  },
+  "ETH": {
+   "all": {
+    "base": {
+     "n": 1966,
+     "sum_R": -54.5,
+     "won": 0.501,
+     "mean_R": -0.0277,
+     "worst_dd_R": 97.0
+    },
+    "V1": {
+     "n": 1966,
+     "sum_R": -68.7,
+     "won": 0.503,
+     "mean_R": -0.035,
+     "worst_dd_R": 91.6
+    },
+    "V2": {
+     "n": 1966,
+     "sum_R": -71.1,
+     "won": 0.495,
+     "mean_R": -0.0361,
+     "worst_dd_R": 93.1
+    },
+    "V3": {
+     "n": 1490,
+     "sum_R": -66.1,
+     "won": 0.495,
+     "mean_R": -0.0444,
+     "worst_dd_R": 91.1
+    }
+   },
+   "first half": {
+    "base": {
+     "n": 998,
+     "sum_R": -50.7,
+     "won": 0.486,
+     "mean_R": -0.0508,
+     "worst_dd_R": 60.4
+    },
+    "V1": {
+     "n": 998,
+     "sum_R": -54.1,
+     "won": 0.487,
+     "mean_R": -0.0542,
+     "worst_dd_R": 55.1
+    },
+    "V2": {
+     "n": 998,
+     "sum_R": -53.2,
+     "won": 0.479,
+     "mean_R": -0.0533,
+     "worst_dd_R": 54.3
+    },
+    "V3": {
+     "n": 751,
+     "sum_R": -53.2,
+     "won": 0.475,
+     "mean_R": -0.0708,
+     "worst_dd_R": 55.4
+    }
+   },
+   "second half": {
+    "base": {
+     "n": 968,
+     "sum_R": -3.8,
+     "won": 0.517,
+     "mean_R": -0.0039,
+     "worst_dd_R": 39.8
+    },
+    "V1": {
+     "n": 968,
+     "sum_R": -14.6,
+     "won": 0.52,
+     "mean_R": -0.0151,
+     "worst_dd_R": 38.8
+    },
+    "V2": {
+     "n": 968,
+     "sum_R": -17.9,
+     "won": 0.511,
+     "mean_R": -0.0184,
+     "worst_dd_R": 41.0
+    },
+    "V3": {
+     "n": 739,
+     "sum_R": -12.9,
+     "won": 0.514,
+     "mean_R": -0.0175,
+     "worst_dd_R": 37.9
+    }
+   },
+   "holdout": {
+    "base": {
+     "n": 288,
+     "sum_R": 12.3,
+     "won": 0.549,
+     "mean_R": 0.0427,
+     "worst_dd_R": 12.6
+    },
+    "V1": {
+     "n": 288,
+     "sum_R": 10.5,
+     "won": 0.549,
+     "mean_R": 0.0366,
+     "worst_dd_R": 10.0
+    },
+    "V2": {
+     "n": 288,
+     "sum_R": 9.3,
+     "won": 0.542,
+     "mean_R": 0.0321,
+     "worst_dd_R": 9.9
+    },
+    "V3": {
+     "n": 219,
+     "sum_R": 14.4,
+     "won": 0.562,
+     "mean_R": 0.0656,
+     "worst_dd_R": 8.7
+    }
+   }
+  }
+ },
+ "V1_checks": {
+  "first_half_ok": false,
+  "second_half_ok": false,
+  "dd_ok": true,
+  "verdict": "not shown to be better"
+ }
+}
