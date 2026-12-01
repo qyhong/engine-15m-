@@ -8018,3 +8018,29 @@ the same money at risk on a stop about twice as far also halves the winners. **L
 trades were still open when the book's next recorded trade began and were closed there, so what the wide stop would have
 done later is not measured; the book's re-entries and its own sizing are not replayed. Only a full replay with the rule in
 the book can settle that. No live change follows.
+
+## H124. H67's 30-day trend filter and H68's wait, on the trailing-stop book (registered 1 Dec 2026, 03:38 UTC, before any H124 number was computed)
+
+**Prompted by:** the owner, 1 Dec 2026, "Plan 10 tasks to improve the total return" and "Follow your recommendation". Reading
+the record first showed that H67 and H68 are the only two rules that beat the current book on BTC and ETH in H72's
+out-of-sample check (2023-06 to 2025-11; neither differed from it in the one-year holdout). Both were tested on the TARGETS
+book; the live book on BTC and ETH is now the trailing-stop book. **Seen before:** all of H67, H68, H72, H73 and H120, and the
+trail book's totals (H123's table and the plan's cost figures). No H124 number has been computed.
+
+**Data and method.** The recorded trades of b_trail (research/out/b_trail_history/trades.csv, 2020-02-05 to 2026-11-11), BTCUSDT and
+ETHUSDT (primary, pooled), the other six markets shown only. Each rule is a SUBSET of the recorded trades: a skipped trade
+leaves the book flat until its next recorded trade, so a changed book's own re-entries, sizing and funding are not modelled.
+Fees are as recorded (0.10% a side). Unit: R (the trade's own stop distance).
+- **A, trend filter (30 days, H67's rule):** a trade on the side against the market's 30-day move (the close before the entry
+  against the close of the first bar at or after 30 days earlier; unknown: not filtered) is skipped, any entry word.
+- **B, wait (H68's rule):** after a trade that ended at its plain STOP (the exit word is exactly STOP) the book skips every FORCED
+  entry until a trade entered by ENTER or FLIP; after any other exit nothing is skipped.
+- **C, both A and B.**
+
+**Read-outs, fixed now, BTC and ETH pooled (and each, and the other six):** trades kept, share won, sum and mean of R, worst fall of the
+running sum of R, first half (before 2023-06-08), second half, holdout (2025-11-11 on).
+
+**Bar, fixed now, for each of A, B, C against the whole book, BTC and ETH pooled.** "Survives on the trail book" only if ALL hold: sum
+of R above the whole book's in BOTH halves; mean R above zero in BOTH halves; worst fall not deeper. Anything else: "does not
+survive". A pass here is a reason to ask the owner about a paper shadow book with the rule in the engine, not a change
+to the live book; three rules are looked at, all found on this same history (said, not hidden).
