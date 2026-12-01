@@ -8059,3 +8059,37 @@ subset of recorded trades: the changed book's own re-entries, sizes, funding and
 modelled. C keeps a third of the trades, so it is flat most of the time. (4) Fees are the paper 0.10%%.
 **What follows.** The evidence supports asking the owner for one paper shadow book on BTC and ETH, the trail rule with A + B (C),
 beside the live book; nothing in the live book, the Setups page or the vault.
+
+## H125. The year-range card: a vote against shorting near the year's low (and against longs near the year's high) (registered 1 Dec 2026, 04:12 UTC, before any H125 code existed or any H125 vote was computed)
+
+**Prompted by:** the owner, 1 Dec 2026, in the AI Trading session (relayed): "You must understand when near all time low of the year.
+Try give those scoring higher so that the engine wont try to reshort aftee secure profit. It is dangerous" and "Design one ... +20 ...
+on its own card. Not total Scoring". Confirmed in THIS project by the owner, 1 Dec 2026: paper on all eight markets, "10%" for near.
+**Seen before this registration (honestly).** H113 (the Lead after a capitulation low turns slowly and does not stay), H107/H115/H116
+(longs at capitulation lows: not passed or too few), H67/H124 (the 30-day trend filter, the strongest rule on record, points the
+OPPOSITE way near a year low); the AI Trading session's report that same-side re-entry after a winning trail exit was not worse than
+other joins on 2020-2026 (its own run, not mine). No H125 vote, hit rate or return has been computed.
+
+**The card.** At each 15-minute close, from closed bars only: H = the highest high and L = the lowest low over the last 365 days
+(the bar's own included); close c. Near the low: (c - L) / L <= 0.10. Near the high: (H - c) / H <= 0.10. Vote +1 near the
+low, -1 near the high, 0 otherwise; 0 also when BOTH hold (a year's range so narrow that neither is meant) or when fewer than
+365 days of bars exist. The futures series step at a contract switch unadjusted (rolls.py), so on gold, silver, WTI and Brent
+the year's extremes can include such a step; no silence for it is added (said, not hidden).
+
+**How it enters.** Exactly as a H122 card (cards6.mind_odds): a fixed voice with share 0.10 and odds up 0.35 + 0.10v, down 0.35 - 0.10v,
+neither 0.30, mixed with 0.90 of the live odds. Near the low that adds 2.0 points to the Lead; it cannot by itself reach the 5-point
+entry bar. The card reaches no live weight, no signal, no Setups page, no vault.
+
+**Books (paper, forward only, starting flat at their deploy).**
+- `m_year`: the Setups rule (`{"targets": True, "early": True}`) on the mixed odds, all eight markets, yardstick `b_targets`.
+- `m_year_trail`: the trail Setups rule (`{"trail": True, "early": True}`) on the mixed odds, BTC and ETH, yardstick `b_trail_setups`.
+M1 (H122): a book behind its yardstick by 6R or more is stopped. No own entry book for the card.
+
+**Read-outs, fixed now, at 30 closed trades per book (m_year_trail at 30 on BTC and ETH together).** Trades, sum of R, worst fall; the same
+trades of the yardstick on the same days; the share of bars the card spoke near a low, near a high, not at all, per market; and
+the share of the yardstick's short entries made while the card said +1 (near low) and of its long entries while it said -1.
+
+**Bar, fixed now.** "Passes" only if ALL hold against its yardstick: sum of R above zero and above the yardstick's, its mean R per trade
+above zero in both halves of its trades (time order), its worst fall not deeper. Anything else: "does not pass". A pass is a
+reason to propose the card to the owner for the live engine (a new version) and to the AI Trading session for the members'
+filter; nothing else follows from it.
