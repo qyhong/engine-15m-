@@ -1004,7 +1004,7 @@ def test_a_state_file_written_by_main_loads_and_every_book_goes_on_as_on_main(tm
     now = json.loads(json.dumps(sst, default=float))
     # (26 Nov 2026: the trailing-stop Setups book b_trail_setups is a second book main's file does not hold. Like
     # b_rebound it starts flat at the first new bar, and every book that was in the file goes on as it did.)
-    assert set(fx["at_700"]["books"]) | {rb.NAME, "b_trail_setups", "b_no_forced"} == set(now["books"])   # + 27 Nov
+    assert set(fx["at_700"]["books"]) | {rb.NAME, "b_trail_setups", "b_no_forced", "b_trail_tw"} == set(now["books"])   # + 27 Nov, 1 Dec
     for name, want in fx["at_700"]["books"].items():             # b_targets first of all
         assert differences(want, now["books"][name]) == [], name
     assert differences(fx["at_700"]["groups"], now["groups"]) == []
@@ -1017,10 +1017,12 @@ def test_a_state_file_written_by_main_loads_and_every_book_goes_on_as_on_main(tm
     ls = late.pop(rb.NAME)["BTCUSDT"]
     ls_trail = late.pop("b_trail_setups")["BTCUSDT"]
     ls_nf = late.pop("b_no_forced")["BTCUSDT"]
+    ls_tw = late.pop("b_trail_tw")["BTCUSDT"]
     assert late == (fx["at_700"].get("late_starts") or {})
     t420 = shadows._ms(prep["times"][420])
     assert ls["ms"] == t420 and ls["main_eq"] == fx["at_420"]["books"]["main"]["BTCUSDT"]["equity_marked"]
     assert (ls_trail["ms"], ls_trail["main_eq"]) == (ls["ms"], ls["main_eq"])     # flat at bar 420 as well
+    assert (ls_tw["ms"], ls_tw["main_eq"]) == (ls["ms"], ls["main_eq"])
     assert (ls_nf["ms"], ls_nf["main_eq"]) == (ls["ms"], ls["main_eq"])
     mine = now["books"][rb.NAME]["BTCUSDT"]
     first = closed[(rb.NAME, "BTCUSDT")].iloc[0]

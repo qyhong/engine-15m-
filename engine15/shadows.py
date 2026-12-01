@@ -102,6 +102,11 @@ CHALLENGERS = OrderedDict([
     # b_trail itself is not touched and stays the yardstick.
     ("b_trail_setups", {"title": "Setups with the trailing stop: swing / 2 ATR stop after 1R, early entry on BTC and ETH",
                         "rule": {"trail": True, "early": True}, "cfg": {}}),
+    # H124 C (registered and read 1 Dec 2026 on history; owner's plan, "Follow your recommendation"): b_trail_setups with
+    # H67's 30-day trend filter and H68's wait after a stop-out (no new code in run(): the two keys b_trend30 and
+    # b_wait_stop use). A paper shadow; the Setups page, the signals and the vault never read it.
+    ("b_trail_tw", {"title": "Setups trailing stop with the 30-day filter and the wait after a stop-out (H124; NOT passed, paper only)",
+                    "rule": {"trail": True, "early": True, "trend_days": 30, "wait_after_stop": True}, "cfg": {}}),
     # H120 A, forward (owner, 27 Nov 2026: "Yes, add it"): the Setups book that never takes a forced entry: it enters
     # only when one side clears the entry bar by itself (or flips). Did NOT pass on history (it helped BTC, hurt ETH and
     # fell deeper); a paper shadow to watch on BTC and ETH, read at 30 closed trades. Only its cfg differs (idle_max out
