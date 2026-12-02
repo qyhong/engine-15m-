@@ -8106,3 +8106,26 @@ after seeing history, so a forward pass counts for less than it would from a fre
 **H125 code note (1 Dec 2026, before any forward vote).** `engine15/year_range.py`, `tests/test_year_range.py`. Counts only, on the laptop's bars of the
 last 60 days: BTC 0%, ETH 0%, WTI 0%, SPX 0% of bars near the year's low; gold 55%; USDJPY 98% (its year's range is narrow). On USDJPY the
 card is on nearly always and so adds a steady long lean there; the read at 30 trades is by market, as registered.
+
+**H123, FULL REPLAY registered (1 Dec 2026, 06:18 UTC, before it ran; the owner: "Run the full replay").** The trade-level replay above could not measure
+the wide stop's later life (803 of 957 trades were cut off) nor the book's own re-entries. This runs the engine's own
+`shadows.run` with the new off-by-default key `stop_ema10` (H123's V1, trail armed at the original distance, the same money
+at risk) in a scratch copy of the code on the server, at low priority, reading the evidence store and copied fits only.
+Books: `b_trail_setups` as it is, and the same plus `stop_ema10`; BTC and ETH, from birth to the store's last stored session at or
+before 2026-11-30 23:45 UTC, each with the early entry. The trade's R is the book's own `r_mult` (its money at risk is the same in
+both books by construction). **Verdict, fixed now:** V1 is "not worse than today's stop" only if ALL hold, pooled over the two coins: its
+sum of R is at or above the base's in the first half (before 8 Jun 2023) and in the second half, its mean R per trade is at or
+above the base's in each half, and its worst fall of the summed marked equity is no deeper than 1.10 times the base's. Otherwise
+"not shown to be better". Reported beside it: the holdout (2025-11-11 on), BTC and ETH alone, trades, how often the stop was
+changed, and the fills' share by year. A pass would be a reason to ask the owner about a paper shadow book, nothing more.
+
+**H123, FULL REPLAY result (1 Dec 2026; research/h123_full_replay.py, research/out/h123_full_replay/; run on the server at nice 19 in a
+scratch copy, 356 refits, none from the cache).** BTC+ETH, 2020-02-05 to 2026-11-30: base 3,801 trades -72.3R (-0.0190R a trade, worst
+fall 94.7%); stop_ema10 2,070 trades +29.8R (+0.0144R, worst fall 62.4%). First half -43.4R -> -7.3R; second half -28.9R -> +37.1R; holdout
++2.6R (607) -> +30.2R (224). All five registered checks hold: **"not worse than today's stop"** by the bar fixed beforehand.
+Read beside it: the stop sat at the EMA10 on 63% of entries (both coins); median stop distance BTC 2.46% -> 4.03%, ETH 3.26% -> 5.43%.
+Before costs the books made +220.7R (base) and +138.6R (stop_ema10): the gain is costs, 293.0R -> 108.9R, because the position is smaller
+and trades fewer. BTC alone in the FIRST half is worse (+6.7R -> -10.3R); ETH in the first half is better (-50.1R -> +3.0R). A resample
+by calendar month of the stop_ema10 total gives -54R to +111R (5th to 95th percentile; 72% above zero), so above zero is not shown. The
+earlier trade-level replay pointed the other way (-114.2R against -85.8R) but cut most wide-stop trades at the next recorded entry.
+One pre-registered comparison; the history was used by earlier studies (the holdout too). A pass is a reason to ask the owner, nothing more.

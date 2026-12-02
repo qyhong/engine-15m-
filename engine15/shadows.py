@@ -307,6 +307,11 @@ def run(px, odds, shock, tide, unit, cfg, lo, hi, state=None, bias=None, guard=N
     # asset_cfg never has it) AND fills are not delayed. Flips and exits keep their timing.
     early = bool(rule.get("early")) and cfg.get("early_fill") is True and not int(cfg.get("fill_delay_bars", 0) or 0)
     ma_key, ma_arm = rule.get("ma_trail"), rule.get("ma_arm", "1r")              # H36: the moving-average trail
+    # H123 (registered 1 Dec 2026; replay only until the owner says otherwise): the stop never inside the daily EMA10. Off
+    # unless the rule asks; its state key is written only then (as H68's "wait_stop").
+    ema_stop = bool(rule.get("stop_ema10")) and aux is not None and aux.get("stop_ema10") is not None
+    ema_arm = [None]                                             # the ORIGINAL stop distance of the open trade (its trail arms there)
+    ema_arm[0] = (state or {}).get("arm_d")
     ma_arr = aux["ma"][ma_key] if ma_key else None
     need_t1 = use_targets or be_t1 or half_t1 or (ma_key is not None and ma_arm == "t1")
     every_ms = int(rule.get("every_ms") or 0)                    # Y yardsticks: decide only at 4h / daily closes
@@ -409,7 +414,15 @@ def run(px, odds, shock, tide, unit, cfg, lo, hi, state=None, bias=None, guard=N
         from .backtest import leverage as _lev                    # the main book's own sizing rule
         pos, entry, qty, t_in, why_in = side, price, eq * _lev(cfg, price, cfg["stop_units"] * unit[i - 1]) / price, i, why
         t_in_ms = tms(i) if at_ms is None else at_ms              # an early entry: bar i may not be in the data yet
-        stop = entry - pos * cfg["stop_units"] * unit[i - 1]
+        dist = cfg["stop_units"] * unit[i - 1]
+        stop = entry - pos * dist
+        ema_arm[0] = None
+        if ema_stop:
+            lvl = aux["stop_ema10"][k_dec]
+            new = abs(lvl - entry) if lvl == lvl else 0.0
+            if lvl == lvl and (lvl - entry) * pos < 0 and new > dist > 0:   # beyond the stop, on its side: the same money at risk
+                qty *= dist / new
+                stop, ema_arm[0] = float(lvl), float(dist)
         stop0, qty0, trail_on = stop, qty, False
         ma_on, trail_px = False, None
         if ws is not None:
@@ -560,7 +573,7 @@ def run(px, odds, shock, tide, unit, cfg, lo, hi, state=None, bias=None, guard=N
                 rebound_done()
         # ---- 2c. the trailing stop (b_trail), set at this close for the bars that follow
         if trail and pos != 0 and stop0 == stop0:
-            R = abs(entry - stop0)
+            R = abs(entry - stop0) if ema_arm[0] is None else ema_arm[0]   # H123: armed at the original distance
             if not trail_on and R > 0 and pos * ((h[i] if pos == 1 else l[i]) - entry) >= TRAIL_ARM_R * R:
                 trail_on = True
             if trail_on:
@@ -675,6 +688,8 @@ def run(px, odds, shock, tide, unit, cfg, lo, hi, state=None, bias=None, guard=N
                    trail_arm=ARM_WORDS.get(ma_arm) if ma_key else None, be_t1=be_t1, half_t1=half_t1)
     if ws is not None:                                           # H68 books only (every other book's state unchanged)
         end["wait_stop"] = {"on": int(ws["on"]), "blocked": int(ws["blocked"]), "episodes": int(ws["episodes"])}
+    if ema_stop:                                                 # H123 only (every other book's state unchanged)
+        end["arm_d"] = None if (ema_arm[0] is None or not pos) else float(ema_arm[0])
     if rb is not None:                                           # H117 book only (every other book's state unchanged)
         end["rebound"] = rb
     if last is not None:
