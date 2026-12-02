@@ -8159,3 +8159,22 @@ with the Lead at 5.0 or more 80 adds, -10.2R. By the trade's exit: stopped 749 a
 The combined R curve fell 239.0R against the base's 122.0R. All three checks fail: **"not shown to help"**. The settings described only
 fail too (0.25R: 1,712 adds, -111.4R; 0.75R: 399 adds, -96.7R). A trade that has bounced half-way to its stop ends at that stop far
 more often than it later trails out, so adding there mostly doubles a loss. No paper book from this.
+
+## H127. Add half a unit after the bounce turns, while a trail setup is open (registered 02 Dec 2026, 07:32 UTC, before any H127 code existed or any H127 number was computed)
+
+**Why.** H126 (adding while the bounce is still going, at 0.5R against) failed. The owner disagreed with dropping the idea ("I disagree"),
+was shown two untested versions and chose: **"Wait for the turn"**. So: add only once the bounce has shown it has ended.
+
+**The rule (one add per trade, both sides).** Everything as H126 (b_trail_setups on BTC and ETH, its own trades; half the first unit's
+money at risk at the add's own fill; the ORIGINAL stop; out with the trade at its own exit; the add is not made once the trail has armed;
+the market's cost on both sides; the result in the first unit's R) except WHEN it adds. During the open trade keep the bounce extreme X: the
+most adverse price so far (the highest high for a short, the lowest low for a long, bars from the entry bar to j). At the close of bar j the
+add is decided if ALL hold: (a) the trail has not armed; (b) the bounce reached at least 0.5R against the entry (s x (E - X) >= 0.5R);
+(c) the close has come back from X by at least 0.25R in the trade's favour (s x (X - close) >= 0.25R); (d) the Lead at j is on the trade's
+side. It fills at bar j+1's open if that open is still inside the original stop. A trade whose stop is hit before (c) gets no add.
+
+**Verdict, fixed now (pooled BTC+ETH, from birth to 2026-11-30 23:45), the same bar as H126.** "Survives" only if ALL hold: the adds' summed
+R is above zero in the first half (entries before 8 Jun 2023) and in the second half; and the combined R curve's worst fall is no deeper
+than 1.5 times the base's. Otherwise "not shown to help". Reported beside it: the holdout (2025-11-11 on), each coin, adds, mean R, win
+share, adds with the Lead at 5.0 or more, exits; described only (deciding nothing): bounce 0.3R / turn 0.25R, bounce 0.5R / turn 0.15R,
+bounce 0.5R / turn 0.4R. A pass is a reason to ask the owner about a paper book, nothing more. Nothing live changes.
