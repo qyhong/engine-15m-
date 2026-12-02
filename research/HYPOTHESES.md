@@ -8258,3 +8258,33 @@ reached made +808.0R on their own (98% won): the order misses nearly every winne
 same 1,235 setups lost -924.8R entered at market) but not enough. Described only: all setups -142.6R (1,747 fills); Lead 4.0
 to 5.0 -13.7R (122); the nearest level -118.8R on the subset (2,005 fills); 0.25R away -101.3R (1,670); 1.0R away has no
 level by construction (the original stop is 1R away). Placed at the opening, not 24 hours later as the vault's rule waits.
+
+## H130. Gold and silver for the VIP members: the trail Setups rule on XAUUSD and XAGUSD, joined only above the Lead bar (registered 02 Dec 2026, 22:27 UTC, before any H130 number was computed)
+
+**Why.** The owner asked what could lift the members' return. On the live scoreboard (2 Dec) the trail book made money on
+gold (+$1,664, 14 trades) and silver (+$2,386, 14 trades) as well as on BTC and ETH, while the members follow BTC and ETH
+only and sit flat for long stretches. Asked "test on history what adding gold and silver would do for the members' return
+and idle time", the owner said: **"Yes test it"**. Research only; nothing live changes, and adding a market to the vault
+stays the owner's decision.
+
+**The rule.** The trail Setups rule (`b_trail_setups`: `{"trail": True, "early": True}`) through the engine's own
+`shadows.run` on XAUUSD and XAGUSD, from birth to 2026-11-30 23:45, odds mixed as the live engine mixes them (cap 0.40),
+exactly as H126 ran BTC and ETH. The early entry does not apply to the metals (`CFG["early_entry"]` names BTC and ETH
+only); they fill as the engine fills them (`CFG["fill_delay"]`, one bar late). A member joins a setup when its opening
+Lead, the Lead at the close that decided it, in the setup's direction, is at least 5.0. Each setup's result is its own
+R at the engine's cost for that market.
+
+**Verdict, fixed now (pooled gold and silver).** "Survives" only if the joined metal setups' summed R is above zero (1) in
+the first half (opened before 8 Jun 2023) and (2) in the second half, and (3) the whole span's sum stays above zero with
+the cost raised to 0.10% a side (BTC's cost, standing in for a crypto exchange's gold and silver contracts). Otherwise
+"not shown to help". Reported beside it: the holdout (2025-11-11 on), each metal, joined setups per year, win share, the
+worst fall in R; the members' idle time (share of time with no joined setup open, gaps over 30 hours, 3 days and 7 days
+per year, the longest gap) for BTC at 5.0 and ETH at 3.0 alone and with the metals added; the combined summed R and worst
+fall. Described only (deciding nothing): the metals at a bar of 3.0 and with every setup joined; the targets rule
+(`b_targets`, the metals' Setups voice today). Not modelled: the vault's other skip rules (a FORCED setup after a losing
+stop, the 30-minute join window), weekend gaps in the metals' prices beyond what the bars hold.
+
+**A correction this run also makes.** H129's per-setup files took the opening Lead one bar after the deciding close for
+BTC and ETH (an early entry's `i_in` is the bar after the close that decided it). This run takes the deciding close
+(`i_in - 1 - fill delay`) and recomputes the BTC and ETH figures on that basis, including the idle-time figures given to
+the owner on 2 Dec; any difference is reported.
