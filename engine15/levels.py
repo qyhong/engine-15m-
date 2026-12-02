@@ -195,11 +195,14 @@ def _kind_names(codes):
     return np.array([names[c] for c in codes.tolist()], dtype=object)
 
 
-def build(df15, _check=False):
+def build(df15, _check=False, ladder=0):
     """Index = df15.index. One row per closed 15m bar; row i uses only data known at the
     close of bar i. Columns: FEATURES (dimensionless, NaN-free, 0.0 = no read) and READS
     (prices, strengths and kinds for the journal). _check=True verifies the list's
-    bookkeeping by brute force on every bar (tests only; slow)."""
+    bookkeeping by brute force on every bar (tests only; slow). ladder=N (default 0: not
+    built, the output is exactly as without it) adds "sup_ladder" / "res_ladder": a tuple of
+    up to N meaningful levels on each side, nearest first, the first being sup_px / res_px
+    (H129, 2 Dec 2026: the vault's limit at a further level)."""
     n = len(df15)
     high = df15["high"].values.astype(float)
     low = df15["low"].values.astype(float)
@@ -225,6 +228,7 @@ def build(df15, _check=False):
     n_ev = len(ev_row)
 
     nan = float("nan")
+    o_sl, o_rl = ([()] * n, [()] * n) if ladder else (None, None)
     o_sp, o_ss, o_sk, o_st = [nan] * n, [0.0] * n, [-1] * n, [0] * n
     o_rp, o_rs, o_rk, o_rt = [nan] * n, [0.0] * n, [-1] * n, [0] * n
     o_brk, o_rej, o_evt = [0.0] * n, [0.0] * n, [""] * n
@@ -444,6 +448,7 @@ def build(df15, _check=False):
             o_evt[i] = r_evt
 
         # ---- 6. the READ: nearest meaningful support below the close, resistance at or above
+        lad_s, lad_r = [], []
         m = len(P)
         reach = SEARCH_ATR * a
         j = bisect_left(P, c) - 1
@@ -461,9 +466,16 @@ def build(df15, _check=False):
                     top, top_e = s, e
                 t -= 1
             if 1.0 - keep >= MIN_STRENGTH:
-                o_sp[i], o_ss[i], o_st[i] = top_e[PX], 1.0 - keep, touches
-                o_sk[i] = (K_FLIP if top_e[BRK] else top_e[KIND]) + 8 * mask
-                break
+                if not lad_s:
+                    o_sp[i], o_ss[i], o_st[i] = top_e[PX], 1.0 - keep, touches
+                    o_sk[i] = (K_FLIP if top_e[BRK] else top_e[KIND]) + 8 * mask
+                if not ladder:
+                    break
+                lad_s.append(top_e[PX])
+                if len(lad_s) >= ladder:
+                    break
+                j = t                                             # the next level starts past this one
+                continue
             j -= 1
         j = bisect_left(P, c)
         while j < m and P[j] - c <= reach:
@@ -480,10 +492,19 @@ def build(df15, _check=False):
                     top, top_e = s, e
                 t += 1
             if 1.0 - keep >= MIN_STRENGTH:
-                o_rp[i], o_rs[i], o_rt[i] = top_e[PX], 1.0 - keep, touches
-                o_rk[i] = (K_FLIP if top_e[BRK] else top_e[KIND]) + 8 * mask
-                break
+                if not lad_r:
+                    o_rp[i], o_rs[i], o_rt[i] = top_e[PX], 1.0 - keep, touches
+                    o_rk[i] = (K_FLIP if top_e[BRK] else top_e[KIND]) + 8 * mask
+                if not ladder:
+                    break
+                lad_r.append(top_e[PX])
+                if len(lad_r) >= ladder:
+                    break
+                j = t
+                continue
             j += 1
+        if ladder:
+            o_sl[i], o_rl[i] = tuple(lad_s), tuple(lad_r)
 
     # ------------------------------------------------------------------ assemble
     out = pd.DataFrame(index=df15.index)
@@ -525,6 +546,9 @@ def build(df15, _check=False):
     out["round_px"] = round_px
     out["sr_event"] = np.array(o_evt, dtype=object)
     out["sr_atr1h"] = atr
+    if ladder:
+        out["sup_ladder"] = pd.Series(o_sl, index=df15.index, dtype=object)
+        out["res_ladder"] = pd.Series(o_rl, index=df15.index, dtype=object)
     return out
 
 

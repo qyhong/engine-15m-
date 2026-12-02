@@ -214,3 +214,30 @@ def test_speed_guard():
     t0 = time.perf_counter()
     levels.build(df)
     assert time.perf_counter() - t0 < 6.0
+
+
+# ------------------------------------------------------------------ the ladder (H129, 2 Dec 2026)
+def test_ladder_leaves_the_output_unchanged_and_starts_at_the_read():
+    df = synth(6000, seed=3)
+    base = levels.build(df)
+    lad = levels.build(df, ladder=4)
+    assert "sup_ladder" not in base.columns and "res_ladder" not in base.columns
+    pd.testing.assert_frame_equal(base, lad[base.columns], check_exact=True)
+    n_multi = 0
+    for c, sp, rp, sl, rl in zip(df["close"].values, lad.sup_px.values, lad.res_px.values, lad.sup_ladder, lad.res_ladder):
+        assert len(sl) <= 4 and len(rl) <= 4
+        assert (len(sl) == 0) == (sp != sp) and (len(rl) == 0) == (rp != rp)
+        if sl:
+            assert sl[0] == sp and all(x < c for x in sl) and list(sl) == sorted(sl, reverse=True)
+        if rl:
+            assert rl[0] == rp and all(x >= c for x in rl) and list(rl) == sorted(rl)
+        n_multi += len(rl) > 1
+    assert n_multi > 1000                                         # the ladder does reach past the nearest level
+
+
+def test_ladder_no_lookahead():
+    df = synth(4000, seed=5)
+    full = levels.build(df, ladder=3)
+    for cut in (1500, 3001):
+        part = levels.build(df.iloc[:cut], ladder=3)
+        pd.testing.assert_frame_equal(full.iloc[:cut], part, check_exact=True, obj="cut at row %d" % cut)

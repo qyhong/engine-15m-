@@ -8221,3 +8221,28 @@ also ended at its stop 935 times (110 trailed out, 22 flipped): the bounce usual
 its own stop, a stopped add still loses about 0.5R, the same as at the far stop; the tight stop only makes it lose sooner.
 Trades that ended at their stop: adds -472.3R here against -520.4R in H127. With H126 and H127, adding half a unit to an open trail setup during
 a bounce has now failed three ways on BTC and ETH history.
+
+## H129. A limit entry at the next support / resistance level at least half a stop away, for setups the VIP members did not join (registered 02 Dec 2026, 11:22 UTC, before any H129 number was computed)
+
+**Why.** The owner asked the vault session for a rule: a member who has no position on a coin should queue an order at the
+engine's next resistance (short) or support (long) ("If more than 1 no trade. Should queue at next resistance."). The engine's
+nearest level usually sits almost at the price, so the owner was asked which level the engine should send and chose: **"Yes, a
+further level"**: the next meaningful level at least half a stop-distance from the price. This tests that level on history
+before anything is sent. (engine15/levels.py gained `build(..., ladder=N)`, off by default, which lists the next N meaningful
+levels per side; its normal output is unchanged, tests/test_levels.py.)
+
+**The rule.** b_trail_setups on BTC and ETH, its own trades (as H126). For each setup, at its opening close (entry E, original
+stop S0, R = |E - S0|, side s), the level L is the first level of the ladder (4 per side; resistance for a short, support for a
+long) at least 0.5R from E against the trade (s x (E - L) >= 0.5R) and strictly inside the original stop. A
+limit order rests at L from the next bar until the setup ends; it fills when a bar trades through L (at L, or at the bar's open
+when the bar opens beyond L), on the setup's exit bar only if the setup's exit price is at or beyond L against the trade. A
+filled order holds the same quantity as the setup and leaves with the setup at its exit price; its result is in the setup's R:
+s x (exit - fill) / R less the market's cost on both sides. An unfilled order makes 0. No level: no order.
+
+**Verdict, fixed now (pooled BTC+ETH, from birth to 2026-11-30 23:45).** Deciding subset: setups whose opening Lead (the Lead
+at the opening close, in the setup's direction) is below 5.0, the vault's bar, so members did not join. "Survives" only if the
+filled orders' summed R is above zero in the first half (setups opened before 8 Jun 2023) and in the second half. Otherwise
+"not shown to help". Reported beside it: the holdout (2025-11-11 on), each coin, how often a level exists, fill share, mean R
+per fill, the setups' own R on the same subset; described only (deciding nothing): the same on all setups and on Leads of
+4.0 to 5.0, the nearest level (the ladder's first, any distance inside the stop), and the further level at least 0.25R and
+1.0R away. Placed at the opening, not 24 hours later as the vault's rule waits: a simplification, said so. Nothing live changes.
