@@ -8288,3 +8288,25 @@ stop, the 30-minute join window), weekend gaps in the metals' prices beyond what
 BTC and ETH (an early entry's `i_in` is the bar after the close that decided it). This run takes the deciding close
 (`i_in - 1 - fill delay`) and recomputes the BTC and ETH figures on that basis, including the idle-time figures given to
 the owner on 2 Dec; any difference is reported.
+
+**H130 result (2 Dec 2026; research/h130_metals_members.py, research/out/h130_metals_members/; server, nice 19).** The trail
+Setups rule on gold and silver from 21 Feb 2020 to 30 Nov 2026: 1,433 gold setups (+20.3R), 1,275 silver (-20.2R). Joined at
+a Lead bar of 5.0: only **85 setups in 6.8 years** (13 a year), **+10.0R** at the engine's cost: first half +5.5R (73),
+second half +4.6R (12), holdout none, gold +5.0R (50), silver +5.1R (35), worst fall -11.8R. At 0.10% a side the same
+setups make **-0.6R** (first half -3.3R). Checks 1 and 2 pass, check 3 fails: **"not shown to help"**. The metals' opening
+Lead seldom reaches 5.0 any more (median size 1.3 points; joins by year, gold 29, 9, 5, 3, 0, 4, 0 and silver 14, 12, 4,
+2, 1, 2, 0 for 2020 to 2026), so the bar leaves almost nothing to add. Members' idle time with the metals at 5.0: flat
+48.3% -> 46.4% of the time, gaps over 30 hours 40.6 -> 39.7 a year, over 3 days 21.3 -> 20.1, over 7 days 5.2 -> 4.9,
+longest 19.1 days either way. Described only: metals at a bar of 3.0 -10.3R (248; both halves negative; -41.8R at 0.10%);
+every metal setup +0.2R (2,708; first half -42.4R, second half +42.6R, holdout +57.2R; -361.4R at 0.10%); the targets rule
++1.1R at 5.0 (58), +1.3R at 3.0 (160), +2.0R for every setup (1,436).
+
+**The correction (H129's opening-Lead bar).** Taken at the deciding close, as the vault takes it, the BTC and ETH figures
+change. Members' bars now (BTC 5.0, ETH 3.0): 1,507 setups, +44.0R (first half -7.6R, second half +51.6R, holdout +2.2R;
+BTC +11.9R, ETH +32.1R), 221 a year, flat 48.5% of the time, gaps over 30 hours 40.6 a year, over 3 days 21.3, over
+7 days 5.3, longest 19.1 days (the note sent to the members on 2 Dec still holds; H129's bar gave 209 a year and 50.7%).
+Both bars at 5.0: 190 a year, flat 55.5%, longest 25.1 days (H129's bar: 171, 59.6%, 34.6 days). By opening Lead, both
+coins: below 0 -65.5R (1,152), 0 to 3 -46.0R (945), **3 to 5 +34.9R** (405; first half +18.0R, second half +16.9R; BTC
+-4.8R, ETH +39.8R), **5 and up +4.3R** (1,299; first half -15.9R, second half +20.2R, holdout -10.3R; BTC +11.9R, ETH
+-7.7R). On H129's bar the last two read +5.9R and +58.1R: that table was wrong. Described only, nothing decided on it.
+H129's own verdict stands (its limits lost on every subset), but its "below the bar" subset was cut on the later bar.
