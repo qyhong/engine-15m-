@@ -8187,3 +8187,26 @@ Described only: bounce 0.3R / turn 0.25R -106.4R (2,184 adds); bounce 0.5R / tur
 every part below zero). Waiting for the turn wins more often than H126 (36% against 20%) but every setting loses in both halves and on both
 coins: after a turn, the bounce still more often comes back to the original stop than the trade trails out. The tight stop above the bounce
 (the owner's other choice shown on 2 Dec) is not tested here.
+
+## H128. Add half a unit after the bounce turns, with the add's own tight stop just beyond the bounce extreme (registered 02 Dec 2026, 09:31 UTC, before any H128 code existed or any H128 number was computed)
+
+**Why.** H126 and H127 failed: most adds rode back to the far original stop. The owner was shown the untested tight-stop
+version and chose: **"Test it"**. So: the add gets its own stop just beyond the bounce's extreme, so a wrong add loses
+little.
+
+**The rule (one add per trade, both sides).** The add is decided exactly as H127's registered setting (b_trail_setups on BTC
+and ETH, its own trades; bounce extreme X kept from the entry bar; at the close of bar j: the trail has not armed, the
+bounce reached at least 0.5R against the entry, the close has come back from X by at least 0.25R, the Lead at j is on the
+trade's side; fill at bar j+1's open). What differs: (1) the add's stop is X plus a buffer of 0.1R beyond it (above X for
+a short, below for a long), never beyond the original stop; (2) size: half the first unit's money at risk at the add's own
+stop, q = 0.5 x risk / |fill - add stop|, but never more than the first unit's quantity (risk / R); (3) the add leaves at
+the first of: its own stop (bars j+1 to the trade's exit bar, both included; a bar that opens beyond the stop fills at the
+open; on the trade's exit bar the stop is taken first), or the trade's own exit at its exit price. The market's cost on
+both sides; the result in the first unit's R.
+
+**Verdict, fixed now (pooled BTC+ETH, from birth to 2026-11-30 23:45), the same bar as H126 and H127.** "Survives" only if
+ALL hold: the adds' summed R is above zero in the first half (entries before 8 Jun 2023) and in the second half; and the
+combined R curve's worst fall is no deeper than 1.5 times the base's. Otherwise "not shown to help". Reported beside it:
+the holdout (2025-11-11 on), each coin, adds, mean R, win share, how many adds left at their own stop, adds held at the
+quantity cap. Described only (deciding nothing): buffer 0.0R; buffer 0.25R; turn 0.4R with buffer 0.1R. A pass is a reason
+to ask the owner about a paper book, nothing more. Nothing live changes.
