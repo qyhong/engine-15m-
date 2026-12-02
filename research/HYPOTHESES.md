@@ -8129,3 +8129,25 @@ and trades fewer. BTC alone in the FIRST half is worse (+6.7R -> -10.3R); ETH in
 by calendar month of the stop_ema10 total gives -54R to +111R (5th to 95th percentile; 72% above zero), so above zero is not shown. The
 earlier trade-level replay pointed the other way (-114.2R against -85.8R) but cut most wide-stop trades at the next recorded entry.
 One pre-registered comparison; the history was used by earlier studies (the holdout too). A pass is a reason to ask the owner, nothing more.
+
+## H126. Add half a unit on a bounce while a trail setup is open (registered 02 Dec 2026, 05:24 UTC, before any H126 code existed or any H126 number was computed)
+
+**Why.** Relayed by the AI Trading session (2 Dec 2026): BTC's setup short from 60,397.61 (1 Dec 03:30Z, stop 62,161.59) sat through a
+bounce to about 61,300 and a fall to about 59,580 without adding; the owner asked what would bank more of such a fall. Shown the options
+in this project, the owner chose: **"Add on the bounce"**, **"Half a unit"**. Not tested before here (searched: no add, pyramid or
+scale-in study; limit entries (docs/FILLS.md), late joins, quick re-shorts and a lower Lead bar were tested elsewhere and are not this).
+
+**The rule (one add per trade, both sides).** For each trade of `b_trail_setups` (BTC and ETH, its own rule, early entry): entry E, side s,
+original stop S0, R = |E - S0|. At the close of a 15-minute bar j of the open trade (j from the entry bar on), if (a) the trail has not armed
+(no bar from entry to j reached +1R in the trade's favour, the engine's TRAIL_ARM_R), (b) the close is at least 0.5R against the trade
+(s x (close - E) <= -0.5R), and (c) the Lead at j is on the trade's side (sign of up-odds minus down-odds equals s), the add fills at bar j+1's
+open, if that open is still inside the stop (s x (S0 - open) < 0 is not the case). The add keeps the same stop and leaves with the trade, at
+the trade's own exit price and bar (the stop, the trail, or the flip). Its size risks HALF the first unit's money at risk at its own fill:
+qty = 0.5 x risk_usd / |fill - S0|. Its result is in the first unit's R (pnl_usd / risk_usd), net of the market's cost on both sides. If the
+fill bar is the exit bar, the add still counts (a stop in that bar is a loss for the add too).
+
+**Verdict, fixed now (pooled BTC+ETH, from birth to 2026-11-30 23:45).** "Survives" only if ALL hold: the adds' summed R is above zero in the
+first half (entries before 8 Jun 2023) and in the second half; and the worst fall of the combined R curve (base trades plus adds, summed in
+exit order) is no deeper than 1.5 times the base's. Otherwise "not shown to help". Reported beside it: the holdout (2025-11-11 on), each coin,
+how many trades got an add, the adds' mean R and win share, the adds where the Lead was 5.0 or more, and two settings described only
+(0.25R and 0.75R against) which decide nothing. A pass is a reason to ask the owner about a paper book, nothing more. Nothing live changes.
