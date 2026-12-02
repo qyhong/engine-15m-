@@ -107,6 +107,12 @@ CHALLENGERS = OrderedDict([
     # b_wait_stop use). A paper shadow; the Setups page, the signals and the vault never read it.
     ("b_trail_tw", {"title": "Setups trailing stop with the 30-day filter and the wait after a stop-out (H124; NOT passed, paper only)",
                     "rule": {"trail": True, "early": True, "trend_days": 30, "wait_after_stop": True}, "cfg": {}}),
+    # H123 (full replay 1 Dec 2026: "not worse than today's stop" by its registered bar; owner, 2 Dec 2026: "Yes, paper book"):
+    # b_trail_setups with the stop never inside the daily EMA10 (the same money at risk, the trail armed at the original
+    # distance; run()'s key stop_ema10, the level from daily_ema10). A paper shadow; the Setups page, the signals and the
+    # vault never read it.
+    ("b_trail_ema10", {"title": "Setups trailing stop, the stop never inside the daily EMA10 (H123; NOT passed, paper only)",
+                       "rule": {"trail": True, "early": True, "stop_ema10": True}, "cfg": {}}),
     # H120 A, forward (owner, 27 Nov 2026: "Yes, add it"): the Setups book that never takes a forced entry: it enters
     # only when one side clears the entry bar by itself (or flips). Did NOT pass on history (it helped BTC, hurt ETH and
     # fell deeper); a paper shadow to watch on BTC and ETH, read at 30 closed trades. Only its cfg differs (idle_max out
@@ -194,6 +200,25 @@ def _col(ev, name, n):
     if ev is not None and name in ev:
         return np.asarray(ev[name].values, dtype=float)
     return np.full(n, np.nan)
+
+
+def daily_ema10(times_ms, close):
+    """H123: per 15-minute session k, the EMA10 of the daily (UTC) closes of the days closed by session k's close: seeded
+    with the first 10 days' mean, then close x 2/11 + previous x 9/11 (research/h123_stop_ema10.py, h123_full_replay.py)."""
+    tms = np.asarray(times_ms, dtype=np.int64)
+    c = np.asarray(close, dtype=float)
+    if not len(tms):
+        return np.full(0, np.nan)
+    day = tms // 86400000
+    last = np.append(np.nonzero(np.diff(day))[0], len(day) - 1)      # the last stored session of each day
+    v, e = c[last], np.full(len(last), np.nan)
+    if len(v) >= 10:
+        e[9] = v[:10].mean()
+        for j in range(10, len(v)):
+            e[j] = v[j] * 2 / 11 + e[j - 1] * 9 / 11
+    end = (day[last] + 1) * 86400000                                  # when that day closes
+    i = np.searchsorted(end, tms + CFG["bar_ms"], side="right") - 1
+    return np.where(i >= 0, e[np.maximum(i, 0)], np.nan)
 
 
 def aux_from_ev(ev, px):
@@ -809,6 +834,8 @@ def run_challenger(name, prep, a, lo, hi, cfg=None, state=None, aux=None, swing=
     aux = aux if aux is not None else aux_from_ev(prep["ev"][a], inp["px"])
     tgt = aux["targets"]
     times_ms = data.to_ms(prep["times"])
+    if rule.get("stop_ema10"):                                   # H123's book only: the level, from this market's own closes
+        aux = dict(aux, stop_ema10=daily_ema10(times_ms, inp["px"]["close"]))
     return run(inp["px"], inp["odds"], inp["shock"], inp["tide"], inp["unit"], cfg, lo, hi, state=state,
                bias=inp["bias"], guard=inp["guard"], rule=rule, aux=aux, times_ms=times_ms,
                row_of=lambda k: tgt.iloc[k] if len(tgt.columns) else pd.Series(dtype=float))

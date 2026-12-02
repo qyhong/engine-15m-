@@ -47,7 +47,7 @@ def test_the_switch_is_the_rule_and_the_market_together():
     # trailing-stop Setups book (26 Nov 2026, docs/TRAIL_SWITCH_PLAN.md: b_trail's exit with this entry) and H120 A's
     # book without forced entries (27 Nov 2026: b_targets with idle_max out of reach)
     # (1 Dec 2026, H124: b_trail_tw is b_trail_setups plus H67's filter and H68's wait)
-    assert only == ["b_targets", "b_trend30", "b_wait_stop", "b_trail_setups", "b_trail_tw", "b_no_forced"]
+    assert only == ["b_targets", "b_trend30", "b_wait_stop", "b_trail_setups", "b_trail_tw", "b_trail_ema10", "b_no_forced"]
     assert shadows.CHALLENGERS["b_no_forced"]["cfg"] == {"idle_max": 10 ** 9}
 
 

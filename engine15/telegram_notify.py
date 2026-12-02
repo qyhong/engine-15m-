@@ -283,7 +283,7 @@ def _esc(t):
 
 TABLE = {"b_trail": "B trail", "b_targets": "B targets", "b_trail_setups": "Setups trail", "b_no_forced": "No forced",
          "b_trend30": "Trend 30d", "b_wait_stop": "Wait stop", "b_ema20_1h_t1": "EMA20 trail", "b_sma20_1h_t1": "SMA20 trail",
-         "b_rebound": "Rebound", "b_trail_tw": "Trail filtered",
+         "b_rebound": "Rebound", "b_trail_tw": "Trail filtered", "b_trail_ema10": "Trail EMA10 stop",
          "b_be_t1": "BE trail", "p8_fvg": "P8 FVG", "p3_orb": "P3 ORB", "p6_vwap": "P6 VWAP", "p10_round": "P10 round",
          "p1_liqhunt": "P1 liq hunt", "p5_rlq": "P5 RL", "p6_mtrend": "P6 RL mom", "p6_p4trend": "P6 RL ctrl",
          "p7_rvbear": "P7 pair", "a_pullback": "A pullback", "main": "Main"}
