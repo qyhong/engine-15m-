@@ -8210,3 +8210,14 @@ combined R curve's worst fall is no deeper than 1.5 times the base's. Otherwise 
 the holdout (2025-11-11 on), each coin, adds, mean R, win share, how many adds left at their own stop, adds held at the
 quantity cap. Described only (deciding nothing): buffer 0.0R; buffer 0.25R; turn 0.4R with buffer 0.1R. A pass is a reason
 to ask the owner about a paper book, nothing more. Nothing live changes.
+
+**H128 result (2 Dec 2026; research/h128_tight_add.py, research/out/h128_tight_add/; server, nice 19).** Base as H126 (3,801
+trades, -72.3R, worst fall 122.0R). Registered setting (bounce 0.5R, turn 0.25R, buffer 0.1R): 1,540 adds (the same as H127);
+the adds made **-107.5R** (mean -0.070R, 29% won; 874 held at the quantity cap): first half -70.5R, second half -37.0R,
+holdout -21.2R (277), BTC -49.5R, ETH -58.1R. By the add's exit: its own stop 1,067 adds -536.9R, out with the trade 473 adds
++429.3R. Combined fall 228.8R against 122.0R. All three checks fail: **"not shown to help"**. Described only: buffer 0.0R
+-85.6R (1,112 own stops); buffer 0.25R -106.1R; turn 0.4R / buffer 0.1R -74.5R (every part below zero). Of the 1,067 adds stopped at their own stop, the trade itself
+also ended at its stop 935 times (110 trailed out, 22 flipped): the bounce usually was not over. Because the size is set so the add risks half a unit at
+its own stop, a stopped add still loses about 0.5R, the same as at the far stop; the tight stop only makes it lose sooner.
+Trades that ended at their stop: adds -472.3R here against -520.4R in H127. With H126 and H127, adding half a unit to an open trail setup during
+a bounce has now failed three ways on BTC and ETH history.
