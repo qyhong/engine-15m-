@@ -1,0 +1,834 @@
+{
+ "end": "2026-11-30 23:45",
+ "modes": {
+  "far0.50": {
+   "below_bar": {
+    "all": {
+     "setups": 2634,
+     "with_level": 2102,
+     "filled": 1235,
+     "fill_pct_of_levels": 58.75356803044719,
+     "sum_r": -101.25754838055695,
+     "mean_r_per_fill": -0.08198991771705016,
+     "won_pct": 16.437246963562753,
+     "setups_own_sum_r": -130.4427214461462,
+     "median_level_r": 0.6513322674593096
+    },
+    "h1": {
+     "setups": 1203,
+     "with_level": 967,
+     "filled": 567,
+     "fill_pct_of_levels": 58.63495346432265,
+     "sum_r": -60.79782050526575,
+     "mean_r_per_fill": -0.10722719665831701,
+     "won_pct": 15.343915343915343,
+     "setups_own_sum_r": -41.43731483511149,
+     "median_level_r": 0.6483595182764931
+    },
+    "h2": {
+     "setups": 1431,
+     "with_level": 1135,
+     "filled": 668,
+     "fill_pct_of_levels": 58.854625550660785,
+     "sum_r": -40.45972787529122,
+     "mean_r_per_fill": -0.06056845490313057,
+     "won_pct": 17.365269461077844,
+     "setups_own_sum_r": -89.00540661103472,
+     "median_level_r": 0.653863545679665
+    },
+    "holdout": {
+     "setups": 451,
+     "with_level": 363,
+     "filled": 203,
+     "fill_pct_of_levels": 55.9228650137741,
+     "sum_r": -5.56419401246407,
+     "mean_r_per_fill": -0.027409822721497883,
+     "won_pct": 18.226600985221676,
+     "setups_own_sum_r": -7.5417141607156655,
+     "median_level_r": 0.6533819684957145
+    },
+    "BTC": {
+     "setups": 1273,
+     "with_level": 1010,
+     "filled": 586,
+     "fill_pct_of_levels": 58.01980198019802,
+     "sum_r": -46.17348916699456,
+     "mean_r_per_fill": -0.07879435011432519,
+     "won_pct": 16.723549488054605,
+     "setups_own_sum_r": -37.77190577619491,
+     "median_level_r": 0.6513848955966051
+    },
+    "ETH": {
+     "setups": 1361,
+     "with_level": 1092,
+     "filled": 649,
+     "fill_pct_of_levels": 59.43223443223443,
+     "sum_r": -55.08405921356241,
+     "mean_r_per_fill": -0.08487528384216088,
+     "won_pct": 16.178736517719567,
+     "setups_own_sum_r": -92.67081566995128,
+     "median_level_r": 0.6505257125042052
+    }
+   },
+   "all_setups": {
+    "all": {
+     "setups": 3801,
+     "with_level": 3051,
+     "filled": 1747,
+     "fill_pct_of_levels": 57.25991478203868,
+     "sum_r": -142.5658449889229,
+     "mean_r_per_fill": -0.08160609329646416,
+     "won_pct": 15.855752718946766,
+     "setups_own_sum_r": -72.33349678279909,
+     "median_level_r": 0.6526901664924996
+    },
+    "h1": {
+     "setups": 1853,
+     "with_level": 1483,
+     "filled": 839,
+     "fill_pct_of_levels": 56.57451112609575,
+     "sum_r": -94.00215398809644,
+     "mean_r_per_fill": -0.11204070797150946,
+     "won_pct": 14.064362336114423,
+     "setups_own_sum_r": -43.388206534184974,
+     "median_level_r": 0.6515895420824058
+    },
+    "h2": {
+     "setups": 1948,
+     "with_level": 1568,
+     "filled": 908,
+     "fill_pct_of_levels": 57.90816326530612,
+     "sum_r": -48.563691000826445,
+     "mean_r_per_fill": -0.0534842411903375,
+     "won_pct": 17.51101321585903,
+     "setups_own_sum_r": -28.945290248614118,
+     "median_level_r": 0.6535346651818859
+    },
+    "holdout": {
+     "setups": 607,
+     "with_level": 496,
+     "filled": 289,
+     "fill_pct_of_levels": 58.266129032258064,
+     "sum_r": -4.156525286404016,
+     "mean_r_per_fill": -0.014382440437384139,
+     "won_pct": 19.031141868512112,
+     "setups_own_sum_r": 2.616404613858922,
+     "median_level_r": 0.6513621396216853
+    },
+    "BTC": {
+     "setups": 1823,
+     "with_level": 1453,
+     "filled": 818,
+     "fill_pct_of_levels": 56.297315898141775,
+     "sum_r": -85.50824714144066,
+     "mean_r_per_fill": -0.1045333094638639,
+     "won_pct": 15.036674816625917,
+     "setups_own_sum_r": -23.951554421685323,
+     "median_level_r": 0.6584368864155046
+    },
+    "ETH": {
+     "setups": 1978,
+     "with_level": 1598,
+     "filled": 929,
+     "fill_pct_of_levels": 58.1351689612015,
+     "sum_r": -57.05759784748222,
+     "mean_r_per_fill": -0.06141829692947494,
+     "won_pct": 16.576964477933263,
+     "setups_own_sum_r": -48.38194236111377,
+     "median_level_r": 0.6468749587393516
+    }
+   },
+   "lead_4_to_5": {
+    "all": {
+     "setups": 247,
+     "with_level": 210,
+     "filled": 122,
+     "fill_pct_of_levels": 58.0952380952381,
+     "sum_r": -13.657884270611275,
+     "mean_r_per_fill": -0.11194987107058423,
+     "won_pct": 16.39344262295082,
+     "setups_own_sum_r": -9.262778362534698,
+     "median_level_r": 0.6575432029202561
+    },
+    "h1": {
+     "setups": 109,
+     "with_level": 89,
+     "filled": 49,
+     "fill_pct_of_levels": 55.0561797752809,
+     "sum_r": -2.1405571626706625,
+     "mean_r_per_fill": -0.043684840054503314,
+     "won_pct": 20.408163265306122,
+     "setups_own_sum_r": 3.167505928099831,
+     "median_level_r": 0.6597216517531559
+    },
+    "h2": {
+     "setups": 138,
+     "with_level": 121,
+     "filled": 73,
+     "fill_pct_of_levels": 60.33057851239669,
+     "sum_r": -11.517327107940613,
+     "mean_r_per_fill": -0.15777160421836456,
+     "won_pct": 13.698630136986301,
+     "setups_own_sum_r": -12.430284290634534,
+     "median_level_r": 0.6533819684957145
+    },
+    "holdout": {
+     "setups": 50,
+     "with_level": 44,
+     "filled": 28,
+     "fill_pct_of_levels": 63.63636363636363,
+     "sum_r": -4.609938174277836,
+     "mean_r_per_fill": -0.1646406490813513,
+     "won_pct": 14.285714285714285,
+     "setups_own_sum_r": -9.874402537183554,
+     "median_level_r": 0.6471190110235102
+    },
+    "BTC": {
+     "setups": 125,
+     "with_level": 105,
+     "filled": 59,
+     "fill_pct_of_levels": 56.19047619047619,
+     "sum_r": -5.94882602141348,
+     "mean_r_per_fill": -0.10082755968497424,
+     "won_pct": 16.94915254237288,
+     "setups_own_sum_r": -0.08873719129400137,
+     "median_level_r": 0.6506982030979719
+    },
+    "ETH": {
+     "setups": 122,
+     "with_level": 105,
+     "filled": 63,
+     "fill_pct_of_levels": 60.0,
+     "sum_r": -7.709058249197793,
+     "mean_r_per_fill": -0.12236600395552052,
+     "won_pct": 15.873015873015872,
+     "setups_own_sum_r": -9.174041171240697,
+     "median_level_r": 0.6628208069268653
+    }
+   }
+  },
+  "near": {
+   "below_bar": {
+    "all": {
+     "setups": 2634,
+     "with_level": 2563,
+     "filled": 2005,
+     "fill_pct_of_levels": 78.22863831447523,
+     "sum_r": -118.80773433895703,
+     "mean_r_per_fill": -0.05925572784985388,
+     "won_pct": 36.907730673316706,
+     "setups_own_sum_r": -130.4427214461462,
+     "median_level_r": 0.23734158127117524
+    },
+    "h1": {
+     "setups": 1203,
+     "with_level": 1187,
+     "filled": 952,
+     "fill_pct_of_levels": 80.2021903959562,
+     "sum_r": -38.75582974427969,
+     "mean_r_per_fill": -0.0407099051935711,
+     "won_pct": 38.23529411764706,
+     "setups_own_sum_r": -41.43731483511149,
+     "median_level_r": 0.22951459612596248
+    },
+    "h2": {
+     "setups": 1431,
+     "with_level": 1376,
+     "filled": 1053,
+     "fill_pct_of_levels": 76.52616279069767,
+     "sum_r": -80.05190459467732,
+     "mean_r_per_fill": -0.07602270141944666,
+     "won_pct": 35.70750237416904,
+     "setups_own_sum_r": -89.00540661103472,
+     "median_level_r": 0.24385306846617066
+    },
+    "holdout": {
+     "setups": 451,
+     "with_level": 429,
+     "filled": 311,
+     "fill_pct_of_levels": 72.49417249417249,
+     "sum_r": -12.27513779840281,
+     "mean_r_per_fill": -0.03946989645788685,
+     "won_pct": 38.263665594855304,
+     "setups_own_sum_r": -7.5417141607156655,
+     "median_level_r": 0.259040610926013
+    },
+    "BTC": {
+     "setups": 1273,
+     "with_level": 1228,
+     "filled": 953,
+     "fill_pct_of_levels": 77.60586319218241,
+     "sum_r": -36.018603803367796,
+     "mean_r_per_fill": -0.03779496726481406,
+     "won_pct": 37.355718782791186,
+     "setups_own_sum_r": -37.77190577619491,
+     "median_level_r": 0.2501453619725532
+    },
+    "ETH": {
+     "setups": 1361,
+     "with_level": 1335,
+     "filled": 1052,
+     "fill_pct_of_levels": 78.80149812734082,
+     "sum_r": -82.78913053558924,
+     "mean_r_per_fill": -0.07869689214409624,
+     "won_pct": 36.50190114068441,
+     "setups_own_sum_r": -92.67081566995128,
+     "median_level_r": 0.22614107169037445
+    }
+   },
+   "all_setups": {
+    "all": {
+     "setups": 3801,
+     "with_level": 3702,
+     "filled": 2833,
+     "fill_pct_of_levels": 76.52620205294436,
+     "sum_r": -170.90502388073523,
+     "mean_r_per_fill": -0.060326517430545436,
+     "won_pct": 36.25132368513943,
+     "setups_own_sum_r": -72.33349678279909,
+     "median_level_r": 0.2416439816959862
+    },
+    "h1": {
+     "setups": 1853,
+     "with_level": 1828,
+     "filled": 1429,
+     "fill_pct_of_levels": 78.17286652078775,
+     "sum_r": -85.02361607121836,
+     "mean_r_per_fill": -0.05949868164535924,
+     "won_pct": 36.87893631910427,
+     "setups_own_sum_r": -43.388206534184974,
+     "median_level_r": 0.22833948735246146
+    },
+    "h2": {
+     "setups": 1948,
+     "with_level": 1874,
+     "filled": 1404,
+     "fill_pct_of_levels": 74.91995731056564,
+     "sum_r": -85.88140780951687,
+     "mean_r_per_fill": -0.061169093881422276,
+     "won_pct": 35.61253561253561,
+     "setups_own_sum_r": -28.945290248614118,
+     "median_level_r": 0.25692152413211633
+    },
+    "holdout": {
+     "setups": 607,
+     "with_level": 581,
+     "filled": 424,
+     "fill_pct_of_levels": 72.9776247848537,
+     "sum_r": -22.815423112538454,
+     "mean_r_per_fill": -0.05380996017108126,
+     "won_pct": 37.028301886792455,
+     "setups_own_sum_r": 2.616404613858922,
+     "median_level_r": 0.26657618638041025
+    },
+    "BTC": {
+     "setups": 1823,
+     "with_level": 1757,
+     "filled": 1335,
+     "fill_pct_of_levels": 75.98178713716563,
+     "sum_r": -73.87759836270567,
+     "mean_r_per_fill": -0.05533902499079076,
+     "won_pct": 36.254681647940075,
+     "setups_own_sum_r": -23.951554421685323,
+     "median_level_r": 0.25712083584395545
+    },
+    "ETH": {
+     "setups": 1978,
+     "with_level": 1945,
+     "filled": 1498,
+     "fill_pct_of_levels": 77.01799485861183,
+     "sum_r": -97.02742551802956,
+     "mean_r_per_fill": -0.0647713120948128,
+     "won_pct": 36.24833110814419,
+     "setups_own_sum_r": -48.38194236111377,
+     "median_level_r": 0.2286897437039207
+    }
+   },
+   "lead_4_to_5": {
+    "all": {
+     "setups": 247,
+     "with_level": 244,
+     "filled": 185,
+     "fill_pct_of_levels": 75.81967213114754,
+     "sum_r": -16.406852699097577,
+     "mean_r_per_fill": -0.0886856902653923,
+     "won_pct": 35.67567567567568,
+     "setups_own_sum_r": -9.262778362534698,
+     "median_level_r": 0.270022177795012
+    },
+    "h1": {
+     "setups": 109,
+     "with_level": 109,
+     "filled": 89,
+     "fill_pct_of_levels": 81.65137614678899,
+     "sum_r": 5.166262682311052,
+     "mean_r_per_fill": 0.05804789530686575,
+     "won_pct": 42.69662921348314,
+     "setups_own_sum_r": 3.167505928099831,
+     "median_level_r": 0.2459634362055923
+    },
+    "h2": {
+     "setups": 138,
+     "with_level": 135,
+     "filled": 96,
+     "fill_pct_of_levels": 71.11111111111111,
+     "sum_r": -21.573115381408627,
+     "mean_r_per_fill": -0.2247199518896732,
+     "won_pct": 29.166666666666668,
+     "setups_own_sum_r": -12.430284290634534,
+     "median_level_r": 0.2969781524091607
+    },
+    "holdout": {
+     "setups": 50,
+     "with_level": 50,
+     "filled": 36,
+     "fill_pct_of_levels": 72.0,
+     "sum_r": -8.923038128489166,
+     "mean_r_per_fill": -0.24786217023581017,
+     "won_pct": 27.77777777777778,
+     "setups_own_sum_r": -9.874402537183554,
+     "median_level_r": 0.28777513589699555
+    },
+    "BTC": {
+     "setups": 125,
+     "with_level": 122,
+     "filled": 90,
+     "fill_pct_of_levels": 73.77049180327869,
+     "sum_r": -8.6039511507148,
+     "mean_r_per_fill": -0.09559945723016444,
+     "won_pct": 34.44444444444444,
+     "setups_own_sum_r": -0.08873719129400137,
+     "median_level_r": 0.28071147721399725
+    },
+    "ETH": {
+     "setups": 122,
+     "with_level": 122,
+     "filled": 95,
+     "fill_pct_of_levels": 77.8688524590164,
+     "sum_r": -7.802901548382779,
+     "mean_r_per_fill": -0.0821358057724503,
+     "won_pct": 36.84210526315789,
+     "setups_own_sum_r": -9.174041171240697,
+     "median_level_r": 0.25145263312267696
+    }
+   }
+  },
+  "far0.25": {
+   "below_bar": {
+    "all": {
+     "setups": 2634,
+     "with_level": 2449,
+     "filled": 1670,
+     "fill_pct_of_levels": 68.19109840751327,
+     "sum_r": -101.26453228680364,
+     "mean_r_per_fill": -0.060637444483115956,
+     "won_pct": 27.964071856287426,
+     "setups_own_sum_r": -130.4427214461462,
+     "median_level_r": 0.42754884600511267
+    },
+    "h1": {
+     "setups": 1203,
+     "with_level": 1137,
+     "filled": 783,
+     "fill_pct_of_levels": 68.86543535620054,
+     "sum_r": -46.223118690262865,
+     "mean_r_per_fill": -0.059033357203400846,
+     "won_pct": 28.607918263090674,
+     "setups_own_sum_r": -41.43731483511149,
+     "median_level_r": 0.4156224505705225
+    },
+    "h2": {
+     "setups": 1431,
+     "with_level": 1312,
+     "filled": 887,
+     "fill_pct_of_levels": 67.60670731707317,
+     "sum_r": -55.04141359654076,
+     "mean_r_per_fill": -0.062053453885615284,
+     "won_pct": 27.395715896279594,
+     "setups_own_sum_r": -89.00540661103472,
+     "median_level_r": 0.4419603343253853
+    },
+    "holdout": {
+     "setups": 451,
+     "with_level": 405,
+     "filled": 257,
+     "fill_pct_of_levels": 63.456790123456784,
+     "sum_r": -10.866259159865844,
+     "mean_r_per_fill": -0.0422811640461706,
+     "won_pct": 29.18287937743191,
+     "setups_own_sum_r": -7.5417141607156655,
+     "median_level_r": 0.4272156743915972
+    },
+    "BTC": {
+     "setups": 1273,
+     "with_level": 1169,
+     "filled": 784,
+     "fill_pct_of_levels": 67.06586826347305,
+     "sum_r": -51.59649443345566,
+     "mean_r_per_fill": -0.06581185514471385,
+     "won_pct": 28.061224489795915,
+     "setups_own_sum_r": -37.77190577619491,
+     "median_level_r": 0.4289643189926335
+    },
+    "ETH": {
+     "setups": 1361,
+     "with_level": 1280,
+     "filled": 886,
+     "fill_pct_of_levels": 69.21875,
+     "sum_r": -49.668037853347954,
+     "mean_r_per_fill": -0.05605873346879001,
+     "won_pct": 27.878103837471784,
+     "setups_own_sum_r": -92.67081566995128,
+     "median_level_r": 0.4250740694803061
+    }
+   },
+   "all_setups": {
+    "all": {
+     "setups": 3801,
+     "with_level": 3549,
+     "filled": 2340,
+     "fill_pct_of_levels": 65.93406593406593,
+     "sum_r": -175.797853027406,
+     "mean_r_per_fill": -0.07512728761854957,
+     "won_pct": 26.752136752136753,
+     "setups_own_sum_r": -72.33349678279909,
+     "median_level_r": 0.43063994963705016
+    },
+    "h1": {
+     "setups": 1853,
+     "with_level": 1751,
+     "filled": 1154,
+     "fill_pct_of_levels": 65.90519703026841,
+     "sum_r": -102.80159678287993,
+     "mean_r_per_fill": -0.08908283949989595,
+     "won_pct": 26.51646447140381,
+     "setups_own_sum_r": -43.388206534184974,
+     "median_level_r": 0.4166758578989833
+    },
+    "h2": {
+     "setups": 1948,
+     "with_level": 1798,
+     "filled": 1186,
+     "fill_pct_of_levels": 65.96218020022246,
+     "sum_r": -72.99625624452608,
+     "mean_r_per_fill": -0.06154827676604223,
+     "won_pct": 26.981450252951095,
+     "setups_own_sum_r": -28.945290248614118,
+     "median_level_r": 0.4438750188547642
+    },
+    "holdout": {
+     "setups": 607,
+     "with_level": 553,
+     "filled": 358,
+     "fill_pct_of_levels": 64.73779385171791,
+     "sum_r": -14.091801339688477,
+     "mean_r_per_fill": -0.039362573574548816,
+     "won_pct": 28.49162011173184,
+     "setups_own_sum_r": 2.616404613858922,
+     "median_level_r": 0.44079133894629074
+    },
+    "BTC": {
+     "setups": 1823,
+     "with_level": 1686,
+     "filled": 1095,
+     "fill_pct_of_levels": 64.94661921708185,
+     "sum_r": -103.98485291610687,
+     "mean_r_per_fill": -0.09496333599644463,
+     "won_pct": 26.210045662100455,
+     "setups_own_sum_r": -23.951554421685323,
+     "median_level_r": 0.43395865798158406
+    },
+    "ETH": {
+     "setups": 1978,
+     "with_level": 1863,
+     "filled": 1245,
+     "fill_pct_of_levels": 66.82769726247987,
+     "sum_r": -71.81300011129912,
+     "mean_r_per_fill": -0.05768112458738885,
+     "won_pct": 27.228915662650603,
+     "setups_own_sum_r": -48.38194236111377,
+     "median_level_r": 0.4245577143136195
+    }
+   },
+   "lead_4_to_5": {
+    "all": {
+     "setups": 247,
+     "with_level": 234,
+     "filled": 156,
+     "fill_pct_of_levels": 66.66666666666666,
+     "sum_r": -19.265308487493265,
+     "mean_r_per_fill": -0.12349556722752093,
+     "won_pct": 26.923076923076923,
+     "setups_own_sum_r": -9.262778362534698,
+     "median_level_r": 0.41141588462513556
+    },
+    "h1": {
+     "setups": 109,
+     "with_level": 105,
+     "filled": 71,
+     "fill_pct_of_levels": 67.61904761904762,
+     "sum_r": -2.366201904077394,
+     "mean_r_per_fill": -0.03332678738137175,
+     "won_pct": 32.3943661971831,
+     "setups_own_sum_r": 3.167505928099831,
+     "median_level_r": 0.36640538407942724
+    },
+    "h2": {
+     "setups": 138,
+     "with_level": 129,
+     "filled": 85,
+     "fill_pct_of_levels": 65.89147286821705,
+     "sum_r": -16.89910658341587,
+     "mean_r_per_fill": -0.198813018628422,
+     "won_pct": 22.35294117647059,
+     "setups_own_sum_r": -12.430284290634534,
+     "median_level_r": 0.4440283176781504
+    },
+    "holdout": {
+     "setups": 50,
+     "with_level": 47,
+     "filled": 33,
+     "fill_pct_of_levels": 70.2127659574468,
+     "sum_r": -6.709427958241792,
+     "mean_r_per_fill": -0.20331599873459977,
+     "won_pct": 24.242424242424242,
+     "setups_own_sum_r": -9.874402537183554,
+     "median_level_r": 0.4147587486057826
+    },
+    "BTC": {
+     "setups": 125,
+     "with_level": 117,
+     "filled": 74,
+     "fill_pct_of_levels": 63.24786324786324,
+     "sum_r": -12.949145276034645,
+     "mean_r_per_fill": -0.17498844967614385,
+     "won_pct": 25.675675675675674,
+     "setups_own_sum_r": -0.08873719129400137,
+     "median_level_r": 0.41291372561741835
+    },
+    "ETH": {
+     "setups": 122,
+     "with_level": 117,
+     "filled": 82,
+     "fill_pct_of_levels": 70.08547008547008,
+     "sum_r": -6.316163211458619,
+     "mean_r_per_fill": -0.07702638062754413,
+     "won_pct": 28.04878048780488,
+     "setups_own_sum_r": -9.174041171240697,
+     "median_level_r": 0.41130514694487624
+    }
+   }
+  },
+  "far1.00": {
+   "below_bar": {
+    "all": {
+     "setups": 2634,
+     "with_level": 0,
+     "filled": 0,
+     "fill_pct_of_levels": 0.0,
+     "sum_r": 0.0,
+     "mean_r_per_fill": null,
+     "won_pct": null,
+     "setups_own_sum_r": -130.4427214461462,
+     "median_level_r": null
+    },
+    "h1": {
+     "setups": 1203,
+     "with_level": 0,
+     "filled": 0,
+     "fill_pct_of_levels": 0.0,
+     "sum_r": 0.0,
+     "mean_r_per_fill": null,
+     "won_pct": null,
+     "setups_own_sum_r": -41.43731483511149,
+     "median_level_r": null
+    },
+    "h2": {
+     "setups": 1431,
+     "with_level": 0,
+     "filled": 0,
+     "fill_pct_of_levels": 0.0,
+     "sum_r": 0.0,
+     "mean_r_per_fill": null,
+     "won_pct": null,
+     "setups_own_sum_r": -89.00540661103472,
+     "median_level_r": null
+    },
+    "holdout": {
+     "setups": 451,
+     "with_level": 0,
+     "filled": 0,
+     "fill_pct_of_levels": 0.0,
+     "sum_r": 0.0,
+     "mean_r_per_fill": null,
+     "won_pct": null,
+     "setups_own_sum_r": -7.5417141607156655,
+     "median_level_r": null
+    },
+    "BTC": {
+     "setups": 1273,
+     "with_level": 0,
+     "filled": 0,
+     "fill_pct_of_levels": 0.0,
+     "sum_r": 0.0,
+     "mean_r_per_fill": null,
+     "won_pct": null,
+     "setups_own_sum_r": -37.77190577619491,
+     "median_level_r": null
+    },
+    "ETH": {
+     "setups": 1361,
+     "with_level": 0,
+     "filled": 0,
+     "fill_pct_of_levels": 0.0,
+     "sum_r": 0.0,
+     "mean_r_per_fill": null,
+     "won_pct": null,
+     "setups_own_sum_r": -92.67081566995128,
+     "median_level_r": null
+    }
+   },
+   "all_setups": {
+    "all": {
+     "setups": 3801,
+     "with_level": 0,
+     "filled": 0,
+     "fill_pct_of_levels": 0.0,
+     "sum_r": 0.0,
+     "mean_r_per_fill": null,
+     "won_pct": null,
+     "setups_own_sum_r": -72.33349678279909,
+     "median_level_r": null
+    },
+    "h1": {
+     "setups": 1853,
+     "with_level": 0,
+     "filled": 0,
+     "fill_pct_of_levels": 0.0,
+     "sum_r": 0.0,
+     "mean_r_per_fill": null,
+     "won_pct": null,
+     "setups_own_sum_r": -43.388206534184974,
+     "median_level_r": null
+    },
+    "h2": {
+     "setups": 1948,
+     "with_level": 0,
+     "filled": 0,
+     "fill_pct_of_levels": 0.0,
+     "sum_r": 0.0,
+     "mean_r_per_fill": null,
+     "won_pct": null,
+     "setups_own_sum_r": -28.945290248614118,
+     "median_level_r": null
+    },
+    "holdout": {
+     "setups": 607,
+     "with_level": 0,
+     "filled": 0,
+     "fill_pct_of_levels": 0.0,
+     "sum_r": 0.0,
+     "mean_r_per_fill": null,
+     "won_pct": null,
+     "setups_own_sum_r": 2.616404613858922,
+     "median_level_r": null
+    },
+    "BTC": {
+     "setups": 1823,
+     "with_level": 0,
+     "filled": 0,
+     "fill_pct_of_levels": 0.0,
+     "sum_r": 0.0,
+     "mean_r_per_fill": null,
+     "won_pct": null,
+     "setups_own_sum_r": -23.951554421685323,
+     "median_level_r": null
+    },
+    "ETH": {
+     "setups": 1978,
+     "with_level": 0,
+     "filled": 0,
+     "fill_pct_of_levels": 0.0,
+     "sum_r": 0.0,
+     "mean_r_per_fill": null,
+     "won_pct": null,
+     "setups_own_sum_r": -48.38194236111377,
+     "median_level_r": null
+    }
+   },
+   "lead_4_to_5": {
+    "all": {
+     "setups": 247,
+     "with_level": 0,
+     "filled": 0,
+     "fill_pct_of_levels": 0.0,
+     "sum_r": 0.0,
+     "mean_r_per_fill": null,
+     "won_pct": null,
+     "setups_own_sum_r": -9.262778362534698,
+     "median_level_r": null
+    },
+    "h1": {
+     "setups": 109,
+     "with_level": 0,
+     "filled": 0,
+     "fill_pct_of_levels": 0.0,
+     "sum_r": 0.0,
+     "mean_r_per_fill": null,
+     "won_pct": null,
+     "setups_own_sum_r": 3.167505928099831,
+     "median_level_r": null
+    },
+    "h2": {
+     "setups": 138,
+     "with_level": 0,
+     "filled": 0,
+     "fill_pct_of_levels": 0.0,
+     "sum_r": 0.0,
+     "mean_r_per_fill": null,
+     "won_pct": null,
+     "setups_own_sum_r": -12.430284290634534,
+     "median_level_r": null
+    },
+    "holdout": {
+     "setups": 50,
+     "with_level": 0,
+     "filled": 0,
+     "fill_pct_of_levels": 0.0,
+     "sum_r": 0.0,
+     "mean_r_per_fill": null,
+     "won_pct": null,
+     "setups_own_sum_r": -9.874402537183554,
+     "median_level_r": null
+    },
+    "BTC": {
+     "setups": 125,
+     "with_level": 0,
+     "filled": 0,
+     "fill_pct_of_levels": 0.0,
+     "sum_r": 0.0,
+     "mean_r_per_fill": null,
+     "won_pct": null,
+     "setups_own_sum_r": -0.08873719129400137,
+     "median_level_r": null
+    },
+    "ETH": {
+     "setups": 122,
+     "with_level": 0,
+     "filled": 0,
+     "fill_pct_of_levels": 0.0,
+     "sum_r": 0.0,
+     "mean_r_per_fill": null,
+     "won_pct": null,
+     "setups_own_sum_r": -9.174041171240697,
+     "median_level_r": null
+    }
+   }
+  }
+ },
+ "bar": {
+  "h1_above_0": false,
+  "h2_above_0": false
+ },
+ "verdict": "not shown to help"
+}

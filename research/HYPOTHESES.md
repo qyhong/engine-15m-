@@ -8246,3 +8246,15 @@ filled orders' summed R is above zero in the first half (setups opened before 8 
 per fill, the setups' own R on the same subset; described only (deciding nothing): the same on all setups and on Leads of
 4.0 to 5.0, the nearest level (the ladder's first, any distance inside the stop), and the further level at least 0.25R and
 1.0R away. Placed at the opening, not 24 hours later as the vault's rule waits: a simplification, said so. Nothing live changes.
+
+**H129 result (2 Dec 2026; research/h129_level_limit.py, research/out/h129_level_limit/; server, nice 19).** b_trail_setups on
+BTC and ETH: 3,801 setups, -72.3R. Deciding subset, opening Lead below 5.0: 2,634 setups (their own R -130.4R). A level at
+least 0.5R away and inside the stop existed for 2,102 (80%; none for 20.7% of BTC and 19.8% of ETH setups; median distance
+0.65R); 1,235 limits filled (59% of those with a level); the fills made **-101.3R** (mean -0.082R): first half -60.8R
+(567 fills), second half -40.5R (668), holdout -5.6R (203), BTC -46.2R, ETH -55.1R. Both checks fail: **"not shown to help"**.
+Why: the limit fills when price comes back against the setup, which is mostly the setup failing: of the 1,235 fills, 1,022
+setups ended at their stop (-414.2R for the limits) and 195 trailed out (+313.4R). The 867 setups whose level was never
+reached made +808.0R on their own (98% won): the order misses nearly every winner. The better price cuts each loss (the
+same 1,235 setups lost -924.8R entered at market) but not enough. Described only: all setups -142.6R (1,747 fills); Lead 4.0
+to 5.0 -13.7R (122); the nearest level -118.8R on the subset (2,005 fills); 0.25R away -101.3R (1,670); 1.0R away has no
+level by construction (the original stop is 1R away). Placed at the opening, not 24 hours later as the vault's rule waits.
