@@ -8178,3 +8178,12 @@ R is above zero in the first half (entries before 8 Jun 2023) and in the second 
 than 1.5 times the base's. Otherwise "not shown to help". Reported beside it: the holdout (2025-11-11 on), each coin, adds, mean R, win
 share, adds with the Lead at 5.0 or more, exits; described only (deciding nothing): bounce 0.3R / turn 0.25R, bounce 0.5R / turn 0.15R,
 bounce 0.5R / turn 0.4R. A pass is a reason to ask the owner about a paper book, nothing more. Nothing live changes.
+
+**H127 result (2 Dec 2026; research/h127_turn_add.py, research/out/h127_turn_add/; server, nice 19).** Base as H126 (3,801 trades,
+-72.3R, worst fall 122.0R). Registered setting (bounce 0.5R, turn 0.25R): 1,540 trades got an add (41%); the adds made **-98.9R** (mean
+-0.064R, 36% won): first half -61.9R, second half -36.9R, holdout -8.5R (277), BTC -52.7R, ETH -46.1R. By the trade's exit: stopped 935 adds
+-520.4R, trailed out 572 adds +430.7R, flipped 33 -9.1R. Combined fall 225.0R against 122.0R. All three checks fail: **"not shown to help"**.
+Described only: bounce 0.3R / turn 0.25R -106.4R (2,184 adds); bounce 0.5R / turn 0.15R -100.6R; bounce 0.5R / turn 0.4R -70.0R (1,373;
+every part below zero). Waiting for the turn wins more often than H126 (36% against 20%) but every setting loses in both halves and on both
+coins: after a turn, the bounce still more often comes back to the original stop than the trade trails out. The tight stop above the bounce
+(the owner's other choice shown on 2 Dec) is not tested here.
