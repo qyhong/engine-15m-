@@ -8151,3 +8151,11 @@ first half (entries before 8 Jun 2023) and in the second half; and the worst fal
 exit order) is no deeper than 1.5 times the base's. Otherwise "not shown to help". Reported beside it: the holdout (2025-11-11 on), each coin,
 how many trades got an add, the adds' mean R and win share, the adds where the Lead was 5.0 or more, and two settings described only
 (0.25R and 0.75R against) which decide nothing. A pass is a reason to ask the owner about a paper book, nothing more. Nothing live changes.
+
+**H126 result (2 Dec 2026; research/h126_bounce_add.py, research/out/h126_bounce_add/; server, nice 19, 356 refits).** The base trail book
+reproduces H123's full replay (3,801 trades, -72.3R). At the registered 0.5R: 975 trades got an add (26%); the adds made **-113.0R**
+(mean -0.116R of the first unit's risk, 20% won): first half -61.5R, second half -51.5R, holdout -14.5R (204), BTC -72.6R, ETH -40.4R;
+with the Lead at 5.0 or more 80 adds, -10.2R. By the trade's exit: stopped 749 adds -445.5R, trailed out 191 adds +339.1R, flipped 35 -6.6R.
+The combined R curve fell 239.0R against the base's 122.0R. All three checks fail: **"not shown to help"**. The settings described only
+fail too (0.25R: 1,712 adds, -111.4R; 0.75R: 399 adds, -96.7R). A trade that has bounced half-way to its stop ends at that stop far
+more often than it later trails out, so adding there mostly doubles a loss. No paper book from this.
