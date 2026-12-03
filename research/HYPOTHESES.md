@@ -8474,3 +8474,13 @@ engine's in the first half (opened before 8 Jun 2023) AND in the second half, AN
 above live in both halves. Otherwise "not shown to help". Reported beside it: the holdout, ETH alone, long joins per year,
 the same for H133's both-coins variant, and both sides (longs and shorts) for all three. History only; nothing live
 changes. The 8 Dec swap stays the owner's decision on the day.
+
+**H134 result (3 Dec 2026; research/h134_btc_only_longs.py, research/out/h134_btc_only_longs/; server, nice 19).** Long
+setups joined at BTC 5.0 / ETH 3.0: **live +86.6R** (496; first half +30.5R, second +56.1R, holdout -9.1R; BTC +37.5R, ETH
++49.1R; 73 a year); **btc_only +73.5R** (513; first half +26.0R, second +47.5R, holdout -8.2R; BTC +37.9R (first half +21.5R,
+second +16.4R), ETH +35.6R; 75 a year); both coins centred (H133) +72.5R (589; BTC +49.3R, ETH +23.2R; 86 a year). BTC alone
+is above live in both halves, but by 0.1R and 0.3R; both coins' longs are below live in both halves: **"not shown to
+help"**. Centring BTC alone barely moves BTC (the shared trust is still learned mostly on ETH's uncentred calls) and still
+costs ETH. Both sides: live +44.0R, btc_only +51.8R, both +72.9R (shorts -42.6R, -21.7R, +0.3R). The owner had already
+chosen both coins for the 8 Dec swap ("Ok then we stick with turn on for btc and eth"; their aim: a more balanced long
+and short engine); nothing here argues for BTC only. History only.
