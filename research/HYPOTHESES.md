@@ -8531,3 +8531,32 @@ the same second half A makes +16.1R a year (256 setups) against F's +13.0R and B
 holdout (-0.4R against A's -9.1R). Reading: the long rules that hold are the engine's own trail setups filtered by an
 opening-Lead bar (A, B, E, F); joining every long fails, and the near-low rule adds little per unit of risk. Every
 trail-based long rule lost in the last year (the market fell). History only; not a proven edge.
+
+## H136. More gold and silver trades for the VIP members: a join bar that fits the metals' own Lead (registered 03 Dec 2026, 16:29 UTC, before any H136 number was computed)
+
+**Why.** The owner: **"Also improve gold and silver trade frequency. It is pending too long"**. H130 found the trail
+Setups rule on gold and silver joined at a Lead bar of 5.0 gives 13 setups a year and none in 2026 (the metals' opening
+Lead is small, median 1.3 points), so switching the metals on at 5.0 would bring the members almost nothing. Every setup
+(no bar) is about 400 a year and dies on cost. This looks for a bar in between, fitted to the metals' own Lead size.
+
+**Data.** H130's per-setup files (research/out/h130_metals_members/trades_trail_XAUUSD.csv, _XAGUSD.csv: the trail
+Setups rule through `shadows.run`, opening Lead at the deciding close, 21 Feb 2020 to 30 Nov 2026). Each setup's R is
+recomputed from its entry, exit and first stop at three costs a side: the engine's (0.02% gold, 0.03% silver), 0.05%
+(a crypto exchange's taker fee on its gold and silver contracts) and 0.10% (H130's stress cost). Halves: before / from
+8 Jun 2023; holdout from 11 Nov 2025.
+
+**Candidates (fixed now).** Each on both sides and on longs only (the members take longs only since 3 Dec).
+- A. Today's plan: bar 5.0 on both metals.
+- B. A fixed bar per metal chosen on the first half: from 0, 0.5, ..., 5.0, the one with the most first-half R at 0.05%
+  (ties: the higher bar, fewer trades), judged on the second half.
+- C. A bar that follows the Lead's own size: join when the setup's opening Lead in its direction is at or above the q-th
+  percentile of that metal's opening Leads (in their own directions) over the previous 365 days of setups (past setups
+  only; none before a year of setups exists). q from 50, 60, 70, 80, 90, chosen per metal on the first half as in B,
+  judged on the second half.
+
+**Verdict, fixed now.** A candidate "holds" if its second-half summed R is above zero at 0.05% AND at 0.10% (A, which is
+not chosen on the first half, must also be above zero in the first half at 0.05%). Among those that hold, "best" is the
+one with the most joined setups a year in the second half; ties broken by the larger second-half R at 0.05%. It "lifts
+frequency" only if that is at least twice A's second-half rate. None holding: "no fuller bar shown to hold". Reported
+beside it: the holdout, each metal, win share, worst fall in R, setups a year by calendar year (2024, 2025, 2026). History
+only; switching the metals on, and their bar, stay the owner's and the vault session's decisions.
