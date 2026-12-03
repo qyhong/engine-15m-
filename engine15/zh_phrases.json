@@ -5,6 +5,10 @@
 "zh-TW": "每根 K 線 %",
 "zh-CN": "每根 K 线 %"
 },
+"'We're Entering Endgame'": {
+"zh-TW": "「我們正進入終局」",
+"zh-CN": "“我们正进入终局”"
+},
 "+/[[0]] standard errors)": {
 "zh-TW": "+/[[0]] 個標準誤）",
 "zh-CN": "+/[[0]] 个标准误）"
@@ -73,9 +77,25 @@
 "zh-TW": "ADX 在 [[1]] 為 [[0]]（賣方領先），在 [[3]] 為 [[2]]（賣方領先）（[[4]] 及以上通常稱為趨勢）",
 "zh-CN": "ADX 在 [[1]] 为 [[0]]（卖方领先），在 [[3]] 为 [[2]]（卖方领先）（[[4]] 及以上通常称为趋势）"
 },
+"AI Encryption Panic—Real or FUD?": {
+"zh-TW": "AI 加密恐慌：是真的還是 FUD？",
+"zh-CN": "AI 加密恐慌：是真的还是 FUD？"
+},
 "AI Stocks Showed Dot-Com-Level Bubble Signals": {
 "zh-TW": "AI 股票出現網路泡沫等級的泡沫訊號",
 "zh-CN": "AI 股票出现互联网泡沫级别的泡沫信号"
+},
+"AI agents can already move money — who is accountable when they get it wrong?": {
+"zh-TW": "AI 代理已能動用資金，出錯時由誰負責？",
+"zh-CN": "AI 智能体已能动用资金，出错时由谁负责？"
+},
+"AI shopping agents reached half of Black [[0]] merchants but handled under [[1]] of orders": {
+"zh-TW": "AI 購物代理觸及半數黑色[[0]]商家，但處理的訂單不到 [[1]]",
+"zh-CN": "AI 购物智能体触及半数黑色[[0]]商家，但处理的订单不到 [[1]]"
+},
+"AMC CEO Adam Aron targets Robinhood with new SEC letter regarding t": {
+"zh-TW": "AMC 執行長 Adam Aron 再向 SEC 發函，矛頭指向 Robinhood",
+"zh-CN": "AMC 首席执行官 Adam Aron 再向 SEC 发函，矛头指向 Robinhood"
 },
 "ATR14 units)": {
 "zh-TW": "以 ATR14 為單位）",
@@ -84,6 +104,10 @@
 "AVGO [[0]] after the close": {
 "zh-TW": "AVGO [[0]] 收盤後",
 "zh-CN": "AVGO [[0]] 收盘后"
+},
+"Abu Dhabi Exchange to List Grayscale’s Bitcoin ETF Starting Dec": {
+"zh-TW": "阿布達比交易所將自 12 月起掛牌 Grayscale 的比特幣 ETF",
+"zh-CN": "阿布扎比交易所将自 12 月起挂牌 Grayscale 的比特币 ETF"
 },
 "Active now": {
 "zh-TW": "目前生效中",
@@ -109,6 +133,22 @@
 "zh-TW": "AlphaPrediction AI 預測",
 "zh-CN": "AlphaPrediction AI 预测"
 },
+"Alphabet and other AI stocks rebound": {
+"zh-TW": "Alphabet 與其他 AI 股反彈",
+"zh-CN": "Alphabet 与其他 AI 股反弹"
+},
+"Amazon Unveils Ergo": {
+"zh-TW": "Amazon 發表 Ergo",
+"zh-CN": "Amazon 发布 Ergo"
+},
+"Amazon enters open-weight AI race with first frontier model": {
+"zh-TW": "Amazon 以首款前沿模型加入開放權重 AI 競賽",
+"zh-CN": "Amazon 以首款前沿模型加入开放权重 AI 竞赛"
+},
+"American Bitcoin Gets Up to [[0]] Million to Leave Hut [[1]] Mining Sites": {
+"zh-TW": "American Bitcoin 將獲得最多 [[0]] 百萬，以撤出 Hut [[1]] 的礦場",
+"zh-CN": "American Bitcoin 将获得最多 [[0]] 百万，以撤出 Hut [[1]] 的矿场"
+},
 "Americans Have More Riding on the Stock Market Than Ever": {
 "zh-TW": "美國人在股市上的押注比以往任何時候都多",
 "zh-CN": "美国人在股市上的押注比以往任何时候都多"
@@ -116,6 +156,54 @@
 "An average [[0]] [[1]] candle has a body of [[2]] ([[3]]) and spans [[4]] ([[5]]) high to low": {
 "zh-TW": "[[0]] [[1]] K 線平均實體為 [[2]]（[[3]]），高低點跨度為 [[4]]（[[5]]）",
 "zh-CN": "[[0]] [[1]] K 线平均实体为 [[2]]（[[3]]），高低点跨度为 [[4]]（[[5]]）"
+},
+"Analysis For EUR/USD": {
+"zh-TW": "EUR/USD 分析",
+"zh-CN": "EUR/USD 分析"
+},
+"Analysts Say": {
+"zh-TW": "分析師表示",
+"zh-CN": "分析师表示"
+},
+"Anthropic Found a Way to Break Cryptography": {
+"zh-TW": "Anthropic 找到破解密碼學的方法",
+"zh-CN": "Anthropic 找到破解密码学的方法"
+},
+"Anthropic Publishes Its Incident Review and Crypto Is Safe": {
+"zh-TW": "Anthropic 公布事件檢討報告，加密貨幣安全無虞",
+"zh-CN": "Anthropic 公布事件复盘报告，加密货币安全无虞"
+},
+"Anthropic lattice ‘breakthrough’ report": {
+"zh-TW": "Anthropic 格密碼「突破」報告",
+"zh-CN": "Anthropic 格密码“突破”报告"
+},
+"Anthropic plans announcement on post-quantum encryption security": {
+"zh-TW": "Anthropic 計畫就後量子加密安全發布公告",
+"zh-CN": "Anthropic 计划就后量子加密安全发布公告"
+},
+"Anthropic releases lattice cryptography research": {
+"zh-TW": "Anthropic 發布格密碼學研究",
+"zh-CN": "Anthropic 发布格密码学研究"
+},
+"Anthropic tests [[0]]-day ‘speed limit’ on AI models building successors": {
+"zh-TW": "Anthropic 測試對 AI 模型打造後繼者設下 [[0]] 天「限速」",
+"zh-CN": "Anthropic 测试对 AI 模型打造后继者设下 [[0]] 天“限速”"
+},
+"Anthropic's AI finds new way to attack encryption but poses no 'real-world' consequences": {
+"zh-TW": "Anthropic 的 AI 找到攻擊加密的新方法，但不構成「現實世界」的影響",
+"zh-CN": "Anthropic 的 AI 找到攻击加密的新方法，但不构成“现实世界”的影响"
+},
+"Anthropic's Claude discovers major cryptography breakthrough": {
+"zh-TW": "Anthropic 的 Claude 取得重大密碼學突破",
+"zh-CN": "Anthropic 的 Claude 取得重大密码学突破"
+},
+"Anthropic’s Rumored Crypto Breakthrough Is Real": {
+"zh-TW": "Anthropic 傳聞中的密碼學突破屬實",
+"zh-CN": "Anthropic 传闻中的密码学突破属实"
+},
+"ApeCoin drops [[0]] after exploiter turns [[1]] APE into [[2]]": {
+"zh-TW": "攻擊者將 [[1]] 枚 APE 換成 [[2]] 後，ApeCoin 下跌 [[0]]",
+"zh-CN": "攻击者将 [[1]] 枚 APE 换成 [[2]] 后，ApeCoin 下跌 [[0]]"
 },
 "Argentina’s bid to stop UK oil activity near Falklands rejected by international court": {
 "zh-TW": "國際法院駁回阿根廷阻止英國在福克蘭群島附近石油活動的請求",
@@ -141,6 +229,10 @@
 "zh-TW": "美元自 [[0]] 個月高點回落，亞洲貨幣漲跌互見",
 "zh-CN": "美元自 [[0]] 个月高点回落，亚洲货币涨跌互现"
 },
+"Asia FX weakens with yen above [[0]]": {
+"zh-TW": "日圓貶破 [[0]]，亞洲貨幣走弱",
+"zh-CN": "日元贬破 [[0]]，亚洲货币走弱"
+},
 "Asian shares find footing after bruising month": {
 "zh-TW": "亞洲股市在慘澹的一個月後回穩",
 "zh-CN": "亚洲股市在惨淡的一个月后企稳"
@@ -165,6 +257,10 @@
 "zh-TW": "亞洲時段區間突破，[[0]]：[[1]]:[[2]] 的 K 線收在 [[5]]，高於亞洲時段區間 [[3]] 至 [[4]]：做多 [[6]]，停損 [[7]]，T1（[[8]]）[[9]]，T2（[[10]]）[[11]]，全部在 T2 出場",
 "zh-CN": "亚洲时段区间突破，[[0]]：[[1]]:[[2]] 的 K 线收在 [[5]]，高于亚洲时段区间 [[3]] 至 [[4]]：做多 [[6]]，止损 [[7]]，T1（[[8]]）[[9]]，T2（[[10]]）[[11]]，全部在 T2 出场"
 },
+"Asia’s Crude Oil Imports Hit Record High as Middle Eastern Shipments Rebound": {
+"zh-TW": "中東出貨回升，亞洲原油進口創新高",
+"zh-CN": "中东出货回升，亚洲原油进口创新高"
+},
 "Asset managers": {
 "zh-TW": "資產管理機構",
 "zh-CN": "资产管理机构"
@@ -172,6 +268,10 @@
 "At each session open (S&P [[0]]:[[1]] New York": {
 "zh-TW": "在每個時段開盤時（S&P 為紐約 [[0]]:[[1]]",
 "zh-CN": "在每个时段开盘时（S&P 为纽约 [[0]]:[[1]]"
+},
+"At least a fifth of French adults have dabbled in crypto": {
+"zh-TW": "至少五分之一的法國成年人接觸過加密貨幣",
+"zh-CN": "至少五分之一的法国成年人接触过加密货币"
 },
 "At the [[0]]-[[1]]-[[2]] [[3]]:[[4]] UTC close the daily [[5]]-day momentum rule asked for [[6]]": {
 "zh-TW": "在 [[0]]-[[1]]-[[2]] [[3]]:[[4]] UTC 收盤時，每日 [[5]] 日動能規則要求 [[6]]",
@@ -209,6 +309,14 @@
 "zh-TW": "平均波幅",
 "zh-CN": "平均波幅"
 },
+"Azerbaijan’s Oil Decline Is Changing Europe’s Favourite Barrel": {
+"zh-TW": "亞塞拜然石油減產正在改變歐洲最愛的原油",
+"zh-CN": "阿塞拜疆石油减产正在改变欧洲最爱的原油"
+},
+"B2C2 wins BitLicense for New York OTC crypto trading": {
+"zh-TW": "B2C2 取得 BitLicense，可在紐約從事加密貨幣場外交易",
+"zh-CN": "B2C2 取得 BitLicense，可在纽约从事加密货币场外交易"
+},
 "B: half at Target [[0]], rest at Target [[1]]": {
 "zh-TW": "B：一半在目標 [[0]] 出場，其餘在目標 [[1]] 出場",
 "zh-CN": "B：一半在目标 [[0]] 出场，其余在目标 [[1]] 出场"
@@ -225,9 +333,33 @@
 "zh-TW": "[[0]] 小時後日本央行總裁植田和男發言",
 "zh-CN": "[[0]] 小时后日本央行行长植田和男发言"
 },
+"BOJ’s Ueda signals possible rate hike at December meeting": {
+"zh-TW": "日本央行總裁植田暗示 12 月會議可能升息",
+"zh-CN": "日本央行行长植田暗示 12 月会议可能加息"
+},
+"Bank of Japan chief signals strong chance of December rate hike": {
+"zh-TW": "日本央行總裁暗示 12 月升息機率很高",
+"zh-CN": "日本央行行长暗示 12 月加息概率很高"
+},
+"Bank of Japan flags core inflation could exceed [[0]] in [[1]]": {
+"zh-TW": "日本央行示警核心通膨可能在 [[1]] 超過 [[0]]",
+"zh-CN": "日本央行示警核心通胀可能在 [[1]] 超过 [[0]]"
+},
+"Bank of Japan flags monthly core inflation could exceed [[0]] in [[1]]": {
+"zh-TW": "日本央行示警月度核心通膨可能在 [[1]] 超過 [[0]]",
+"zh-CN": "日本央行示警月度核心通胀可能在 [[1]] 超过 [[0]]"
+},
 "Bank of Japan likely to lift rate to [[0]] by mid-[[1]]": {
 "zh-TW": "日本央行可能於 [[1]] 年中前將利率上調至 [[0]]",
 "zh-CN": "日本央行可能在 [[1]] 年中前将利率上调至 [[0]]"
+},
+"Bank of Japan likely to raise rates in December": {
+"zh-TW": "日本央行可能在 12 月升息",
+"zh-CN": "日本央行可能在 12 月加息"
+},
+"Bank of Japan’s Ueda speech reinforces December rate hike bets": {
+"zh-TW": "日本央行總裁植田的談話強化 12 月升息押注",
+"zh-CN": "日本央行行长植田的讲话强化 12 月加息押注"
 },
 "Base rate (no skill)": {
 "zh-TW": "基準比率（無技巧）",
@@ -237,9 +369,21 @@
 "zh-TW": "拋售之前",
 "zh-CN": "抛售之前"
 },
+"Berkshire Hathaway Builder and Famed Bitcoin Skeptic": {
+"zh-TW": "波克夏海瑟威的打造者、知名的比特幣懷疑論者",
+"zh-CN": "伯克希尔哈撒韦的缔造者、知名的比特币怀疑论者"
+},
+"Bernie Sanders Calls AI a ‘National Emergency’": {
+"zh-TW": "Bernie Sanders 稱 AI 為「國家緊急狀態」",
+"zh-CN": "Bernie Sanders 称 AI 为“国家紧急状态”"
+},
 "Bids / asks within [[0]]": {
 "zh-TW": "[[0]] 內的買單 / 賣單",
 "zh-CN": "[[0]] 内的买单 / 卖单"
+},
+"Big Oil Turns Electricity Supplier to Big Tech": {
+"zh-TW": "石油巨頭轉為科技巨頭的電力供應商",
+"zh-CN": "石油巨头转为科技巨头的电力供应商"
 },
 "Biggest ask wall": {
 "zh-TW": "最大賣單牆",
@@ -249,25 +393,149 @@
 "zh-TW": "最大買單牆",
 "zh-CN": "最大买单墙"
 },
+"Binance Kept an Executive Who Moved Money Linked to Drug Traffickers for Over a Year": {
+"zh-TW": "Binance 把一名替毒販相關資金轉帳的高層留任了一年多",
+"zh-CN": "Binance 把一名替毒贩相关资金转账的高管留任了一年多"
+},
+"Binance Sends Court Orders to Hackers Using Bitcoin Dust": {
+"zh-TW": "Binance 以比特幣粉塵交易向駭客送達法院命令",
+"zh-CN": "Binance 以比特币粉尘交易向黑客送达法院命令"
+},
+"Binance Swaps SAFU Fund’s Last [[0]] Bitcoin for [[1]] Million USDC": {
+"zh-TW": "Binance 將 SAFU 基金最後 [[0]] 枚比特幣換成 [[1]] 百萬 USDC",
+"zh-CN": "Binance 将 SAFU 基金最后 [[0]] 枚比特币换成 [[1]] 百万 USDC"
+},
 "Binance [[0]] futures": {
 "zh-TW": "Binance [[0]] 期貨",
 "zh-CN": "Binance [[0]] 期货"
+},
+"Binance admits delay in firing executive over suspicious transfers": {
+"zh-TW": "Binance 承認延遲解僱涉及可疑轉帳的高層",
+"zh-CN": "Binance 承认延迟解雇涉及可疑转账的高管"
+},
+"Binance dusts thousands of bitcoin addresses with court orders tied to [[0]] billion hack": {
+"zh-TW": "Binance 向數千個比特幣地址發送粉塵交易，附上與 [[0]] 十億駭客案相關的法院命令",
+"zh-CN": "Binance 向数千个比特币地址发送粉尘交易，附上与 [[0]] 十亿黑客案相关的法院命令"
+},
+"Binance founder CZ blasts ‘outrageously false’ Netflix FTX show ‘The Altruists’": {
+"zh-TW": "Binance 創辦人 CZ 痛批 Netflix 的 FTX 影集《The Altruists》「荒謬不實」",
+"zh-CN": "Binance 创始人 CZ 痛批 Netflix 的 FTX 剧集《The Altruists》“荒谬不实”"
 },
 "Binance positioning (archive)": {
 "zh-TW": "Binance 部位（存檔）",
 "zh-CN": "Binance 持仓（存档）"
 },
+"Binance's emergency fund is out of bitcoin": {
+"zh-TW": "Binance 的應急基金已不再持有比特幣",
+"zh-CN": "Binance 的应急基金已不再持有比特币"
+},
 "BitMart’s [[0]] shortfall": {
 "zh-TW": "BitMart 的 [[0]] 資金缺口",
 "zh-CN": "BitMart 的 [[0]] 资金缺口"
+},
+"Bitcoin": {
+"zh-TW": "比特幣",
+"zh-CN": "比特币"
+},
+"Bitcoin 'Looks Like a Market Near a Bottom' as It Reclaims [[0]]": {
+"zh-TW": "比特幣收復 [[0]]，「看起來像接近底部的市場」",
+"zh-CN": "比特币收复 [[0]]，“看起来像接近底部的市场”"
+},
+"Bitcoin ETF outflow streak nears record as holders face [[0]] losses": {
+"zh-TW": "比特幣 ETF 連續流出天數逼近紀錄，持有者面臨 [[0]] 虧損",
+"zh-CN": "比特币 ETF 连续流出天数逼近纪录，持有者面临 [[0]] 亏损"
+},
+"Bitcoin ETFs Shatter Monthly Outflow Record With [[0]] Billion Exit in November": {
+"zh-TW": "比特幣 ETF 11 月流出 [[0]] 十億，刷新單月流出紀錄",
+"zh-CN": "比特币 ETF 11 月流出 [[0]] 十亿，刷新单月流出纪录"
+},
+"Bitcoin ETFs bleed record [[0]] billion in November": {
+"zh-TW": "比特幣 ETF 11 月失血 [[0]] 十億，創下紀錄",
+"zh-CN": "比特币 ETF 11 月失血 [[0]] 十亿，创下纪录"
 },
 "Bitcoin Has Become Boring": {
 "zh-TW": "比特幣變得無聊了",
 "zh-CN": "比特币变得无聊了"
 },
+"Bitcoin Heads for Worst Month Since June [[0]] as Price Crashes [[1]] in November": {
+"zh-TW": "比特幣 11 月重挫 [[1]]，將寫下 [[0]] 年 6 月以來最差單月表現",
+"zh-CN": "比特币 11 月重挫 [[1]]，将写下 [[0]] 年 6 月以来最差单月表现"
+},
 "Bitcoin Magazine": {
 "zh-TW": "Bitcoin Magazine",
 "zh-CN": "Bitcoin Magazine"
+},
+"Bitcoin Price Holds Near [[0]] as Treasury Yields Top [[1]]": {
+"zh-TW": "美債殖利率突破 [[1]]，比特幣價格守在 [[0]] 附近",
+"zh-CN": "美债收益率突破 [[1]]，比特币价格守在 [[0]] 附近"
+},
+"Bitcoin Price Trades Near [[0]] as November Closes With Worst Monthly Loss Since [[1]]": {
+"zh-TW": "11 月以 [[1]] 以來最大單月跌幅作收，比特幣價格在 [[0]] 附近交易",
+"zh-CN": "11 月以 [[1]] 以来最大单月跌幅收盘，比特币价格在 [[0]] 附近交易"
+},
+"Bitcoin Researchers Propose Quantum-Resistant Signatures That Preserve Wallet Features": {
+"zh-TW": "比特幣研究人員提出可保留錢包功能的抗量子簽章",
+"zh-CN": "比特币研究人员提出可保留钱包功能的抗量子签名"
+},
+"Bitcoin Slips Below [[0]] as Extreme Fear Persists and Fed Rate Hike Looms": {
+"zh-TW": "極度恐懼持續、聯準會升息逼近，比特幣跌破 [[0]]",
+"zh-CN": "极度恐惧持续、美联储加息逼近，比特币跌破 [[0]]"
+},
+"Bitcoin bounces above [[0]] after worst month since [[1]] as ETF outflows hit ninth day": {
+"zh-TW": "經歷 [[1]] 以來最差單月後，比特幣反彈至 [[0]] 之上，ETF 已連續第九天流出",
+"zh-CN": "经历 [[1]] 以来最差单月后，比特币反弹至 [[0]] 之上，ETF 已连续第九天流出"
+},
+"Bitcoin bounces after disastrous November": {
+"zh-TW": "慘澹的 11 月過後，比特幣反彈",
+"zh-CN": "惨淡的 11 月过后，比特币反弹"
+},
+"Bitcoin climbs back above [[0]] as AI rebound lifts Asian stocks": {
+"zh-TW": "AI 反彈帶動亞股走高，比特幣重回 [[0]] 之上",
+"zh-CN": "AI 反弹带动亚股走高，比特币重回 [[0]] 之上"
+},
+"Bitcoin drops further below [[0]] as Nvidia chip controversy weighs on stocks": {
+"zh-TW": "Nvidia 晶片爭議拖累股市，比特幣進一步跌破 [[0]]",
+"zh-CN": "Nvidia 芯片争议拖累股市，比特币进一步跌破 [[0]]"
+},
+"Bitcoin flirts with [[0]] after worst month since June [[1]]": {
+"zh-TW": "經歷 [[1]] 年 6 月以來最差單月後，比特幣在 [[0]] 附近徘徊",
+"zh-CN": "经历 [[1]] 年 6 月以来最差单月后，比特币在 [[0]] 附近徘徊"
+},
+"Bitcoin hobbled as U.S. [[0]]-year yield tops [[1]]": {
+"zh-TW": "美國 [[0]] 年期殖利率突破 [[1]]，比特幣受壓",
+"zh-CN": "美国 [[0]] 年期收益率突破 [[1]]，比特币承压"
+},
+"Bitcoin holding near [[0]] with interest rates back on the rise": {
+"zh-TW": "利率重新走升，比特幣守在 [[0]] 附近",
+"zh-CN": "利率重新走升，比特币守在 [[0]] 附近"
+},
+"Bitcoin may stay in [[0]]–[[1]] range until inflation eases": {
+"zh-TW": "通膨降溫之前，比特幣可能維持在 [[0]]–[[1]] 區間",
+"zh-CN": "通胀降温之前，比特币可能维持在 [[0]]–[[1]] 区间"
+},
+"Bitcoin misses tech rally as Anthropic reclaims [[0]]": {
+"zh-TW": "Anthropic 重回 [[0]]，比特幣錯過科技股漲勢",
+"zh-CN": "Anthropic 重回 [[0]]，比特币错过科技股涨势"
+},
+"Bitcoin price rebounds to [[0]] after worst monthly loss since June [[1]]": {
+"zh-TW": "經歷 [[1]] 年 6 月以來最大單月跌幅後，比特幣價格反彈至 [[0]]",
+"zh-CN": "经历 [[1]] 年 6 月以来最大单月跌幅后，比特币价格反弹至 [[0]]"
+},
+"Bitcoin set for November drop as stocks rebound": {
+"zh-TW": "股市反彈，比特幣 11 月料將收跌",
+"zh-CN": "股市反弹，比特币 11 月料将收跌"
+},
+"Bitcoin spot trading volume surged up to [[0]] in November": {
+"zh-TW": "比特幣現貨交易量 11 月最多激增 [[0]]",
+"zh-CN": "比特币现货交易量 11 月最多激增 [[0]]"
+},
+"Bitcoin whipsaws around [[0]] as Nvidia scrutiny stalls the AI rebound": {
+"zh-TW": "Nvidia 遭審查使 AI 反彈停滯，比特幣在 [[0]] 附近劇烈震盪",
+"zh-CN": "Nvidia 遭审查使 AI 反弹停滞，比特币在 [[0]] 附近剧烈震荡"
+},
+"Bitcoin’s [[0]] Drop Puts [[1]] Support at Risk": {
+"zh-TW": "比特幣下跌 [[0]]，[[1]] 支撐岌岌可危",
+"zh-CN": "比特币下跌 [[0]]，[[1]] 支撑岌岌可危"
 },
 "Bitfinex margin": {
 "zh-TW": "Bitfinex 保證金",
@@ -276,6 +544,26 @@
 "Bitfinex margin positions": {
 "zh-TW": "Bitfinex 保證金部位",
 "zh-CN": "Bitfinex 保证金持仓"
+},
+"Bitget and more react to Anthropic’s quantum research": {
+"zh-TW": "Bitget 等業者回應 Anthropic 的量子研究",
+"zh-CN": "Bitget 等机构回应 Anthropic 的量子研究"
+},
+"Bitmine Chairman Tom Lee makes first open-market BMNR buy in [[0]] months": {
+"zh-TW": "Bitmine 董事長 Tom Lee [[0]] 個月來首次在公開市場買進 BMNR",
+"zh-CN": "Bitmine 董事长 Tom Lee [[0]] 个月来首次在公开市场买入 BMNR"
+},
+"Blockstream researcher expects quantum-safe Bitcoin proposal in [[0]]": {
+"zh-TW": "Blockstream 研究員預期抗量子比特幣提案將於 [[0]] 提出",
+"zh-CN": "Blockstream 研究员预期抗量子比特币提案将于 [[0]] 提出"
+},
+"Bonds": {
+"zh-TW": "債券",
+"zh-CN": "债券"
+},
+"Brazil probes former economy minister over alleged crypto Ponzi scheme": {
+"zh-TW": "巴西調查前經濟部長涉嫌加密貨幣龐氏騙局",
+"zh-CN": "巴西调查前经济部长涉嫌加密货币庞氏骗局"
 },
 "Breakout": {
 "zh-TW": "突破",
@@ -313,13 +601,33 @@
 "zh-TW": "布蘭特 - [[0]]（[[1]] 根 K 線）",
 "zh-CN": "布伦特 - [[0]]（[[1]] 根 K 线）"
 },
+"Brent Eyes [[0]] as Hormuz Mines Lift Oil": {
+"zh-TW": "荷莫茲水雷推升油價，布蘭特原油上看 [[0]]",
+"zh-CN": "霍尔木兹水雷推升油价，布伦特原油上看 [[0]]"
+},
+"Brent Oil Forecasts – Oil Markets Test New Highs As Rebound Continue": {
+"zh-TW": "布蘭特原油預測 – 反彈延續，油市測試新高",
+"zh-CN": "布伦特原油预测 – 反弹延续，油市测试新高"
+},
+"Brent Oil Forecasts – Oil Moves Lower As OPEC+ Maintains Production": {
+"zh-TW": "布蘭特原油預測 – OPEC+ 維持產量，油價走低",
+"zh-CN": "布伦特原油预测 – OPEC+ 维持产量，油价走低"
+},
 "Brent Oil Forecasts – Oil Rallies As Iranian Drones Kill Italian Wor": {
 "zh-TW": "布蘭特原油預測 – 伊朗無人機造成義大利工人死亡，油價上漲",
 "zh-CN": "布伦特原油预测 – 伊朗无人机致意大利工人死亡，油价上涨"
 },
+"Brent Oil Forecasts – Oil Rallies As Three Tankers Hit Mines In Horm": {
+"zh-TW": "布蘭特原油預測 – 三艘油輪在荷莫茲觸雷，油價上漲",
+"zh-CN": "布伦特原油预测 – 三艘油轮在霍尔木兹触雷，油价上涨"
+},
 "Brent Oil Forecasts – [[0]] Oil Pulls Back As Iraq Wants To Boost Prod": {
 "zh-TW": "布蘭特原油預測 – 伊拉克有意增產，[[0]] 原油回落",
 "zh-CN": "布伦特原油预测 – 伊拉克有意增产，[[0]] 原油回落"
+},
+"Brent Tops [[0]] as Iran Reports Two More Tanker Mine Strikes": {
+"zh-TW": "伊朗通報又有兩艘油輪觸雷，布蘭特原油突破 [[0]]",
+"zh-CN": "伊朗通报又有两艘油轮触雷，布伦特原油突破 [[0]]"
 },
 "Brent minus [[0]] [[1]] (z-score [[2]] over [[3]] days": {
 "zh-TW": "布蘭特減 [[0]] 為 [[1]]（[[3]] 天 z 分數 [[2]]",
@@ -353,6 +661,10 @@
 "zh-TW": "布蘭特原油已回檔至其下跌段的 [[0]] 斐波那契黃金區（[[1]]-[[2]]）",
 "zh-CN": "布伦特原油已回调至其下跌段的 [[0]] 斐波那契黄金区（[[1]]-[[2]]）"
 },
+"Brent oil has pulled back into the [[0]] Fibonacci golden zone ([[1]]-[[2]]) of its up-leg": {
+"zh-TW": "布蘭特原油已回檔至其上漲段的 [[0]] 斐波那契黃金區（[[1]]-[[2]]）",
+"zh-CN": "布伦特原油已回调至其上涨段的 [[0]] 斐波那契黄金区（[[1]]-[[2]]）"
+},
 "Brent oil is testing a [[0]] moving average as resistance": {
 "zh-TW": "布蘭特原油正測試作為阻力的 [[0]] 移動平均線",
 "zh-CN": "布伦特原油正测试作为阻力的 [[0]] 移动平均线"
@@ -365,6 +677,10 @@
 "zh-TW": "由 [[0]] K 線計算的布蘭特已實現波動率 [[1]]（[[2]] 天）/ [[3]]（[[4]] 天）/ [[5]]（[[6]] 天）",
 "zh-CN": "由 [[0]] K 线计算的布伦特已实现波动率 [[1]]（[[2]] 天）/ [[3]]（[[4]] 天）/ [[5]]（[[6]] 天）"
 },
+"Buda says hacker accessed [[0]] customers’ data by guessing a password": {
+"zh-TW": "Buda 表示駭客靠猜中密碼取得 [[0]] 名客戶的資料",
+"zh-CN": "Buda 表示黑客靠猜中密码获取 [[0]] 名客户的数据"
+},
 "Burst momentum": {
 "zh-TW": "爆發動能",
 "zh-CN": "爆发动量"
@@ -376,6 +692,14 @@
 "Burst momentum strategy": {
 "zh-TW": "爆發動能策略",
 "zh-CN": "爆发动量策略"
+},
+"But Bitcoin Is Safe": {
+"zh-TW": "但比特幣安全無虞",
+"zh-CN": "但比特币安全无虞"
+},
+"Buyers Defend Retracement as Bottoming Process Advances": {
+"zh-TW": "築底過程推進，買方守住回檔",
+"zh-CN": "筑底过程推进，买方守住回调"
 },
 "By day: trades that close on the same UTC day are not separate bets ([[0]] and [[1]], gold and silver, [[2]] and Brent open and close together, and one market move can stop several books at once)": {
 "zh-TW": "按日：在同一個 UTC 日平倉的交易不算各自獨立的押注（[[0]] 與 [[1]]、黃金與白銀、[[2]] 與布蘭特同開同收，且一次行情波動可能同時讓數個帳本停損）",
@@ -437,6 +761,10 @@
 "zh-TW": "COMEX 白銀期貨",
 "zh-CN": "COMEX 白银期货"
 },
+"California becomes [[0]] state to sue Kalshi over sports contracts": {
+"zh-TW": "加州成為第 [[0]] 個就運動賽事合約控告 Kalshi 的州",
+"zh-CN": "加州成为第 [[0]] 个就体育赛事合约起诉 Kalshi 的州"
+},
 "California court terminates lawsuit against Coinbase over TerraUSD purchases": {
 "zh-TW": "加州法院終止針對 Coinbase 的 TerraUSD 購買訴訟",
 "zh-CN": "加州法院终止针对 Coinbase 的 TerraUSD 购买诉讼"
@@ -460,6 +788,22 @@
 "Camarilla inside L3-H3": {
 "zh-TW": "Camarilla 位於 L3-H3 之內",
 "zh-CN": "Camarilla 位于 L3-H3 之内"
+},
+"Can Brent Clear [[0]]?": {
+"zh-TW": "布蘭特原油能否突破 [[0]]？",
+"zh-CN": "布伦特原油能否突破 [[0]]？"
+},
+"Can Buyers Extend the Rebound as Fed and AI Risks Linger?": {
+"zh-TW": "聯準會與 AI 風險揮之不去，買方能否延續反彈？",
+"zh-CN": "美联储与 AI 风险挥之不去，买方能否延续反弹？"
+},
+"Can Gold Clear [[0]]?": {
+"zh-TW": "黃金能否突破 [[0]]？",
+"zh-CN": "黄金能否突破 [[0]]？"
+},
+"Can [[0]] Clear [[1]]?": {
+"zh-TW": "[[0]] 能否突破 [[1]]？",
+"zh-CN": "[[0]] 能否突破 [[1]]？"
 },
 "Candle size and realistic targets": {
 "zh-TW": "K 線大小與合理目標",
@@ -509,6 +853,10 @@
 "zh-TW": "連環強平（[[0]]，[[1]]）：價格從 [[3]] 根 K 線的極值到收盤至少移動 [[2]] 個小時 ATR（移動前的 ATR），這 [[4]] 根 K 線的成交量至少為前一日平均的 [[5]]，其中主動買盤至多佔 [[6]]（下跌）/ 至少佔 [[7]]（上漲）",
 "zh-CN": "连环强平（[[0]]，[[1]]）：价格从 [[3]] 根 K 线的极值到收盘至少移动 [[2]] 个小时 ATR（移动前的 ATR），这 [[4]] 根 K 线的成交量至少为前一日平均的 [[5]]，其中主动买盘至多占 [[6]]（下跌）/ 至少占 [[7]]（上涨）"
 },
+"Cash is getting tight again and the Dollar Index is rallying": {
+"zh-TW": "資金再度趨緊，美元指數走高",
+"zh-CN": "资金再度趋紧，美元指数走高"
+},
 "Chaikin money flow ([[0]]) and OBV": {
 "zh-TW": "Chaikin 資金流量（[[0]]）與 OBV",
 "zh-CN": "Chaikin 资金流量（[[0]]）与 OBV"
@@ -525,6 +873,22 @@
 "zh-TW": "[[0]] 週變動",
 "zh-CN": "[[0]] 周变动"
 },
+"China Keeps Buying": {
+"zh-TW": "中國持續買進",
+"zh-CN": "中国持续买入"
+},
+"Chips Now Matter More Than Oil": {
+"zh-TW": "晶片如今比石油更重要",
+"zh-CN": "芯片如今比石油更重要"
+},
+"Citadel Securities sees favorable setup for US stocks after November selloff": {
+"zh-TW": "Citadel Securities 認為 11 月拋售後美股形勢有利",
+"zh-CN": "Citadel Securities 认为 11 月抛售后美股形势有利"
+},
+"Citing Fears Encryption May Be Cracked": {
+"zh-TW": "理由是擔心加密可能遭破解",
+"zh-CN": "理由是担心加密可能被破解"
+},
 "Closed at [[0]] (the agent or the risk manager went flat or turned at the [[1]]-[[2]]-[[3]] [[4]]:[[5]] UTC close): [[6]], [[7]] USD after [[8]] USD fees and [[9]] USD spread, slippage and funding": {
 "zh-TW": "在 [[0]] 平倉（代理或風險管理器在 [[1]]-[[2]]-[[3]] [[4]]:[[5]] UTC 收盤時轉為空手或反手）：[[6]]，[[7]] USD，已扣除 [[8]] USD 手續費以及 [[9]] USD 價差、滑價與資金費率",
 "zh-CN": "在 [[0]] 平仓（智能体或风险管理器在 [[1]]-[[2]]-[[3]] [[4]]:[[5]] UTC 收盘时转为空仓或反手）：[[6]]，[[7]] USD，已扣除 [[8]] USD 手续费以及 [[9]] USD 点差、滑点与资金费率"
@@ -532,6 +896,14 @@
 "Closed at [[0]] (the agents or the risk manager went flat or turned at the [[1]]-[[2]]-[[3]] [[4]]:[[5]] UTC close): [[6]], [[7]] USD after [[8]] USD fees and [[9]] USD spread, slippage and funding": {
 "zh-TW": "在 [[0]] 平倉（多個代理或風險管理器在 [[1]]-[[2]]-[[3]] [[4]]:[[5]] UTC 收盤時轉為空手或反手）：[[6]]，[[7]] USD，已扣除 [[8]] USD 手續費以及 [[9]] USD 價差、滑價與資金費率",
 "zh-CN": "在 [[0]] 平仓（多个智能体或风险管理器在 [[1]]-[[2]]-[[3]] [[4]]:[[5]] UTC 收盘时转为空仓或反手）：[[6]]，[[7]] USD，已扣除 [[8]] USD 手续费以及 [[9]] USD 点差、滑点与资金费率"
+},
+"CoinShares Sees Bitcoin Stuck Between [[0]] and [[1]] Until Inflation Eases": {
+"zh-TW": "CoinShares 認為通膨降溫之前，比特幣將困在 [[0]] 與 [[1]] 之間",
+"zh-CN": "CoinShares 认为通胀降温之前，比特币将困在 [[0]] 与 [[1]] 之间"
+},
+"Coinbase": {
+"zh-TW": "Coinbase",
+"zh-CN": "Coinbase"
 },
 "Coinbase premium": {
 "zh-TW": "Coinbase 溢價",
@@ -541,9 +913,21 @@
 "zh-TW": "Cointelegraph",
 "zh-CN": "Cointelegraph"
 },
+"Comex Gold Ends the Month [[0]] Lower at [[1]]": {
+"zh-TW": "Comex 黃金本月收在 [[1]]，下跌 [[0]]",
+"zh-CN": "Comex 黄金本月收在 [[1]]，下跌 [[0]]"
+},
+"Comex Gold Settles [[0]] Lower at [[1]]": {
+"zh-TW": "Comex 黃金收在 [[1]]，下跌 [[0]]",
+"zh-CN": "Comex 黄金收在 [[1]]，下跌 [[0]]"
+},
 "Confluence": {
 "zh-TW": "共振",
 "zh-CN": "共振"
+},
+"Congress Sends Trump a Bill Making Bitcoin Miners and Data Centers Pay Their Grid Costs": {
+"zh-TW": "國會將法案送交川普，要求比特幣礦工與資料中心負擔電網成本",
+"zh-CN": "国会将法案送交特朗普，要求比特币矿工与数据中心承担电网成本"
 },
 "Copper (HG=F)": {
 "zh-TW": "銅（HG=F）",
@@ -561,6 +945,10 @@
 "zh-TW": "核心 PCE 物價指數月增率，[[0]] 後（預測 [[1]]",
 "zh-CN": "核心 PCE 物价指数月率，[[0]] 后（预测 [[1]]"
 },
+"Cosmos Hub validators halt blockchain to patch security flaw": {
+"zh-TW": "Cosmos Hub 驗證者暫停區塊鏈以修補安全漏洞",
+"zh-CN": "Cosmos Hub 验证者暂停区块链以修补安全漏洞"
+},
 "Cross-exchange funding and OI": {
 "zh-TW": "跨交易所資金費率與未平倉量",
 "zh-CN": "跨交易所资金费率与未平仓量"
@@ -572,6 +960,14 @@
 "Crude Oil Price Forecast": {
 "zh-TW": "原油價格預測",
 "zh-CN": "原油价格预测"
+},
+"Crude Oil Prices Face [[0]] Monthly Loss as Supply Concerns Grow": {
+"zh-TW": "供應疑慮升溫，原油價格面臨 [[0]] 的單月跌幅",
+"zh-CN": "供应担忧升温，原油价格面临 [[0]] 的单月跌幅"
+},
+"Crude Oil Rally Tested as Tanker Attacks Meet Rising US Inventories": {
+"zh-TW": "油輪遇襲碰上美國庫存增加，原油漲勢受考驗",
+"zh-CN": "油轮遇袭碰上美国库存增加，原油涨势受考验"
 },
 "Crude change / [[0]]-year norm": {
 "zh-TW": "原油變動 / [[0]] 年常態值",
@@ -585,6 +981,22 @@
 "zh-TW": "原油波動率指數 OVX [[0]]（過去一年的第 [[1]] 百分位",
 "zh-CN": "原油波动率指数 OVX [[0]]（过去一年的第 [[1]] 百分位"
 },
+"Crypto ATM kiosks face potential January deadline in Massachusetts": {
+"zh-TW": "麻州的加密貨幣 ATM 機可能面臨 1 月的期限",
+"zh-CN": "马萨诸塞州的加密货币 ATM 机可能面临 1 月的期限"
+},
+"Crypto Long & Short": {
+"zh-TW": "Crypto Long & Short",
+"zh-CN": "Crypto Long & Short"
+},
+"Crypto Week Ahead": {
+"zh-TW": "加密貨幣本週展望",
+"zh-CN": "加密货币本周展望"
+},
+"Crypto exchanges hold [[0]] in Bitcoin outside of cold storage": {
+"zh-TW": "加密貨幣交易所在冷儲存之外持有 [[0]] 的比特幣",
+"zh-CN": "加密货币交易所在冷存储之外持有 [[0]] 的比特币"
+},
 "Crypto liquidation cascades": {
 "zh-TW": "加密貨幣連環強平",
 "zh-CN": "加密货币连环强平"
@@ -592,6 +1004,34 @@
 "Crypto opening range at the US equity open": {
 "zh-TW": "美股開盤時的加密貨幣開盤區間",
 "zh-CN": "美股开盘时的加密货币开盘区间"
+},
+"Crypto powers daily payments across Latin America": {
+"zh-TW": "加密貨幣支撐拉丁美洲各地的日常支付",
+"zh-CN": "加密货币支撑拉丁美洲各地的日常支付"
+},
+"Crypto-linked stocks bounce as Bitcoin tops [[0]]": {
+"zh-TW": "比特幣突破 [[0]]，加密貨幣概念股反彈",
+"zh-CN": "比特币突破 [[0]]，加密货币概念股反弹"
+},
+"CryptoQuant data": {
+"zh-TW": "CryptoQuant 數據",
+"zh-CN": "CryptoQuant 数据"
+},
+"CryptoQuant says bitcoin price could fall toward [[0]] if demand stays weak": {
+"zh-TW": "CryptoQuant 表示若需求持續疲弱，比特幣價格可能跌向 [[0]]",
+"zh-CN": "CryptoQuant 表示若需求持续疲弱，比特币价格可能跌向 [[0]]"
+},
+"Cryptographer Says": {
+"zh-TW": "密碼學家表示",
+"zh-CN": "密码学家表示"
+},
+"Cryptographer Says Anthropic Result Does Not Affect Bitcoin": {
+"zh-TW": "密碼學家表示 Anthropic 的研究結果不影響比特幣",
+"zh-CN": "密码学家表示 Anthropic 的研究结果不影响比特币"
+},
+"Cryptographer says forthcoming Anthropic result does not appear to affect Bitcoin or Ether": {
+"zh-TW": "密碼學家表示，即將公布的 Anthropic 研究結果看來不影響比特幣或以太幣",
+"zh-CN": "密码学家表示，即将公布的 Anthropic 研究结果看来不影响比特币或以太币"
 },
 "Cushing [[0]] Mb ([[1]] Mb": {
 "zh-TW": "庫欣 [[0]] 百萬桶（[[1]] 百萬桶",
@@ -612,6 +1052,14 @@
 "DOWN ([[0]])": {
 "zh-TW": "向下（[[0]]）",
 "zh-CN": "向下（[[0]]）"
+},
+"DXY Eyes [[0]] Near [[1]]-Month High as EUR/USD": {
+"zh-TW": "DXY 上看 [[0]]，逼近 [[1]] 個月高點，EUR/USD",
+"zh-CN": "DXY 上看 [[0]]，逼近 [[1]] 个月高点，EUR/USD"
+},
+"DXY Holds [[0]] Near [[1]]-Month High as EUR/USD": {
+"zh-TW": "DXY 守住 [[0]]，逼近 [[1]] 個月高點，EUR/USD",
+"zh-CN": "DXY 守住 [[0]]，逼近 [[1]] 个月高点，EUR/USD"
 },
 "Daily ATR vs its [[0]]-day mean": {
 "zh-TW": "日線 ATR 對比其 [[0]] 日均值",
@@ -665,6 +1113,14 @@
 "zh-TW": "Decrypt",
 "zh-CN": "Decrypt"
 },
+"Demands Ban on Superintelligence": {
+"zh-TW": "要求禁止超級智慧",
+"zh-CN": "要求禁止超级智能"
+},
+"Depressed DEX Volumes Anticipate Drop to [[0]] or Lower": {
+"zh-TW": "DEX 成交量低迷，預示將跌至 [[0]] 或更低",
+"zh-CN": "DEX 成交量低迷，预示将跌至 [[0]] 或更低"
+},
 "Deribit [[0]] options": {
 "zh-TW": "Deribit [[0]] 選擇權",
 "zh-CN": "Deribit [[0]] 期权"
@@ -672,6 +1128,10 @@
 "Deribit's [[0]]-day implied volatility (DVOL) is [[1]]": {
 "zh-TW": "Deribit 的 [[0]] 日隱含波動率（DVOL）為 [[1]]",
 "zh-CN": "Deribit 的 [[0]] 日隐含波动率（DVOL）为 [[1]]"
+},
+"Dies at [[0]]": {
+"zh-TW": "享壽 [[0]] 歲",
+"zh-CN": "享年 [[0]] 岁"
 },
 "Distance from the [[0]] average": {
 "zh-TW": "與 [[0]] 均線的距離",
@@ -705,13 +1165,53 @@
 "zh-TW": "你預期它會把白銀推高還是壓低，你有多大把握？",
 "zh-CN": "你预期它会把白银推高还是压低，你有多大把握？"
 },
+"Do you see something I cannot read": {
+"zh-TW": "你有沒有看到我讀不到的東西",
+"zh-CN": "你有没有看到我读不到的东西"
+},
 "Do you see something I cannot read: a headline, a flow, a level?": {
 "zh-TW": "你有沒有看到我讀不到的東西：一則頭條、一股資金流、一個價位？",
 "zh-CN": "你有没有看到我读不到的东西：一则头条、一股资金流、一个价位？"
 },
+"Dollar": {
+"zh-TW": "美元",
+"zh-CN": "美元"
+},
+"Dollar Breakout Tests Recovery as Yields Climb": {
+"zh-TW": "殖利率攀升，美元突破考驗復甦",
+"zh-CN": "收益率攀升，美元突破考验复苏"
+},
+"Dollar Rises": {
+"zh-TW": "美元上漲",
+"zh-CN": "美元上涨"
+},
+"Dollar Rises as Tech Stocks Recover": {
+"zh-TW": "科技股回升，美元上漲",
+"zh-CN": "科技股回升，美元上涨"
+},
+"Dollar Rises to [[0]]-Month High as Fed Rate-Rise Bets Ramp Up": {
+"zh-TW": "聯準會升息押注升溫，美元升至 [[0]] 個月高點",
+"zh-CN": "美联储加息押注升温，美元升至 [[0]] 个月高点"
+},
+"Dollar Steady After Sharp Rally on AI Rebound": {
+"zh-TW": "AI 反彈帶動急漲後，美元持穩",
+"zh-CN": "AI 反弹带动急涨后，美元持稳"
+},
+"Dollar Strength Expected to Peak in First Quarter [[0]]": {
+"zh-TW": "美元強勢預計在 [[0]] 年第一季見頂",
+"zh-CN": "美元强势预计在 [[0]] 年第一季度见顶"
+},
 "Dollar climbs as renewed AI euphoria fuels Fed hike bets": {
 "zh-TW": "AI 熱潮再起推升聯準會升息押注，美元走高",
 "zh-CN": "AI 热潮再起推升美联储加息押注，美元走高"
+},
+"Dollar eyes third straight monthly gain as hawkish Fed risks loom": {
+"zh-TW": "聯準會鷹派風險逼近，美元有望連續第三個月上漲",
+"zh-CN": "美联储鹰派风险逼近，美元有望连续第三个月上涨"
+},
+"Dollar hits nearly [[0]]-month high": {
+"zh-TW": "美元觸及近 [[0]] 個月高點",
+"zh-CN": "美元触及近 [[0]] 个月高点"
 },
 "Dollar index (DXY)": {
 "zh-TW": "美元指數（DXY）",
@@ -724,6 +1224,18 @@
 "Dollar on Diminished Risk Appetite": {
 "zh-TW": "風險偏好減弱下的美元",
 "zh-CN": "风险偏好减弱下的美元"
+},
+"Dollar pinned at near [[0]]-month high": {
+"zh-TW": "美元停在近 [[0]] 個月高點附近",
+"zh-CN": "美元停在近 [[0]] 个月高点附近"
+},
+"Dollar posts strongest month since July [[0]] as hawkish Fed risks loom": {
+"zh-TW": "聯準會鷹派風險逼近，美元寫下 [[0]] 年 7 月以來最強單月表現",
+"zh-CN": "美联储鹰派风险逼近，美元写下 [[0]] 年 7 月以来最强单月表现"
+},
+"Dollar stablecoins lead in EU as [[0]]/[[1]] of MiCA-licensed stablecoins are inactive": {
+"zh-TW": "[[0]]/[[1]] 獲 MiCA 牌照的穩定幣並不活躍，美元穩定幣在歐盟居首",
+"zh-CN": "[[0]]/[[1]] 获 MiCA 牌照的稳定币并不活跃，美元稳定币在欧盟居首"
 },
 "Donchian trend": {
 "zh-TW": "Donchian 趨勢",
@@ -741,13 +1253,33 @@
 "zh-TW": "道瓊指數預測",
 "zh-CN": "道琼斯指数预测"
 },
+"Dow Jones Forecasts – NASDAQ Retreats As Nvidia Pulls Back": {
+"zh-TW": "道瓊指數預測 – Nvidia 回落，NASDAQ 走低",
+"zh-CN": "道琼斯指数预测 – Nvidia 回落，NASDAQ 走低"
+},
+"Dow posts longest win streak since [[0]]": {
+"zh-TW": "道瓊寫下 [[0]] 以來最長連漲紀錄",
+"zh-CN": "道琼斯写下 [[0]] 以来最长连涨纪录"
+},
 "Downtrend (last swing high [[0]]": {
 "zh-TW": "下降趨勢（最近擺動高點 [[0]]",
 "zh-CN": "下降趋势（最近摆动高点 [[0]]"
 },
+"Dutch cop Dutch cop jailed for stealing crypto using police records": {
+"zh-TW": "荷蘭警察利用警方紀錄竊取加密貨幣，遭判入獄",
+"zh-CN": "荷兰警察利用警方记录窃取加密货币，被判入狱"
+},
+"E-mini Futures Slip as Traders Await ADP Jobs Report": {
+"zh-TW": "交易員等待 ADP 就業報告，E-mini 期貨下滑",
+"zh-CN": "交易员等待 ADP 就业报告，E-mini 期货下滑"
+},
 "E2 pullback on a new entry": {
 "zh-TW": "新進場時的 E2 回檔",
 "zh-CN": "新入场时的 E2 回调"
+},
+"ECB digital euro initiative draws interest from [[0]] institutions": {
+"zh-TW": "歐洲央行數位歐元計畫吸引 [[0]] 家機構關注",
+"zh-CN": "欧洲央行数字欧元计划吸引 [[0]] 家机构关注"
 },
 "EIA crude inventories": {
 "zh-TW": "EIA 原油庫存",
@@ -897,9 +1429,17 @@
 "zh-TW": "進場 -> 做空",
 "zh-CN": "入场 -> 做空"
 },
+"ENTER LONG at the next open": {
+"zh-TW": "於下一個開盤進場做多",
+"zh-CN": "在下一个开盘入场做多"
+},
 "ENTER LONG at the next open BY MANDATE": {
 "zh-TW": "依規定於下一個開盤進場做多",
 "zh-CN": "按规定在下一个开盘入场做多"
+},
+"ENTER SHORT at the next open": {
+"zh-TW": "於下一個開盤進場做空",
+"zh-CN": "在下一个开盘入场做空"
 },
 "ENTER SHORT at the next open BY MANDATE": {
 "zh-TW": "依規定於下一個開盤進場做空",
@@ -949,9 +1489,25 @@
 "zh-TW": "股票選擇權賣權/買權",
 "zh-CN": "股票期权看跌/看涨"
 },
+"Ergo": {
+"zh-TW": "Ergo",
+"zh-CN": "Ergo"
+},
+"Ethereum": {
+"zh-TW": "以太坊",
+"zh-CN": "以太坊"
+},
+"Ethereum ([[0]]) Weekly Forecast": {
+"zh-TW": "以太坊（[[0]]）週線預測",
+"zh-CN": "以太坊（[[0]]）周线预测"
+},
 "Ethereum Foundation doubles protocol security team ahead of overhaul": {
 "zh-TW": "以太坊基金會在大改版前將協定安全團隊擴編一倍",
 "zh-CN": "以太坊基金会在大改版前将协议安全团队扩大一倍"
+},
+"Ethereum appear safe from Anthropic result": {
+"zh-TW": "以太坊看來不受 Anthropic 研究結果影響",
+"zh-CN": "以太坊看来不受 Anthropic 研究结果影响"
 },
 "Europe": {
 "zh-TW": "歐洲",
@@ -964,6 +1520,10 @@
 "Europe or the US": {
 "zh-TW": "歐洲或美國",
 "zh-CN": "欧洲或美国"
+},
+"Eurozone Bond Yields Rise": {
+"zh-TW": "歐元區公債殖利率上升",
+"zh-CN": "欧元区国债收益率上升"
 },
 "Even a forward pass is not a loop pass (no holdout look was earned)": {
 "zh-TW": "即使前瞻通過也不等於策略迴圈通過（並未取得查看保留集的資格）",
@@ -992,6 +1552,22 @@
 "Experimental model": {
 "zh-TW": "實驗性模型",
 "zh-CN": "实验性模型"
+},
+"Explainer-How soaring diesel prices have raised costs across the US oil patch": {
+"zh-TW": "解析：柴油價格飆漲如何推高美國各產油區的成本",
+"zh-CN": "解析：柴油价格飙涨如何推高美国各产油区的成本"
+},
+"ExxonMobil Unleashes Its Next Wave of Oil Production Growth": {
+"zh-TW": "ExxonMobil 啟動下一波石油增產",
+"zh-CN": "ExxonMobil 启动下一波石油增产"
+},
+"FBI Warns Fake European Investors Are Draining Startups’ Crypto": {
+"zh-TW": "FBI 示警：假冒的歐洲投資人正在掏空新創公司的加密貨幣",
+"zh-CN": "FBI 示警：假冒的欧洲投资人正在掏空初创公司的加密货币"
+},
+"FBI Warns Fake European VCs Are Luring US Startups Into Crypto Scams": {
+"zh-TW": "FBI 示警：假冒的歐洲創投正誘使美國新創公司落入加密貨幣騙局",
+"zh-CN": "FBI 示警：假冒的欧洲风投正诱使美国初创公司落入加密货币骗局"
 },
 "FLAT": {
 "zh-TW": "空手",
@@ -1049,9 +1625,21 @@
 "zh-TW": "公允價值缺口：三根 K 線中，第一根的高點低於第三根的低點（看漲",
 "zh-CN": "公允价值缺口：三根 K 线中，第一根的高点低于第三根的低点（看涨"
 },
+"Falklands Oil Boom Reignites Tensions Between Britain and Argentina": {
+"zh-TW": "福克蘭群島石油熱潮再度引發英國與阿根廷的緊張",
+"zh-CN": "福克兰群岛石油热潮再度引发英国与阿根廷的紧张"
+},
 "Fear and Greed": {
 "zh-TW": "恐懼與貪婪",
 "zh-CN": "恐惧与贪婪"
+},
+"Fed in focus": {
+"zh-TW": "聯準會成焦點",
+"zh-CN": "美联储成焦点"
+},
+"Fed’s Bowman warns stablecoin rules may miss GENIUS Act start date": {
+"zh-TW": "聯準會理事 Bowman 示警：穩定幣規則可能趕不上 GENIUS 法案生效日",
+"zh-CN": "美联储理事 Bowman 示警：稳定币规则可能赶不上 GENIUS 法案生效日"
 },
 "Fees [[0]] a side, spread [[1]] bp, volatility slippage": {
 "zh-TW": "手續費單邊 [[0]]，價差 [[1]] bp，波動率滑價",
@@ -1065,9 +1653,21 @@
 "zh-TW": "斐波那契回撤",
 "zh-CN": "斐波那契回撤"
 },
+"Fidelity confirms Hyperliquid Fund tru": {
+"zh-TW": "Fidelity 證實已提交 Hyperliquid 基金信託申請",
+"zh-CN": "Fidelity 证实已提交 Hyperliquid 基金信托申请"
+},
+"Fidelity confirms Hyperliquid Fund trust filing": {
+"zh-TW": "Fidelity 證實已提交 Hyperliquid 基金信託申請",
+"zh-CN": "Fidelity 证实已提交 Hyperliquid 基金信托申请"
+},
 "Finally": {
 "zh-TW": "終於",
 "zh-CN": "终于"
+},
+"Fireblocks Cuts Cost of Quantum-Safe Bitcoin Transactions to About [[0]]": {
+"zh-TW": "Fireblocks 將抗量子比特幣交易的成本降至約 [[0]]",
+"zh-CN": "Fireblocks 将抗量子比特币交易的成本降至约 [[0]]"
 },
 "First read at [[0]] closed forward trades ([[1]] and [[2]] together), second at [[3]], by the scoreboard's [[4]] range per trade": {
 "zh-TW": "首次判讀在 [[0]] 筆已平倉的前瞻交易時（[[1]] 與 [[2]] 合計），第二次在 [[3]] 筆時，依計分板上每筆交易的 [[4]] 區間",
@@ -1112,6 +1712,10 @@
 "Forward, on paper, from each market group's start": {
 "zh-TW": "前瞻、模擬，自各市場組別的起始時間起",
 "zh-CN": "前瞻、模拟，自各市场组别的起始时间起"
+},
+"French Bonds Underperform After S&P Action": {
+"zh-TW": "S&P 採取行動後，法國公債表現落後",
+"zh-CN": "S&P 采取行动后，法国国债表现落后"
 },
 "From the H37 hedged long-short study (exploration, development data only)": {
 "zh-TW": "來自 H37 對沖多空研究（探索性質，僅用開發資料）",
@@ -1161,6 +1765,10 @@
 "zh-TW": "期貨部位（CFTC）",
 "zh-CN": "期货持仓（CFTC）"
 },
+"GBP/USD Slip": {
+"zh-TW": "GBP/USD 下滑",
+"zh-CN": "GBP/USD 下滑"
+},
 "GLD [[0]] million ([[1]] its [[2]]-day median)": {
 "zh-TW": "GLD [[0]] 百萬（為其 [[2]] 日中位數的 [[1]]）",
 "zh-CN": "GLD [[0]] 百万（为其 [[2]] 日中位数的 [[1]]）"
@@ -1180,6 +1788,10 @@
 "GLD vs indicative value": {
 "zh-TW": "GLD 與參考淨值相比",
 "zh-CN": "GLD 与参考净值相比"
+},
+"GTA [[0]] PC Ports Are Nearly Playable": {
+"zh-TW": "GTA [[0]] 的 PC 移植版已接近可玩",
+"zh-CN": "GTA [[0]] 的 PC 移植版已接近可玩"
 },
 "Gap fill": {
 "zh-TW": "缺口回補",
@@ -1213,21 +1825,49 @@
 "zh-TW": "金價小幅走低，美國通膨數據成焦點",
 "zh-CN": "金价小幅走低，美国通胀数据成焦点"
 },
+"Gold Falls as Market Conditions Challenge its Recovery": {
+"zh-TW": "市場環境考驗復甦，黃金下跌",
+"zh-CN": "市场环境考验复苏，黄金下跌"
+},
 "Gold Fortunes Tied to Stocks in Near Term": {
 "zh-TW": "黃金短期命運繫於股市",
 "zh-CN": "黄金短期命运系于股市"
+},
+"Gold Futures Edge Higher Ahead of U.S. Jobs Data": {
+"zh-TW": "美國就業數據公布前，黃金期貨小幅走高",
+"zh-CN": "美国就业数据公布前，黄金期货小幅走高"
+},
+"Gold Headed for Monthly Decline on Dollar": {
+"zh-TW": "受美元影響，黃金料將單月收跌",
+"zh-CN": "受美元影响，黄金料将单月收跌"
 },
 "Gold Price Forecast": {
 "zh-TW": "黃金價格預測",
 "zh-CN": "黄金价格预测"
 },
+"Gold Reserve asks US court to reopen Citgo auction to new bids": {
+"zh-TW": "Gold Reserve 請求美國法院重啟 Citgo 拍賣，接受新出價",
+"zh-CN": "Gold Reserve 请求美国法院重启 Citgo 拍卖，接受新出价"
+},
 "Gold Rises Amid Risk-on Sentiment Across Markets": {
 "zh-TW": "市場風險偏好升溫，黃金上漲",
 "zh-CN": "市场风险偏好升温，黄金上涨"
 },
+"Gold Rises But Rate-Hike Expectations Continue to Weigh": {
+"zh-TW": "黃金上漲，但升息預期持續構成壓力",
+"zh-CN": "黄金上涨，但加息预期持续构成压力"
+},
+"Gold Slips on Stronger Dollar": {
+"zh-TW": "美元走強，黃金下滑",
+"zh-CN": "美元走强，黄金下滑"
+},
 "Gold Stabilizes But Faces Fragile Recovery": {
 "zh-TW": "黃金回穩但復甦脆弱",
 "zh-CN": "黄金企稳但复苏脆弱"
+},
+"Gold and Silver Price Forecast": {
+"zh-TW": "黃金與白銀價格預測",
+"zh-CN": "黄金与白银价格预测"
 },
 "Gold and Silver Retreat as Bearish Momentum Returns Amid Cooling AI Trade": {
 "zh-TW": "AI 交易降溫，看跌動能重現，黃金與白銀回落",
@@ -1241,9 +1881,17 @@
 "zh-TW": "美國通膨數據強化聯準會升息押注，黃金走軟",
 "zh-CN": "美国通胀数据强化美联储加息押注，黄金走软"
 },
+"Gold edges higher but remains on track for third straight monthly loss": {
+"zh-TW": "黃金小幅走高，但仍將連續第三個月下跌",
+"zh-CN": "黄金小幅走高，但仍将连续第三个月下跌"
+},
 "Gold extends rebound as Nvidia CEO news lifts equities": {
 "zh-TW": "Nvidia 執行長消息提振股市，黃金延續反彈",
 "zh-CN": "Nvidia 首席执行官消息提振股市，黄金延续反弹"
+},
+"Gold extends recovery as investors await U.S. jobs data and Fed rate clues": {
+"zh-TW": "投資人等待美國就業數據與聯準會利率線索，黃金延續回升",
+"zh-CN": "投资者等待美国就业数据与美联储利率线索，黄金延续回升"
 },
 "Gold rebounds from [[0]]-mth low as tech selloff lifts safe-haven demand": {
 "zh-TW": "科技股拋售推升避險需求，黃金自 [[0]] 個月低點反彈",
@@ -1257,6 +1905,10 @@
 "zh-TW": "黃金波動率 GVZ",
 "zh-CN": "黄金波动率 GVZ"
 },
+"Gold vs Bitcoin": {
+"zh-TW": "黃金對比特幣",
+"zh-CN": "黄金对比特币"
+},
 "Gold/silver ratio": {
 "zh-TW": "金銀比",
 "zh-CN": "金银比"
@@ -1268,6 +1920,10 @@
 "Google wants to make you the star of your own AI slop movies": {
 "zh-TW": "Google 想讓你成為自己 AI 粗製濫造電影的主角",
 "zh-CN": "Google 想让你成为自己 AI 粗制滥造电影的主角"
+},
+"Greenback": {
+"zh-TW": "美元",
+"zh-CN": "美元"
 },
 "Gulf Attacks": {
 "zh-TW": "海灣襲擊",
@@ -1389,6 +2045,14 @@
 "zh-TW": "美國最新一起網路攻擊：駭客入侵 CIA 情報網路",
 "zh-CN": "美国最新一起网络攻击：黑客入侵 CIA 情报网络"
 },
+"Hawkish Fed Expectations": {
+"zh-TW": "聯準會鷹派預期",
+"zh-CN": "美联储鹰派预期"
+},
+"Hedge funds have dumped their bitcoin shorts and its not necessarily bullish": {
+"zh-TW": "對沖基金已出清比特幣空單，但這未必是看漲訊號",
+"zh-CN": "对冲基金已清掉比特币空单，但这未必是看涨信号"
+},
 "Heikin-Ashi candles": {
 "zh-TW": "Heikin-Ashi K 線",
 "zh-CN": "Heikin-Ashi K 线"
@@ -1417,6 +2081,18 @@
 "zh-TW": "歷史（[[0]] - [[1]]，樣本外，扣除 [[2]] 手續費後）：淨夏普比率 [[3]] [[4]]，[[5]] [[6]]，買進持有永續合約為 [[7]] / [[8]]（第 [[9]] 階段主要模型原樣：[[10]] / [[11]]）",
 "zh-CN": "历史（[[0]] - [[1]]，样本外，扣除 [[2]] 手续费后）：净夏普比率 [[3]] [[4]]，[[5]] [[6]]，买入持有永续合约为 [[7]] / [[8]]（第 [[9]] 阶段主要模型原样：[[10]] / [[11]]）"
 },
+"Hodler’s Digest": {
+"zh-TW": "Hodler’s Digest",
+"zh-CN": "Hodler’s Digest"
+},
+"House Democrats seek broader prediction market ban for top officials": {
+"zh-TW": "眾議院民主黨人尋求擴大對高層官員的預測市場禁令",
+"zh-CN": "众议院民主党人寻求扩大对高层官员的预测市场禁令"
+},
+"How Baghdad Just Killed Kurdistan’s Oil Dream -- And Why Trump Allowed It": {
+"zh-TW": "巴格達如何剛剛終結了庫德斯坦的石油夢，以及川普為何放行",
+"zh-CN": "巴格达如何刚刚终结了库尔德斯坦的石油梦，以及特朗普为何放行"
+},
 "Hull moving average": {
 "zh-TW": "Hull 移動平均線",
 "zh-CN": "Hull 移动平均线"
@@ -1425,6 +2101,10 @@
 "zh-TW": "我偏向做多布蘭特原油",
 "zh-CN": "我偏向做多布伦特原油"
 },
+"I lean long on Brent oil with an edge of [[0]] pts": {
+"zh-TW": "我偏向做多布蘭特原油，領先 [[0]] 點",
+"zh-CN": "我偏向做多布伦特原油，领先 [[0]] 点"
+},
 "I lean long on [[0]]": {
 "zh-TW": "我偏向做多 [[0]]",
 "zh-CN": "我偏向做多 [[0]]"
@@ -1432,6 +2112,10 @@
 "I lean long on [[0]] oil": {
 "zh-TW": "我偏向做多 [[0]] 原油",
 "zh-CN": "我偏向做多 [[0]] 原油"
+},
+"I lean long on [[0]] oil with an edge of [[1]] pts": {
+"zh-TW": "我偏向做多 [[0]] 原油，領先 [[1]] 點",
+"zh-CN": "我偏向做多 [[0]] 原油，领先 [[1]] 点"
 },
 "I lean long on [[0]] oil, but Trend quality and squeeze points the other way ([[1]] pts)": {
 "zh-TW": "我偏向做多 [[0]] 原油，但趨勢品質與擠壓指向相反方向（[[1]] 點）",
@@ -1461,6 +2145,10 @@
 "zh-TW": "我偏向做空布蘭特原油",
 "zh-CN": "我偏向做空布伦特原油"
 },
+"I lean short on Brent oil with an edge of [[0]] pts": {
+"zh-TW": "我偏向做空布蘭特原油，領先 [[0]] 點",
+"zh-CN": "我偏向做空布伦特原油，领先 [[0]] 点"
+},
 "I lean short on Brent oil, but Support and resistance points the other way ([[0]] pts)": {
 "zh-TW": "我偏向做空布蘭特原油，但支撐與阻力指向相反方向（[[0]] 點）",
 "zh-CN": "我偏向做空布伦特原油，但支撑与阻力指向相反方向（[[0]] 点）"
@@ -1472,6 +2160,10 @@
 "I lean short on [[0]] oil": {
 "zh-TW": "我偏向做空 [[0]] 原油",
 "zh-CN": "我偏向做空 [[0]] 原油"
+},
+"I lean short on [[0]] oil with an edge of [[1]] pts": {
+"zh-TW": "我偏向做空 [[0]] 原油，領先 [[1]] 點",
+"zh-CN": "我偏向做空 [[0]] 原油，领先 [[1]] 点"
 },
 "I lean short on [[0]] oil, but Support and resistance points the other way ([[1]] pts)": {
 "zh-TW": "我偏向做空 [[0]] 原油，但支撐與阻力指向相反方向（[[1]] 點）",
@@ -1577,9 +2269,25 @@
 "zh-TW": "指數選擇權賣買權比",
 "zh-CN": "指数期权看跌/看涨比"
 },
+"India’s Central Bank Rolls Back Special Dollar Support for Oil Refiners": {
+"zh-TW": "印度央行撤回對煉油廠的特別美元支援",
+"zh-CN": "印度央行撤回对炼油厂的特别美元支持"
+},
 "Intraday levels (VWAP and opening range)": {
 "zh-TW": "日內價位（VWAP 與開盤區間）",
 "zh-CN": "日内价位（VWAP 与开盘区间）"
+},
+"Iraq Asks Oil Majors For More Despite OPEC Fight": {
+"zh-TW": "儘管與 OPEC 有爭執，伊拉克仍要求石油巨頭增加投入",
+"zh-CN": "尽管与 OPEC 有争执，伊拉克仍要求石油巨头增加投入"
+},
+"Iraq Rules Out OPEC Exit Despite Dispute Over Oil Production Quotas": {
+"zh-TW": "儘管對石油生產配額有爭議，伊拉克排除退出 OPEC",
+"zh-CN": "尽管对石油生产配额有争议，伊拉克排除退出 OPEC"
+},
+"Iraq Weighs Freezing OPEC Membership After Saudi Snub": {
+"zh-TW": "遭沙烏地冷落後，伊拉克考慮凍結 OPEC 成員資格",
+"zh-CN": "遭沙特冷落后，伊拉克考虑冻结 OPEC 成员资格"
 },
 "Is this a pullback to buy (answer long) or is the leg failing (answer short)?": {
 "zh-TW": "這是可以買進的回檔（回答做多），還是這一段走勢正在失敗（回答做空）？",
@@ -1613,13 +2321,33 @@
 "zh-TW": "日本觀察",
 "zh-CN": "日本观察"
 },
+"Japanese Yen’s Slide Raises Intervention Risk": {
+"zh-TW": "日圓下滑提高干預風險",
+"zh-CN": "日元下滑提高干预风险"
+},
+"Jobs Report Tests S&P [[0]] Index Rebound": {
+"zh-TW": "就業報告考驗 S&P [[0]] 指數的反彈",
+"zh-CN": "就业报告考验 S&P [[0]] 指数的反弹"
+},
+"Jordan’s Central Bank Publishes Rules that Let Banks Hold Bitcoin With [[0]] Cold Storage Ru": {
+"zh-TW": "約旦央行公布規則，允許銀行在 [[0]] 冷儲存的條件下持有比特幣",
+"zh-CN": "约旦央行公布规则，允许银行在 [[0]] 冷存储的条件下持有比特币"
+},
 "Kakao Pay": {
 "zh-TW": "Kakao Pay",
 "zh-CN": "Kakao Pay"
 },
+"Kalshi to stop taking sports bets from New Yorkers under [[0]]": {
+"zh-TW": "Kalshi 將停止接受 [[0]] 歲以下紐約人的運動賽事投注",
+"zh-CN": "Kalshi 将停止接受 [[0]] 岁以下纽约人的体育赛事投注"
+},
 "Kaufman adaptive average (KAMA)": {
 "zh-TW": "Kaufman 自適應均線（KAMA）",
 "zh-CN": "Kaufman 自适应均线（KAMA）"
+},
+"Kenya Launches Oil Production After Nearly [[0]] Years of Waiting": {
+"zh-TW": "等待近 [[0]] 年後，肯亞開始產油",
+"zh-CN": "等待近 [[0]] 年后，肯尼亚开始产油"
 },
 "Korea premium": {
 "zh-TW": "韓國溢價",
@@ -1653,6 +2381,14 @@
 "zh-TW": "勞動力短缺恐阻礙加拿大油氣成長動能",
 "zh-CN": "劳动力短缺或阻碍加拿大油气增长势头"
 },
+"Lagging Governments Risk Becoming 'Part of the Threat' on Crypto Crime": {
+"zh-TW": "行動落後的政府在加密犯罪上恐成為「威脅的一部分」",
+"zh-CN": "行动落后的政府在加密犯罪上恐成为“威胁的一部分”"
+},
+"Las Vegas businessman sentenced to [[0]] years over [[1]] million AI-crypto fraud": {
+"zh-TW": "拉斯維加斯商人因 [[1]] 百萬的 AI 加密貨幣詐欺案被判 [[0]] 年",
+"zh-CN": "拉斯维加斯商人因 [[1]] 百万的 AI 加密货币欺诈案被判 [[0]] 年"
+},
 "Last EIA weekly report": {
 "zh-TW": "上一份 EIA 週報",
 "zh-CN": "上一份 EIA 周报"
@@ -1669,9 +2405,21 @@
 "zh-TW": "上週高點 / 低點",
 "zh-CN": "上周高点 / 低点"
 },
+"Latvia FIU says": {
+"zh-TW": "拉脫維亞金融情報機構表示",
+"zh-CN": "拉脱维亚金融情报机构表示"
+},
 "LayerZero adds Samsung Card": {
 "zh-TW": "LayerZero 新增 Samsung Card",
 "zh-CN": "LayerZero 新增 Samsung Card"
+},
+"LayerZero developing hash-based prover to add second post-quantum path": {
+"zh-TW": "LayerZero 正開發基於雜湊的證明器，增加第二條後量子路徑",
+"zh-CN": "LayerZero 正开发基于哈希的证明器，增加第二条后量子路径"
+},
+"Leading cryptography researchers launch group for disclosing cryptographic breaks": {
+"zh-TW": "頂尖密碼學研究人員成立小組，負責披露密碼破解成果",
+"zh-CN": "顶尖密码学研究人员成立小组，负责披露密码破解成果"
 },
 "Leads for new hypotheses, not trading rules": {
 "zh-TW": "是新假說的線索，不是交易規則",
@@ -1680,6 +2428,10 @@
 "Leads, not proven edges: the biggest [[0]]/[[1]] moves of the last day ([[2]] and [[3]]) and where the engine stood": {
 "zh-TW": "是線索，不是已證實的領先：過去一天最大的 [[0]]/[[1]] 波動（[[2]] 與 [[3]]）以及引擎當時的立場",
 "zh-CN": "是线索，不是已证实的领先：过去一天最大的 [[0]]/[[1]] 波动（[[2]] 与 [[3]]）以及引擎当时的立场"
+},
+"Led by Tech Stocks": {
+"zh-TW": "由科技股領漲",
+"zh-CN": "由科技股领涨"
 },
 "Linear-regression channel ([[0]] bars": {
 "zh-TW": "線性迴歸通道（[[0]] 根 K 線",
@@ -1729,6 +2481,10 @@
 "zh-TW": "即時的 Mind [[0]] 交易永續合約",
 "zh-CN": "实时的 Mind [[0]] 交易永续合约"
 },
+"Live updates": {
+"zh-TW": "即時更新",
+"zh-CN": "实时更新"
+},
 "London": {
 "zh-TW": "倫敦",
 "zh-CN": "伦敦"
@@ -1773,6 +2529,10 @@
 "zh-TW": "MOMENTUM_DOWN（日線）",
 "zh-CN": "MOMENTUM_DOWN（日线）"
 },
+"Maeda says": {
+"zh-TW": "前田表示",
+"zh-CN": "前田表示"
+},
 "Main books (live)": {
 "zh-TW": "主要帳本（即時）",
 "zh-CN": "主要账本（实时）"
@@ -1780,6 +2540,10 @@
 "Main rule (v5), fresh copy": {
 "zh-TW": "主規則（v5），全新副本",
 "zh-CN": "主规则（v5），全新副本"
+},
+"Malaysia’s first spot bitcoin ETF gives retail investors a Shariah-compliant way to buy in": {
+"zh-TW": "馬來西亞首檔現貨比特幣 ETF 為散戶提供符合伊斯蘭教法的投資管道",
+"zh-CN": "马来西亚首只现货比特币 ETF 为散户提供符合伊斯兰教法的投资渠道"
 },
 "Market": {
 "zh-TW": "市場",
@@ -1817,6 +2581,10 @@
 "zh-TW": "Mass Index 指標（[[0]]/[[1]]",
 "zh-CN": "Mass Index 指标（[[0]]/[[1]]"
 },
+"May Be Buoyed by Supply Concerns": {
+"zh-TW": "可能受供應疑慮支撐",
+"zh-CN": "可能受供应担忧支撑"
+},
 "Megacap earnings": {
 "zh-TW": "超大型股財報",
 "zh-CN": "超大盘股财报"
@@ -1824,6 +2592,14 @@
 "Metals ratios": {
 "zh-TW": "金屬比率",
 "zh-CN": "金属比率"
+},
+"Michael Saylor’s Strategy adds another [[0]] million worth of bitcoin as paper losses rema": {
+"zh-TW": "Michael Saylor 的 Strategy 再買進價值 [[0]] 百萬的比特幣，帳面虧損仍在",
+"zh-CN": "Michael Saylor 的 Strategy 再买入价值 [[0]] 百万的比特币，账面亏损仍在"
+},
+"Middle East supply disrupted": {
+"zh-TW": "中東供應受阻",
+"zh-CN": "中东供应受阻"
 },
 "Momentum": {
 "zh-TW": "動能",
@@ -1880,6 +2656,22 @@
 "Moving-average ribbon": {
 "zh-TW": "均線帶",
 "zh-CN": "均线带"
+},
+"Musk says Google is interested in renting more computing capacity from SpaceX": {
+"zh-TW": "馬斯克表示 Google 有意向 SpaceX 租用更多運算容量",
+"zh-CN": "马斯克表示 Google 有意向 SpaceX 租用更多算力"
+},
+"My long on Brent oil from [[0]] is close to its stop at [[1]]": {
+"zh-TW": "我自 [[0]] 做多的布蘭特原油已接近 [[1]] 的停損",
+"zh-CN": "我自 [[0]] 做多的布伦特原油已接近 [[1]] 的止损"
+},
+"My long on [[0]] from [[1]] is close to its stop at [[2]]": {
+"zh-TW": "我自 [[1]] 做多的 [[0]] 已接近 [[2]] 的停損",
+"zh-CN": "我自 [[1]] 做多的 [[0]] 已接近 [[2]] 的止损"
+},
+"My long on [[0]] oil from [[1]] is close to its stop at [[2]]": {
+"zh-TW": "我自 [[1]] 做多的 [[0]] 原油已接近 [[2]] 的停損",
+"zh-CN": "我自 [[1]] 做多的 [[0]] 原油已接近 [[2]] 的止损"
 },
 "My odds on Brent oil are close to even ([[0]] pts)": {
 "zh-TW": "我對布蘭特原油的機率接近五五開（[[0]] 點）",
@@ -1981,9 +2773,29 @@
 "zh-TW": "未通過：趨勢後備規則為事後選定",
 "zh-CN": "未通过：趋势备用规则为事后选定"
 },
+"NYSE and Nasdaq Rivalry Shifts to a New Battleground": {
+"zh-TW": "NYSE 與 Nasdaq 的競爭轉向新戰場",
+"zh-CN": "NYSE 与 Nasdaq 的竞争转向新战场"
+},
+"Nasdaq": {
+"zh-TW": "Nasdaq",
+"zh-CN": "Nasdaq"
+},
+"Nasdaq [[0]] and S&P500": {
+"zh-TW": "Nasdaq [[0]] 與 S&P500",
+"zh-CN": "Nasdaq [[0]] 与 S&P500"
+},
+"Nasdaq extends hours": {
+"zh-TW": "Nasdaq 延長交易時段",
+"zh-CN": "Nasdaq 延长交易时段"
+},
 "Natural Gas": {
 "zh-TW": "天然氣",
 "zh-CN": "天然气"
+},
+"Natural Gas and Oil Forecast": {
+"zh-TW": "天然氣與原油預測",
+"zh-CN": "天然气与原油预测"
 },
 "Neither side cleared the [[0]]-pt bar (the edge is [[1]] pts)": {
 "zh-TW": "雙方皆未越過 [[0]] 點門檻（領先為 [[1]] 點）",
@@ -2040,6 +2852,10 @@
 "Next weekly EIA petroleum report in [[0]] hours": {
 "zh-TW": "下一份 EIA 每週石油報告在 [[0]] 小時後",
 "zh-CN": "下一份 EIA 每周石油报告在 [[0]] 小时后"
+},
+"Nikkei Rises [[0]]": {
+"zh-TW": "日經指數上漲 [[0]]",
+"zh-CN": "日经指数上涨 [[0]]"
 },
 "No OPEC or OPEC+ meeting on the calendar in the next three weeks": {
 "zh-TW": "未來三週行事曆上沒有 OPEC 或 OPEC+ 會議",
@@ -2137,6 +2953,18 @@
 "zh-TW": "現在",
 "zh-CN": "现在"
 },
+"Nvidia Takes Aim at the Frontier AI Race With Nemotron [[0]] Open Models": {
+"zh-TW": "Nvidia 以 Nemotron [[0]] 開放模型進軍前沿 AI 競賽",
+"zh-CN": "Nvidia 以 Nemotron [[0]] 开放模型进军前沿 AI 竞赛"
+},
+"Nvidia in focus": {
+"zh-TW": "Nvidia 成焦點",
+"zh-CN": "Nvidia 成焦点"
+},
+"Nvidia’s Jensen Huang Tells Congress He Didn’t Believe Alice Huang Was a Chinese Spy": {
+"zh-TW": "Nvidia 的黃仁勳告訴國會，他不相信 Alice Huang 是中國間諜",
+"zh-CN": "Nvidia 的黄仁勋告诉国会，他不相信 Alice Huang 是中国间谍"
+},
 "OCC cleared volume)": {
 "zh-TW": "OCC 結算成交量）",
 "zh-CN": "OCC 清算成交量）"
@@ -2149,13 +2977,29 @@
 "zh-TW": "已開啟 [[0]] 根 K 線（布林通道位於 Keltner 通道內）",
 "zh-CN": "已开启 [[0]] 根 K 线（布林带位于 Keltner 通道内）"
 },
+"OPEC+ Delays [[0]] Call to June": {
+"zh-TW": "OPEC+ 將 [[0]] 年的決定延至 6 月",
+"zh-CN": "OPEC+ 将 [[0]] 年的决定推迟至 6 月"
+},
+"OPEC+ Holds Output Steady as Iraq Dispute Clouds [[0]] Outlook": {
+"zh-TW": "OPEC+ 維持產量不變，伊拉克爭端為 [[0]] 年前景蒙上陰影",
+"zh-CN": "OPEC+ 维持产量不变，伊拉克争端为 [[0]] 年前景蒙上阴影"
+},
 "OPEC+ calendar": {
 "zh-TW": "OPEC+ 行事曆",
 "zh-CN": "OPEC+ 日历"
 },
+"OPEC+ delays [[0]] output and capacity decisions until mid-year amid Iran war": {
+"zh-TW": "伊朗戰事之際，OPEC+ 將 [[0]] 年的產量與產能決定延至年中",
+"zh-CN": "伊朗战事之际，OPEC+ 将 [[0]] 年的产量与产能决定推迟至年中"
+},
 "OPEC+ eight-country meeting on [[0]]-[[1]]-[[2]]": {
 "zh-TW": "OPEC+ 八國會議於 [[0]]-[[1]]-[[2]] 舉行",
 "zh-CN": "OPEC+ 八国会议于 [[0]]-[[1]]-[[2]] 举行"
+},
+"OPEC+ set to keep Q1 [[0]] oil output targets unchanged - Reuters": {
+"zh-TW": "OPEC+ 將維持 [[0]] 年第一季石油產量目標不變 - Reuters",
+"zh-CN": "OPEC+ 将维持 [[0]] 年第一季度石油产量目标不变 - Reuters"
 },
 "OVX (Cboe crude oil volatility)": {
 "zh-TW": "OVX（Cboe 原油波動率）",
@@ -2177,6 +3021,10 @@
 "zh-TW": "供應前景蓋過海灣風險，油價下跌",
 "zh-CN": "供应前景盖过海湾风险，油价下跌"
 },
+"Oil Gains Amid Supply Disruption Concerns": {
+"zh-TW": "供應中斷疑慮下，油價上漲",
+"zh-CN": "供应中断担忧下，油价上涨"
+},
 "Oil Markets Are Betting on a Surplus That Hasn't Arrived Yet": {
 "zh-TW": "石油市場押注的過剩尚未到來",
 "zh-CN": "石油市场押注的过剩尚未到来"
@@ -2188,6 +3036,22 @@
 "Oil News": {
 "zh-TW": "石油新聞",
 "zh-CN": "石油新闻"
+},
+"Oil Prices Climb as Iran Intensifies Threats to Gulf Oil Exports": {
+"zh-TW": "伊朗加強對波斯灣石油出口的威脅，油價攀升",
+"zh-CN": "伊朗加强对海湾石油出口的威胁，油价攀升"
+},
+"Oil Prices Mixed": {
+"zh-TW": "油價漲跌互見",
+"zh-CN": "油价涨跌互现"
+},
+"Oil Prices Rise as Middle East Supply Disruption Concerns Persist": {
+"zh-TW": "中東供應中斷疑慮持續，油價上漲",
+"zh-CN": "中东供应中断担忧持续，油价上涨"
+},
+"Oil Prices Rise as Traders Assess OPEC+ Decision": {
+"zh-TW": "交易員評估 OPEC+ 決定，油價上漲",
+"zh-CN": "交易员评估 OPEC+ 决定，油价上涨"
 },
 "Oil Remains in Tight Range Amid Surplus Expectations": {
 "zh-TW": "過剩預期下，油價維持窄幅區間",
@@ -2201,13 +3065,41 @@
 "zh-TW": "荷莫茲遭襲，油價攀升",
 "zh-CN": "霍尔木兹遭袭，油价攀升"
 },
+"Oil edges higher as Mideast disruptions counter supply glut concern": {
+"zh-TW": "中東供應受阻抵銷供應過剩疑慮，油價小幅走高",
+"zh-CN": "中东供应受阻抵消供应过剩担忧，油价小幅走高"
+},
 "Oil falls as robust Gulf exports offset Iran escalation": {
 "zh-TW": "海灣出口強勁抵銷伊朗局勢升級，油價下跌",
 "zh-CN": "海湾出口强劲抵消伊朗局势升级，油价下跌"
 },
+"Oil gains": {
+"zh-TW": "油價上漲",
+"zh-CN": "油价上涨"
+},
+"Oil gains but heads for first monthly loss since June on Middle East exports": {
+"zh-TW": "油價上漲，但受中東出口影響，將寫下 6 月以來首次單月下跌",
+"zh-CN": "油价上涨，但受中东出口影响，将写下 6 月以来首次单月下跌"
+},
+"Oil gains more than [[0]] as Mideast disruptions counter supply glut concern": {
+"zh-TW": "中東供應受阻抵銷供應過剩疑慮，油價上漲逾 [[0]]",
+"zh-CN": "中东供应受阻抵消供应过剩担忧，油价上涨逾 [[0]]"
+},
+"Oil heads for first monthly drop since June as Gulf exports recover": {
+"zh-TW": "波斯灣出口回升，油價將寫下 6 月以來首次單月下跌",
+"zh-CN": "海湾出口回升，油价将写下 6 月以来首次单月下跌"
+},
+"Oil heads for first monthly loss in five on Middle East exports": {
+"zh-TW": "受中東出口影響，油價將寫下五個月來首次單月下跌",
+"zh-CN": "受中东出口影响，油价将写下五个月来首次单月下跌"
+},
 "Oil on track to snap [[0]]-week losing streak over supply fears": {
 "zh-TW": "供應憂慮下，油價可望終結連續 [[0]] 週跌勢",
 "zh-CN": "供应担忧下，油价有望终结连续 [[0]] 周跌势"
+},
+"Oil prices extend gains on shipping attacks in Strait of Hormuz": {
+"zh-TW": "荷莫茲海峽航運遇襲，油價延續漲勢",
+"zh-CN": "霍尔木兹海峡航运遇袭，油价延续涨势"
 },
 "Oil prices fall as supply glut concerns offset Middle East disruption fears": {
 "zh-TW": "供應過剩疑慮抵銷中東供應中斷擔憂，油價下跌",
@@ -2221,9 +3113,17 @@
 "zh-TW": "油價因供應過剩憂慮重挫後持穩",
 "zh-CN": "油价因供应过剩担忧大跌后持稳"
 },
+"Oil rebounds as fresh Hormuz attacks offset global supply glut concerns": {
+"zh-TW": "荷莫茲再傳襲擊，抵銷全球供應過剩疑慮，油價反彈",
+"zh-CN": "霍尔木兹再传袭击，抵消全球供应过剩担忧，油价反弹"
+},
 "Oil rises on supply concerns as Iran claims mine strikes on ships": {
 "zh-TW": "伊朗聲稱以水雷襲擊船隻，供應疑慮推升油價",
 "zh-CN": "伊朗声称以水雷袭击船只，供应担忧推升油价"
+},
+"Oil rises over [[0]] as demand rebounds": {
+"zh-TW": "需求回升，油價上漲逾 [[0]]",
+"zh-CN": "需求回升，油价上涨逾 [[0]]"
 },
 "Oil set for first weekly gain in November as Gulf attacks threaten supply recovery": {
 "zh-TW": "海灣襲擊威脅供應復甦，油價可望創 11 月首次單週上漲",
@@ -2232,6 +3132,10 @@
 "Oil volatility": {
 "zh-TW": "原油波動率",
 "zh-CN": "原油波动率"
+},
+"Oman crude OSP falls to [[0]] a barrel for January": {
+"zh-TW": "阿曼原油 1 月官方售價降至每桶 [[0]]",
+"zh-CN": "阿曼原油 1 月官方售价降至每桶 [[0]]"
 },
 "On Binance [[0]] futures": {
 "zh-TW": "在 Binance [[0]] 期貨上",
@@ -2292,6 +3196,10 @@
 "OpenAI Turns the Tables on Apple With Its Own Trade-Secret Theft Claims": {
 "zh-TW": "OpenAI 反將 Apple 一軍，提出自己的商業機密竊取指控",
 "zh-CN": "OpenAI 反将 Apple 一军，提出自己的商业秘密窃取指控"
+},
+"OpenAI Wants to Limit How Much Smarter AI Can Get Than Humans": {
+"zh-TW": "OpenAI 希望限制 AI 能比人類聰明多少",
+"zh-CN": "OpenAI 希望限制 AI 能比人类聪明多少"
 },
 "OpenAI and Anthropic Insiders Fear Their Next AI Models Are Too Dangerous to Release": {
 "zh-TW": "OpenAI 與 Anthropic 內部人士擔心下一代 AI 模型危險到無法發布",
@@ -2385,6 +3293,10 @@
 "zh-TW": "配對帳本：下降趨勢中的 [[0]]/[[1]] 相對價值（H37 V4），前向模擬",
 "zh-CN": "配对账本：下降趋势中的 [[0]]/[[1]] 相对价值（H37 V4），前向模拟"
 },
+"Paper": {
+"zh-TW": "模擬",
+"zh-CN": "模拟"
+},
 "Paper model reading": {
 "zh-TW": "模擬模型讀數",
 "zh-CN": "模拟模型读数"
@@ -2437,9 +3349,25 @@
 "zh-TW": "在最近一段 [[0]] 走勢中的位置",
 "zh-CN": "在最近一段 [[0]] 走势中的位置"
 },
+"Platinum Forecasts – Gold Retreats As Dollar Tests New Highs": {
+"zh-TW": "鉑金預測 – 美元測試新高，黃金回落",
+"zh-CN": "铂金预测 – 美元测试新高，黄金回落"
+},
+"Platinum Forecasts – Gold Retreats As Dollar Tests Yearly Highs": {
+"zh-TW": "鉑金預測 – 美元測試年內高點，黃金回落",
+"zh-CN": "铂金预测 – 美元测试年内高点，黄金回落"
+},
 "Positions as of": {
 "zh-TW": "部位截至",
 "zh-CN": "持仓截至"
+},
+"Pots Money IBS exploit drains [[0]] in USDT on BNB Chain": {
+"zh-TW": "Pots Money IBS 遭攻擊，BNB Chain 上 [[0]] 的 USDT 被抽走",
+"zh-CN": "Pots Money IBS 遭攻击，BNB Chain 上 [[0]] 的 USDT 被抽走"
+},
+"Prediction market court moves will take some time": {
+"zh-TW": "預測市場的訴訟進展還需要一些時間",
+"zh-CN": "预测市场的诉讼进展还需要一些时间"
 },
 "Prelim GDP q/q": {
 "zh-TW": "GDP 季增率初值",
@@ -2521,6 +3449,10 @@
 "zh-TW": "RL 代理，第 [[0]] 階段主要（錯失機會獎勵、趨勢備援），前向模擬",
 "zh-CN": "RL 智能体，第 [[0]] 阶段主要（错失机会奖励、趋势后备），前向模拟"
 },
+"RL book": {
+"zh-TW": "RL 帳本",
+"zh-CN": "RL 账本"
+},
 "RL book, [[0]]: long [[1]] (mean of [[2]] seed agents) from [[3]], entry decided at the [[4]]-[[5]]-[[6]] [[7]]:[[8]] UTC close": {
 "zh-TW": "RL 帳本，[[0]]：自 [[3]] 做多 [[1]]（[[2]] 個種子代理的平均值），進場於 [[4]]-[[5]]-[[6]] [[7]]:[[8]] UTC 收盤時決定",
 "zh-CN": "RL 账本，[[0]]：自 [[3]] 做多 [[1]]（[[2]] 个种子智能体的平均值），入场于 [[4]]-[[5]]-[[6]] [[7]]:[[8]] UTC 收盘时决定"
@@ -2565,9 +3497,21 @@
 "zh-TW": "盤整（最近擺動高點 [[0]]",
 "zh-CN": "盘整（最近摆动高点 [[0]]"
 },
+"Range fade": {
+"zh-TW": "區間逆勢",
+"zh-CN": "区间逆势"
+},
 "Range used today": {
 "zh-TW": "今日已用區間",
 "zh-CN": "今日已用区间"
+},
+"Rate Bets": {
+"zh-TW": "利率押注",
+"zh-CN": "利率押注"
+},
+"Rate-Hike Bets": {
+"zh-TW": "升息押注",
+"zh-CN": "加息押注"
 },
 "Rates and the dollar": {
 "zh-TW": "利率與美元",
@@ -2592,6 +3536,10 @@
 "Realised vol [[0]] / [[1]] / [[2]] (annualised)": {
 "zh-TW": "已實現波動率 [[0]] / [[1]] / [[2]]（年化）",
 "zh-CN": "已实现波动率 [[0]] / [[1]] / [[2]]（年化）"
+},
+"Rebound Faces US Jobs Test as Yields Stay High": {
+"zh-TW": "殖利率居高不下，反彈面臨美國就業數據考驗",
+"zh-CN": "收益率居高不下，反弹面临美国就业数据考验"
 },
 "Reference intervention level": {
 "zh-TW": "參考干預水準",
@@ -2701,9 +3649,29 @@
 "zh-TW": "目前報酬 / 風險（[[0]]）",
 "zh-CN": "当前回报 / 风险（[[0]]）"
 },
+"Ripple and XRP Ledger validators pause lending launch after last-minute checks": {
+"zh-TW": "Ripple 與 XRP Ledger 驗證者在最後檢查後暫停借貸功能上線",
+"zh-CN": "Ripple 与 XRP Ledger 验证者在最后检查后暂停借贷功能上线"
+},
+"Ripple's lending system wins enough votes to bring interest payments to XRP Ledger": {
+"zh-TW": "Ripple 的借貸系統取得足夠票數，將為 XRP Ledger 帶來利息支付",
+"zh-CN": "Ripple 的借贷系统获得足够票数，将为 XRP Ledger 带来利息支付"
+},
+"Ripple’s dollar stablecoin overtakes Trump-linked equivalent": {
+"zh-TW": "Ripple 的美元穩定幣超越與川普相關的同類產品",
+"zh-CN": "Ripple 的美元稳定币超越与特朗普相关的同类产品"
+},
+"Rising Supply Could Limit the Recovery": {
+"zh-TW": "供應增加可能限制回升",
+"zh-CN": "供应增加可能限制回升"
+},
 "Risk and volatility": {
 "zh-TW": "風險與波動率",
 "zh-CN": "风险与波动率"
+},
+"Rocket Companies shares climb on upcoming S&P [[0]] inclusion": {
+"zh-TW": "即將納入 S&P [[0]]，Rocket Companies 股價上漲",
+"zh-CN": "即将纳入 S&P [[0]]，Rocket Companies 股价上涨"
 },
 "Round number, Gold: price came within reach of [[0]]": {
 "zh-TW": "整數關卡，黃金：價格來到 [[0]] 的可及範圍內",
@@ -2737,6 +3705,22 @@
 "zh-TW": "以模擬方式前向運行，以蒐集未見過的證據",
 "zh-CN": "以模拟方式前向运行，以收集未见过的证据"
 },
+"Russia Bars ‘Unfriendly’ Foreigners From Buying Bitcoin and Crypto for Six Months": {
+"zh-TW": "俄羅斯禁止「不友善」外國人購買比特幣與加密貨幣六個月",
+"zh-CN": "俄罗斯禁止“不友好”外国人购买比特币与加密货币六个月"
+},
+"Russia's crypto pivot shows sanctions work as evasion networks evolve": {
+"zh-TW": "俄羅斯轉向加密貨幣顯示制裁有效，規避網路也在演變",
+"zh-CN": "俄罗斯转向加密货币显示制裁有效，规避网络也在演变"
+},
+"Russian venture capitalist revealed as multibillion-dollar stakeholder in Tether": {
+"zh-TW": "俄羅斯創投家被揭露為持有 Tether 數十億美元股份的股東",
+"zh-CN": "俄罗斯风险投资家被曝为持有 Tether 数十亿美元股份的股东"
+},
+"S&P Dow Jones will cut closely held Indonesian shares from indexes": {
+"zh-TW": "S&P Dow Jones 將把股權高度集中的印尼股票自指數中剔除",
+"zh-CN": "S&P Dow Jones 将把股权高度集中的印尼股票从指数中剔除"
+},
 "S&P [[0]] model applied to single stocks": {
 "zh-TW": "套用於個股的 S&P [[0]] 模型",
 "zh-CN": "应用于个股的 S&P [[0]] 模型"
@@ -2768,6 +3752,10 @@
 "S&P futures overnight": {
 "zh-TW": "S&P 期貨隔夜",
 "zh-CN": "S&P 期货隔夜"
+},
+"S&P jumps amid rejuvenated AI trade sentiment": {
+"zh-TW": "AI 交易情緒回溫，S&P 跳漲",
+"zh-CN": "AI 交易情绪回暖，S&P 大涨"
 },
 "SHORT": {
 "zh-TW": "做空",
@@ -2933,6 +3921,10 @@
 "zh-TW": "不含強制進場的交易設定（H120 A",
 "zh-CN": "不含强制入场的交易设定（H120 A"
 },
+"Shadow": {
+"zh-TW": "影子",
+"zh-CN": "影子"
+},
 "Shadow mind: m_regime_trust (H108, card trust per regime bucket)": {
 "zh-TW": "影子心智：m_regime_trust（H108，依市場狀態分組的卡片信任度）",
 "zh-CN": "影子心智：m_regime_trust（H108，按市场状态分组的卡片信任度）"
@@ -3017,6 +4009,10 @@
 "zh-TW": "白銀價格預測",
 "zh-CN": "白银价格预测"
 },
+"Silver and Copper Are Moving": {
+"zh-TW": "白銀與銅正在異動",
+"zh-CN": "白银与铜正在异动"
+},
 "Silver minus gold": {
 "zh-TW": "白銀減黃金",
 "zh-CN": "白银减黄金"
@@ -3025,6 +4021,10 @@
 "zh-TW": "小型股 IWM/SPY",
 "zh-CN": "小盘股 IWM/SPY"
 },
+"South Korean gaming giant Netmarble teams up with Kakao to build stablecoin payment ecosys": {
+"zh-TW": "南韓遊戲巨頭 Netmarble 與 Kakao 合作打造穩定幣支付生態系",
+"zh-CN": "韩国游戏巨头 Netmarble 与 Kakao 合作打造稳定币支付生态系统"
+},
 "Spot ETF flows": {
 "zh-TW": "現貨 ETF 資金流",
 "zh-CN": "现货 ETF 资金流"
@@ -3032,6 +4032,10 @@
 "Spot against perpetual (previous [[0]] bar)": {
 "zh-TW": "現貨對比永續合約（前一根 [[0]] K 線）",
 "zh-CN": "现货对比永续合约（前一根 [[0]] K 线）"
+},
+"Spot bitcoin ETFs report worst month on record with [[0]] billion in November outflows": {
+"zh-TW": "現貨比特幣 ETF 11 月流出 [[0]] 十億，創下史上最差單月",
+"zh-CN": "现货比特币 ETF 11 月流出 [[0]] 十亿，创下史上最差单月"
 },
 "Spot vs perp leadership": {
 "zh-TW": "現貨與永續合約的領先關係",
@@ -3069,6 +4073,10 @@
 "zh-TW": "依擁有者指示啟動（[[0]]），並非因為研究通過：在歷史資料上，H107 的規則 A（此處使用的觸發條件與做多）在 [[1]] 筆交易中持平，而此覆寫規則從未在歷史資料上執行過",
 "zh-CN": "按所有者指示启动（[[0]]），并非因为研究通过：在历史数据上，H107 的规则 A（此处使用的触发条件与做多）在 [[1]] 笔交易中持平，而此覆盖规则从未在历史数据上运行过"
 },
+"State of Crypto": {
+"zh-TW": "State of Crypto",
+"zh-CN": "State of Crypto"
+},
 "StochRSI ([[0]] to daily)": {
 "zh-TW": "StochRSI（[[0]] 至日線）",
 "zh-CN": "StochRSI（[[0]] 至日线）"
@@ -3085,9 +4093,17 @@
 "zh-TW": "StochRSI 核心區做空",
 "zh-CN": "StochRSI 核心区做空"
 },
+"Stock Futures Hold on to Gains as Nvidia CEO Readies for Congress": {
+"zh-TW": "Nvidia 執行長準備赴國會之際，股指期貨守住漲幅",
+"zh-CN": "Nvidia 首席执行官准备赴国会之际，股指期货守住涨幅"
+},
 "Stock-market breadth": {
 "zh-TW": "股市廣度",
 "zh-CN": "股市广度"
+},
+"Strategy exits MSCI": {
+"zh-TW": "Strategy 遭 MSCI 剔除",
+"zh-CN": "Strategy 被 MSCI 剔除"
 },
 "Strategy: RL agent, Phase [[0]] primary (NOT passed, forward paper)": {
 "zh-TW": "策略：RL 代理，第 [[0]] 階段主要（未通過，前向模擬）",
@@ -3192,6 +4208,10 @@
 "Supertrend is up on [[0]] and up on [[1]]": {
 "zh-TW": "Supertrend 在 [[0]] 向上，在 [[1]] 向上",
 "zh-CN": "Supertrend 在 [[0]] 向上，在 [[1]] 向上"
+},
+"Supply Outlook": {
+"zh-TW": "供應前景",
+"zh-CN": "供应前景"
 },
 "Support": {
 "zh-TW": "支撐",
@@ -3353,6 +4373,10 @@
 "zh-TW": "支撐與阻力",
 "zh-CN": "支撑与阻力"
 },
+"Supported by U.S. Rate-Rise Bets": {
+"zh-TW": "受美國升息押注支撐",
+"zh-CN": "受美国加息押注支撑"
+},
 "T1 (half-way) [[0]]": {
 "zh-TW": "T1（中點）[[0]]",
 "zh-CN": "T1（中点）[[0]]"
@@ -3376,6 +4400,10 @@
 "T2 (yesterday's close) [[0]]": {
 "zh-TW": "T2（昨日收盤價）[[0]]",
 "zh-CN": "T2（昨日收盘价）[[0]]"
+},
+"TD Cowen expects Democrats to investigate World Liberty Financial after token plunge": {
+"zh-TW": "TD Cowen 預期代幣暴跌後，民主黨將調查 World Liberty Financial",
+"zh-CN": "TD Cowen 预期代币暴跌后，民主党将调查 World Liberty Financial"
 },
 "TRAIL_MA -> FLAT": {
 "zh-TW": "TRAIL_MA -> 空手",
@@ -3425,6 +4453,10 @@
 "zh-TW": "Tenkan 低於 Kijun（在最近一根已收 K 線於 [[0]] 交叉）",
 "zh-CN": "Tenkan 低于 Kijun（在最近一根已收 K 线于 [[0]] 交叉）"
 },
+"Tesla merger could come as early as year-end": {
+"zh-TW": "與 Tesla 的合併最快可能在年底進行",
+"zh-CN": "与 Tesla 的合并最快可能在年底进行"
+},
 "Tether buys [[0]] million of Bitdeer shares as stock hovers near all-time low": {
 "zh-TW": "Tether 買進 [[0]] 百萬 Bitdeer 股票，該股徘徊在歷史低點附近",
 "zh-CN": "Tether 买入 [[0]] 百万 Bitdeer 股票，该股徘徊在历史低点附近"
@@ -3469,6 +4501,10 @@
 "zh-TW": "The Wall Street Journal",
 "zh-CN": "The Wall Street Journal"
 },
+"The Week Ahead": {
+"zh-TW": "本週展望",
+"zh-CN": "本周展望"
+},
 "The [[0]] and daily trend on Brent oil point down, but the [[1]] structure has turned up": {
 "zh-TW": "布蘭特原油的 [[0]] 與日線趨勢向下，但 [[1]] 結構已轉為向上",
 "zh-CN": "布伦特原油的 [[0]] 与日线趋势向下，但 [[1]] 结构已转为向上"
@@ -3488,6 +4524,14 @@
 "The [[0]] and daily trend on [[1]] point up": {
 "zh-TW": "[[1]] 的 [[0]] 與日線趨勢指向上方",
 "zh-CN": "[[1]] 的 [[0]] 与日线趋势指向上方"
+},
+"The [[0]] and daily trend on gold point down": {
+"zh-TW": "黃金的 [[0]] 與日線趨勢指向下方",
+"zh-CN": "黄金的 [[0]] 与日线趋势指向下方"
+},
+"The [[0]] and daily trend on gold point up": {
+"zh-TW": "黃金的 [[0]] 與日線趨勢指向上方",
+"zh-CN": "黄金的 [[0]] 与日线趋势指向上方"
 },
 "The [[0]] and daily trend on silver point down, but the [[1]] structure has turned up": {
 "zh-TW": "白銀的 [[0]] 與日線趨勢向下，但 [[1]] 結構已轉為向上",
@@ -3561,6 +4605,10 @@
 "zh-TW": "它們是前向模擬帳本：沒有任何 RL 代理通過對比買入持有的測試，且每個幣種累積 [[0]] 筆已平倉前向交易之前不會有裁決",
 "zh-CN": "它们是前向模拟账本：没有任何 RL 智能体通过对比买入持有的测试，且每个币种累积 [[0]] 笔已平仓前向交易之前不会有裁决"
 },
+"This AI System Automatically Finds Ways to Beat Nation-State Internet Censorship": {
+"zh-TW": "這套 AI 系統能自動找出突破國家級網路審查的方法",
+"zh-CN": "这套 AI 系统能自动找出突破国家级网络审查的方法"
+},
 "This second range for the same mean per trade lets results move together within a day, so it is wider when they do": {
 "zh-TW": "針對相同的每筆交易平均值，這第二個區間允許結果在同一天內連動，因此當結果連動時區間會更寬",
 "zh-CN": "针对相同的每笔交易平均值，这第二个区间允许结果在同一天内联动，因此当结果联动时区间会更宽"
@@ -3592,6 +4640,14 @@
 "Tokyo [[0]]:[[1]] for [[2]]": {
 "zh-TW": "東京 [[0]]:[[1]]，適用於 [[2]]",
 "zh-CN": "东京 [[0]]:[[1]]，适用于 [[2]]"
+},
+"Toothpaste—Everything Is an AI Trade Now": {
+"zh-TW": "牙膏：如今什麼都是 AI 交易",
+"zh-CN": "牙膏：如今什么都是 AI 交易"
+},
+"Top cryptographers form review group as rumors swirl over AI breakthroughs in encryption": {
+"zh-TW": "AI 破解加密的傳聞四起，頂尖密碼學家成立審查小組",
+"zh-CN": "AI 破解加密的传闻四起，顶尖密码学家成立审查小组"
 },
 "Total": {
 "zh-TW": "總計",
@@ -3645,6 +4701,10 @@
 "zh-TW": "趨勢品質與擠壓",
 "zh-CN": "趋势质量与挤压"
 },
+"Trump Media borrows [[0]] million against its bitcoin to pay off debt used to buy [[1]]": {
+"zh-TW": "Trump Media 以其比特幣為抵押借入 [[0]] 百萬，償還先前用於買進 [[1]] 的債務",
+"zh-CN": "Trump Media 以其比特币为抵押借入 [[0]] 百万，偿还先前用于买入 [[1]] 的债务"
+},
 "Trump Tariff Risks Cloud the Rally Above [[0]]": {
 "zh-TW": "川普關稅風險為 [[0]] 上方的漲勢蒙上陰影",
 "zh-CN": "特朗普关税风险为 [[0]] 上方的涨势蒙上阴影"
@@ -3657,9 +4717,25 @@
 "zh-TW": "典型行進幅度",
 "zh-CN": "典型行进幅度"
 },
+"U.S. Data in Focus": {
+"zh-TW": "美國數據成焦點",
+"zh-CN": "美国数据成焦点"
+},
+"U.S. Dollar Seen Supported Unless Jobs Data Cools": {
+"zh-TW": "除非就業數據降溫，美元料將獲得支撐",
+"zh-CN": "除非就业数据降温，美元料将获得支撑"
+},
 "U.S. Stocks Jump as Huang Return Triggers AI Rally": {
 "zh-TW": "黃仁勳回歸引爆 AI 漲勢，美股跳漲",
 "zh-CN": "黄仁勋回归引发 AI 涨势，美股大涨"
+},
+"U.S. Stocks Rise as Tech Stocks Keep Regaining Ground": {
+"zh-TW": "科技股持續收復失土，美股上漲",
+"zh-CN": "科技股持续收复失地，美股上涨"
+},
+"U.S. Stocks Set to Extend Rally With Nvidia Conference in Focus": {
+"zh-TW": "Nvidia 大會成焦點，美股可望延續漲勢",
+"zh-CN": "Nvidia 大会成焦点，美股有望延续涨势"
 },
 "U.S. commercial crude": {
 "zh-TW": "美國商業原油",
@@ -3668,6 +4744,14 @@
 "U.S. commercial crude [[0]] million barrels": {
 "zh-TW": "美國商業原油 [[0]] 百萬桶",
 "zh-CN": "美国商业原油 [[0]] 百万桶"
+},
+"U.S. jobs": {
+"zh-TW": "美國就業",
+"zh-CN": "美国就业"
+},
+"U.S. stock futures rise after Wall St logs deep Nov losses": {
+"zh-TW": "華爾街 11 月大跌後，美國股指期貨上漲",
+"zh-CN": "华尔街 11 月大跌后，美国股指期货上涨"
 },
 "U.S. stock futures rise in holiday-thinned trade": {
 "zh-TW": "假期交投清淡，美股期貨上漲",
@@ -3873,6 +4957,10 @@
 "zh-TW": "等待訊號：自移動停損平掉上一筆交易後一直空手",
 "zh-CN": "等待信号：自移动止损平掉上一笔交易后一直空仓"
 },
+"WGC Calls Dollar Stretched": {
+"zh-TW": "WGC 稱美元漲勢過度",
+"zh-CN": "WGC 称美元涨势过度"
+},
 "WLFI plunges to record low as Trump-backed project props up loan on protocol co-founded by": {
 "zh-TW": "WLFI 暴跌至歷史新低，川普支持的專案力撐一筆貸款，該貸款所在協議的共同創辦人為",
 "zh-CN": "WLFI 暴跌至历史新低，特朗普支持的项目力撑一笔贷款，该贷款所在协议的联合创始人为"
@@ -3885,13 +4973,25 @@
 "zh-TW": "等待下一個開盤",
 "zh-CN": "等待下一个开盘"
 },
+"Wall Street climbs": {
+"zh-TW": "華爾街走高",
+"zh-CN": "华尔街走高"
+},
 "Wall Street ends higher as battered AI stocks gain in volatile week": {
 "zh-TW": "華爾街收高，受挫的 AI 股在震盪的一週中上漲",
 "zh-CN": "华尔街收高，受挫的 AI 股在震荡的一周中上涨"
 },
+"Wall Street ends up": {
+"zh-TW": "華爾街收高",
+"zh-CN": "华尔街收高"
+},
 "Wall Street futures jump after major indexes enter correction territory": {
 "zh-TW": "主要指數進入修正區間後，華爾街期貨跳漲",
 "zh-CN": "主要指数进入回调区间后，华尔街期货大涨"
+},
+"Wall Street rises as renewed AI optimism lifts Nasdaq": {
+"zh-TW": "AI 樂觀情緒再起帶動 Nasdaq，華爾街上漲",
+"zh-CN": "AI 乐观情绪再起带动 Nasdaq，华尔街上涨"
 },
 "Watch list": {
 "zh-TW": "觀察清單",
@@ -3928,6 +5028,10 @@
 "Weekly review": {
 "zh-TW": "每週回顧",
 "zh-CN": "每周回顾"
+},
+"What Is Qwen? A Guide to Alibaba’s AI Model Family": {
+"zh-TW": "Qwen 是什麼？阿里巴巴 AI 模型家族指南",
+"zh-CN": "Qwen 是什么？阿里巴巴 AI 模型家族指南"
 },
 "What did you see in it that I could not read": {
 "zh-TW": "您從中看到了什麼我無法讀取的訊息",
@@ -4556,6 +5660,10 @@
 "[[0]] USD after [[1]] USD fees": {
 "zh-TW": "扣除 [[1]] USD 手續費後 [[0]] USD",
 "zh-CN": "扣除 [[1]] USD 手续费后 [[0]] USD"
+},
+"[[0]] USD so far": {
+"zh-TW": "目前 [[0]] USD",
+"zh-CN": "目前 [[0]] USD"
 },
 "[[0]] [[1]] ([[2]]) in either direction": {
 "zh-TW": "任一方向 [[0]] [[1]]（[[2]]）",
@@ -5277,6 +6385,10 @@
 "zh-TW": "[[1]] 小時內 [[0]] 點",
 "zh-CN": "[[1]] 小时内 [[0]] 点"
 },
+"[[0]] pts": {
+"zh-TW": "[[0]] 點",
+"zh-CN": "[[0]] 点"
+},
 "[[0]] puts of open interest per call": {
 "zh-TW": "未平倉量中每口買權對應 [[0]] 口賣權",
 "zh-CN": "未平仓量中每张看涨期权对应 [[0]] 张看跌期权"
@@ -5380,6 +6492,14 @@
 "[[0]] to [[1]] ([[2]])": {
 "zh-TW": "[[0]] 至 [[1]]（[[2]]）",
 "zh-CN": "[[0]] 至 [[1]]（[[2]]）"
+},
+"[[0]] to daily trend down": {
+"zh-TW": "[[0]] 至日線趨勢向下",
+"zh-CN": "[[0]] 至日线趋势向下"
+},
+"[[0]] to daily trend up": {
+"zh-TW": "[[0]] 至日線趨勢向上",
+"zh-CN": "[[0]] 至日线趋势向上"
 },
 "[[0]] touch": {
 "zh-TW": "[[0]] 次觸及",
@@ -5841,6 +6961,10 @@
 "zh-TW": "資產管理機構淨部位 [[0]]",
 "zh-CN": "资产管理机构净持仓 [[0]]"
 },
+"at [[0]] price is [[1]] hourly ATRs above the overnight high and [[2]] above the low": {
+"zh-TW": "於 [[0]]，價格高於隔夜高點 [[1]] 倍小時 ATR，高於低點 [[2]] 倍",
+"zh-CN": "于 [[0]]，价格高于隔夜高点 [[1]] 倍小时 ATR，高于低点 [[2]] 倍"
+},
 "at [[0]] price is [[1]] hourly ATRs below the overnight high and [[2]] above the low": {
 "zh-TW": "於 [[0]]，價格低於隔夜高點 [[1]] 倍小時 ATR，高於低點 [[2]] 倍",
 "zh-CN": "于 [[0]]，价格低于隔夜高点 [[1]] 倍小时 ATR，高于低点 [[2]] 倍"
@@ -6017,9 +7141,17 @@
 "zh-TW": "但 Heikin-Ashi 趨勢（[[0]] 至 [[1]]）指向相反方向（[[2]] 點）",
 "zh-CN": "但 Heikin-Ashi 趋势（[[0]] 至 [[1]]）指向相反方向（[[2]] 点）"
 },
+"but Hull moving average points the other way": {
+"zh-TW": "但 Hull 移動平均線指向相反方向",
+"zh-CN": "但 Hull 移动平均线指向相反方向"
+},
 "but Linear-regression channel ([[0]] to daily) points the other way ([[1]] pts)": {
 "zh-TW": "但線性迴歸通道（[[0]] 至日線）指向相反方向（[[1]] 點）",
 "zh-CN": "但线性回归通道（[[0]] 至日线）指向相反方向（[[1]] 点）"
+},
+"but Moving averages as support and resistance points the other way": {
+"zh-TW": "但作為支撐與阻力的移動平均線指向相反方向",
+"zh-CN": "但作为支撑与阻力的移动平均线指向相反方向"
 },
 "but Options": {
 "zh-TW": "但選擇權",
@@ -6029,6 +7161,10 @@
 "zh-TW": "但樞軸點（日線與週線）指向相反方向（[[0]] 點）",
 "zh-CN": "但枢轴点（日线与周线）指向相反方向（[[0]] 点）"
 },
+"but StochRSI ([[0]] to daily) points the other way ([[1]] pts)": {
+"zh-TW": "但 StochRSI（[[0]] 至日線）指向相反方向（[[1]] 點）",
+"zh-CN": "但 StochRSI（[[0]] 至日线）指向相反方向（[[1]] 点）"
+},
 "but Support and resistance points the other way ([[0]] pts)": {
 "zh-TW": "但支撐與阻力指向相反方向（[[0]] 點）",
 "zh-CN": "但支撑与阻力指向相反方向（[[0]] 点）"
@@ -6036,6 +7172,26 @@
 "but Time and session points the other way ([[0]] pts)": {
 "zh-TW": "但時間與時段指向相反方向（[[0]] 點）",
 "zh-CN": "但时间与时段指向相反方向（[[0]] 点）"
+},
+"but Trade setups points the other way": {
+"zh-TW": "但交易設定指向相反方向",
+"zh-CN": "但交易设定指向相反方向"
+},
+"but Working strategies points the other way": {
+"zh-TW": "但有效的策略指向相反方向",
+"zh-CN": "但有效的策略指向相反方向"
+},
+"but heads for first monthly loss in five on Middle East exports": {
+"zh-TW": "但受中東出口影響，將寫下五個月來首次單月下跌",
+"zh-CN": "但受中东出口影响，将写下五个月来首次单月下跌"
+},
+"but many rumors ‘wrong’": {
+"zh-TW": "但許多傳聞「有誤」",
+"zh-CN": "但许多传闻“有误”"
+},
+"but researchers say Bitcoin": {
+"zh-TW": "但研究人員表示比特幣",
+"zh-CN": "但研究人员表示比特币"
 },
 "but the [[0]] structure has turned down": {
 "zh-TW": "但 [[0]] 結構已轉為向下",
@@ -6341,6 +7497,10 @@
 "zh-TW": "於 [[0]] [[1]] 進場",
 "zh-CN": "于 [[0]] [[1]] 入场"
 },
+"entry decided at the [[0]]-[[1]]-[[2]] [[3]]:[[4]] UTC close": {
+"zh-TW": "進場於 [[0]]-[[1]]-[[2]] [[3]]:[[4]] UTC 收盤時決定",
+"zh-CN": "入场于 [[0]]-[[1]]-[[2]] [[3]]:[[4]] UTC 收盘时决定"
+},
 "eqbreadth": {
 "zh-TW": "eqbreadth",
 "zh-CN": "eqbreadth"
@@ -6412,6 +7572,10 @@
 "fear now is priced above the next three months)": {
 "zh-TW": "當下恐慌的定價高於未來三個月）",
 "zh-CN": "当下恐慌的定价高于未来三个月）"
+},
+"fees [[0]] USD": {
+"zh-TW": "手續費 [[0]] USD",
+"zh-CN": "手续费 [[0]] USD"
 },
 "fees [[0]] a side, spread [[1]] bp, volatility slippage, real perp funding paid or received on the short leg": {
 "zh-TW": "手續費每邊 [[0]]，價差 [[1]] bp，波動率滑價，空頭腿實際支付或收取的永續合約資金費率",
@@ -6529,6 +7693,10 @@
 "zh-TW": "折數占比 [[0]]，不顯著",
 "zh-CN": "折数占比 [[0]]，不显著"
 },
+"forward": {
+"zh-TW": "前向",
+"zh-CN": "前向"
+},
 "forward paper)": {
 "zh-TW": "前向模擬）",
 "zh-CN": "前向模拟）"
@@ -6592,6 +7760,10 @@
 "gold at [[0]] is testing support at [[1]] (round number)": {
 "zh-TW": "黃金在 [[0]]，正測試 [[1]] 的支撐（整數關卡）",
 "zh-CN": "黄金在 [[0]]，正测试 [[1]] 的支撑（整数关口）"
+},
+"gold has pulled back into the [[0]] Fibonacci golden zone ([[1]]-[[2]]) of its down-leg": {
+"zh-TW": "黃金已回檔至其下跌段的 [[0]] 斐波那契黃金區（[[1]]-[[2]]）",
+"zh-CN": "黄金已回调至其下跌段的 [[0]] 斐波那契黄金区（[[1]]-[[2]]）"
 },
 "gold has pulled back into the [[0]] Fibonacci golden zone ([[1]]-[[2]]) of its up-leg": {
 "zh-TW": "黃金已回檔至其上漲波段的 [[0]] 斐波那契黃金區（[[1]]-[[2]]）",
@@ -7253,6 +8425,10 @@
 "zh-TW": "傾向",
 "zh-CN": "倾向"
 },
+"led by rebounding Alphabet": {
+"zh-TW": "由反彈的 Alphabet 領漲",
+"zh-CN": "由反弹的 Alphabet 领涨"
+},
 "leg end [[0]] h ago": {
 "zh-TW": "波段終點在 [[0]] 小時前",
 "zh-CN": "波段终点在 [[0]] 小时前"
@@ -7308,6 +8484,14 @@
 "long": {
 "zh-TW": "做多",
 "zh-CN": "做多"
+},
+"long [[0]]": {
+"zh-TW": "做多 [[0]]",
+"zh-CN": "做多 [[0]]"
+},
+"long [[0]] (mean of [[1]] seed agents) from [[2]]": {
+"zh-TW": "自 [[2]] 做多 [[0]]（[[1]] 個種子代理的平均值）",
+"zh-CN": "自 [[2]] 做多 [[0]]（[[1]] 个种子智能体的平均值）"
 },
 "long [[0]] [[1]] spot / short [[2]] [[3]] perp": {
 "zh-TW": "做多 [[0]] [[1]] 現貨 / 做空 [[2]] [[3]] 永續合約",
@@ -7392,6 +8576,10 @@
 "marked at [[0]]": {
 "zh-TW": "以 [[0]] 計價",
 "zh-CN": "按 [[0]] 计价"
+},
+"marked at the [[0]]-[[1]]-[[2]] [[3]]:[[4]] UTC close [[5]]": {
+"zh-TW": "以 [[0]]-[[1]]-[[2]] [[3]]:[[4]] UTC 收盤價 [[5]] 計價",
+"zh-CN": "按 [[0]]-[[1]]-[[2]] [[3]]:[[4]] UTC 收盘价 [[5]] 计价"
 },
 "market value is [[0]] realised value": {
 "zh-TW": "市場價值為已實現價值的 [[0]]",
@@ -7813,6 +9001,14 @@
 "zh-TW": "最後一根已收 K 線未測試任何價位",
 "zh-CN": "最后一根已收 K 线未测试任何价位"
 },
+"now long [[0]]": {
+"zh-TW": "目前做多 [[0]]",
+"zh-CN": "目前做多 [[0]]"
+},
+"now short [[0]]": {
+"zh-TW": "目前做空 [[0]]",
+"zh-CN": "目前做空 [[0]]"
+},
 "off": {
 "zh-TW": "關閉",
 "zh-CN": "关闭"
@@ -7925,6 +9121,10 @@
 "zh-TW": "起點 [[0]]）",
 "zh-CN": "起点 [[0]]）"
 },
+"other AI stocks": {
+"zh-TW": "其他 AI 股",
+"zh-CN": "其他 AI 股"
+},
 "over [[0]] hours neither moved first by lag-one correlation ([[1]])": {
 "zh-TW": "過去 [[0]] 小時，依滯後一期相關性，兩者皆未先動（[[1]]）",
 "zh-CN": "过去 [[0]] 小时，按滞后一期相关性，两者均未先动（[[1]]）"
@@ -8020,6 +9220,10 @@
 "previous [[0]])": {
 "zh-TW": "前值 [[0]]）",
 "zh-CN": "前值 [[0]]）"
+},
+"price [[0]]": {
+"zh-TW": "價格 [[0]]",
+"zh-CN": "价格 [[0]]"
 },
 "price [[0]] ATR above it": {
 "zh-TW": "價格高於它 [[0]] ATR",
@@ -8321,6 +9525,10 @@
 "zh-TW": "平靜",
 "zh-CN": "平静"
 },
+"raising rate hike expe": {
+"zh-TW": "推升升息預期",
+"zh-CN": "推升加息预期"
+},
 "range at [[0]])": {
 "zh-TW": "區間在 [[0]]）",
 "zh-CN": "区间在 [[0]]）"
@@ -8328,6 +9536,14 @@
 "rates": {
 "zh-TW": "利率",
 "zh-CN": "利率"
+},
+"re-sized [[0]] time": {
+"zh-TW": "已調整部位大小 [[0]] 次",
+"zh-CN": "已调整仓位大小 [[0]] 次"
+},
+"re-sized [[0]] times": {
+"zh-TW": "已調整部位大小 [[0]] 次",
+"zh-CN": "已调整仓位大小 [[0]] 次"
 },
 "read over the last [[0]] bars of each timeframe": {
 "zh-TW": "取各時間週期最近 [[0]] 根 K 線讀取",
@@ -8705,6 +9921,14 @@
 "zh-TW": "做空",
 "zh-CN": "做空"
 },
+"short [[0]]": {
+"zh-TW": "做空 [[0]]",
+"zh-CN": "做空 [[0]]"
+},
+"short [[0]] (mean of [[1]] seed agents) from [[2]]": {
+"zh-TW": "自 [[2]] 做空 [[0]]（[[1]] 個種子代理的平均值）",
+"zh-CN": "自 [[2]] 做空 [[0]]（[[1]] 个种子智能体的平均值）"
+},
 "short [[0]] [[1]] perp / long [[2]] [[3]] spot": {
 "zh-TW": "做空 [[0]] [[1]] 永續合約 / 做多 [[2]] [[3]] 現貨",
 "zh-CN": "做空 [[0]] [[1]] 永续合约 / 做多 [[2]] [[3]] 现货"
@@ -8965,6 +10189,10 @@
 "zh-TW": "支撐接近",
 "zh-CN": "支撑接近"
 },
+"surplus looms": {
+"zh-TW": "供應過剩隱現",
+"zh-CN": "供应过剩隐现"
+},
 "swings confirmed [[0]] bars after": {
 "zh-TW": "擺動點在其後 [[0]] 根 K 線確認",
 "zh-CN": "摆动点在其后 [[0]] 根 K 线确认"
@@ -9004,6 +10232,10 @@
 "tech rebound in focus": {
 "zh-TW": "科技股反彈受關注",
 "zh-CN": "科技股反弹受关注"
+},
+"tech stocks": {
+"zh-TW": "科技股",
+"zh-CN": "科技股"
 },
 "testing the EMA [[0]] ([[1]]) from above": {
 "zh-TW": "自上方測試 EMA [[0]]（[[1]]）",
