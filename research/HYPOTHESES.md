@@ -8413,3 +8413,31 @@ card that led most often over the history is Coinbase premium (17% of sessions),
 the two cards that leaned wrong since 10 Nov are not weak cards on the long record. So the flat 5% is the floor and the
 cap, as described, but on this history sharpening the say toward the learned leaders made the members' book worse, not
 better; nothing here argues for changing the mix. History only; not a proven edge either way.
+
+## H133. Even odds at the card's average reading, not at a zero reading: removing the cards' standing lean (registered 03 Dec 2026, 05:27 UTC, before any H133 number was computed)
+
+**Why.** Live since 10 Nov, the Support and resistance card (40% of the say on BTC and ETH) leaned down on 99-100% of
+rows (median -11 points) whatever the week did, and on WTI and Brent it leaned up on 100% of rows (median +14.5); the
+WTI-Brent curve card leaned down on 100% (research/out/diag_metals_oil/). The cause is CFG["even_prior"] (v4, 10 Nov):
+after each fit the up and down intercepts are set level, which gives even odds at a ZERO reading; for readings that are
+never negative (a level's strength, how near resistance is) the fitted intercept was what balanced them, so the card keeps
+a fixed lean. The owner, asked "Should I test on history a fix for the card's built-in lean?", said: **"Yes test it now"**.
+
+**The rule (variant "centred").** The same fits, cache and everything else as the live engine; only the intercepts change.
+At each weekly refit, x_bar = the average of every reading over that refit's own training rows (the rows the fit used,
+all assets of the group pooled; no look-ahead). For each voice, with up and down weight rows w_up, w_down and the level
+intercept c that even_prior leaves: intercept_up = c - d/2, intercept_down = c + d/2, d = (w_up - w_down) . x_bar[the
+voice's readings]. So a voice gives even odds between up and down at its training-average reading and leans only as the
+readings move away from it; the sum of the two intercepts (the "neither" odds) is unchanged. Trust is then learned on the
+centred voices' own graded calls, exactly as live. The Lead, the trail Setups book's entries and its setups all follow.
+
+**Verdict, fixed now (the members' book, BTC and ETH, from birth to 2026-11-30 23:45).** b_trail_setups' setups joined at
+today's bars on each variant's own opening Lead at the deciding close (BTC >= 5.0, ETH >= 3.0). "Survives" only if the
+centred variant's joined summed R is above the live engine's in the first half (setups opened before 8 Jun 2023) AND in
+the second half, AND its claimed-edge 24h hit rate (|Lead| >= 5) is not below the live engine's in either half.
+Otherwise "not shown to help". Reported beside it: holdout (2025-11-11 on), each coin, worst fall, every setup with no bar,
+the share of sessions the Support and resistance card leans down (live and centred), the share of sessions the Lead is
+short. Described only (deciding nothing): the same two variants on WTI and Brent and on gold and silver (every trail
+setup's summed R, the claimed-edge and all-call 24h hit rates, the levels card's lean share). Caveat said now: the bars
+5.0 / 3.0 were set on the live Lead; a centred Lead has another scale. History only; nothing live changes, and turning
+this on would be a new engine version that changes the Lead the vault filters on: the owner's decision.
