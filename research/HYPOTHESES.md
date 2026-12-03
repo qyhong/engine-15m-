@@ -8574,3 +8574,27 @@ A's 3); longs only, "no fuller bar shown to hold".** Said plainly: on gold and s
 about the size of the trading cost, so any bar loose enough to give the members a metal trade every week or two is about
 break-even at 0.05%% a side and loses at 0.10%%. What it costs to trade on the vault's exchange (taker or maker) decides
 whether a fuller bar is worth paper time. History only; not a proven edge.
+
+## H137. The main engine's gold and silver books sit flat for weeks after a trailing-stop exit: a shorter wait (registered 03 Dec 2026, 16:34 UTC, before any H137 number was computed)
+
+**Why.** The owner: **"Also improve gold and silver trade frequency. It is pending too long"**, then **"I am talking about
+minds15 engine first"**. The main books on XAUUSD and XAGUSD have been flat since 23 Nov 01:00 UTC, when both trailing
+stops closed (gold +10.9%, silver +20.0%). Since v5.2.8 (`CFG["trail_wait_signal"]`, 21 Nov, the owner chose "Wait for a
+signal") a "TRAIL" exit switches the forced entry off until one side clears the entry bar (5 points, 15 against the
+higher-timeframe bias), and the metals' Lead is small (median about 1.3 points), so the wait has no end in sight. The
+config note itself says no study has read the trail without the forced re-entry.
+
+**Variants (fixed now; the main book on gold and silver through `backtest.run_book` exactly as `live.step` calls it,
+odds mixed as live, birth to 2026-11-30 23:45).**
+- V0 live: the trail, the wait open-ended.
+- V1 no wait: after a "TRAIL" exit the 4-session mandate stays (as after any other exit).
+- V2 the wait ends after 96 flat sessions (one trading day); V3 after 384 (about four trading days). A new research key
+  `trail_wait_max` in `backtest.run_book` (absent live; the golden tests stay green).
+- V4 the wait open-ended but the entry bar 3 points instead of 5 (`theta_enter` 0.03 on that book; shocks keep 10).
+
+**Verdict, fixed now (gold and silver pooled, in R at the engine's cost).** A variant is "better" if its summed R is
+above V0's in the first half (opened before 8 Jun 2023) AND in the second half, and its pooled worst fall (the sum of the
+two $10,000 books) is not more than 5 points deeper than V0's. Among the better ones, "best" is the one with the most
+trades a year. None better: "no shorter wait shown to help". Reported beside it: trades a year, share of time flat, the
+longest flat stretch, net $, the holdout (2025-11-11 on), each metal, and the result at 0.05% a side. History only;
+changing the rule is a new engine version and the owner's decision.

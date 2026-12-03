@@ -142,6 +142,8 @@ def run_book(px, odds, shock, tide, unit, cfg, lo, hi, cost_mult=1.0, state=None
     # the raw CFG holds the LIST there), with its arrays, and never together with the Target 1 rules.
     trail = cfg.get("trail_stop") is True and trail_aux is not None and not be
     wait_rule = trail and cfg.get("trail_wait") is True          # no forced entry after a "TRAIL" exit
+    wait_max = cfg.get("trail_wait_max") if wait_rule else None   # H137 research key (absent live): the wait ends
+    #   after this many flat sessions and the mandate returns; absent or None keeps the wait open-ended
     trail_on, wait_sig = False, False
     if trail:
         t_atr, t_lo, t_hi = trail_aux["atr15"], trail_aux["sw_lo"], trail_aux["sw_hi"]
@@ -248,7 +250,8 @@ def run_book(px, odds, shock, tide, unit, cfg, lo, hi, cost_mult=1.0, state=None
                                        tide[i] if tide[i] == tide[i] else 0.0, cfg,
                                        bias=0 if bias is None or bias[i] != bias[i] else int(bias[i]),
                                        guard=False if guard is None else bool(guard[i]))
-        if wait_sig and pos == 0 and a == policy.FORCED:          # v5.2.8: after a trail exit only a signal enters
+        if wait_sig and pos == 0 and a == policy.FORCED and not (wait_max and idle >= wait_max):   # v5.2.8: after a
+            # trail exit only a signal enters (H137: or the mandate, once trail_wait_max flat sessions have passed)
             a, target, why = policy.IDLE, 0, "wait_for_signal_after_trail"
         if a == policy.IDLE:
             idle += 1
