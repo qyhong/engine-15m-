@@ -8391,3 +8391,25 @@ every setup); ETH 3.0 (first half -20.1R against -50.1R for every setup). Audit 
 took the opening Lead (and its level ladder) one bar late; the members' original "Lead above 5.0" rule (owner, 23 Nov, in
 the vault session) came from no Lead test, so no verdict built on a wrong bar stands. Nothing live changes; the bars are the
 vault session's switch and the owner's decision.
+
+**H132 result (3 Dec 2026; research/h132_learned_spread.py, research/out/h132_learned_spread/; server, nice 19, 04:49 to
+04:59 UTC).** The live mix replayed this way reproduces H130's members' figures exactly (1,507 joined setups, +44.0R).
+**"Not shown to help": all three checks fail.** Joined setups, summed R, live mix against "learned": first half -7.6R
+(805) against -9.5R (948); second half +51.6R (702) against +2.5R (866); holdout +2.2R (224) against -24.6R (248); whole
+span +44.0R against -7.0R (1,814); BTC +11.9R against +13.2R, ETH +32.1R against -20.2R; worst fall -35.0R against
+-53.6R. Claimed-edge 24-hour hit rate: first half 52.84% (42,786 calls) against 51.81% (57,121); second half 54.37%
+(27,664) against 53.10% (40,812); holdout 55.00% against 55.62%. The learned mix makes more 5-point calls and they are
+right less often; the Lead's sign differs from the live mix in 12% of sessions. Every setup (no bar): -72.3R against
+-71.4R. Described only: no cap +27.9R joined (first half -16.5R, second +44.5R, holdout -3.9R; hit 51.94% / 53.00%);
+Coinbase premium and perp basis off the voting list +25.0R (first half -20.9R, second +45.9R, holdout +0.3R; hit
+52.54% / 54.24%). Neither is above the live mix in either half.
+The explanation holds on the numbers (shares only): on the last session (30 Nov 23:45) the live shares before the
+silent-voice step are levels 0.40 and the twelve others 0.05 each, while their decayed loss sums differ widely (behind
+levels: regime 33.7, breadth 44.9, trend 47.0, ... basis 72.0, Coinbase premium 86.3, the worst of the thirteen); the
+learned mix on that row would give levels 36%, regime 36%, breadth 8%, trend 5% and the rest under 3%. Over the whole
+history a voting card led above the cap in 20% of sessions, all thirteen were equal (a non-voting voice had the lowest
+loss) in 20%, and the lowest-loss voice was a voting card only 28% of the time; the median largest share is 18%. The
+card that led most often over the history is Coinbase premium (17% of sessions), then levels (13%) and breadth (11%):
+the two cards that leaned wrong since 10 Nov are not weak cards on the long record. So the flat 5% is the floor and the
+cap, as described, but on this history sharpening the say toward the learned leaders made the members' book worse, not
+better; nothing here argues for changing the mix. History only; not a proven edge either way.
