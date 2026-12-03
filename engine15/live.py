@@ -60,8 +60,10 @@ def open_trade(asset, st, mark, close_time, cfg):
     if st["pos"] == 0:
         flat = dict(base, status="FLAT", idle_sessions=st["idle"], idle_max=cfg["idle_max"], equity_marked=round(st["eq"], 2))
         if st.get("wait_signal"):                                # v5.2.8: flat after a trailing-stop exit
+            wm = cfg.get("trail_wait_max")
             flat.update(wait_signal=True, waiting_for="a signal: after a trailing-stop exit there is no forced entry; "
-                        "the book enters when one side clears the entry bar")
+                        "the book enters when one side clears the entry bar" + (
+                            "" if not wm else ", or by the mandate once flat for %d sessions" % int(wm)))
         return flat
     pos, qty, entry, stop = st["pos"], st["qty"], st["entry"], st["stop"]
     unreal = qty * pos * (mark - entry)
@@ -196,7 +198,8 @@ def asset_cfg(a, cfg):
     half_t1 (v5.2.6): whether it also closes half there (CFG["half_t1"]; only markets that are in be_t1 too).
     t2_exit (v5.2.7): whether the rest is closed at Target 2 (CFG["t2_exit"]; only markets that are in half_t1 too).
     trail_stop (v5.2.8): whether the stop trails after 1R (CFG["trail_stop"]; never a market that is in be_t1).
-    trail_wait (v5.2.8): whether a trail exit switches the forced entry off (CFG["trail_wait_signal"])."""
+    trail_wait (v5.2.8): whether a trail exit switches the forced entry off (CFG["trail_wait_signal"]).
+    trail_wait_max (v5.2.14): the most flat sessions that wait lasts (CFG["trail_wait_max"]; None: no end)."""
     be = a in (CFG.get("be_t1") or ())
     half = be and a in (CFG.get("half_t1") or ())
     trail = (not be) and a in (CFG.get("trail_stop") or ())
@@ -205,7 +208,9 @@ def asset_cfg(a, cfg):
                 fill_delay_bars=CFG.get("fill_delay", {}).get(a, 0),
                 early_fill=a in (CFG.get("early_entry") or ()),    # v5.2.9: the Setups book's early entry (shadows.run)
                 be_t1=be, half_t1=half, t2_exit=half and a in (CFG.get("t2_exit") or ()),
-                trail_stop=trail, trail_wait=trail and a in (CFG.get("trail_wait_signal") or ()))
+                trail_stop=trail, trail_wait=trail and a in (CFG.get("trail_wait_signal") or ()),
+                trail_wait_max=(CFG.get("trail_wait_max") or {}).get(a) if trail and a in (CFG.get("trail_wait_signal") or ())
+                else None)                                 # v5.2.14: the wait ends after this many flat sessions
 
 
 def adopt_be_t1(old, px, times, lo, half=False, t2=False):

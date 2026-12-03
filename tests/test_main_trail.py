@@ -139,6 +139,22 @@ def test_wait_for_a_signal_no_forced_entry_after_a_trail_exit():
     assert not c["held"][5:13].any() and c["held"][13] == -1
 
 
+def test_the_wait_ends_after_trail_wait_max_flat_sessions():
+    # v5.2.14: flat from bar 5; the mandate would force at bar 8 (idle 4) but waits until idle reaches 6 (bar 10's
+    # close), then FORCED -> in at bar 11's open
+    assert len(WIN) > 12
+    b = _run(WIN, dict(WAIT, trail_wait_max=6), {1: 1})
+    assert not b["held"][5:11].any() and b["held"][11] != 0
+    assert list(b["reason"][8:10]) == ["wait_for_signal_after_trail"] * 2
+    assert b["state"]["wait_signal"] is False
+    t = b["trades"]
+    assert (t.i_in == 11).any() and t[t.i_in == 11].why_in.iloc[0] == policy.FORCED
+    # anything but a positive int keeps the wait open-ended (the raw CFG holds a dict per market)
+    for wm in (None, 0, -3, True, {"XAUUSD": 96}, 6.0):
+        c = _run(WIN, dict(WAIT, trail_wait_max=wm), {1: 1})
+        assert not c["held"][5:].any() and c["state"]["wait_signal"] is True, wm
+
+
 def test_a_stop_out_at_the_entry_stop_keeps_the_mandate():
     b = _run(LOSS, WAIT, {1: 1})
     first = _closed(b).iloc[0]
@@ -197,7 +213,12 @@ def test_six_markets_trail_and_the_two_target_markets_do_not():
     for a in ("USDJPY", "SPX"):
         c = live.asset_cfg(a, CFG)
         assert c["trail_stop"] is False and c["trail_wait"] is False and c["be_t1"] is True
-    assert CFG["version"] == "think15-v5.2.13" and CFG["idle_max"] == 4
+    assert CFG["version"] == "think15-v5.2.14" and CFG["idle_max"] == 4
+    assert CFG["trail_wait_max"] == {"XAUUSD": 96, "XAGUSD": 96}                   # v5.2.14, owner: at most 24 hours
+    for a in SIX:
+        assert live.asset_cfg(a, CFG)["trail_wait_max"] == CFG["trail_wait_max"].get(a)
+    for a in ("USDJPY", "SPX"):
+        assert live.asset_cfg(a, CFG)["trail_wait_max"] is None
 
 
 def test_the_page_says_where_the_stop_stands_and_what_it_locks():

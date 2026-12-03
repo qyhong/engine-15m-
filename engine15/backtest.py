@@ -142,8 +142,11 @@ def run_book(px, odds, shock, tide, unit, cfg, lo, hi, cost_mult=1.0, state=None
     # the raw CFG holds the LIST there), with its arrays, and never together with the Target 1 rules.
     trail = cfg.get("trail_stop") is True and trail_aux is not None and not be
     wait_rule = trail and cfg.get("trail_wait") is True          # no forced entry after a "TRAIL" exit
-    wait_max = cfg.get("trail_wait_max") if wait_rule else None   # H137 research key (absent live): the wait ends
-    #   after this many flat sessions and the mandate returns; absent or None keeps the wait open-ended
+    wait_max = cfg.get("trail_wait_max") if wait_rule else None   # v5.2.14 (live.asset_cfg, CFG["trail_wait_max"]): the
+    #   wait ends after this many flat sessions and the mandate returns; only a positive int counts (the raw CFG holds
+    #   a dict per market there); absent or anything else keeps the wait open-ended
+    if isinstance(wait_max, bool) or not isinstance(wait_max, (int, np.integer)) or wait_max <= 0:
+        wait_max = None
     trail_on, wait_sig = False, False
     if trail:
         t_atr, t_lo, t_hi = trail_aux["atr15"], trail_aux["sw_lo"], trail_aux["sw_hi"]

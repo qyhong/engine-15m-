@@ -302,8 +302,11 @@ def _sentence(e, cfg):
         return ("ENTER %s at the next open BY MANDATE: flat for %d sessions, the limit. Neither side cleared the "
                 "%.0f-pt bar; %s is the better of the two (%.1f pts)." % (better, cfg["idle_max"], bar, better.lower(), abs(edge)))
     if a == policy.IDLE and why == "wait_for_signal_after_trail":
+        wm = cfg.get("trail_wait_max")                             # the raw CFG holds it per market (v5.2.14)
+        wm = wm.get(e.get("asset")) if isinstance(wm, dict) else wm
         return ("WAIT FOR A SIGNAL: flat since the trailing stop closed the last trade. No forced entry after a trailing-stop "
-                "exit; the better side leads by only %.1f pts against a %.0f-pt bar." % (abs(edge), bar))
+                "exit%s; the better side leads by only %.1f pts against a %.0f-pt bar." % (
+                    "" if not wm else " until flat for %d sessions" % int(wm), abs(edge), bar))
     if a == policy.IDLE:
         return "SIT OUT, session %d of %d: the better side leads by only %.1f pts against a %.0f-pt bar%s." % (
             e["idle_sessions"], cfg["idle_max"], abs(edge), bar, " (risk is high)" if e["risk"]["high"] else "")

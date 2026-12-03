@@ -17,14 +17,17 @@ ESTATE = os.environ.get("ENGINE15_ESTATE", os.path.join(os.path.dirname(ROOT), "
 LIBRARY_JSON = os.path.join(ESTATE, "research", "local", "library", "strategy_library.json")
 
 # Said once in the journal (each market group's next entry) after "version" changes (live.step_group).
-VERSION_NOTE = ("think15-v5.2.13: ETH changes over to the trailing-stop book now, on the owner's word, instead of "
-                "waiting for its old Target 1 / Target 2 setup of 25 Nov to end; that setup is no longer shown. A "
-                "paper mind (m_centred_trail) runs the trailing-stop rule on BTC and ETH with every card even at its "
-                "usual reading, beside the live book; it never reaches members. The engine's own decisions and "
-                "entries do not change.")
+VERSION_NOTE = ("think15-v5.2.14: after a trailing stop closes a gold or silver trade, the engine waits for a signal "
+                "for at most 24 market hours (96 sessions); then the usual rule is back and it re-enters on the better "
+                "side after four flat sessions. Before this the wait had no end, and gold and silver sat flat from "
+                "23 Nov because their lean seldom reaches the 5-point bar. Owner: the cooling period should not be "
+                "more than 24 hours. Other markets and the members' books do not change.")
 
 CFG = {
-    "version": "think15-v5.2.13",     # v5.2.13 (3 Dec 2026): ETH changes over to the trail voice now (setups_voice.FLIP_NOW;
+    "version": "think15-v5.2.14",     # v5.2.14 (3 Dec 2026): gold and silver's main books wait at most 24 hours (96 sessions)
+                                      #   for a signal after a trailing-stop exit, then the mandate returns (trail_wait_max;
+                                      #   owner: "the cooling period should not more than 24 hours").
+                                      # v5.2.13 (3 Dec 2026): ETH changes over to the trail voice now (setups_voice.FLIP_NOW;
                                       #   owner: "Yes, switch ETH now"); the H133 paper mind m_centred_trail; the metals path
                                       #   in vault_feed behind SEND_METALS = False. No constant of the engine changed.
                                       # v5.2.12 (27 Nov 2026): BTC and ETH on the trail voice (setups_voice.TRAIL_MARKETS,
@@ -166,6 +169,11 @@ CFG = {
     # the entry stop or on a flip keeps the 4-session mandate. A NEW rule: no book has run it forward (the B trail
     # shadow re-enters by the mandate), and no study has read a tight trail without the forced re-entry.
     "trail_wait_signal": ("BTCUSDT", "ETHUSDT", "XAUUSD", "XAGUSD", "WTI", "BRENT"),
+    # v5.2.14 (owner, 3 Dec 2026): the wait after a trail exit lasts at most this many flat sessions (15-minute bars the
+    # market trades; 96 = 24 hours), then the 4-session mandate is back. Gold and silver had sat flat from 23 Nov (the
+    # metals' Lead seldom reaches the 5-pt bar). Owner: "Although no force entry. However the cooling period should not
+    # more than 24 hours". H137 replays it. A market not named here keeps the open-ended wait.
+    "trail_wait_max": {"XAUUSD": 96, "XAGUSD": 96},
     # v3 (owner, 10 Nov 2026): HOLD when risk is high and the edge is gone, instead of stepping
     # aside. In the replay the step-aside rule made about 770 exits and 1,000 forced re-entries a coin.
     "step_aside": False,
