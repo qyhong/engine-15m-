@@ -8456,3 +8456,21 @@ Described only: oil got worse (every trail setup -52.4R -> -98.0R; claimed-edge 
 not change (+0.2R -> -1.6R). History looked at many times before; a principled change registered before its numbers, not a
 proven edge. Turning it on is a new engine version that changes the Lead the vault filters on (crypto only, given oil):
 the owner's decision, with the AI Trading session told first.
+
+## H134. The centred cards on BTC only, judged on long setups (the members are long only) (registered 03 Dec 2026, 09:12 UTC, before any H134 number was computed)
+
+**Why.** H133 survived on the members' book, but most of its gain came from shorts; on long setups alone it read BTC
++37.5R -> +49.3R and ETH +49.1R -> +23.2R. Since 3 Dec 07:26Z the VIP members take long setups only (the owner, in the
+vault session). Told this, the owner asked: **"Then why not just rollout the fix to btc only."** BTC and ETH share one set
+of fits and one card trust (the crypto group), so a BTC-only switch is its own variant: it must be tested as it would run.
+This choice was made after seeing H133's per-coin numbers: said so here.
+
+**The rule (variant "btc_only").** As H133, but the centred intercepts are used only when the voices call BTC; ETH's calls
+use the live intercepts. Trust is learned, as live, on both coins' graded calls together (so ETH's weights move too).
+
+**Verdict, fixed now.** Members' book now: b_trail_setups' LONG setups joined at today's bars (BTC >= 5.0, ETH >= 3.0)
+on each variant's own opening Lead. "Survives" only if btc_only's long-joined summed R (both coins) is above the live
+engine's in the first half (opened before 8 Jun 2023) AND in the second half, AND BTC's long-joined summed R alone is
+above live in both halves. Otherwise "not shown to help". Reported beside it: the holdout, ETH alone, long joins per year,
+the same for H133's both-coins variant, and both sides (longs and shorts) for all three. History only; nothing live
+changes. The 8 Dec swap stays the owner's decision on the day.
