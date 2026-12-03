@@ -153,8 +153,8 @@ def advance(prep, group, assets, lo, n, sst, cfg=None, mains_before=None, log=No
     from . import data, shadows                                  # shadows imports this module: late import
     from .config import CFG
     mine = [a for a in assets if a in ASSETS]
-    if not mine:
-        return {}
+    if not mine or any(k not in prep for k in NEEDS):            # a prep without the fitted cards (a replay, a test):
+        return {}                                                # nothing to run, and the state is not touched
     say = log or (lambda *_: None)
     t0 = time.perf_counter()
     times = prep["times"]

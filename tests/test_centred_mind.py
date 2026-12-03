@@ -135,3 +135,10 @@ def test_it_runs_on_btc_and_eth_only_and_nothing_published_reads_it():
     src = open(vault_feed.__file__, encoding="utf-8").read()
     assert cm.NAME not in src and "centred_mind" not in src
     assert "NOT passed" in cm.TITLE and "paper only" in cm.TITLE
+
+
+def test_a_prep_without_fitted_cards_leaves_the_state_untouched():
+    sst = fresh()
+    prep = planted(n=200, birth=60)                              # no "models": a replay's or a test's prep
+    assert cm.advance(prep, "crypto", ASSETS, 100, 200, sst) == {}
+    assert sst == fresh()
