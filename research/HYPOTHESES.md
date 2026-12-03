@@ -8326,3 +8326,68 @@ joining every setup does in the second half. Otherwise "not shown to hold". Repo
 today's bar (BTC 5.0, ETH 3.0); today's bar's second-half R and holdout R; every candidate's R in each half; described only,
 the reverse (pick on the second half, judge on the first). History only; nothing live changes and the bars stay the vault
 session's switch.
+
+## H132. The say of the cards behind the leader: hand the excess above the 40% cap on by learned trust, not equally (registered 03 Dec 2026, 04:44 UTC, before any H132 replay was run or any H132 outcome number was computed)
+
+**Why.** The owner's task 5 of 3 Dec ("Yes. Start all 10"). On the live page BTC and ETH show Support and resistance at
+40% of the say and each of the other twelve voting cards at exactly 5%. Live since 10 Nov two of those twelve leaned the
+wrong way most of the time (Coinbase premium right 29.5%, perp basis 36.7%, against a 62% base rate in a falling market)
+and still hold 5%.
+
+**What the code does (read before registering; arithmetic only, no outcome number).** `leanprep.trust_tail` keeps one
+decayed sum of graded direction log-loss per voice (half-life 960 sessions) and turns it into shares with
+exp(-0.2 x (sum - smallest sum)), over ALL 84 voices. That is nearly winner-take-all. Then every share below
+`trust_floor` 0.02 is lifted to 0.02 and the row rescaled. With 84 voices the floor alone adds up to 1.68, more than the
+whole say, so every voice but the leader (and a close second, if any) ends on the same floor value whatever it has
+learned. The thirteen voting cards are then picked out and rescaled: when one of them leads it holds about 80% (1 /
+(1 + 83 x 0.02) = 0.376 of all, the twelve others 0.0075 each; 0.376 / 0.466 = 0.81) and the twelve are equal.
+`model.cap_shares` cuts the leader to 0.40 and hands the excess on "in proportion to their shares": the shares are
+equal, so each gets 0.60 / 12 = 0.05. So the 5% is the floor and the cap, not a learned number; a card that has been
+wrong for weeks cannot fall below it, and one that has been right (but is not the leader) cannot rise above it. When the
+lowest-loss voice is a non-voting one, all thirteen sit on the floor and vote equally (1/13 each). H42 varied eta and the
+floor, H43 the cap against no cap, H120 a 20% cap and equal shares; none handed the excess on by learned trust.
+
+**The rule (deciding variant, "learned").** For the voting cards only, each card's learned weight is the weight before
+the floor: u = exp(-trust_eta x (S - the smallest S among the voting cards)), S the same decayed sum the live engine
+keeps (same grades, half-life 960, eta 0.2); a u below 1e-12 counts as 1e-12. Per market and session, the voting cards
+that speak share the say in proportion to u (if none speaks, all of them); `model.cap_shares` at 0.40 on those shares,
+so the excess above the cap goes to the next-best-graded cards in proportion to u; then any speaking voting card below
+0.02 is lifted to 0.02 and the row rescaled to 1 (nobody fully ignored), and the cap is applied once more. Nothing else
+changes: the same cached voice fits, the same voting list, the same `shadows.run`.
+
+**The test.** History, BTCUSDT and ETHUSDT, birth to 2026-11-30 23:45 (H130's span and method: `h120.prep_group`'s odds
+build with the mixing changed, the trail Setups rule `b_trail_setups` `{"trail": True, "early": True}` through the
+engine's own `shadows.run`, opening Lead at the deciding close, `i_in - 1 - fill delay`). The members' book: setups
+joined at today's bars (opening Lead in the setup's direction at least 5.0 on BTC, 3.0 on ETH, the Lead being each
+variant's own), each setup's own R, summed. Beside it the 24-hour direction hit rate of claimed-edge calls: sessions
+where |P(up) - P(down)| >= 5 points, graded up or down by the engine's 24-hour triple-barrier label, the grade known by
+the end of the span; hit = the side called was the side graded; both coins pooled. The live mix replayed the same way
+is the yardstick and must reproduce H130's members' figures (1,507 joined setups, +44.0R).
+
+**Verdict, fixed now (BTC and ETH pooled, "learned" against the live mix).** "Survives" only if (1) the joined setups'
+summed R is above the live mix's in the first half (setups opened before 8 Jun 2023) AND (2) in the second half, AND
+(3) the claimed-edge 24-hour hit rate is not below the live mix's in either half (calls made before / from 8 Jun 2023).
+Otherwise "not shown to help". Reported beside it: the holdout (2025-11-11 on), each coin, joined setups and mean R,
+worst fall in R, every setup (no bar) summed R, the number of claimed-edge calls, the largest card's median share, and
+the share of sessions where the Lead's sign differs from the live mix. Known before the run: a more concentrated mix
+makes larger Leads, so the same bars join more setups; the bars were chosen on the live mix.
+
+**Described only (deciding nothing).** "nocap": the live floor and shares with no cap at all. "drop2": the live mix
+(cap 0.40) with Coinbase premium and perp basis taken off the voting list (eleven voting cards). The two were picked
+from 23 days of live grading in one falling market, which is the reason this is described only.
+
+History only; nothing live changes. `trust_cap`, `trust_floor` and the voting list are `CFG` constants on the money
+path: changing any of them is the owner's decision and a new engine version.
+
+**H131 result (3 Dec 2026; research/h131_bar_walkforward.py, research/out/h131_bar_walkforward/).** First-half picks: **BTC
+3.0** (not today's 5.0): +22.2R in the first half, **-15.1R** in the second (419 setups) against -30.6R for every setup:
+**"not shown to hold"**. **ETH 7.0** (not today's 3.0): +5.5R first half, **+20.2R** second half (89) against +1.7R for every
+setup: **"holds"** (for 7.0; holdout -2.1R on 24). Today's bars: BTC 5.0 first half +12.5R, second half -0.6R (298),
+holdout -6.2R (96); ETH 3.0 first half -20.1R, second half +52.2R (404), holdout +8.4R (128), close to an in-sample choice
+(the best second-half bar, below zero in the first half). Only bars 6 to 8 are above zero in both halves on BTC (6: +14.9 /
++11.2R; 7: +14.5 / +16.1R; 8: +19.5 / +13.2R), and on ETH only 7.0 is above zero in the first half. No bar is steady on both
+coins and both halves. Described only, the reverse (pick on the second half): BTC 7.0 (first half +14.5R against +6.7R for
+every setup); ETH 3.0 (first half -20.1R against -50.1R for every setup). Audit for the same wrong bar (task 3): only H129
+took the opening Lead (and its level ladder) one bar late; the members' original "Lead above 5.0" rule (owner, 23 Nov, in
+the vault session) came from no Lead test, so no verdict built on a wrong bar stands. Nothing live changes; the bars are the
+vault session's switch and the owner's decision.
