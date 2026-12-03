@@ -8310,3 +8310,19 @@ coins: below 0 -65.5R (1,152), 0 to 3 -46.0R (945), **3 to 5 +34.9R** (405; firs
 -4.8R, ETH +39.8R), **5 and up +4.3R** (1,299; first half -15.9R, second half +20.2R, holdout -10.3R; BTC +11.9R, ETH
 -7.7R). On H129's bar the last two read +5.9R and +58.1R: that table was wrong. Described only, nothing decided on it.
 H129's own verdict stands (its limits lost on every subset), but its "below the bar" subset was cut on the later bar.
+
+## H131. Do the members' Lead bars (BTC 5.0, ETH 3.0) hold out of sample? A bar chosen on the first half, judged on the second (registered 03 Dec 2026, 04:40 UTC, before any H131 number was computed)
+
+**Why.** The owner asked for ten tasks for the day ("Yes. Start all 10"); task 4 asks whether today's bars are real or a
+lucky fit. The bars were set in the vault session on figures that included H129's later-bar Lead (corrected in H130).
+
+**The rule.** The trail Setups book's own setups on BTC and ETH from H130 (research/out/h130_metals_members/
+trades_trail_<coin>.csv, opening Lead at the deciding close, `lead_dir`, each setup's own R). Per coin, candidate bars
+0, 1, 2, ..., 8 (join when lead_dir >= bar). On the first half only (setups opened before 8 Jun 2023), pick the bar with the
+largest summed R (ties: the lower bar).
+
+**Verdict, fixed now (per coin).** "Holds" only if the first-half pick makes more than zero R in the second half AND more than
+joining every setup does in the second half. Otherwise "not shown to hold". Reported beside it: whether the pick equals
+today's bar (BTC 5.0, ETH 3.0); today's bar's second-half R and holdout R; every candidate's R in each half; described only,
+the reverse (pick on the second half, judge on the first). History only; nothing live changes and the bars stay the vault
+session's switch.
