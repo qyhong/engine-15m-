@@ -8441,3 +8441,18 @@ short. Described only (deciding nothing): the same two variants on WTI and Brent
 setup's summed R, the claimed-edge and all-call 24h hit rates, the levels card's lean share). Caveat said now: the bars
 5.0 / 3.0 were set on the live Lead; a centred Lead has another scale. History only; nothing live changes, and turning
 this on would be a new engine version that changes the Lead the vault filters on: the owner's decision.
+
+**H133 result (3 Dec 2026; research/h133_centred_prior.py, research/out/h133_centred_prior/; server, nice 19).** The live
+variant reproduces H130 exactly (1,507 joined, +44.0R). In history the Support and resistance card leaned down on 92% of
+crypto sessions (median -9.3 points) and the Lead was short 63% of the time; centred, 52-55% and 54%. Members' book
+(joined at BTC 5.0 / ETH 3.0 on each variant's own Lead): **live +44.0R (1,507) -> centred +72.9R (1,292)**: first half
+-7.6R -> **+12.3R**, second half +51.6R -> **+60.6R**, holdout +2.2R -> +3.9R (162), worst fall -35.0R -> -22.1R; BTC +11.9R
+-> +43.5R (first half +25.2R, second +18.3R, holdout -2.9R), ETH +32.1R -> +29.4R (first half -12.9R, second +42.3R,
+holdout +6.8R). Claimed-edge 24h hit rate: first half 52.84% -> 53.91%, second half 54.37% -> 55.90% (fewer calls: 70,450
+-> 46,161; holdout 55.00% -> 51.90% on 4,638). All three checks pass: **"survives"**. Not tied to the bars: centred, both
+coins at 5.0 +57.9R (first half +17.3R, second +40.6R; live +4.3R), both at 3.0 +54.5R (live +39.2R), every setup with no
+bar -12.6R (live -72.3R). Idle time at today's bars: 221 -> 189 setups a year, flat 48.5% -> 53.6%, longest gap 19.0 days.
+Described only: oil got worse (every trail setup -52.4R -> -98.0R; claimed-edge calls nearly vanish), gold and silver did
+not change (+0.2R -> -1.6R). History looked at many times before; a principled change registered before its numbers, not a
+proven edge. Turning it on is a new engine version that changes the Lead the vault filters on (crypto only, given oil):
+the owner's decision, with the AI Trading session told first.
