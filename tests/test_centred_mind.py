@@ -24,7 +24,7 @@ def fitted(prep, tmp_path, tag="a"):
     """The prep with the engine's own weekly fits (leanprep.walk_forward_cached) and its own trust and odds."""
     cfg = dict(prep["cfg"], **FIT)
     n, b = len(prep["times"]), prep["birth_idx"]
-    probs, models, _ = leanprep.walk_forward_cached(prep["X"], prep["ready"], prep["y"], cfg, b, b, n,
+    probs, models, _ = leanprep.walk_forward_cached(prep["X"], prep["ready"], prep["y"], cfg, b, cm._floor(prep, cfg), n,
                                                     str(tmp_path / ("fits_" + tag)))
     out = dict(prep, cfg=cfg, probs=probs, models=models, lean_lo=b)
     trust = leanprep.trust_tail(probs, prep["y"], prep["res"], cfg, b, n)

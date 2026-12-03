@@ -72,6 +72,19 @@ def predict(W, X):
     return _probs(W[:, 0] + X @ W[:, 1:].T)
 
 
+def centre_intercepts(W, xbar_cols):
+    """H133: a voice's fit with its up and down intercepts moved so that it gives even odds between up and down at the
+    training-average reading xbar_cols (not at a zero reading, as even_prior leaves it). The sum of the two intercepts
+    (so the "neither" odds) and every weight stay. The base voice (no readings) is returned unchanged. Idempotent."""
+    W = np.array(W, dtype=float, copy=True)
+    if W.shape[1] <= 1:
+        return W
+    c = 0.5 * (W[0, 0] + W[1, 0])
+    d = float((W[0, 1:] - W[1, 1:]) @ np.asarray(xbar_cols, dtype=float))
+    W[0, 0], W[1, 0] = c - d / 2.0, c + d / 2.0
+    return W
+
+
 def walk_forward(X, ready, y, cfg, birth_idx, n_end=None, floor_idx=None):
     """The daily refit, walked through history with no look-ahead.
 

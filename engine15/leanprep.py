@@ -79,6 +79,14 @@ def _fit_sig(cfg):
     return hashlib.sha256(s.encode()).hexdigest()
 
 
+XBAR_KEY = "__xbar__"                                            # each fit's training-average reading, kept beside it
+
+
+def centred_for(cfg, group):
+    """True when CFG["centred_prior_groups"] names this market group (H133; () = off for every group)."""
+    return group in tuple(cfg.get("centred_prior_groups") or ())
+
+
 def walk_forward_cached(X, ready, y, cfg, birth_idx, floor_idx, n, fits_dir=None, log=None):
     """model.walk_forward's refits and calls for sessions birth_idx .. n-1, with each refit taken
     from disk when its key matches: (refit session, the exact training rows and grades of every
@@ -91,6 +99,7 @@ def walk_forward_cached(X, ready, y, cfg, birth_idx, floor_idx, n, fits_dir=None
     probs = dict((a, np.full((n - birth_idx, V, 3), np.nan)) for a in assets)
     models, warm = [], {}
     floor = birth_idx if floor_idx is None else floor_idx
+    centred = bool(cfg.get("centred_prior"))
     os.makedirs(fits_dir, exist_ok=True)
     chain = _fit_sig(cfg)
     hashers = dict((a, hashlib.sha256()) for a in assets)       # running hash of each asset's training rows
@@ -140,11 +149,12 @@ def walk_forward_cached(X, ready, y, cfg, birth_idx, floor_idx, n, fits_dir=None
         key = h.hexdigest()[:32]
         chain = key
         path = os.path.join(fits_dir, key + ".npz")
-        raw = None
+        raw, xbar = None, None
         if os.path.exists(path):
             try:
                 with np.load(path) as z:
                     raw = dict((v, z[v]) for v in model.VOICES)
+                    xbar = z[XBAR_KEY] if XBAR_KEY in z.files else None
                 reused += 1
             except Exception:
                 raw = None
@@ -156,9 +166,16 @@ def walk_forward_cached(X, ready, y, cfg, birth_idx, floor_idx, n, fits_dir=None
             for v in model.VOICES:
                 raw[v] = model.fit_softmax(Xtr[:, model._COLS[v]], ytr, cfg["l2"], warm.get(v))
                 warm[v] = raw[v]
-            np.savez(path + ".tmp.npz", **raw)
+            xbar = np.asarray(Xtr, dtype=float).sum(axis=0) / len(Xtr)
+            np.savez(path + ".tmp.npz", **dict(raw, **{XBAR_KEY: xbar}))
             os.replace(path + ".tmp.npz", path)
             fitted += 1
+        elif centred and xbar is None:                           # a fit saved before the mean was kept: work it out
+            Xs, _ys = training()                                 # once from the very rows the fit used, and keep it
+            xbar = sum(np.asarray(x, dtype=float).sum(axis=0) for x in Xs) / sum(len(x) for x in Xs)
+            del Xs, _ys
+            np.savez(path + ".tmp.npz", **dict(raw, **{XBAR_KEY: xbar}))
+            os.replace(path + ".tmp.npz", path)
         warm = dict(raw)
         used.add(key)
         fitted_w = {}
@@ -169,6 +186,8 @@ def walk_forward_cached(X, ready, y, cfg, birth_idx, floor_idx, n, fits_dir=None
             if cfg.get("even_prior"):
                 W = W.copy()
                 W[:, 0] = W[:, 0].mean()
+            if centred and model._COLS[v]:                       # H133: even at the training-average reading instead
+                W = model.centre_intercepts(W, xbar[model._COLS[v]])
             fitted_w[v] = W
             for a in assets:
                 pr = model.predict(W, Xc[a][:, model._COLS[v]])
@@ -235,6 +254,7 @@ def prepare_live(cfg, bars, funding, live, group, log=None, root=None):
     floor_idx = int(times.searchsorted(pd.Timestamp(cfg.get("train_floor", cfg["birth"]), tz="UTC")))
     fits = os.path.join(root or FITS_DIR, group, "fits")
     tp.append(time.perf_counter())
+    cfg = dict(cfg, centred_prior=centred_for(cfg, group))         # H133: only the groups CFG names
     probs, models, frep = walk_forward_cached(X, ready, y, cfg, birth_idx, min(floor_idx, birth_idx), n, fits)
     tp.append(time.perf_counter())
     say("voices: %d refits, %d from the cache (%.0fs)" % (frep["refits"], frep["reused"], time.time() - t0))

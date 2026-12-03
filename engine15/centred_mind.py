@@ -47,14 +47,9 @@ NEEDS = ("models", "X", "ready", "y", "res", "cfg", "times", "px", "ev")
 
 
 def centre(W, xbar_cols):
-    """One card's fit with the registered intercepts: even odds between up and down at the training-average reading."""
-    W = np.array(W, dtype=float, copy=True)
-    if W.shape[1] <= 1:                                          # the base voice reads nothing: unchanged
-        return W
-    c = 0.5 * (W[0, 0] + W[1, 0])                                # what even_prior leaves (both equal already)
-    d = float((W[0, 1:] - W[1, 1:]) @ np.asarray(xbar_cols, dtype=float))
-    W[0, 0], W[1, 0] = c - d / 2.0, c + d / 2.0
-    return W
+    """One card's fit with the registered intercepts: even odds between up and down at the training-average reading
+    (model.centre_intercepts, the one rule the live engine uses too once CFG["centred_prior_groups"] names a group)."""
+    return model.centre_intercepts(W, xbar_cols)
 
 
 def _floor(prep, cfg):

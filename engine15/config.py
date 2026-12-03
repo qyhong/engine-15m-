@@ -178,6 +178,12 @@ CFG = {
     #  trend_tiebreak  when the mandate forces a side and neither clears the bar, take the side of
     #                  the 4h and daily trend, not the sign of an edge too small to mean anything.
     "even_prior": True,
+    # H133 (3 Dec 2026): the market groups whose voices are even at their training-average reading instead of at a
+    # zero reading (even_prior leaves a standing lean on readings that are never negative; the Support and resistance
+    # card leaned down on 99-100% of live BTC/ETH rows). () = off. The owner: paper first (m_centred_trail), the swap
+    # scheduled for 8 Dec 2026 ("schedule the swap on 8 dec"), crypto only (oil got worse in H133). Naming a group
+    # changes the Lead the vault filters on: the owner's word that day, a version bump, the AI Trading session told.
+    "centred_prior_groups": (),
     "trend_tiebreak": True,
     # v5 (11 Nov 2026), from the owner's post-mortem of the BTC longs of 10 Nov: BTC was below its
     # 1h, 4h and daily moving averages with every timeframe trending down, ETH's short worked, and
