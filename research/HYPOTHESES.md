@@ -8484,3 +8484,33 @@ help"**. Centring BTC alone barely moves BTC (the shared trust is still learned 
 costs ETH. Both sides: live +44.0R, btc_only +51.8R, both +72.9R (shorts -42.6R, -21.7R, +0.3R). The owner had already
 chosen both coins for the 8 Dec swap ("Ok then we stick with turn on for btc and eth"; their aim: a more balanced long
 and short engine); nothing here argues for BTC only. History only.
+
+## H135. The best long rule for the VIP members on BTC and ETH: one comparison on equal terms (registered 03 Dec 2026, 10:10 UTC, before any H135 number was computed)
+
+**Why.** The members take long setups only since 3 Dec (the owner, in the vault session). The owner, here: **"I want the
+best strategy to long btc and eth for helix and roy now. Prepare"**. Several long rules exist, each judged on its own
+footing. This puts them side by side on the same history, in the same unit, with one scoring rule fixed now.
+
+**Candidates (fixed now).**
+- A. Today's path: the trail Setups book's LONG setups, joined at BTC >= 5.0 / ETH >= 3.0 on the live Lead (H133's live
+  trades, opening Lead at the deciding close).
+- B. The 8 Dec path: the same on the centred Lead (H133's centred trades).
+- C. Every long setup of the trail book, live Lead, no bar. D. The same on the centred Lead.
+- E. A long-only Lead bar chosen on the first half: per coin, bars 0..8, the one with the most first-half R (ties: the
+  lower), judged on the second half; live Lead. F. The same on the centred Lead.
+- G. The owner's near-low long (the vault's rule of 3 Dec, as the AI Trading session wrote it): a 15-minute close at or
+  below 1.05 x L, L = the lowest low of the past 365 days (closed bars, the current one included); ONE entry at the next
+  bar's open; stop 0.882 x L; the trail arms once a close is at or above 1.05 x the entry, then the stop is max(stop,
+  close - 2 x ATR14 on 15m), never lower; out at the stop (at the open if a bar opens through it); one position per
+  coin; it may trigger again only after a close above 1.05 x L. On the engine's Binance 15-minute bars (the vault uses
+  Binance futures candles: close, not the same). Cost 0.10% a side; funding not counted. From 2020-02-05 (one year of
+  bars first) to 2026-11-30 23:45, as H133.
+- H107's capitulation long is not rerun: it failed (rule A, NO PASS); quoted beside the table.
+
+**Unit and verdict.** Every trade in its own R (result / the money at risk at the stop, costs in), so rules with near and
+far stops compare at the same risk per trade. A candidate "holds" only if its summed R is above zero in the first half
+(opened before 8 Jun 2023) AND in the second half (for E and F: the second half only, the half it was not picked on). The
+"best" is the holding candidate with the most R a year over the whole span (E and F: second half only), ties broken by
+the smaller worst fall. None holding: "no long rule shown to hold". Reported beside it: the holdout (2025-11-11 on), each
+coin, setups a year, share won, worst fall in R, and G's overlap with A/B (how often both are long at once). History
+only; the members' rules, their sizes and leverage, and any switch stay the owner's and the vault session's decisions.
