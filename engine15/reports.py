@@ -253,7 +253,9 @@ def by_day(pairs):
 
 def _scoreboard_titles():
     """Book id -> scoreboard title, for the strategy-book modules whose BOOKS give a "scoreboard_title"
-    (playbook4's loop books, so that "NOT passed" shows on the scoreboard); the others keep "Strategy: <id>"."""
+    (playbook4's loop books, so that "NOT passed" shows on the scoreboard); a book the owner retired (the module's
+    RETIRED: book -> "YYYY-MM-DD HH:MM") reads "Strategy: <id> (retired YYYY-MM-DD)", its record frozen; the others keep
+    "Strategy: <id>"."""
     import importlib
     out = {}
     for name in PLAYBOOK_MODULES:
@@ -261,6 +263,8 @@ def _scoreboard_titles():
             m = importlib.import_module("engine15." + name)
         except ImportError:
             continue
+        for b, when in (getattr(m, "RETIRED", None) or {}).items():
+            out[b] = "Strategy: %s (retired %s)" % (b, str(when)[:10])
         for b, f in (getattr(m, "BOOKS", None) or {}).items():
             if isinstance(f, dict) and f.get("scoreboard_title"):
                 out[b] = f["scoreboard_title"]

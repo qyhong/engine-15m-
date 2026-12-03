@@ -38,3 +38,11 @@ def test_portfolio_readout():
     p = export.portfolio({"A": {"trade": {"status": "LONG", "notional_usd": 60000, "equity_marked": 10000, "risk_to_stop_usd": 200}},
                           "B": {"trade": {"status": "SHORT", "notional_usd": 10000, "equity_marked": 10000, "risk_to_stop_usd": 250}}})
     assert p["net_usd"] == 50000 and p["gross_x_equity"] == 3.5 and p["risk_to_all_stops_pct"] == 2.25
+
+
+def test_retired_strategy_books_say_so_on_the_scoreboard():
+    from engine15 import playbook, playbook3, reports
+    t = reports._scoreboard_titles()
+    assert t["p1_liqhunt"] == "Strategy: p1_liqhunt (retired %s)" % playbook.RETIRED["p1_liqhunt"][:10]
+    assert t["p10_round"] == "Strategy: p10_round (retired %s)" % playbook3.RETIRED["p10_round"][:10]
+    assert "p3_orb" not in t                       # a book still running keeps "Strategy: <id>"
