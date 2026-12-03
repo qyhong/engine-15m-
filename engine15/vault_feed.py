@@ -148,6 +148,21 @@ TRAIL = setups_voice.TRAIL
 SEND_OPENED_BY = True
 OPENED_BY = ("ENTER", "FORCED", "FLIP")
 PAGE_FILE = "page.json"
+# Gold and silver for the VIP members (owner, 3 Dec 2026, in this project: "Lets enable gold and silver for helix and
+# roy", the trail book; the vault's Lead bar 5.0 for both; in the AI Trading session: "Shadow first", after its safety
+# package 2). The vault trades them as Binance USD-M futures XAUUSDT / XAGUSDT (futures only: no spot leg), so the books
+# and intents carry those symbols (and the intent ids too); the engine's own levels go out unchanged (the vault
+# translates them by the contract / engine price ratio). A metal is sent only while it is on the trail voice
+# (setups_voice.TRAIL_MARKETS); the installer's MIND15_VAULT_SYMBOLS does not list it, this switch does. Its opening
+# Lead is the reading at the close that DECIDED the setup: a metal fills CFG["fill_delay"] bars late, so its opened_utc
+# is that close plus the delay and the book first shows one bar later still; the feed keeps the last LEAD_HIST readings
+# per metal (the memory's "lead_hist", read from page.json's edge_pts, which a FLAT book also has) to find it.
+# OFF until the AI Trading session says its shadow package is installed with both metals in "shadow": the installed
+# vault refuses these symbols. BTC and ETH are untouched by all of this.
+SEND_METALS = False
+METALS = {"XAUUSD": "XAUUSDT", "XAGUSD": "XAGUSDT"}
+LEAD_HIST = 4
+BAR_S = 900
 MS = "ms"                                        # the id word of a trail move_stop: <SYM>.<opened>.ms.<DDHHMM of as_of>
 PREVIEW_FILE = "trail_book_preview.json"         # the dry run (preview(), below): what WOULD be posted; never posted
 PREVIEW_SCHEMA = 1
@@ -198,6 +213,53 @@ def dec_text(v, places=None):
 
 def _epoch(utc):
     return calendar.timegm(time.strptime(utc, "%Y-%m-%dT%H:%M:%SZ"))
+
+
+def vsym(sym):
+    """The symbol the vault knows a market by: the futures contract for a metal, else the market itself."""
+    return METALS.get(sym, sym)
+
+
+def symbols_on(want=None):
+    """The engine markets the feed handles this step: BTC/ETH as the installer lists them, plus the metals while
+    SEND_METALS is on."""
+    base = [s for s in ALLOWED if want is None or s in want]
+    return base + (list(METALS) if SEND_METALS else [])
+
+
+def fill_delay(sym):
+    """Bars between a metal's deciding close and its fill (CFG["fill_delay"]); 0 for every other market."""
+    if sym not in METALS:
+        return 0
+    from .config import CFG
+    try:
+        return max(0, int((CFG.get("fill_delay") or {}).get(sym, 0) or 0))
+    except (TypeError, ValueError):
+        return 0
+
+
+def page_lead(page, sym, bar):
+    """page.json's signed Lead (edge_pts, positive favours LONG) for this market at this very price bar, or None."""
+    a = ((page or {}).get("assets") or {}).get(sym) if isinstance(page, dict) else None
+    if not isinstance(a, dict) or not isinstance(bar, str) or not _lead_ok(a.get("edge_pts")):
+        return None
+    t = a.get("time")
+    if not isinstance(t, str) or t.replace(" ", "T")[:16] != bar[:16]:
+        return None
+    return round(float(a["edge_pts"]), 2) + 0.0
+
+
+def delayed_opening_lead(m, hist, delay):
+    """A metal's opening Lead: the reading kept at the close that decided it (opened_utc - delay bars), or None."""
+    opened = m.get("opened_utc")
+    if not isinstance(opened, str) or not UTC_RE.match(opened) or not isinstance(hist, list):
+        return None
+    want = _epoch(opened) - delay * BAR_S
+    for h in hist:
+        if isinstance(h, dict) and isinstance(h.get("bar"), str) and UTC_RE.match(h["bar"]) \
+                and _epoch(h["bar"]) == want and _lead_ok(h.get("lead")):
+            return round(float(h["lead"]), 2) + 0.0
+    return None
 
 
 def _utc(t):
@@ -486,9 +548,12 @@ def _ref(book_px, now_px):
     return now_px if abs(Decimal(book_px) / Decimal(now_px) - 1) > REF_MAX_OFF else book_px
 
 
-def _markets(side):
+def _markets(side, sym=None):
     """futures for both sides; spot only for a LONG book: a spot account holds no short, and the vault's spot close /
-    reduce sells the member's base coin, so a spot exit for a SHORT setup would sell coins that were never joined."""
+    reduce sells the member's base coin, so a spot exit for a SHORT setup would sell coins that were never joined. A
+    metal (its vault symbol) is futures only: the vault has no spot leg for it."""
+    if sym in METALS.values():
+        return ("futures",)
     return ("spot", "futures") if side == "LONG" else ("futures",)
 
 
@@ -508,7 +573,7 @@ def t1_intents(sym, pos, now_px):
     e = Decimal(pos["entry"])
     mark = Decimal(now_px) if now_px is not None else Decimal(ref)
     through = mark <= e if long else mark >= e
-    for market in _markets(pos["side"]):
+    for market in _markets(pos["side"], sym):
         if market == "futures" and through:
             out.append(_mk(sym, pos, "close", market, now_px or ref))
             continue
@@ -562,22 +627,26 @@ def close_intents(sym, pos, row, now_px):
     ref = _ref(exit_px, now_px)
     if ref is None:
         return None
-    return [_mk(sym, pos, "close", market, ref) for market in _markets(pos["side"])]
+    return [_mk(sym, pos, "close", market, ref) for market in _markets(pos["side"], sym)]
 
 
 def intent_ok(b):
     """The last guard before anything goes out: an exit with exactly the vault's fields; never "open"."""
     return (isinstance(b, dict) and b.get("action") in ACTIONS and set(b) == INTENT_KEYS[b["action"]]
-            and b.get("symbol") in ALLOWED and b.get("market") in ("spot", "futures")
+            and (b.get("symbol") in ALLOWED or (SEND_METALS and b.get("symbol") in METALS.values()))
+            and b.get("market") in ("spot", "futures")
+            and (b.get("symbol") not in METALS.values() or b.get("market") == "futures")
             and isinstance(b.get("intent_id"), str) and INTENT_ID_RE.match(b["intent_id"]) is not None
             and not b["intent_id"].startswith(("join-", "k3-"))
             and isinstance(b.get("reference_price"), str) and DECIMAL_RE.match(b["reference_price"]) is not None
             and (b["action"] != "move_stop" or b["market"] == "futures"))
 
 
-def track(sym, m, st, trades_dir, now):
+def track(sym, m, st, trades_dir, now, page=None):
     """Compare the market's position with the last one seen; queue the exit intents it calls for (each id once).
-    -> a short reason when an event could not be turned into intents (it is tried again next step), else None."""
+    -> a short reason when an event could not be turned into intents (it is tried again next step), else None.
+    `page`: page.json, read for a metal's Lead history only. The intents carry the vault's symbol (vsym)."""
+    vs = vsym(sym)
     seen = st.setdefault("pos", {})
     cur = _pos_of(m)
     if cur == "unknown":
@@ -593,7 +662,11 @@ def track(sym, m, st, trades_dir, now):
         # the opening Lead: fixed at the setup's first sighting, carried for its life
         if not isinstance(st.get("lead_seen"), dict):            # a damaged memory never stops the feed
             st["lead_seen"] = {}
-        lead = prev.get("lead_pts") if same else opening_lead(m, st["lead_seen"].get(sym))
+        if sym in METALS:
+            hist = st.get("lead_hist", {}).get(sym) if isinstance(st.get("lead_hist"), dict) else None
+            lead = prev.get("lead_pts") if same else delayed_opening_lead(m, hist, fill_delay(sym))
+        else:
+            lead = prev.get("lead_pts") if same else opening_lead(m, st["lead_seen"].get(sym))
         if _lead_ok(lead):
             cur["lead_pts"] = lead
         if same and prev.get("opened_by") in OPENED_BY:          # how the setup was opened (SEND_OPENED_BY), once known
@@ -606,19 +679,19 @@ def track(sym, m, st, trades_dir, now):
         if cur is not None and cur["side"] == prev["side"] and cur["opened_utc"] == prev["opened_utc"]:
             if cur.get("exit_rule") == TRAIL:
                 if prev.get("exit_rule") == TRAIL:               # the trail moved: one move_stop, only when tighter
-                    new = trail_intents(sym, cur, cur["stop_sent"], now_px, m.get("price_bar_utc"))
+                    new = trail_intents(vs, cur, cur["stop_sent"], now_px, m.get("price_bar_utc"))
                     if new:
                         cur["stop_sent"], over = cur["stop"], prev
             elif cur["t1_taken"] and not prev.get("t1_taken"):
-                new = t1_intents(sym, dict(prev, target_1=cur.get("target_1") or prev.get("target_1")), now_px)
+                new = t1_intents(vs, dict(prev, target_1=cur.get("target_1") or prev.get("target_1")), now_px)
         else:                                                    # stopped, target 2, flip, the model's exit
-            new = close_intents(sym, prev, find_trade(trades_dir, sym, prev), now_px)
+            new = close_intents(vs, prev, find_trade(trades_dir, sym, prev), now_px)
             over = prev if prev.get("exit_rule") == TRAIL else None
     if new is None:
         return "no reference price for the exit"
     queue = st.setdefault("intents", {})
     if new and over is not None:                                 # a stop move that never went out is overtaken by the
-        pre = _ms_prefix(sym, over["opened_utc"])                # newer one (or by the close): it must not hold the book
+        pre = _ms_prefix(vs, over["opened_utc"])                 # newer one (or by the close): it must not hold the book
         for iid, it in queue.items():
             if iid.startswith(pre) and isinstance(it, dict) and it.get("status") == "pending":
                 it["status"] = "superseded"
@@ -634,6 +707,15 @@ def track(sym, m, st, trades_dir, now):
         st["lead_seen"][sym] = {"bar": bar, "lead": now_lead}
     else:
         st["lead_seen"].pop(sym, None)
+    if sym in METALS:                                            # a metal: the last few closes' readings, FLAT or not
+        hl = st.get("lead_hist") if isinstance(st.get("lead_hist"), dict) else {}
+        st["lead_hist"] = hl
+        rows = [h for h in (hl.get(sym) if isinstance(hl.get(sym), list) else []) if isinstance(h, dict)]
+        r = page_lead(page, sym, bar)
+        r = now_lead if r is None else r
+        if r is not None and isinstance(bar, str) and UTC_RE.match(bar) and not any(h.get("bar") == bar for h in rows):
+            rows.append({"bar": bar, "lead": r})
+        hl[sym] = rows[-LEAD_HIST:]
     return None
 
 
@@ -911,7 +993,7 @@ def run(setups_path, log=print, environ=None, state_path=None, trades_dir=None, 
 def _run(setups_path, log, env, state_path, trades_dir, now):
     done = {"books": [], "intents": []}
     want = [s.strip().upper() for s in (env.get(SYMBOLS_ENV) or ",".join(ALLOWED)).split(",")]
-    syms = [s for s in ALLOWED if s in want]
+    syms = symbols_on(want)
     if not syms:
         return done
     tag = ",".join(syms)
@@ -926,23 +1008,26 @@ def _run(setups_path, log, env, state_path, trades_dir, now):
     if how == "unreadable":
         _keep_bad(state_path, now)
     books = {}
-    page = read_page(setups_path) if SEND_OPENED_BY else None     # off: the page is not even read
+    page = read_page(setups_path) if SEND_OPENED_BY or SEND_METALS else None     # off: the page is not even read
     for sym in syms:
         m = markets.get(sym)
         if m is None:
             _say(log, "vault: %s not sent (not in setups.json)" % sym)
+            continue
+        if sym in METALS and not is_trail(m):                    # a metal goes out on the trail voice only
+            _say(log, "vault: %s not sent (not on the trail voice)" % sym)
             continue
         if is_trail(m) and not SEND_TRAIL and m.get("side") in ("LONG", "SHORT"):
             # must never happen (the two switches go on together, and a test says so). If it does: the vault cannot
             # read a trail book, so it is told FLAT, loudly, and an earlier setup's exit still goes out.
             _say(log, "vault: ALARM %s is on the trail voice while SEND_TRAIL is off: the vault is told FLAT" % sym)
             m = markets[sym] = dict(m, side="FLAT")
-        why = track(sym, m, st, trades_dir, now)
+        why = track(sym, m, st, trades_dir, now, page=page if sym in METALS else None)
         if why:                                                  # the position is kept as it was and the book waits too:
             _say(log, "vault: %s not sent (exit not queued: %s)" % (sym, why))    # every book sent was tracked first, so
             continue                                             # a close can never land on a newer setup's join
-        books[sym] = build_book(m, m.get("price_bar_utc"), remembered_lead(st, sym, m), False,
-                                remembered_opened_by(st, sym, m, page))
+        books[sym] = build_book(dict(m, symbol=vsym(sym)) if sym in METALS else m, m.get("price_bar_utc"),
+                                remembered_lead(st, sym, m), False, remembered_opened_by(st, sym, m, page))
     memory_alarm(st, markets, syms, how, now, log)
     queue = st.setdefault("intents", {})
     for iid in list(queue):                                      # old finished ones go; stuck ones are given up
@@ -967,9 +1052,10 @@ def _run(setups_path, log, env, state_path, trades_dir, now):
         return done
     port = conf["port"]
     # 1. the exits first (each once; retried next step until the vault answers)
+    vsyms = set(vsym(s) for s in syms)                           # the intents carry the vault's symbol
     for iid, it in sorted(queue.items(), key=lambda kv: kv[1].get("seq", 0)):
         b = it.get("body")
-        if it.get("status") != "pending" or not isinstance(b, dict) or b.get("symbol") not in syms:
+        if it.get("status") != "pending" or not isinstance(b, dict) or b.get("symbol") not in vsyms:
             continue
         label = "%s %s %s" % (b.get("symbol"), b.get("action"), b.get("market"))
         if not intent_ok(b):
@@ -1001,7 +1087,7 @@ def _run(setups_path, log, env, state_path, trades_dir, now):
     for sym in syms:
         if sym not in books:
             continue
-        if sym in unsent:
+        if vsym(sym) in unsent:
             _say(log, "vault: %s book held (an exit for it is not sent yet)" % sym)
             continue
         body, why = books[sym]
