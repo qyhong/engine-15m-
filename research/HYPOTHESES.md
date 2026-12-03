@@ -8560,3 +8560,17 @@ one with the most joined setups a year in the second half; ties broken by the la
 frequency" only if that is at least twice A's second-half rate. None holding: "no fuller bar shown to hold". Reported
 beside it: the holdout, each metal, win share, worst fall in R, setups a year by calendar year (2024, 2025, 2026). History
 only; switching the metals on, and their bar, stay the owner's and the vault session's decisions.
+
+**H136 result (3 Dec 2026; research/h136_metals_bar.py, research/out/h136_metals_bar/; laptop).** Both sides: A (bar 5.0)
+85 setups (13 a year; second half 12, 3 a year, none in 2026), +6.3R at 0.05%% (first half +2.3R, second +3.9R; +2.7R at
+0.10%%): holds. B (bar chosen on the first half: gold 4.5, silver 4.5) 13 in the second half (4 a year), +2.8R at 0.05%%,
++1.5R at 0.10%%: holds, but it is A again. C (the metal's own top 10%% of opening Leads over the past year; q=90 picked for
+both) 144 in the second half (41 a year; 40, 42, 44 in 2024-2026), -0.4R at 0.05%%, -11.5R at 0.10%% (+5.5R at the engine's
+cost; holdout +7.4R on 55): does not hold. Every setup: 412 a year, -22.4R at 0.05%% in the second half. Longs only (the
+members' side): A 22 setups in 6.8 years, first half -1.9R at 0.05%%: does not hold; B (gold 3.5, silver 5.0) -1.0R: does
+not hold; C 98 in the second half (28 a year), +2.1R at 0.05%%, -5.9R at 0.10%%: does not hold; every long +18.6R at 0.05%%
+on 930 (second half), -62.1R at 0.10%%. **Verdict: both sides, best = B, which does not lift frequency (4 a year against
+A's 3); longs only, "no fuller bar shown to hold".** Said plainly: on gold and silver the trail setups' result per trade is
+about the size of the trading cost, so any bar loose enough to give the members a metal trade every week or two is about
+break-even at 0.05%% a side and loses at 0.10%%. What it costs to trade on the vault's exchange (taker or maker) decides
+whether a fuller bar is worth paper time. History only; not a proven edge.
