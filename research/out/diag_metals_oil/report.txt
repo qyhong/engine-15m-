@@ -1,0 +1,343 @@
+
+=== XAUUSD: how the 24h question grades on stored bars (barrier 1.5 x ATR14(1h), horizon 96 bars) ===
+year   calls   up     down   neither  up-of-decided  median bars to the grade  barrier %% of price
+2020         23706  51.9%  44.3%  3.8%   54.0%          21                     0.45%
+2021         23626  47.7%  49.5%  2.8%   49.1%          21                     0.35%
+2022         23647  47.8%  50.3%  1.9%   48.8%          19                     0.38%
+2023         23547  49.6%  47.8%  2.6%   50.9%          20                     0.32%
+2024         23733  53.7%  43.9%  2.3%   55.0%          19                     0.36%
+2025         23638  54.0%  44.9%  1.1%   54.6%          18                     0.44%
+2026         21640  46.4%  51.8%  1.9%   47.2%          19                     0.65%
+live 11Nov+   1390  38.3%  61.3%  0.4%   38.4%          17                     0.80%
+graded within 4h (16 bars): 43.5%; within 8h: 70.1%; within 12h: 84.2%
+
+=== XAGUSD: how the 24h question grades on stored bars (barrier 1.5 x ATR14(1h), horizon 96 bars) ===
+year   calls   up     down   neither  up-of-decided  median bars to the grade  barrier %% of price
+2020         23699  52.3%  42.8%  5.0%   55.0%          21                     0.98%
+2021         23626  45.8%  51.5%  2.6%   47.1%          21                     0.69%
+2022         23646  49.6%  49.1%  1.3%   50.2%          19                     0.82%
+2023         23548  44.0%  52.9%  3.1%   45.4%          21                     0.70%
+2024         23733  48.3%  49.2%  2.5%   49.5%          20                     0.78%
+2025         23638  47.2%  50.2%  2.6%   48.4%          20                     0.75%
+2026         21655  46.0%  52.4%  1.6%   46.8%          18                     1.35%
+live 11Nov+   1408  41.1%  58.9%  0.0%   41.1%          17                     1.52%
+graded within 4h (16 bars): 42.5%; within 8h: 69.0%; within 12h: 83.3%
+
+=== WTI: how the 24h question grades on stored bars (barrier 1.5 x ATR14(1h), horizon 96 bars) ===
+year   calls   up     down   neither  up-of-decided  median bars to the grade  barrier %% of price
+2020         23674  48.5%  49.6%  1.9%   49.4%          18                     1.15%
+2021         23615  51.3%  47.3%  1.4%   52.0%          18                     0.81%
+2022         23635  50.7%  48.4%  1.0%   51.2%          18                     1.23%
+2023         23534  49.3%  50.1%  0.7%   49.6%          19                     0.83%
+2024         23717  50.8%  48.7%  0.6%   51.0%          19                     0.70%
+2025         23585  49.8%  48.9%  1.3%   50.4%          19                     0.73%
+2026         21607  51.0%  46.8%  2.2%   52.1%          18                     1.35%
+live 11Nov+   1366  55.6%  42.9%  1.5%   56.5%          16                     1.15%
+graded within 4h (16 bars): 46.2%; within 8h: 70.3%; within 12h: 84.4%
+
+=== BRENT: how the 24h question grades on stored bars (barrier 1.5 x ATR14(1h), horizon 96 bars) ===
+year   calls   up     down   neither  up-of-decided  median bars to the grade  barrier %% of price
+2020         21636  49.3%  48.9%  1.8%   50.2%          17                     1.07%
+2021         21636  51.6%  46.8%  1.6%   52.4%          17                     0.79%
+2022         21549  51.9%  47.3%  0.8%   52.3%          18                     1.22%
+2023         21471  48.8%  50.5%  0.6%   49.1%          18                     0.81%
+2024         21637  49.9%  49.6%  0.4%   50.1%          18                     0.67%
+2025         21544  48.7%  49.9%  1.4%   49.4%          18                     0.70%
+2026         19752  50.6%  47.7%  1.7%   51.5%          18                     1.32%
+live 11Nov+   1257  58.1%  40.9%  1.0%   58.7%          16                     1.17%
+graded within 4h (16 bars): 47.3%; within 8h: 73.2%; within 12h: 87.2%
+(XAUUSD: journal time minus 15 minutes is the bar's open time; price match 100.0%)
+
+
+=================== XAUUSD live: 1328 journal rows 2026-11-12 00:00 .. 2026-12-03 04:15 ===================
+engine Lead: median |Lead| 1.50 pts, 90th pct 3.40, max 4.60; rows at 5+ pts: 0 of 1328 (0.0%); mean P(neither) said 0.027
+graded so far: 1300 rows: up 40.3%, down 59.2%, neither 0.5%; Lead > 0 on 14.2% of rows
+Lead sign right on decided calls: 53.1% of 1271   (always-up would be 40.5%)
+   |Lead| 0-1:   472 decided calls, right 45.1%
+   |Lead| 1-2:   296 decided calls, right 52.0%
+   |Lead| 2-3:   290 decided calls, right 58.6%
+   |Lead| 3-5:   236 decided calls, right 58.5%
+calibration (said P(up | decided) -> happened):
+   said 0.47-0.49 (mean 0.485):   522 calls, up happened 41.6%
+   said 0.49-0.51 (mean 0.497):   769 calls, up happened 39.5%
+
+voices with a say (mean trust > 0), each one's own forecast:
+voice        trust  |up-down| median / 90th   leans up   sign right (barrier)   sign right (price 24h later)   mean |pull|  net pull
+goldetf      17.4%    3.10 /  5.80 pts         51.4%      52.2% of  1284         47.6%                        0.58       -0.25
+mavg         10.2%    4.20 /  7.80 pts         18.9%      58.2% of  1293         52.5%                        0.55       -0.51
+meanrev      10.0%    3.10 /  6.00 pts         15.0%      59.1% of  1287         57.2%                        0.35       -0.33
+pullback      7.0%    1.90 /  3.30 pts         12.6%      58.7% of  1277         59.3%                        0.12       -0.12
+ichimoku      6.2%    2.50 /  5.30 pts         29.4%      60.0% of  1286         56.8%                        0.17       -0.07
+macro         5.9%    0.60 /  1.80 pts         32.1%      40.4% of  1273         34.0%                        0.04       +0.00
+momentum      5.5%    1.90 /  5.60 pts         22.0%      57.3% of  1276         57.9%                        0.14       -0.12
+structure     5.4%    2.00 /  4.10 pts         41.1%      56.0% of  1285         57.9%                        0.12       -0.03
+kama          5.4%    2.40 /  5.83 pts         56.6%      50.7% of  1279         43.5%                        0.15       +0.02
+news          5.4%    0.00 /  0.00 pts        silent        n/a of     0           n/a                        0.00       +0.00
+owner         5.4%    0.00 /  0.00 pts        silent        n/a of     0           n/a                        0.00       +0.00
+regime        5.4%    1.30 /  3.60 pts         53.4%      64.7% of   688         73.2%                        0.08       +0.03
+trend         5.4%    1.60 /  2.60 pts         16.9%      55.4% of  1277         53.3%                        0.08       -0.06
+volx          5.4%    2.90 /  5.40 pts         91.6%      47.9% of  1210         49.4%                        0.16       +0.16
+up-moves among decided calls: 40.5%; price higher 24h later: 38.7%
+
+small forecasts or cancelling? (trust-weighted, voters only; reproduces the Lead: corr with journal Lead 0.996)
+   median |net Lead| 1.28 pts; median trust-weighted mean of |voice lean| (the Lead if every voice agreed) 2.33 pts; so cancelling removes 44.8% of it
+   rows where even full agreement would reach 5 pts: 0.1%; rows where the single loudest voice reaches 5 pts: 76.1% (10 pts: 2.0%)
+   share of speaking voters on the majority side, median: 66.7%; equal-weight Lead: median |.| 0.84 pts, at 5+: 0.0%
+   if the voters' leans were ADDED instead of averaged (upper bound, treats them as independent): median |sum| 11.8 pts, at 5+: 82.2%
+   sign right, trust-weighted (the engine): 53.2% of 1294
+   sign right, equal weight:                57.0% of 1294
+   sign right, sum:                         57.0% of 1294
+   sign right without the most trusted voice (goldetf): 55.3% of 1294
+   sign agreement between the most trusted voters (share of rows both speak and agree):
+     goldetf     100   49   40   57   37   57   45   29
+     mavg         49  100   84   74   75   49   77   63
+     meanrev      40   84  100   78   79   53   80   68
+     pullback     57   74   78  100   67   62   73   53
+     ichimoku     37   75   79   67  100   46   77   68
+     macro        57   49   53   62   46  100   50   36
+     momentum     45   77   80   73   77   50  100   63
+     structure    29   63   68   53   68   36   63  100
+
+by ISO week: decided calls, up share, engine sign right, then each main voter's sign right / share leaning up
+   wk46 (11-12..): n  182 up 28.0% engine 35.7% | goldetf 40.7%/77.5% mavg 57.5%/45.3% meanrev 63.7%/7.8% pullback 57.9%/13.5% ichimoku 54.4%/17.6% macro 37.9%/50.5%
+   wk47 (11-16..): n  421 up 26.4% engine 72.0% | goldetf 49.4%/72.2% mavg 73.6%/0.0% meanrev 73.6%/0.0% pullback 62.9%/11.2% ichimoku 67.9%/5.7% macro 28.4%/77.9%
+   wk48 (11-23..): n  425 up 57.2% engine 39.2% | goldetf 53.9%/43.5% mavg 43.5%/1.6% meanrev 39.0%/8.7% pullback 50.5%/15.0% ichimoku 56.3%/26.1% macro 43.5%/2.8%
+   wk49 (11-30..): n  266 up 44.7% engine 56.8% | goldetf 62.1%/9.4% mavg 57.5%/50.4% meanrev 65.2%/50.4% pullback 65.0%/10.5% ichimoku 56.9%/74.0% macro 55.3%/0.0%
+
+cards with trust (lean sign graded two ways):
+card                                       trust   leans up   right (barrier)   right (price 24h later)   median |lean|
+Momentum and stretch                        22.5%    10.9%     59.6% of  1276    57.3%                  2.30
+Gold and silver ETF holdings                17.4%    51.4%     52.2% of  1284    47.5%                  3.10
+News and economic events                    11.3%    32.1%     40.4% of  1273    33.9%                  0.30
+Moving averages (SMA and EMA 5-200)         10.2%    18.9%     58.2% of  1293    52.4%                  4.20
+Ichimoku cloud                               6.2%    29.4%     60.0% of  1286    56.7%                  2.50
+Market structure                             5.4%    41.1%     56.0% of  1285    57.8%                  2.00
+Timeframe strength                           5.4%    16.9%     55.4% of  1277    53.3%                  1.60
+Kaufman adaptive average (KAMA)              5.4%    56.6%     50.7% of  1279    43.5%                  2.40
+Volatility gauges                            5.4%    91.6%     47.9% of  1210    49.3%                  2.90
+Regime                                       5.4%    53.4%     64.7% of   688    73.0%                  1.30
+(XAGUSD: journal time minus 15 minutes is the bar's open time; price match 100.0%)
+
+
+=================== XAGUSD live: 1328 journal rows 2026-11-12 00:00 .. 2026-12-03 04:15 ===================
+engine Lead: median |Lead| 1.50 pts, 90th pct 3.50, max 4.70; rows at 5+ pts: 0 of 1328 (0.0%); mean P(neither) said 0.027
+graded so far: 1318 rows: up 42.2%, down 57.8%, neither 0.0%; Lead > 0 on 16.8% of rows
+Lead sign right on decided calls: 53.6% of 1305   (always-up would be 42.2%)
+   |Lead| 0-1:   447 decided calls, right 47.0%
+   |Lead| 1-2:   335 decided calls, right 64.5%
+   |Lead| 2-3:   229 decided calls, right 58.5%
+   |Lead| 3-5:   307 decided calls, right 45.6%
+calibration (said P(up | decided) -> happened):
+   said 0.47-0.49 (mean 0.484):   534 calls, up happened 49.1%
+   said 0.49-0.51 (mean 0.497):   784 calls, up happened 37.5%
+
+voices with a say (mean trust > 0), each one's own forecast:
+voice        trust  |up-down| median / 90th   leans up   sign right (barrier)   sign right (price 24h later)   mean |pull|  net pull
+goldetf      17.4%    3.10 /  5.80 pts         51.4%      55.0% of  1303         42.6%                        0.58       -0.25
+mavg         10.2%    5.70 /  8.80 pts         17.8%      57.1% of  1318         52.5%                        0.65       -0.62
+meanrev      10.0%    2.70 /  6.00 pts         20.2%      54.9% of  1307         54.3%                        0.35       -0.32
+pullback      7.0%    2.00 /  3.30 pts         11.1%      58.8% of  1303         56.3%                        0.12       -0.12
+ichimoku      6.2%    2.50 /  5.43 pts         25.1%      60.6% of  1299         53.6%                        0.17       -0.06
+macro         5.9%    0.60 /  1.80 pts         32.1%      36.6% of  1297         38.1%                        0.04       +0.00
+momentum      5.5%    1.80 /  5.60 pts         24.7%      54.4% of  1297         56.4%                        0.14       -0.11
+structure     5.4%    1.50 /  3.50 pts         27.9%      54.1% of  1309         56.1%                        0.10       -0.05
+kama          5.4%    1.90 /  5.00 pts         49.6%      54.7% of  1295         54.3%                        0.13       -0.01
+news          5.4%    0.00 /  0.00 pts        silent        n/a of     0           n/a                        0.00       +0.00
+owner         5.4%    0.00 /  0.00 pts        silent        n/a of     0           n/a                        0.00       +0.00
+regime        5.4%    0.00 /  3.80 pts        100.0%      42.6% of   632         48.6%                        0.09       +0.09
+trend         5.4%    1.60 /  2.80 pts         18.5%      58.0% of  1296         57.7%                        0.08       -0.06
+volx          5.4%    2.90 /  5.40 pts         91.6%      50.9% of  1234         49.5%                        0.16       +0.16
+up-moves among decided calls: 42.2%; price higher 24h later: 37.5%
+
+small forecasts or cancelling? (trust-weighted, voters only; reproduces the Lead: corr with journal Lead 0.996)
+   median |net Lead| 1.35 pts; median trust-weighted mean of |voice lean| (the Lead if every voice agreed) 2.36 pts; so cancelling removes 42.7% of it
+   rows where even full agreement would reach 5 pts: 0.6%; rows where the single loudest voice reaches 5 pts: 76.8% (10 pts: 2.1%)
+   share of speaking voters on the majority side, median: 66.7%; equal-weight Lead: median |.| 0.90 pts, at 5+: 0.0%
+   if the voters' leans were ADDED instead of averaged (upper bound, treats them as independent): median |sum| 12.6 pts, at 5+: 82.5%
+   sign right, trust-weighted (the engine): 53.5% of 1318
+   sign right, equal weight:                56.0% of 1317
+   sign right, sum:                         56.0% of 1317
+   sign right without the most trusted voice (goldetf): 54.0% of 1318
+   sign agreement between the most trusted voters (share of rows both speak and agree):
+     goldetf     100   48   44   55   36   57   44   33
+     mavg         48  100   86   73   86   50   77   76
+     meanrev      44   86  100   71   85   52   78   72
+     pullback     55   73   71  100   66   68   68   64
+     ichimoku     36   86   85   66  100   43   78   79
+     macro        57   50   52   68   43  100   50   46
+     momentum     44   77   78   68   78   50  100   70
+     structure    33   76   72   64   79   46   70  100
+
+by ISO week: decided calls, up share, engine sign right, then each main voter's sign right / share leaning up
+   wk46 (11-12..): n  182 up 19.2% engine 34.3% | goldetf 41.8%/77.5% mavg 54.4%/36.3% meanrev 44.6%/37.9% pullback 78.6%/2.2% ichimoku 65.5%/14.0% macro 36.8%/50.5%
+   wk47 (11-16..): n  424 up 25.7% engine 74.7% | goldetf 50.9%/72.4% mavg 74.3%/0.0% meanrev 74.3%/0.0% pullback 67.0%/20.5% ichimoku 73.8%/1.9% macro 26.2%/78.0%
+   wk48 (11-23..): n  428 up 58.6% engine 37.9% | goldetf 62.1%/43.2% mavg 41.4%/0.0% meanrev 34.6%/7.3% pullback 49.4%/10.4% ichimoku 43.7%/18.2% macro 42.0%/2.8%
+   wk49 (11-30..): n  284 up 56.7% engine 57.9% | goldetf 58.7%/13.8% mavg 56.7%/56.3% meanrev 62.6%/56.6% pullback 47.5%/4.2% ichimoku 63.4%/75.4% macro 43.3%/0.0%
+
+cards with trust (lean sign graded two ways):
+card                                       trust   leans up   right (barrier)   right (price 24h later)   median |lean|
+Momentum and stretch                        22.5%    13.3%     56.9% of  1310    57.4%                  2.00
+Gold and silver ETF holdings                17.4%    51.4%     55.0% of  1303    42.5%                  3.10
+News and economic events                    11.3%    32.1%     36.6% of  1297    38.1%                  0.30
+Moving averages (SMA and EMA 5-200)         10.2%    17.8%     57.1% of  1318    52.4%                  5.70
+Ichimoku cloud                               6.2%    25.1%     60.6% of  1299    53.5%                  2.50
+Market structure                             5.4%    27.9%     54.1% of  1309    56.0%                  1.50
+Timeframe strength                           5.4%    18.5%     58.0% of  1296    57.6%                  1.60
+Kaufman adaptive average (KAMA)              5.4%    49.6%     54.7% of  1295    54.2%                  1.90
+Volatility gauges                            5.4%    91.6%     50.9% of  1234    49.4%                  2.90
+Regime                                       5.4%   100.0%     42.6% of   632    48.6%                  0.00
+(WTI: journal time minus 15 minutes is the bar's open time; price match 100.0%)
+
+
+=================== WTI live: 1201 journal rows 2026-11-12 01:15 .. 2026-12-03 04:15 ===================
+engine Lead: median |Lead| 1.40 pts, 90th pct 3.40, max 6.10; rows at 5+ pts: 13 of 1201 (1.1%); mean P(neither) said 0.011
+graded so far: 1168 rows: up 53.9%, down 44.9%, neither 1.3%; Lead > 0 on 89.2% of rows
+Lead sign right on decided calls: 55.3% of 1132   (always-up would be 54.6%)
+   |Lead| 0-1:   418 decided calls, right 53.1%
+   |Lead| 1-2:   354 decided calls, right 55.4%
+   |Lead| 2-3:   201 decided calls, right 62.7%
+   |Lead| 3-5:   167 decided calls, right 45.5%
+   |Lead| 5-99:    13 decided calls, right 46.2%
+calibration (said P(up | decided) -> happened):
+   said 0.49-0.51 (mean 0.504):   775 calls, up happened 54.3%
+   said 0.51-0.53 (mean 0.515):   376 calls, up happened 55.3%
+
+voices with a say (mean trust > 0), each one's own forecast:
+voice        trust  |up-down| median / 90th   leans up   sign right (barrier)   sign right (price 24h later)   mean |pull|  net pull
+oilvol       11.6%    0.90 /  2.10 pts         53.0%      51.2% of  1122         47.8%                        0.12       +0.05
+trendq       11.5%    2.70 /  7.30 pts         52.0%      52.2% of  1140         54.3%                        0.37       +0.06
+oilspread    10.1%    3.90 /  4.90 pts          0.0%      45.4% of  1153         50.1%                        0.38       -0.38
+levels        8.8%   14.40 / 18.60 pts        100.0%      54.6% of  1153         49.9%                        1.27       +1.27
+candles       8.7%    1.20 /  3.10 pts         75.1%      56.6% of  1121         50.4%                        0.13       +0.09
+mavg          8.3%    1.50 /  3.30 pts         65.3%      56.3% of  1113         61.9%                        0.14       +0.06
+setups        8.2%    0.00 /  5.30 pts         58.4%      56.6% of   378         45.7%                        0.10       +0.03
+fib           8.2%    1.20 /  3.60 pts         65.6%      52.0% of  1128         42.2%                        0.13       +0.07
+kama          8.2%    2.10 /  5.40 pts         44.7%      46.0% of  1134         49.1%                        0.21       -0.05
+owner         8.2%    0.00 /  0.00 pts        silent        n/a of     0           n/a                        0.00       +0.00
+regime        8.2%    0.00 /  0.00 pts          0.0%      46.4% of    84         75.0%                        0.02       -0.02
+up-moves among decided calls: 54.6%; price higher 24h later: 49.8%
+
+small forecasts or cancelling? (trust-weighted, voters only; reproduces the Lead: corr with journal Lead 0.996)
+   median |net Lead| 1.07 pts; median trust-weighted mean of |voice lean| (the Lead if every voice agreed) 2.80 pts; so cancelling removes 61.7% of it
+   rows where even full agreement would reach 5 pts: 0.3%; rows where the single loudest voice reaches 5 pts: 99.8% (10 pts: 92.9%)
+   share of speaking voters on the majority side, median: 62.5%; equal-weight Lead: median |.| 1.20 pts, at 5+: 0.0%
+   if the voters' leans were ADDED instead of averaged (upper bound, treats them as independent): median |sum| 13.2 pts, at 5+: 85.3%
+   sign right, trust-weighted (the engine): 54.9% of 1153
+   sign right, equal weight:                55.1% of 1153
+   sign right, sum:                         55.1% of 1153
+   sign right without the most trusted voice (oilvol): 54.9% of 1153
+   sign agreement between the most trusted voters (share of rows both speak and agree):
+     oilvol      100   56   47   53   56   33   41   61
+     trendq       56  100   48   52   52   55   56   52
+     oilspread    47   48  100    0   25   35   42   34
+     levels       53   52    0  100   75   65   58   66
+     candles      56   52   25   75  100   56   57   61
+     mavg         33   55   35   65   56  100   48   50
+     setups       41   56   42   58   57   48  100   49
+     fib          61   52   34   66   61   50   49  100
+
+by ISO week: decided calls, up share, engine sign right, then each main voter's sign right / share leaning up
+   wk46 (11-12..): n  151 up 66.9% engine 70.9% | oilvol 66.9%/100.0% trendq 54.0%/32.7% oilspread 33.1%/0.0% levels 66.9%/100.0% candles 64.2%/79.1% mavg 41.7%/16.5%
+   wk47 (11-16..): n  384 up 42.4% engine 40.2% | oilvol 49.9%/53.8% trendq 43.1%/51.6% oilspread 57.6%/0.0% levels 42.4%/100.0% candles 49.7%/75.9% mavg 48.4%/68.2%
+   wk48 (11-23..): n  387 up 58.7% engine 62.0% | oilvol 41.3%/0.0% trendq 55.5%/46.1% oilspread 41.3%/0.0% levels 58.7%/100.0% candles 61.1%/70.0% mavg 72.8%/78.1%
+   wk49 (11-30..): n  231 up 59.7% engine 59.6% | oilvol 59.7%/100.0% trendq 60.4%/74.8% oilspread 40.3%/0.0% levels 59.7%/100.0% candles 55.8%/79.2% mavg 50.7%/70.5%
+
+cards with trust (lean sign graded two ways):
+card                                       trust   leans up   right (barrier)   right (price 24h later)   median |lean|
+Oil volatility                              11.6%    53.0%     51.2% of  1122    47.7%                  0.90
+Trend quality and squeeze                   11.5%    52.0%     52.2% of  1140    54.3%                  2.70
+WTI-Brent and curve                         10.1%     0.0%     45.4% of  1153    50.1%                  3.90
+Support and resistance                       8.8%   100.0%     54.6% of  1153    49.8%                  14.40
+Candle size and realistic targets            8.7%    75.1%     56.6% of  1121    50.3%                  1.20
+Moving averages (SMA and EMA 5-200)          8.3%    65.3%     56.3% of  1113    61.8%                  1.50
+Trade setups                                 8.2%    58.4%     56.6% of   378    45.6%                  0.00
+Kaufman adaptive average (KAMA)              8.2%    44.7%     46.0% of  1134    49.1%                  2.10
+Fibonacci retracement                        8.2%    65.6%     52.0% of  1128    42.2%                  1.20
+Regime                                       8.2%     0.0%     46.4% of    84    75.0%                  0.00
+(BRENT: journal time minus 15 minutes is the bar's open time; price match 100.0%)
+
+
+=================== BRENT live: 1201 journal rows 2026-11-12 01:15 .. 2026-12-03 04:15 ===================
+engine Lead: median |Lead| 1.30 pts, 90th pct 3.20, max 6.30; rows at 5+ pts: 18 of 1201 (1.5%); mean P(neither) said 0.011
+graded so far: 1157 rows: up 56.2%, down 42.7%, neither 1.1%; Lead > 0 on 84.8% of rows
+Lead sign right on decided calls: 55.8% of 1111   (always-up would be 56.8%)
+   |Lead| 0-1:   452 decided calls, right 46.2%
+   |Lead| 1-2:   332 decided calls, right 61.1%
+   |Lead| 2-3:   220 decided calls, right 62.3%
+   |Lead| 3-5:   123 decided calls, right 48.0%
+   |Lead| 5-99:    17 decided calls, right 70.6%
+calibration (said P(up | decided) -> happened):
+   said 0.49-0.51 (mean 0.503):   785 calls, up happened 56.3%
+   said 0.51-0.53 (mean 0.515):   358 calls, up happened 57.8%
+
+voices with a say (mean trust > 0), each one's own forecast:
+voice        trust  |up-down| median / 90th   leans up   sign right (barrier)   sign right (price 24h later)   mean |pull|  net pull
+oilvol       11.6%    1.20 /  2.30 pts         83.1%      53.9% of  1144         40.6%                        0.15       +0.14
+trendq       11.5%    2.80 /  7.60 pts         55.8%      50.4% of  1132         48.9%                        0.39       +0.10
+oilspread    10.1%    5.40 /  5.90 pts          0.0%      43.2% of  1144         51.0%                        0.56       -0.56
+levels        8.8%   14.60 / 18.30 pts        100.0%      56.8% of  1144         49.0%                        1.28       +1.28
+candles       8.7%    1.40 /  3.50 pts         80.4%      57.2% of  1120         50.5%                        0.14       +0.12
+mavg          8.3%    1.30 /  2.80 pts         44.6%      55.6% of  1122         54.8%                        0.12       -0.02
+setups        8.2%    0.00 /  1.60 pts         49.8%      56.4% of   307         63.2%                        0.05       +0.00
+fib           8.2%    1.30 /  3.30 pts         69.3%      51.9% of  1115         51.5%                        0.13       +0.04
+kama          8.2%    1.90 /  5.20 pts         53.2%      53.0% of  1130         54.0%                        0.19       +0.01
+owner         8.2%    0.00 /  0.00 pts        silent        n/a of     0           n/a                        0.00       +0.00
+regime        8.2%    0.00 /  0.00 pts          0.0%      59.5% of    84         84.5%                        0.02       -0.02
+up-moves among decided calls: 56.8%; price higher 24h later: 49.0%
+
+small forecasts or cancelling? (trust-weighted, voters only; reproduces the Lead: corr with journal Lead 0.997)
+   median |net Lead| 1.03 pts; median trust-weighted mean of |voice lean| (the Lead if every voice agreed) 2.99 pts; so cancelling removes 65.6% of it
+   rows where even full agreement would reach 5 pts: 0.5%; rows where the single loudest voice reaches 5 pts: 100.0% (10 pts: 94.1%)
+   share of speaking voters on the majority side, median: 62.5%; equal-weight Lead: median |.| 1.15 pts, at 5+: 0.0%
+   if the voters' leans were ADDED instead of averaged (upper bound, treats them as independent): median |sum| 12.6 pts, at 5+: 83.1%
+   sign right, trust-weighted (the engine): 55.4% of 1144
+   sign right, equal weight:                55.0% of 1143
+   sign right, sum:                         55.0% of 1143
+   sign right without the most trusted voice (oilvol): 55.6% of 1144
+   sign agreement between the most trusted voters (share of rows both speak and agree):
+     oilvol      100   50   17   83   71   44   56   60
+     trendq       50  100   44   56   53   53   57   52
+     oilspread    17   44  100    0   20   55   50   31
+     levels       83   56    0  100   80   45   50   69
+     candles      71   53   20   80  100   49   49   61
+     mavg         44   53   55   45   49  100   48   50
+     setups       56   57   50   50   49   48  100   59
+     fib          60   52   31   69   61   50   59  100
+
+by ISO week: decided calls, up share, engine sign right, then each main voter's sign right / share leaning up
+   wk46 (11-12..): n  160 up 60.6% engine 63.9% | oilvol 60.6%/100.0% trendq 61.7%/39.6% oilspread 39.4%/0.0% levels 60.6%/100.0% candles 56.8%/78.1% mavg 41.2%/79.4%
+   wk47 (11-16..): n  377 up 43.2% engine 45.9% | oilvol 43.5%/99.2% trendq 41.6%/48.3% oilspread 56.8%/0.0% levels 43.2%/100.0% candles 49.5%/78.1% mavg 54.4%/24.2%
+   wk48 (11-23..): n  387 up 61.0% engine 56.8% | oilvol 52.2%/48.3% trendq 49.9%/57.4% oilspread 39.0%/0.0% levels 61.0%/100.0% candles 61.3%/81.6% mavg 67.0%/53.7%
+   wk49 (11-30..): n  220 up 70.0% engine 65.0% | oilvol 70.0%/100.0% trendq 58.7%/79.8% oilspread 30.0%/0.0% levels 70.0%/100.0% candles 63.5%/83.6% mavg 48.2%/43.6%
+
+cards with trust (lean sign graded two ways):
+card                                       trust   leans up   right (barrier)   right (price 24h later)   median |lean|
+Oil volatility                              11.6%    83.1%     53.9% of  1144    40.5%                  1.20
+Trend quality and squeeze                   11.5%    55.8%     50.4% of  1132    48.8%                  2.80
+WTI-Brent and curve                         10.1%     0.0%     43.2% of  1144    50.9%                  5.40
+Support and resistance                       8.8%   100.0%     56.8% of  1144    49.0%                  14.60
+Candle size and realistic targets            8.7%    80.4%     57.2% of  1120    50.4%                  1.40
+Moving averages (SMA and EMA 5-200)          8.3%    44.6%     55.6% of  1122    54.7%                  1.30
+Trade setups                                 8.2%    49.8%     56.4% of   307    63.2%                  0.00
+Kaufman adaptive average (KAMA)              8.2%    53.2%     53.0% of  1130    53.9%                  1.90
+Fibonacci retracement                        8.2%    69.3%     51.9% of  1115    51.4%                  1.30
+Regime                                       8.2%     0.0%     59.5% of    84    84.5%                  0.00
+
+
+=== H130 joined setups (history replay): |Lead| at the opening by year ===
+XAUUSD: year  setups  median |lead_dir|  90th pct  at 5+   lead_dir>0 share   mean R when lead_dir>=5 / <5
+   2020    185    2.33             8.53      29    42.2%     -0.05 (n 29) / -0.01
+   2021    189    1.88             4.17       9    59.8%     +0.15 (n 9) / -0.10
+   2022    227    1.64             3.44       5    71.4%     -0.31 (n 5) / -0.03
+   2023    200    1.23             2.57       3    74.0%     +0.94 (n 3) / -0.00
+   2024    201    1.17             2.54       0    69.2%     +nan (n 0) / +0.03
+   2025    236    0.96             2.20       4    69.5%     +0.99 (n 4) / +0.07
+   2026    195    1.07             2.54       0    68.7%     +nan (n 0) / +0.10
+XAGUSD: year  setups  median |lead_dir|  90th pct  at 5+   lead_dir>0 share   mean R when lead_dir>=5 / <5
+   2020    139    2.53             6.29      14    42.4%     +0.53 (n 14) / +0.03
+   2021    162    2.08             4.51      12    63.6%     -0.02 (n 12) / -0.12
+   2022    204    1.54             3.42       4    67.2%     +0.03 (n 4) / +0.00
+   2023    188    0.99             2.45       2    72.3%     -0.17 (n 2) / -0.11
+   2024    189    1.13             2.81       1    68.3%     +0.25 (n 1) / -0.03
+   2025    209    0.92             2.29       2    58.4%     -1.04 (n 2) / +0.00
+   2026    184    1.09             2.26       0    71.7%     +nan (n 0) / +0.08

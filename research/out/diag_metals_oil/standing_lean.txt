@@ -1,0 +1,110 @@
+
+WTI / levels: 1035 rows 2026-11-16..2026-12-03; lean (log up/down x100) mean +29.6 sd 6.8
+   fit R2 0.994; intercept +0.07 pts
+   feature            mean     sd    weight(up-down)  standing push = weight x mean (pts)   moving part = |weight| x sd
+   sr_res_near       +0.75   0.25    +0.163           +12.2                                 4.1
+   sr_res_str        +0.55   0.21    +0.199           +11.0                                 4.1
+   sr_round_near     +0.75   0.15    +0.092            +7.0                                 1.4
+   sr_sup_str        +0.59   0.21    +0.106            +6.3                                 2.2
+   sr_sup_near       +0.76   0.23    -0.073            -5.6                                 1.7
+   sr_pdh_near       +0.15   0.28    -0.039            -0.6                                 1.1
+   sr_pdl_near       +0.23   0.34    -0.025            -0.6                                 0.8
+   sr_reject         +0.03   0.34    -0.087            -0.3                                 3.0
+   sr_lean           +0.04   0.33    +0.013            +0.1                                 0.4
+   sr_pd_pos         -0.03   0.51    -0.008            +0.0                                 0.4
+   sr_room           +0.01   0.58    +0.028            +0.0                                 1.6
+   sr_break          +0.01   0.32    -0.005            -0.0                                 0.1
+
+WTI / oilspread: 1035 rows 2026-11-16..2026-12-03; lean (log up/down x100) mean -7.5 sd 1.9
+   fit R2 0.965; intercept +0.28 pts
+   feature            mean     sd    weight(up-down)  standing push = weight x mean (pts)   moving part = |weight| x sd
+   ospr_curve        +0.65   0.16    -0.110            -7.2                                 1.7
+   ospr_z20          +0.31   0.24    -0.022            -0.7                                 0.5
+   ospr_chg1d        +0.06   0.56    +0.013            +0.1                                 0.7
+   ospr_z250         -0.17   0.10    +0.002            -0.0                                 0.0
+
+WTI / oilvol: 1035 rows 2026-11-16..2026-12-03; lean (log up/down x100) mean +0.2 sd 2.5
+   fit R2 0.999; intercept -0.22 pts
+   feature            mean     sd    weight(up-down)  standing push = weight x mean (pts)   moving part = |weight| x sd
+   ovol_chg5         -0.23   0.25    -0.097            +2.2                                 2.5
+   ovol_level        -0.36   0.20    +0.038            -1.4                                 0.7
+   ovol_vrp          +0.08   0.08    -0.087            -0.7                                 0.7
+   ovol_rv_trend     -0.17   0.07    -0.019            +0.3                                 0.1
+
+BRENT / levels: 1035 rows 2026-11-16..2026-12-03; lean (log up/down x100) mean +30.2 sd 6.2
+   fit R2 0.992; intercept -0.99 pts
+   feature            mean     sd    weight(up-down)  standing push = weight x mean (pts)   moving part = |weight| x sd
+   sr_res_near       +0.80   0.19    +0.171           +13.6                                 3.3
+   sr_res_str        +0.57   0.18    +0.217           +12.4                                 3.9
+   sr_round_near     +0.76   0.14    +0.097            +7.4                                 1.4
+   sr_sup_near       +0.78   0.22    -0.081            -6.3                                 1.8
+   sr_sup_str        +0.54   0.18    +0.101            +5.5                                 1.8
+   sr_pdh_near       +0.17   0.30    -0.039            -0.7                                 1.1
+   sr_pdl_near       +0.15   0.28    -0.024            -0.4                                 0.7
+   sr_reject         +0.02   0.33    -0.088            -0.2                                 2.9
+   sr_room           -0.04   0.58    +0.029            -0.1                                 1.7
+   sr_lean           -0.02   0.29    +0.025            -0.1                                 0.7
+   sr_pd_pos         -0.06   0.52    -0.008            +0.0                                 0.4
+   sr_break          +0.02   0.33    -0.006            -0.0                                 0.2
+
+BRENT / oilspread: 1035 rows 2026-11-16..2026-12-03; lean (log up/down x100) mean -10.9 sd 1.0
+   fit R2 0.567; intercept -5.37 pts
+   feature            mean     sd    weight(up-down)  standing push = weight x mean (pts)   moving part = |weight| x sd
+   ospr_curve        +1.00   0.00    -0.054            -5.4                                 0.0
+   ospr_z250         +0.17   0.10    -0.038            -0.6                                 0.4
+   ospr_z20          -0.31   0.24    -0.018            +0.6                                 0.4
+   ospr_chg1d        -0.06   0.56    +0.016            -0.1                                 0.9
+
+BRENT / oilvol: 1035 rows 2026-11-16..2026-12-03; lean (log up/down x100) mean +2.1 sd 2.6
+   fit R2 0.998; intercept -0.05 pts
+   feature            mean     sd    weight(up-down)  standing push = weight x mean (pts)   moving part = |weight| x sd
+   ovol_chg5         -0.23   0.25    -0.097            +2.2                                 2.5
+   ovol_level        -0.36   0.20    +0.041            -1.5                                 0.8
+   ovol_vrp          -0.13   0.09    -0.098            +1.3                                 0.8
+   ovol_rv_trend     -0.11   0.18    -0.010            +0.1                                 0.2
+
+XAUUSD / volx: 1146 rows 2026-11-16..2026-12-03; lean (log up/down x100) mean +6.2 sd 3.8
+   fit R2 0.989; intercept +0.16 pts
+   feature            mean     sd    weight(up-down)  standing push = weight x mean (pts)   moving part = |weight| x sd
+   vx_curve          +0.72   0.29    +0.128            +9.2                                 3.8
+   vx_front          +0.49   0.27    -0.116            -5.7                                 3.1
+   vx_gold           +0.51   0.28    +0.061            +3.1                                 1.7
+   vx_chg5           +0.09   0.78    -0.045            -0.4                                 3.5
+   vx_level          +0.80   0.18    -0.002            -0.2                                 0.0
+
+XAUUSD / mavg: 1146 rows 2026-11-16..2026-12-03; lean (log up/down x100) mean -8.5 sd 6.6
+   fit R2 0.998; intercept -24.97 pts
+   feature            mean     sd    weight(up-down)  standing push = weight x mean (pts)   moving part = |weight| x sd
+   ma_d200_1d        -0.95   0.02    -0.282           +26.8                                 0.6
+   ma_slope50_1d     -0.70   0.08    +0.215           -14.9                                 1.8
+   ma_slope50_4h     -0.53   0.30    +0.181            -9.6                                 5.5
+   ma_d200_4h        -0.95   0.04    -0.093            +8.8                                 0.3
+   ma_stack_1d       -0.92   0.12    -0.068            +6.2                                 0.8
+   ma_stack_1h       -0.40   0.55    -0.080            +3.2                                 4.4
+   ma_stack_4h       -0.63   0.40    +0.049            -3.1                                 2.0
+   ma_cross_1d       -0.05   0.05    -0.350            +1.6                                 1.8
+   ma_share_1h       -0.25   0.70    +0.054            -1.3                                 3.8
+   ma_share_4h       -0.42   0.59    +0.020            -0.8                                 1.2
+   ma_share_1d       -0.85   0.23    +0.004            -0.3                                 0.1
+   ma_cross_4h       +0.02   0.11    -0.098            -0.2                                 1.1
+   ma_cross_1h       +0.02   0.17    +0.047            +0.1                                 0.8
+
+XAUUSD / goldetf: 1146 rows 2026-11-16..2026-12-03; lean (log up/down x100) mean -1.9 sd 8.3
+   fit R2 0.983; intercept +0.72 pts
+   feature            mean     sd    weight(up-down)  standing push = weight x mean (pts)   moving part = |weight| x sd
+   ge_gld_5d         -0.34   0.51    +0.086            -2.9                                 4.3
+   ge_gld_prem       -0.10   0.48    +0.138            -1.3                                 6.6
+   ge_slv_dvol       +0.18   0.26    +0.067            +1.2                                 1.8
+   ge_gld_1d         -0.06   0.60    -0.094            +0.6                                 5.6
+   ge_gld_dvol       +0.08   0.31    -0.020            -0.2                                 0.6
+   ge_slv_5d         +0.02   0.29    +0.034            +0.1                                 1.0
+
+XAUUSD / macro: 1146 rows 2026-11-16..2026-12-03; lean (log up/down x100) mean -0.7 sd 2.3
+   fit R2 0.964; intercept -2.05 pts
+   feature            mean     sd    weight(up-down)  standing push = weight x mean (pts)   moving part = |weight| x sd
+   mac_vix           +0.26   0.22    +0.049            +1.3                                 1.1
+   ec_prev           +0.07   0.20    +0.040            +0.3                                 0.8
+   mac_y10_5d        -0.04   0.73    +0.030            -0.1                                 2.2
+   ec_next           +0.15   0.28    -0.007            -0.1                                 0.2
+   mac_spx_5d        +0.01   0.36    +0.037            +0.0                                 1.3
+   mac_dxy_5d        -0.79   0.16    -0.000            +0.0                                 0.0

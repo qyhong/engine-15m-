@@ -1,0 +1,746 @@
+{
+ "XAUUSD": {
+  "neither_share_2020_26": 0.02339531726765197,
+  "median_bars_to_grade": 19.0,
+  "share_graded_within_16_bars": 0.4351186581629845,
+  "live_rows": 1328,
+  "median_abs_lead": 1.5,
+  "rows_at_5": 0,
+  "lead_right": 0.5310778914240756,
+  "up_share_decided": 0.40494590417310666,
+  "voices": {
+   "goldetf": {
+    "trust": 0.1743539156626506,
+    "med_abs_lean": 3.1000000000000028,
+    "leans_up": 0.5141980046047583,
+    "right_barrier": 0.5218068535825545,
+    "n_barrier": 1284,
+    "right_24h": 0.47560975609756095
+   },
+   "mavg": {
+    "trust": 0.1017281626506024,
+    "med_abs_lean": 4.199999999999998,
+    "leans_up": 0.18914845516201959,
+    "right_barrier": 0.5815931941221965,
+    "n_barrier": 1293,
+    "right_24h": 0.5248169243287225
+   },
+   "meanrev": {
+    "trust": 0.09965210843373494,
+    "med_abs_lean": 3.1000000000000028,
+    "leans_up": 0.15011372251705837,
+    "right_barrier": 0.5912975912975913,
+    "n_barrier": 1287,
+    "right_24h": 0.5718954248366013
+   },
+   "pullback": {
+    "trust": 0.06999171686746987,
+    "med_abs_lean": 1.9000000000000017,
+    "leans_up": 0.12614678899082568,
+    "right_barrier": 0.586530931871574,
+    "n_barrier": 1277,
+    "right_24h": 0.5933884297520661
+   },
+   "ichimoku": {
+    "trust": 0.06249774096385542,
+    "med_abs_lean": 2.500000000000002,
+    "leans_up": 0.29393939393939394,
+    "right_barrier": 0.5995334370139969,
+    "n_barrier": 1286,
+    "right_24h": 0.567699836867863
+   },
+   "macro": {
+    "trust": 0.058932981927710834,
+    "med_abs_lean": 0.6000000000000005,
+    "leans_up": 0.32134659525631215,
+    "right_barrier": 0.40377062058130403,
+    "n_barrier": 1273,
+    "right_24h": 0.3399503722084367
+   },
+   "momentum": {
+    "trust": 0.05506024096385542,
+    "med_abs_lean": 1.9000000000000017,
+    "leans_up": 0.22001527883880825,
+    "right_barrier": 0.572884012539185,
+    "n_barrier": 1276,
+    "right_24h": 0.5787304204451772
+   },
+   "structure": {
+    "trust": 0.054392319277108435,
+    "med_abs_lean": 2.0000000000000018,
+    "leans_up": 0.41091736163760423,
+    "right_barrier": 0.5595330739299611,
+    "n_barrier": 1285,
+    "right_24h": 0.579033579033579
+   },
+   "kama": {
+    "trust": 0.05387575301204819,
+    "med_abs_lean": 2.400000000000002,
+    "leans_up": 0.5658796648895659,
+    "right_barrier": 0.506645817044566,
+    "n_barrier": 1279,
+    "right_24h": 0.4353909465020576
+   },
+   "news": {
+    "trust": 0.05387575301204819,
+    "med_abs_lean": 0.0,
+    "leans_up": null,
+    "right_barrier": null,
+    "n_barrier": 0,
+    "right_24h": null
+   },
+   "owner": {
+    "trust": 0.05387575301204819,
+    "med_abs_lean": 0.0,
+    "leans_up": null,
+    "right_barrier": null,
+    "n_barrier": 0,
+    "right_24h": null
+   },
+   "regime": {
+    "trust": 0.05387575301204819,
+    "med_abs_lean": 1.3000000000000012,
+    "leans_up": 0.5340751043115438,
+    "right_barrier": 0.6468023255813954,
+    "n_barrier": 688,
+    "right_24h": 0.7315112540192926
+   },
+   "trend": {
+    "trust": 0.05387575301204819,
+    "med_abs_lean": 1.6000000000000014,
+    "leans_up": 0.16933638443935928,
+    "right_barrier": 0.5544244322631167,
+    "n_barrier": 1277,
+    "right_24h": 0.5333882934872217
+   },
+   "volx": {
+    "trust": 0.05387575301204819,
+    "med_abs_lean": 2.9000000000000026,
+    "leans_up": 0.9155948553054662,
+    "right_barrier": 0.47851239669421486,
+    "n_barrier": 1210,
+    "right_24h": 0.493891797556719
+   }
+  },
+  "cards": {
+   "Momentum and stretch": {
+    "trust": 0.22470406626506023,
+    "leans_up": 0.10881226053639846,
+    "right_barrier": 0.5956112852664577,
+    "right_24h": 0.5727198027937551,
+    "n": 1276
+   },
+   "Gold and silver ETF holdings": {
+    "trust": 0.1743539156626506,
+    "leans_up": 0.5141980046047583,
+    "right_barrier": 0.5218068535825545,
+    "right_24h": 0.47483766233766234,
+    "n": 1284
+   },
+   "News and economic events": {
+    "trust": 0.11280873493975904,
+    "leans_up": 0.32134659525631215,
+    "right_barrier": 0.40377062058130403,
+    "right_24h": 0.3393889347646573,
+    "n": 1273
+   },
+   "Moving averages (SMA and EMA 5-200)": {
+    "trust": 0.1017281626506024,
+    "leans_up": 0.18914845516201959,
+    "right_barrier": 0.5815931941221965,
+    "right_24h": 0.5239642567018684,
+    "n": 1293
+   },
+   "Ichimoku cloud": {
+    "trust": 0.06249774096385542,
+    "leans_up": 0.29393939393939394,
+    "right_barrier": 0.5995334370139969,
+    "right_24h": 0.5667752442996743,
+    "n": 1286
+   },
+   "Market structure": {
+    "trust": 0.054392319277108435,
+    "leans_up": 0.41091736163760423,
+    "right_barrier": 0.5595330739299611,
+    "right_24h": 0.5780866721177432,
+    "n": 1285
+   },
+   "Timeframe strength": {
+    "trust": 0.05387575301204819,
+    "leans_up": 0.16933638443935928,
+    "right_barrier": 0.5544244322631167,
+    "right_24h": 0.5325102880658437,
+    "n": 1277
+   },
+   "Kaufman adaptive average (KAMA)": {
+    "trust": 0.05387575301204819,
+    "leans_up": 0.5658796648895659,
+    "right_barrier": 0.506645817044566,
+    "right_24h": 0.43467543138866066,
+    "n": 1279
+   },
+   "Volatility gauges": {
+    "trust": 0.05387575301204819,
+    "leans_up": 0.9155948553054662,
+    "right_barrier": 0.47851239669421486,
+    "right_24h": 0.4930313588850174,
+    "n": 1210
+   },
+   "Regime": {
+    "trust": 0.05387575301204819,
+    "leans_up": 0.5340751043115438,
+    "right_barrier": 0.6468023255813954,
+    "right_24h": 0.7303370786516854,
+    "n": 688
+   }
+  },
+  "median_gross": 2.32646411704528,
+  "median_net": 1.2847301253083905
+ },
+ "XAGUSD": {
+  "neither_share_2020_26": 0.026787734262741142,
+  "median_bars_to_grade": 20.0,
+  "share_graded_within_16_bars": 0.42488000244581003,
+  "live_rows": 1328,
+  "median_abs_lead": 1.5,
+  "rows_at_5": 0,
+  "lead_right": 0.5363984674329502,
+  "up_share_decided": 0.4218512898330804,
+  "voices": {
+   "goldetf": {
+    "trust": 0.1743539156626506,
+    "med_abs_lean": 3.1000000000000028,
+    "leans_up": 0.5141980046047583,
+    "right_barrier": 0.5495011511895626,
+    "n_barrier": 1303,
+    "right_24h": 0.42601626016260163
+   },
+   "mavg": {
+    "trust": 0.1017281626506024,
+    "med_abs_lean": 5.699999999999999,
+    "leans_up": 0.17771084337349397,
+    "right_barrier": 0.5705614567526556,
+    "n_barrier": 1318,
+    "right_24h": 0.5252032520325203
+   },
+   "meanrev": {
+    "trust": 0.09965210843373494,
+    "med_abs_lean": 2.7000000000000024,
+    "leans_up": 0.20197418375094914,
+    "right_barrier": 0.5485845447589901,
+    "n_barrier": 1307,
+    "right_24h": 0.5426229508196722
+   },
+   "pullback": {
+    "trust": 0.06999171686746987,
+    "med_abs_lean": 2.0000000000000018,
+    "leans_up": 0.11119573495811119,
+    "right_barrier": 0.5878741366078281,
+    "n_barrier": 1303,
+    "right_24h": 0.562962962962963
+   },
+   "ichimoku": {
+    "trust": 0.06249774096385542,
+    "med_abs_lean": 2.500000000000002,
+    "leans_up": 0.2505729564553094,
+    "right_barrier": 0.6058506543494996,
+    "n_barrier": 1299,
+    "right_24h": 0.5359207266721717
+   },
+   "macro": {
+    "trust": 0.058932981927710834,
+    "med_abs_lean": 0.6000000000000005,
+    "leans_up": 0.32134659525631215,
+    "right_barrier": 0.3662297609868928,
+    "n_barrier": 1297,
+    "right_24h": 0.3813068651778329
+   },
+   "momentum": {
+    "trust": 0.05506024096385542,
+    "med_abs_lean": 1.8000000000000016,
+    "leans_up": 0.24713083397092578,
+    "right_barrier": 0.5443330763299923,
+    "n_barrier": 1297,
+    "right_24h": 0.5635313531353136
+   },
+   "structure": {
+    "trust": 0.054392319277108435,
+    "med_abs_lean": 1.5000000000000013,
+    "leans_up": 0.2789992418498863,
+    "right_barrier": 0.5408708938120703,
+    "n_barrier": 1309,
+    "right_24h": 0.5609157808667212
+   },
+   "kama": {
+    "trust": 0.05387575301204819,
+    "med_abs_lean": 1.9000000000000017,
+    "leans_up": 0.4957854406130268,
+    "right_barrier": 0.5474903474903475,
+    "n_barrier": 1295,
+    "right_24h": 0.543046357615894
+   },
+   "news": {
+    "trust": 0.05387575301204819,
+    "med_abs_lean": 0.0,
+    "leans_up": null,
+    "right_barrier": null,
+    "n_barrier": 0,
+    "right_24h": null
+   },
+   "owner": {
+    "trust": 0.05387575301204819,
+    "med_abs_lean": 0.0,
+    "leans_up": null,
+    "right_barrier": null,
+    "n_barrier": 0,
+    "right_24h": null
+   },
+   "regime": {
+    "trust": 0.05387575301204819,
+    "med_abs_lean": 0.0,
+    "leans_up": 1.0,
+    "right_barrier": 0.42563291139240506,
+    "n_barrier": 632,
+    "right_24h": 0.48635634028892455
+   },
+   "trend": {
+    "trust": 0.05387575301204819,
+    "med_abs_lean": 1.6000000000000014,
+    "leans_up": 0.18529862174578868,
+    "right_barrier": 0.5802469135802469,
+    "n_barrier": 1296,
+    "right_24h": 0.5769867549668874
+   },
+   "volx": {
+    "trust": 0.05387575301204819,
+    "med_abs_lean": 2.9000000000000026,
+    "leans_up": 0.9155948553054662,
+    "right_barrier": 0.5089141004862237,
+    "n_barrier": 1234,
+    "right_24h": 0.49476439790575916
+   }
+  },
+  "cards": {
+   "Momentum and stretch": {
+    "trust": 0.22470406626506023,
+    "leans_up": 0.13333333333333333,
+    "right_barrier": 0.5687022900763359,
+    "right_24h": 0.5737571312143439,
+    "n": 1310
+   },
+   "Gold and silver ETF holdings": {
+    "trust": 0.1743539156626506,
+    "leans_up": 0.5141980046047583,
+    "right_barrier": 0.5495011511895626,
+    "right_24h": 0.4253246753246753,
+    "n": 1303
+   },
+   "News and economic events": {
+    "trust": 0.11280873493975904,
+    "leans_up": 0.32134659525631215,
+    "right_barrier": 0.3662297609868928,
+    "right_24h": 0.38067712634186623,
+    "n": 1297
+   },
+   "Moving averages (SMA and EMA 5-200)": {
+    "trust": 0.1017281626506024,
+    "leans_up": 0.17771084337349397,
+    "right_barrier": 0.5705614567526556,
+    "right_24h": 0.5243506493506493,
+    "n": 1318
+   },
+   "Ichimoku cloud": {
+    "trust": 0.06249774096385542,
+    "leans_up": 0.2505729564553094,
+    "right_barrier": 0.6058506543494996,
+    "right_24h": 0.5350370981038747,
+    "n": 1299
+   },
+   "Market structure": {
+    "trust": 0.054392319277108435,
+    "leans_up": 0.2789992418498863,
+    "right_barrier": 0.5408708938120703,
+    "right_24h": 0.56,
+    "n": 1309
+   },
+   "Timeframe strength": {
+    "trust": 0.05387575301204819,
+    "leans_up": 0.18529862174578868,
+    "right_barrier": 0.5802469135802469,
+    "right_24h": 0.5760330578512397,
+    "n": 1296
+   },
+   "Kaufman adaptive average (KAMA)": {
+    "trust": 0.05387575301204819,
+    "leans_up": 0.4957854406130268,
+    "right_barrier": 0.5474903474903475,
+    "right_24h": 0.5421487603305785,
+    "n": 1295
+   },
+   "Volatility gauges": {
+    "trust": 0.05387575301204819,
+    "leans_up": 0.9155948553054662,
+    "right_barrier": 0.5089141004862237,
+    "right_24h": 0.49390243902439024,
+    "n": 1234
+   },
+   "Regime": {
+    "trust": 0.05387575301204819,
+    "leans_up": 1.0,
+    "right_barrier": 0.42563291139240506,
+    "right_24h": 0.4855769230769231,
+    "n": 632
+   }
+  },
+  "median_gross": 2.3610613111127137,
+  "median_net": 1.3518804946576564
+ },
+ "WTI": {
+  "neither_share_2020_26": 0.012670857639547766,
+  "median_bars_to_grade": 18.0,
+  "share_graded_within_16_bars": 0.4615558833791402,
+  "live_rows": 1201,
+  "median_abs_lead": 1.4,
+  "rows_at_5": 13,
+  "lead_right": 0.5530035335689046,
+  "up_share_decided": 0.5455333911535126,
+  "voices": {
+   "oilvol": {
+    "trust": 0.11604912572855954,
+    "med_abs_lean": 0.9000000000000008,
+    "leans_up": 0.5299145299145299,
+    "right_barrier": 0.5124777183600713,
+    "n_barrier": 1122,
+    "right_24h": 0.477818853974122
+   },
+   "trendq": {
+    "trust": 0.11457868442964195,
+    "med_abs_lean": 2.7000000000000024,
+    "leans_up": 0.5202020202020202,
+    "right_barrier": 0.5219298245614035,
+    "n_barrier": 1140,
+    "right_24h": 0.5431425976385105
+   },
+   "oilspread": {
+    "trust": 0.1010241465445462,
+    "med_abs_lean": 3.9000000000000035,
+    "leans_up": 0.0,
+    "right_barrier": 0.45446660884648743,
+    "n_barrier": 1153,
+    "right_24h": 0.5013477088948787
+   },
+   "levels": {
+    "trust": 0.08793172356369691,
+    "med_abs_lean": 14.399999999999997,
+    "leans_up": 1.0,
+    "right_barrier": 0.5455333911535126,
+    "n_barrier": 1153,
+    "right_24h": 0.49865229110512127
+   },
+   "candles": {
+    "trust": 0.08715653621981681,
+    "med_abs_lean": 1.200000000000001,
+    "leans_up": 0.7510692899914457,
+    "right_barrier": 0.5664585191793042,
+    "n_barrier": 1121,
+    "right_24h": 0.503690036900369
+   },
+   "mavg": {
+    "trust": 0.08297918401332222,
+    "med_abs_lean": 1.5000000000000013,
+    "leans_up": 0.652885443583118,
+    "right_barrier": 0.5633423180592992,
+    "n_barrier": 1113,
+    "right_24h": 0.6188257222739981
+   },
+   "setups": {
+    "trust": 0.08208576186511239,
+    "med_abs_lean": 0.0,
+    "leans_up": 0.5841584158415841,
+    "right_barrier": 0.5661375661375662,
+    "n_barrier": 378,
+    "right_24h": 0.4568245125348189
+   },
+   "fib": {
+    "trust": 0.08203746877601997,
+    "med_abs_lean": 1.200000000000001,
+    "leans_up": 0.6555839727195226,
+    "right_barrier": 0.5203900709219859,
+    "n_barrier": 1128,
+    "right_24h": 0.4221198156682028
+   },
+   "kama": {
+    "trust": 0.08203746877601997,
+    "med_abs_lean": 2.100000000000002,
+    "leans_up": 0.4470787468247248,
+    "right_barrier": 0.4603174603174603,
+    "n_barrier": 1134,
+    "right_24h": 0.49134001823154055
+   },
+   "owner": {
+    "trust": 0.08203746877601997,
+    "med_abs_lean": 0.0,
+    "leans_up": null,
+    "right_barrier": null,
+    "n_barrier": 0,
+    "right_24h": null
+   },
+   "regime": {
+    "trust": 0.08203746877601997,
+    "med_abs_lean": 0.0,
+    "leans_up": 0.0,
+    "right_barrier": 0.4642857142857143,
+    "n_barrier": 84,
+    "right_24h": 0.75
+   }
+  },
+  "cards": {
+   "Oil volatility": {
+    "trust": 0.11604912572855954,
+    "leans_up": 0.5299145299145299,
+    "right_barrier": 0.5124777183600713,
+    "right_24h": 0.4773776546629732,
+    "n": 1122
+   },
+   "Trend quality and squeeze": {
+    "trust": 0.11457868442964195,
+    "leans_up": 0.5202020202020202,
+    "right_barrier": 0.5219298245614035,
+    "right_24h": 0.542649727767695,
+    "n": 1140
+   },
+   "WTI-Brent and curve": {
+    "trust": 0.1010241465445462,
+    "leans_up": 0.0,
+    "right_barrier": 0.45446660884648743,
+    "right_24h": 0.5008976660682226,
+    "n": 1153
+   },
+   "Support and resistance": {
+    "trust": 0.08793172356369691,
+    "leans_up": 1.0,
+    "right_barrier": 0.5455333911535126,
+    "right_24h": 0.4982046678635548,
+    "n": 1153
+   },
+   "Candle size and realistic targets": {
+    "trust": 0.08715653621981681,
+    "leans_up": 0.7510692899914457,
+    "right_barrier": 0.5664585191793042,
+    "right_24h": 0.5032258064516129,
+    "n": 1121
+   },
+   "Moving averages (SMA and EMA 5-200)": {
+    "trust": 0.08297918401332222,
+    "leans_up": 0.652885443583118,
+    "right_barrier": 0.5633423180592992,
+    "right_24h": 0.6182495344506518,
+    "n": 1113
+   },
+   "Trade setups": {
+    "trust": 0.08208576186511239,
+    "leans_up": 0.5841584158415841,
+    "right_barrier": 0.5661375661375662,
+    "right_24h": 0.45555555555555555,
+    "n": 378
+   },
+   "Kaufman adaptive average (KAMA)": {
+    "trust": 0.08203746877601997,
+    "leans_up": 0.4470787468247248,
+    "right_barrier": 0.4603174603174603,
+    "right_24h": 0.49089253187613846,
+    "n": 1134
+   },
+   "Fibonacci retracement": {
+    "trust": 0.08203746877601997,
+    "leans_up": 0.6555839727195226,
+    "right_barrier": 0.5203900709219859,
+    "right_24h": 0.42173112338858193,
+    "n": 1128
+   },
+   "Regime": {
+    "trust": 0.08203746877601997,
+    "leans_up": 0.0,
+    "right_barrier": 0.4642857142857143,
+    "right_24h": 0.75,
+    "n": 84
+   }
+  },
+  "median_gross": 2.7999000000000014,
+  "median_net": 1.0722554890219553
+ },
+ "BRENT": {
+  "neither_share_2020_26": 0.0119484000670129,
+  "median_bars_to_grade": 18.0,
+  "share_graded_within_16_bars": 0.47308426872172893,
+  "live_rows": 1201,
+  "median_abs_lead": 1.3,
+  "rows_at_5": 18,
+  "lead_right": 0.558055805580558,
+  "up_share_decided": 0.5681818181818182,
+  "voices": {
+   "oilvol": {
+    "trust": 0.11604912572855954,
+    "med_abs_lean": 1.200000000000001,
+    "leans_up": 0.8309741881765196,
+    "right_barrier": 0.5393356643356644,
+    "n_barrier": 1144,
+    "right_24h": 0.40616500453309157
+   },
+   "trendq": {
+    "trust": 0.11457868442964195,
+    "med_abs_lean": 2.8000000000000025,
+    "leans_up": 0.5584524810765349,
+    "right_barrier": 0.5044169611307421,
+    "n_barrier": 1132,
+    "right_24h": 0.48854262144821264
+   },
+   "oilspread": {
+    "trust": 0.1010241465445462,
+    "med_abs_lean": 5.3999999999999995,
+    "leans_up": 0.0,
+    "right_barrier": 0.4318181818181818,
+    "n_barrier": 1144,
+    "right_24h": 0.5095194922937444
+   },
+   "levels": {
+    "trust": 0.08793172356369691,
+    "med_abs_lean": 14.599999999999996,
+    "leans_up": 1.0,
+    "right_barrier": 0.5681818181818182,
+    "n_barrier": 1144,
+    "right_24h": 0.4904805077062557
+   },
+   "candles": {
+    "trust": 0.08715653621981681,
+    "med_abs_lean": 1.4000000000000012,
+    "leans_up": 0.8037383177570093,
+    "right_barrier": 0.5723214285714285,
+    "n_barrier": 1120,
+    "right_24h": 0.505097312326228
+   },
+   "mavg": {
+    "trust": 0.08297918401332222,
+    "med_abs_lean": 1.3000000000000012,
+    "leans_up": 0.4456706281833616,
+    "right_barrier": 0.5561497326203209,
+    "n_barrier": 1122,
+    "right_24h": 0.5481481481481482
+   },
+   "setups": {
+    "trust": 0.08208576186511239,
+    "med_abs_lean": 0.0,
+    "leans_up": 0.498371335504886,
+    "right_barrier": 0.5635179153094463,
+    "n_barrier": 307,
+    "right_24h": 0.6321070234113713
+   },
+   "fib": {
+    "trust": 0.08203746877601997,
+    "med_abs_lean": 1.3000000000000012,
+    "leans_up": 0.6934244235695987,
+    "right_barrier": 0.5192825112107623,
+    "n_barrier": 1115,
+    "right_24h": 0.5148975791433892
+   },
+   "kama": {
+    "trust": 0.08203746877601997,
+    "med_abs_lean": 1.9000000000000017,
+    "leans_up": 0.5324347093513058,
+    "right_barrier": 0.5300884955752212,
+    "n_barrier": 1130,
+    "right_24h": 0.5399449035812672
+   },
+   "owner": {
+    "trust": 0.08203746877601997,
+    "med_abs_lean": 0.0,
+    "leans_up": null,
+    "right_barrier": null,
+    "n_barrier": 0,
+    "right_24h": null
+   },
+   "regime": {
+    "trust": 0.08203746877601997,
+    "med_abs_lean": 0.0,
+    "leans_up": 0.0,
+    "right_barrier": 0.5952380952380952,
+    "n_barrier": 84,
+    "right_24h": 0.8452380952380952
+   }
+  },
+  "cards": {
+   "Oil volatility": {
+    "trust": 0.11604912572855954,
+    "leans_up": 0.8309741881765196,
+    "right_barrier": 0.5393356643356644,
+    "right_24h": 0.40542986425339367,
+    "n": 1144
+   },
+   "Trend quality and squeeze": {
+    "trust": 0.11457868442964195,
+    "leans_up": 0.5584524810765349,
+    "right_barrier": 0.5044169611307421,
+    "right_24h": 0.4876486733760293,
+    "n": 1132
+   },
+   "WTI-Brent and curve": {
+    "trust": 0.1010241465445462,
+    "leans_up": 0.0,
+    "right_barrier": 0.4318181818181818,
+    "right_24h": 0.5085972850678733,
+    "n": 1144
+   },
+   "Support and resistance": {
+    "trust": 0.08793172356369691,
+    "leans_up": 1.0,
+    "right_barrier": 0.5681818181818182,
+    "right_24h": 0.48959276018099546,
+    "n": 1144
+   },
+   "Candle size and realistic targets": {
+    "trust": 0.08715653621981681,
+    "leans_up": 0.8037383177570093,
+    "right_barrier": 0.5723214285714285,
+    "right_24h": 0.5041628122109159,
+    "n": 1120
+   },
+   "Moving averages (SMA and EMA 5-200)": {
+    "trust": 0.08297918401332222,
+    "leans_up": 0.4456706281833616,
+    "right_barrier": 0.5561497326203209,
+    "right_24h": 0.5471349353049908,
+    "n": 1122
+   },
+   "Trade setups": {
+    "trust": 0.08208576186511239,
+    "leans_up": 0.498371335504886,
+    "right_barrier": 0.5635179153094463,
+    "right_24h": 0.6321070234113713,
+    "n": 307
+   },
+   "Kaufman adaptive average (KAMA)": {
+    "trust": 0.08203746877601997,
+    "leans_up": 0.5324347093513058,
+    "right_barrier": 0.5300884955752212,
+    "right_24h": 0.538955087076077,
+    "n": 1130
+   },
+   "Fibonacci retracement": {
+    "trust": 0.08203746877601997,
+    "leans_up": 0.6934244235695987,
+    "right_barrier": 0.5192825112107623,
+    "right_24h": 0.5139405204460966,
+    "n": 1115
+   },
+   "Regime": {
+    "trust": 0.08203746877601997,
+    "leans_up": 0.0,
+    "right_barrier": 0.5952380952380952,
+    "right_24h": 0.8452380952380952,
+    "n": 84
+   }
+  },
+  "median_gross": 2.9891566265060248,
+  "median_net": 1.0297405189620759
+ }
+}

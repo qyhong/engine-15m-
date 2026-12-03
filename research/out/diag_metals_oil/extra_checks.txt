@@ -1,0 +1,50 @@
+XAUUSD decided calls 3 Nov-2 Dec: up share 42.0% | 3-11 Nov: 45.0% | 12 Nov on: 40.4%
+   added leans |sum| low half (0.0..): right 49.7% of 654
+   added leans |sum| 50-80% (11.8..): right 55.6% of 378
+   added leans |sum| top fifth (21.8..): right 77.1% of 262
+   2026-11-12 trust: goldetf 29%  mavg 5%  meanrev 5%  pullback 7%  max single trust 29% (goldetf)
+   2026-11-16 trust: goldetf 15%  mavg 6%  meanrev 7%  pullback 10%  max single trust 15% (goldetf)
+   2026-11-19 trust: goldetf 7%  mavg 10%  meanrev 21%  pullback 8%  max single trust 21% (meanrev)
+   2026-11-23 trust: goldetf 8%  mavg 16%  meanrev 13%  pullback 7%  max single trust 16% (mavg)
+   2026-11-26 trust: goldetf 15%  mavg 18%  meanrev 14%  pullback 6%  max single trust 18% (mavg)
+   2026-11-30 trust: goldetf 24%  mavg 6%  meanrev 6%  pullback 6%  max single trust 24% (goldetf)
+   2026-12-03 trust: goldetf 23%  mavg 5%  meanrev 6%  pullback 5%  max single trust 23% (goldetf)
+XAGUSD decided calls 3 Nov-2 Dec: up share 44.9% | 3-11 Nov: 50.7% | 12 Nov on: 42.1%
+   added leans |sum| low half (0.0..): right 49.7% of 662
+   added leans |sum| 50-80% (12.6..): right 53.2% of 395
+   added leans |sum| top fifth (21.8..): right 75.9% of 261
+   2026-11-12 trust: goldetf 29%  mavg 5%  meanrev 5%  pullback 7%  max single trust 29% (goldetf)
+   2026-11-16 trust: goldetf 15%  mavg 6%  meanrev 7%  pullback 10%  max single trust 15% (goldetf)
+   2026-11-19 trust: goldetf 7%  mavg 10%  meanrev 21%  pullback 8%  max single trust 21% (meanrev)
+   2026-11-23 trust: goldetf 8%  mavg 16%  meanrev 13%  pullback 7%  max single trust 16% (mavg)
+   2026-11-26 trust: goldetf 15%  mavg 18%  meanrev 14%  pullback 6%  max single trust 18% (mavg)
+   2026-11-30 trust: goldetf 24%  mavg 6%  meanrev 6%  pullback 6%  max single trust 24% (goldetf)
+   2026-12-03 trust: goldetf 23%  mavg 5%  meanrev 6%  pullback 5%  max single trust 23% (goldetf)
+WTI decided calls 3 Nov-2 Dec: up share 51.9% | 3-11 Nov: 45.1% | 12 Nov on: 55.3%
+   added leans |sum| low half (0.0..): right 50.7% of 582
+   added leans |sum| 50-80% (13.2..): right 61.5% of 343
+   added leans |sum| top fifth (21.3..): right 56.6% of 228
+   2026-11-12 trust: oilvol 15%  trendq 15%  oilspread 9%  levels 7%  max single trust 15% (trendq)
+   2026-11-17 trust: oilvol 9%  trendq 22%  oilspread 8%  levels 8%  max single trust 22% (trendq)
+   2026-11-20 trust: oilvol 10%  trendq 9%  oilspread 13%  levels 9%  max single trust 13% (oilspread)
+   2026-11-25 trust: oilvol 12%  trendq 9%  oilspread 10%  levels 9%  max single trust 12% (oilvol)
+   2026-11-30 trust: oilvol 9%  trendq 9%  oilspread 9%  levels 9%  max single trust 9% (mavg)
+   2026-12-03 trust: oilvol 13%  trendq 10%  oilspread 8%  levels 12%  max single trust 13% (oilvol)
+   mix without levels: leans up 43% of rows, sign right 52.3% of 1153, median |Lead| 0.63
+   mix without levels+oilspread: leans up 63% of rows, sign right 55.1% of 1153, median |Lead| 0.68
+   Lead up: 1023 decided calls, right 55.7%
+   Lead down: 109 decided calls, right 51.4%
+BRENT decided calls 3 Nov-2 Dec: up share 53.0% | 3-11 Nov: 43.3% | 12 Nov on: 57.8%
+   added leans |sum| low half (0.0..): right 47.7% of 568
+   added leans |sum| 50-80% (12.6..): right 57.2% of 341
+   added leans |sum| top fifth (20.1..): right 69.4% of 235
+   2026-11-12 trust: oilvol 15%  trendq 15%  oilspread 9%  levels 7%  max single trust 15% (trendq)
+   2026-11-17 trust: oilvol 9%  trendq 22%  oilspread 8%  levels 8%  max single trust 22% (trendq)
+   2026-11-20 trust: oilvol 10%  trendq 9%  oilspread 13%  levels 9%  max single trust 13% (oilspread)
+   2026-11-25 trust: oilvol 12%  trendq 9%  oilspread 10%  levels 9%  max single trust 12% (oilvol)
+   2026-11-30 trust: oilvol 9%  trendq 9%  oilspread 9%  levels 9%  max single trust 9% (mavg)
+   2026-12-03 trust: oilvol 13%  trendq 10%  oilspread 8%  levels 12%  max single trust 13% (oilvol)
+   mix without levels: leans up 42% of rows, sign right 49.0% of 1144, median |Lead| 0.74
+   mix without levels+oilspread: leans up 65% of rows, sign right 58.7% of 1144, median |Lead| 0.68
+   Lead up: 961 decided calls, right 57.2%
+   Lead down: 150 decided calls, right 46.7%
