@@ -8514,3 +8514,20 @@ far stops compare at the same risk per trade. A candidate "holds" only if its su
 the smaller worst fall. None holding: "no long rule shown to hold". Reported beside it: the holdout (2025-11-11 on), each
 coin, setups a year, share won, worst fall in R, and G's overlap with A/B (how often both are long at once). History
 only; the members' rules, their sizes and leverage, and any switch stay the owner's and the vault session's decisions.
+
+**H135 result (3 Dec 2026; research/h135_long_rules.py, research/out/h135_long_rules/; laptop).** Long setups, own R:
+A today's path (live Lead, BTC 5.0 / ETH 3.0) **+86.6R** on 496 (73 a year, +12.7R a year, 59% won, worst fall -20.3R;
+first half +30.5R, second +56.1R, holdout -9.1R; BTC +37.5R, ETH +49.1R): holds. B the 8 Dec path (centred Lead, same
+bars) +72.5R on 589 (86 a year, +10.6R a year; first half +28.0R, second +44.5R, holdout -8.3R; BTC +49.3R, ETH +23.2R):
+holds. C every long, live: +25.3R on 1,918 (second half -3.7R): does not hold. D every long, centred: +39.1R on 2,015
+(second half -9.4R): does not hold. E walk-forward bar, live (picks BTC 2.0, ETH 2.0): second half +31.2R on 413
+(+9.0R a year): holds. F walk-forward bar, centred (picks BTC 1.0, ETH 4.0): second half +45.1R on 432 (+13.0R a year,
+holdout -0.4R): holds. G the owner's near-low long (vault rule of 3 Dec, on the engine's Binance 15m bars): **+0.7R** on 51
+(7 a year, 73% won, worst fall -5.5R; first half -1.1R, second +1.8R, holdout +1.6R; BTC +3.6R, ETH -2.9R): does not hold
+(its many small wins are outweighed by stops 12% away; in the R of its own stop it is about break-even); it is long at the
+same time as A on 1.3% of its time (B 2.0%). H107's capitulation long: NO PASS (quoted). **Registered verdict: "best" = F**
+(+13.0R a year over the second half). Said plainly: the rule compared F's second-half rate with A's whole-span rate; on
+the same second half A makes +16.1R a year (256 setups) against F's +13.0R and B's +12.8R, so F's edge is only its better
+holdout (-0.4R against A's -9.1R). Reading: the long rules that hold are the engine's own trail setups filtered by an
+opening-Lead bar (A, B, E, F); joining every long fails, and the near-low rule adds little per unit of risk. Every
+trail-based long rule lost in the last year (the market fell). History only; not a proven edge.
