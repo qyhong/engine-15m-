@@ -40,6 +40,9 @@ The H124 shadow `b_trail_tw` (`shadows.CHALLENGERS`: the trail book with H67's 3
 H125 year-range minds `m_year`, `m_year_trail` (`engine15/year_range.py`, low side only) are paper only, NOT passed.
 The H123 shadow `b_trail_ema10` (the trail book, its stop never inside the daily EMA10: `run()` key `stop_ema10`, level
 `shadows.daily_ema10`; 2 Dec 2026) is paper only, NOT passed.
+The H133 shadow mind `m_centred_trail` (`engine15/centred_mind.py`, `shadows.MINDS`; 3 Dec 2026) runs the trail rule on
+BTC and ETH on odds whose cards are even at their training-average reading instead of at zero (CFG["even_prior"] leaves
+a standing lean); history said +44.0R -> +72.9R on the members' book, the owner chose paper first. NOT passed.
 The engine version is `CFG["version"]` in `engine15/config.py` (think15-v5.2.12 on 27 Nov 2026); what each version changed
 is in `VERSION_NOTE` there and in THOUGHT_PROCESS.md "Now". It runs on the Singapore box, not on this laptop (HANDOFF.md).
 `out/live/scoreboard.json` judges every book on live trades only.

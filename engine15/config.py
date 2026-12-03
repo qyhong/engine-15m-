@@ -17,14 +17,17 @@ ESTATE = os.environ.get("ENGINE15_ESTATE", os.path.join(os.path.dirname(ROOT), "
 LIBRARY_JSON = os.path.join(ESTATE, "research", "local", "library", "strategy_library.json")
 
 # Said once in the journal (each market group's next entry) after "version" changes (live.step_group).
-VERSION_NOTE = ("think15-v5.2.12: BTC and ETH move to the trailing-stop book on the Setups page, in the signals and "
-                "for the VIP vault. No fixed targets: once price has gone one risk unit in the trade's favour the stop "
-                "follows price at every 15-minute close and is never moved back. Each coin changes over when its "
-                "current setup ends; a trailing-stop setup already open then is not shown. The other six markets keep "
-                "Target 1 and Target 2. The engine's own decisions and entries do not change.")
+VERSION_NOTE = ("think15-v5.2.13: ETH changes over to the trailing-stop book now, on the owner's word, instead of "
+                "waiting for its old Target 1 / Target 2 setup of 25 Nov to end; that setup is no longer shown. A "
+                "paper mind (m_centred_trail) runs the trailing-stop rule on BTC and ETH with every card even at its "
+                "usual reading, beside the live book; it never reaches members. The engine's own decisions and "
+                "entries do not change.")
 
 CFG = {
-    "version": "think15-v5.2.12",     # v5.2.12 (27 Nov 2026): BTC and ETH on the trail voice (setups_voice.TRAIL_MARKETS,
+    "version": "think15-v5.2.13",     # v5.2.13 (3 Dec 2026): ETH changes over to the trail voice now (setups_voice.FLIP_NOW;
+                                      #   owner: "Yes, switch ETH now"); the H133 paper mind m_centred_trail; the metals path
+                                      #   in vault_feed behind SEND_METALS = False. No constant of the engine changed.
+                                      # v5.2.12 (27 Nov 2026): BTC and ETH on the trail voice (setups_voice.TRAIL_MARKETS,
                                       #   vault_feed.SEND_TRAIL); owner: "Page and VIP", "BTC and ETH only", "Yes. Any concern".
                                       # v5.2.11 (27 Nov 2026): the vault's book says how the setup was opened
                                       #   (vault_feed.SEND_OPENED_BY: ENTER / FORCED / FLIP); owner: "Yes, add it",

@@ -445,3 +445,26 @@ def test_without_a_data_folder_write_uses_the_modules_own_state_path(tmp_path, m
     m = btc(setups.write(page("2026-11-17 03:15", trail=held("2026-11-17 03:15")), out_dir=str(tmp_path / "live")))
     assert read(str(path))["markets"][B] == entry("trail", frm="2026-11-17T03:15:00Z")
     assert (m["side"], m["exit_rule"], m["opened_utc"]) == ("LONG", "trail", "2026-11-17T03:15:00Z")
+
+
+def test_the_owners_change_over_now_flips_eth_off_its_remembered_setup_once():
+    # owner, 3 Dec 2026: "Yes, switch ETH now" (setups_voice.FLIP_NOW): ETH had waited since 27 Nov for its targets
+    # setup of 25 Nov 19:30 to end. The flip happens at the next step; the trail setup already open is not shown.
+    assert sv.FLIP_NOW == {"ETHUSDT": "2026-11-25 19:30"}
+    W, T = "2026-11-25 19:30", "2026-12-03 07:45"
+    st = {"schema": 1, "markets": {E: entry("targets", pending=True, wait=W)}}
+    p = page(T, targets=held("2026-12-03 06:00"), eth=(held(W, side="SHORT"), held("2026-12-03 07:00", side="SHORT")))
+    sv.update(p, st, (B, E))
+    assert st["markets"][E] == entry("trail", frm="2026-12-03T07:45:00Z")
+    assert shows(p, st, E) == ("trail", None)                          # opened before the flip: never shown
+    assert st["markets"][B] == entry("targets", pending=True, wait="2026-12-03 06:00")   # BTC waits as before
+    p2 = page("2026-12-03 08:30", targets=FLAT, eth=(held(W, side="SHORT"), held("2026-12-03 08:30", side="SHORT")))
+    sv.update(p2, st, (B, E))
+    assert shows(p2, st, E) == ("trail", "2026-12-03 08:30")           # the trail book's next setup is shown
+
+
+def test_change_over_now_never_touches_another_remembered_setup():
+    st = {"schema": 1, "markets": {E: entry("targets", pending=True, wait="2026-11-20 10:00")}}
+    p = page("2026-12-03 07:45", eth=(held("2026-11-20 10:00", side="SHORT"), FLAT))
+    sv.update(p, st, (B, E))
+    assert st["markets"][E] == entry("targets", pending=True, wait="2026-11-20 10:00")   # it still waits

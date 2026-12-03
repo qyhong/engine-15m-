@@ -44,6 +44,13 @@ RULES = (TARGETS, TRAIL)
 # asked "Do you want the trailing stop switched on for real?": "Yes. Any concern"; markets "BTC and ETH only" (26 Nov).
 # Taking a market out is the way back (the same changeover in reverse); never changed without the owner's word.
 TRAIL_MARKETS = ("BTCUSDT", "ETHUSDT")
+# The owner's one-off "change over now" (3 Dec 2026, in this project): ETH had waited since 27 Nov for its targets setup
+# of 25 Nov 19:30 (a FORCED short whose opening Lead, 2.7, was under the members' ETH bar of 3.0, so no member held it)
+# to end, while the trail book's own ETH setups never reached the page or the vault. Asked "Should ETH switch to the
+# trail book now instead of waiting for the old setup to end?", the owner said: "Yes, switch ETH now". A pending market
+# whose remembered setup (`wait`) is exactly the one named here flips at the next step as if that setup had ended (the
+# vault gets the feed's close for it, which no member position follows). Inert once flipped, or for any other setup.
+FLIP_NOW = {"ETHUSDT": "2026-11-25 19:30"}
 SCHEMA = 1
 STATE_PATH = os.path.join(DATA_DIR, "setups_voice_state.json")
 
@@ -148,7 +155,7 @@ def update(page, st, trail_markets=None):
         if not (e and e.get("pending")):                         # the switch is seen for the first time
             e = {"rule": cur, "from_utc": e.get("from_utc") if e else None, "pending": True, "wait": now_open}
             marks[sym] = e
-        if e.get("wait") is not None and e["wait"] == now_open:
+        if e.get("wait") is not None and e["wait"] == now_open and FLIP_NOW.get(sym) != e["wait"]:
             continue                                             # the remembered setup is still open: wait
         bar = bar_utc(page, sym)
         if bar is None:

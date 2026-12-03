@@ -857,6 +857,10 @@
 "zh-TW": "資金再度趨緊，美元指數走高",
 "zh-CN": "资金再度趋紧，美元指数走高"
 },
+"Centred-lean mind (H133)": {
+"zh-TW": "居中傾向心智（H133）",
+"zh-CN": "居中倾向心智（H133）"
+},
 "Chaikin money flow ([[0]]) and OBV": {
 "zh-TW": "Chaikin 資金流量（[[0]]）與 OBV",
 "zh-CN": "Chaikin 资金流量（[[0]]）与 OBV"
@@ -10892,6 +10896,10 @@
 "the tighter of the last confirmed [[0]]-minute swing and [[1]] x ATR([[2]]) behind the close": {
 "zh-TW": "取最近確認的 [[0]] 分鐘擺動點與收盤後方 [[1]] x ATR([[2]]) 中較緊者",
 "zh-CN": "取最近确认的 [[0]] 分钟摆动点与收盘后方 [[1]] x ATR([[2]]) 中较紧者"
+},
+"the trail rule on [[0]] and [[1]] with every card even at its usual reading": {
+"zh-TW": "在 [[0]] 和 [[1]] 上採用移動停損規則，每張卡片在其平常讀數時保持中立",
+"zh-CN": "在 [[0]] 和 [[1]] 上采用移动止损规则，每张卡片在其平常读数时保持中立"
 },
 "the usual calm shape)": {
 "zh-TW": "通常的平靜形態）",

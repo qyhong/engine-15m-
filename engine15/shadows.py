@@ -187,7 +187,15 @@ try:
         MINDS[_b.NAME] = {"title": _b.TITLE, "module": _b, "label": _b.LABEL}
 except Exception:                                                # ... nor on these
     pass
-TARGET_COLS = ["fib_1h_dir", "fib_1h_t1_px", "fib_1h_t2_px", "fib_4h_dir", "fib_4h_t1_px", "fib_4h_t2_px",
+try:
+    # H133 (registered 3 Dec 2026; owner: "Yes test it now", then "Ok please" to running it on paper first): the trail
+    # rule on BTC and ETH with every card at even odds at its usual reading (engine15/centred_mind.py). NOT passed,
+    # paper only; the live engine, the Setups page, the signals and the vault never read it.
+    from . import centred_mind  # noqa: E402  (it imports shadows only inside its functions)
+    MINDS[centred_mind.NAME] = {"title": centred_mind.TITLE, "module": centred_mind, "label": centred_mind.LABEL}
+except Exception:                                                # ... nor on this one
+    pass
+TARGET_COLS =["fib_1h_dir", "fib_1h_t1_px", "fib_1h_t2_px", "fib_4h_dir", "fib_4h_t1_px", "fib_4h_t2_px",
                "reach_24h_med_pct"]
 TRADE_COLS = ["t_in_ms", "t_out_ms", "i_in", "i_out", "side", "p_in", "p_out", "why_in", "why_out", "pnl_pct",
               "equity", "qty", "pnl_usd", "fees_usd", "stop0", "risk_usd", "r_mult", "target_1", "target_2"]
