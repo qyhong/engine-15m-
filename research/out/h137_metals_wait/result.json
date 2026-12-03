@@ -1,0 +1,1569 @@
+{
+ "end": "2026-11-30 23:45",
+ "variants": {
+  "V0_live": {
+   "metals": {
+    "XAUUSD": {
+     "eng": {
+      "all": {
+       "trades": 184,
+       "per_year": 27.162742134445928,
+       "sum_r": 7.707913908185776,
+       "won_pct": 47.82608695652174,
+       "net_usd": 940.2907729569743,
+       "flat_pct": 88.44511947397699,
+       "longest_flat_sessions": 38003,
+       "by_word": {
+        "ENTER": 91,
+        "FORCED": 69,
+        "FLIP": 24
+       }
+      },
+      "h1": {
+       "trades": 173,
+       "per_year": 52.560605141624286,
+       "sum_r": -0.9848575283203922,
+       "won_pct": 45.664739884393065,
+       "net_usd": -770.4799137269129,
+       "flat_pct": 77.04351179381709,
+       "longest_flat_sessions": 20072,
+       "by_word": {
+        "ENTER": 82,
+        "FORCED": 67,
+        "FLIP": 24
+       }
+      },
+      "h2": {
+       "trades": 11,
+       "per_year": 3.158634357265111,
+       "sum_r": 8.692771436506169,
+       "won_pct": 81.81818181818183,
+       "net_usd": 1710.770686683887,
+       "flat_pct": 99.23599114333682,
+       "longest_flat_sessions": 38003,
+       "by_word": {
+        "ENTER": 9,
+        "FORCED": 2
+       }
+      },
+      "holdout": {
+       "trades": 0,
+       "per_year": 0.0,
+       "sum_r": 0.0,
+       "won_pct": null,
+       "net_usd": 0.0,
+       "flat_pct": 100.0,
+       "longest_flat_sessions": 24740,
+       "by_word": {}
+      }
+     },
+     "state_end": {
+      "pos": 0,
+      "idle": 38004,
+      "wait_signal": true
+     },
+     "c05": {
+      "all": {
+       "trades": 184,
+       "per_year": 27.162742134445928,
+       "sum_r": -5.296690922113532,
+       "won_pct": 47.28260869565217,
+       "net_usd": -1582.348143425881,
+       "flat_pct": 88.44511947397699,
+       "longest_flat_sessions": 38003,
+       "by_word": {
+        "ENTER": 91,
+        "FORCED": 69,
+        "FLIP": 24
+       }
+      },
+      "h1": {
+       "trades": 173,
+       "per_year": 52.560605141624286,
+       "sum_r": -13.062547654213782,
+       "won_pct": 45.08670520231214,
+       "net_usd": -2767.7515407007895,
+       "flat_pct": 77.04351179381709,
+       "longest_flat_sessions": 20072,
+       "by_word": {
+        "ENTER": 82,
+        "FORCED": 67,
+        "FLIP": 24
+       }
+      },
+      "h2": {
+       "trades": 11,
+       "per_year": 3.158634357265111,
+       "sum_r": 7.765856732100248,
+       "won_pct": 81.81818181818183,
+       "net_usd": 1185.4033972749085,
+       "flat_pct": 99.23599114333682,
+       "longest_flat_sessions": 38003,
+       "by_word": {
+        "ENTER": 9,
+        "FORCED": 2
+       }
+      },
+      "holdout": {
+       "trades": 0,
+       "per_year": 0.0,
+       "sum_r": 0.0,
+       "won_pct": null,
+       "net_usd": 0.0,
+       "flat_pct": 100.0,
+       "longest_flat_sessions": 24740,
+       "by_word": {}
+      }
+     }
+    },
+    "XAGUSD": {
+     "eng": {
+      "all": {
+       "trades": 165,
+       "per_year": 24.357893761867274,
+       "sum_r": 9.376774496625774,
+       "won_pct": 51.515151515151516,
+       "net_usd": 2486.0804337659392,
+       "flat_pct": 88.31011356746858,
+       "longest_flat_sessions": 27626,
+       "by_word": {
+        "ENTER": 84,
+        "FORCED": 66,
+        "FLIP": 15
+       }
+      },
+      "h1": {
+       "trades": 155,
+       "per_year": 47.09187165868072,
+       "sum_r": 8.242201282711932,
+       "won_pct": 50.967741935483865,
+       "net_usd": 2217.6505809206265,
+       "flat_pct": 77.1450607365512,
+       "longest_flat_sessions": 12710,
+       "by_word": {
+        "ENTER": 78,
+        "FORCED": 62,
+        "FLIP": 15
+       }
+      },
+      "h2": {
+       "trades": 10,
+       "per_year": 2.8714857793319193,
+       "sum_r": 1.1345732139138387,
+       "won_pct": 60.0,
+       "net_usd": 268.4298528453128,
+       "flat_pct": 98.87710163264313,
+       "longest_flat_sessions": 27626,
+       "by_word": {
+        "ENTER": 6,
+        "FORCED": 4
+       }
+      },
+      "holdout": {
+       "trades": 0,
+       "per_year": 0.0,
+       "sum_r": 0.0,
+       "won_pct": null,
+       "net_usd": 0.0,
+       "flat_pct": 100.0,
+       "longest_flat_sessions": 24740,
+       "by_word": {}
+      }
+     },
+     "state_end": {
+      "pos": 0,
+      "idle": 27627,
+      "wait_signal": true
+     },
+     "c05": {
+      "all": {
+       "trades": 165,
+       "per_year": 24.357893761867274,
+       "sum_r": 5.782103931873794,
+       "won_pct": 50.303030303030305,
+       "net_usd": 1546.9079491163411,
+       "flat_pct": 88.31011356746858,
+       "longest_flat_sessions": 27626,
+       "by_word": {
+        "ENTER": 84,
+        "FORCED": 66,
+        "FLIP": 15
+       }
+      },
+      "h1": {
+       "trades": 155,
+       "per_year": 47.09187165868072,
+       "sum_r": 4.910091279354833,
+       "won_pct": 49.67741935483871,
+       "net_usd": 1358.5945169451206,
+       "flat_pct": 77.1450607365512,
+       "longest_flat_sessions": 12710,
+       "by_word": {
+        "ENTER": 78,
+        "FORCED": 62,
+        "FLIP": 15
+       }
+      },
+      "h2": {
+       "trades": 10,
+       "per_year": 2.8714857793319193,
+       "sum_r": 0.8720126525189608,
+       "won_pct": 60.0,
+       "net_usd": 188.31343217122048,
+       "flat_pct": 98.87710163264313,
+       "longest_flat_sessions": 27626,
+       "by_word": {
+        "ENTER": 6,
+        "FORCED": 4
+       }
+      },
+      "holdout": {
+       "trades": 0,
+       "per_year": 0.0,
+       "sum_r": 0.0,
+       "won_pct": null,
+       "net_usd": 0.0,
+       "flat_pct": 100.0,
+       "longest_flat_sessions": 24740,
+       "by_word": {}
+      }
+     }
+    }
+   },
+   "pooled": {
+    "eng": {
+     "all": {
+      "trades": 349,
+      "per_year": 51.5206358963132,
+      "sum_r": 17.08468840481155,
+      "net_usd": 3426.3712067229135,
+      "flat_pct_mean": 88.37761652072278,
+      "longest_flat_sessions_max": 38003
+     },
+     "h1": {
+      "trades": 328,
+      "per_year": 99.65247680030501,
+      "sum_r": 7.25734375439154,
+      "net_usd": 1447.1706671937136,
+      "flat_pct_mean": 77.09428626518414,
+      "longest_flat_sessions_max": 20072
+     },
+     "h2": {
+      "trades": 21,
+      "per_year": 6.030120136597031,
+      "sum_r": 9.827344650420008,
+      "net_usd": 1979.2005395292,
+      "flat_pct_mean": 99.05654638798998,
+      "longest_flat_sessions_max": 38003
+     },
+     "holdout": {
+      "trades": 0,
+      "per_year": 0.0,
+      "sum_r": 0.0,
+      "net_usd": 0.0,
+      "flat_pct_mean": 100.0,
+      "longest_flat_sessions_max": 24740
+     }
+    },
+    "c05": {
+     "all": {
+      "trades": 349,
+      "per_year": 51.5206358963132,
+      "sum_r": 0.48541300976026225,
+      "net_usd": -35.44019430953995,
+      "flat_pct_mean": 88.37761652072278,
+      "longest_flat_sessions_max": 38003
+     },
+     "h1": {
+      "trades": 328,
+      "per_year": 99.65247680030501,
+      "sum_r": -8.15245637485895,
+      "net_usd": -1409.157023755669,
+      "flat_pct_mean": 77.09428626518414,
+      "longest_flat_sessions_max": 20072
+     },
+     "h2": {
+      "trades": 21,
+      "per_year": 6.030120136597031,
+      "sum_r": 8.63786938461921,
+      "net_usd": 1373.716829446129,
+      "flat_pct_mean": 99.05654638798998,
+      "longest_flat_sessions_max": 38003
+     },
+     "holdout": {
+      "trades": 0,
+      "per_year": 0.0,
+      "sum_r": 0.0,
+      "net_usd": 0.0,
+      "flat_pct_mean": 100.0,
+      "longest_flat_sessions_max": 24740
+     }
+    },
+    "worst_fall_pct": -22.80086918678882
+   }
+  },
+  "V1_no_wait": {
+   "metals": {
+    "XAUUSD": {
+     "eng": {
+      "all": {
+       "trades": 1433,
+       "per_year": 211.54461673185335,
+       "sum_r": 20.311635535892364,
+       "won_pct": 51.22121423586881,
+       "net_usd": -1015.5181919716106,
+       "flat_pct": 4.372691305244604,
+       "longest_flat_sessions": 10,
+       "by_word": {
+        "FORCED": 1363,
+        "ENTER": 43,
+        "FLIP": 27
+       }
+      },
+      "h1": {
+       "trades": 690,
+       "per_year": 209.63478351283675,
+       "sum_r": -32.04049151703923,
+       "won_pct": 47.82608695652174,
+       "net_usd": -5622.2054962875245,
+       "flat_pct": 4.205925830708915,
+       "longest_flat_sessions": 10,
+       "by_word": {
+        "FORCED": 629,
+        "ENTER": 36,
+        "FLIP": 25
+       }
+      },
+      "h2": {
+       "trades": 743,
+       "per_year": 213.3513934043616,
+       "sum_r": 52.35212705293159,
+       "won_pct": 54.37415881561238,
+       "net_usd": 4606.687304315914,
+       "flat_pct": 4.530523857028151,
+       "longest_flat_sessions": 10,
+       "by_word": {
+        "FORCED": 734,
+        "ENTER": 7,
+        "FLIP": 2
+       }
+      },
+      "holdout": {
+       "trades": 227,
+       "per_year": 215.3610216726643,
+       "sum_r": 23.731333803895417,
+       "won_pct": 55.06607929515418,
+       "net_usd": 2304.172235432885,
+       "flat_pct": 4.6281325788197245,
+       "longest_flat_sessions": 9,
+       "by_word": {
+        "FORCED": 227
+       }
+      }
+     },
+     "state_end": {
+      "pos": -1,
+      "idle": 1,
+      "wait_signal": false
+     },
+     "c05": {
+      "all": {
+       "trades": 1433,
+       "per_year": 211.54461673185335,
+       "sum_r": -78.07952584516265,
+       "won_pct": 51.151430565247736,
+       "net_usd": -8755.382703992502,
+       "flat_pct": 4.372691305244604,
+       "longest_flat_sessions": 10,
+       "by_word": {
+        "FORCED": 1363,
+        "ENTER": 43,
+        "FLIP": 27
+       }
+      },
+      "h1": {
+       "trades": 690,
+       "per_year": 209.63478351283675,
+       "sum_r": -80.69583533689077,
+       "won_pct": 47.82608695652174,
+       "net_usd": -8353.970925317833,
+       "flat_pct": 4.205925830708915,
+       "longest_flat_sessions": 10,
+       "by_word": {
+        "FORCED": 629,
+        "ENTER": 36,
+        "FLIP": 25
+       }
+      },
+      "h2": {
+       "trades": 743,
+       "per_year": 213.3513934043616,
+       "sum_r": 2.6163094917281082,
+       "won_pct": 54.23956931359354,
+       "net_usd": -401.4117786746674,
+       "flat_pct": 4.530523857028151,
+       "longest_flat_sessions": 10,
+       "by_word": {
+        "FORCED": 734,
+        "ENTER": 7,
+        "FLIP": 2
+       }
+      },
+      "holdout": {
+       "trades": 227,
+       "per_year": 215.3610216726643,
+       "sum_r": 13.590877584615605,
+       "won_pct": 55.06607929515418,
+       "net_usd": 104.95897804852143,
+       "flat_pct": 4.6281325788197245,
+       "longest_flat_sessions": 9,
+       "by_word": {
+        "FORCED": 227
+       }
+      }
+     }
+    },
+    "XAGUSD": {
+     "eng": {
+      "all": {
+       "trades": 1275,
+       "per_year": 188.22008815988346,
+       "sum_r": -20.154951459388435,
+       "won_pct": 49.49019607843137,
+       "net_usd": -6705.588062060573,
+       "flat_pct": 3.922671616883239,
+       "longest_flat_sessions": 10,
+       "by_word": {
+        "FORCED": 1226,
+        "ENTER": 30,
+        "FLIP": 19
+       }
+      },
+      "h1": {
+       "trades": 584,
+       "per_year": 177.43001966883574,
+       "sum_r": -10.402049702915313,
+       "won_pct": 49.14383561643836,
+       "net_usd": -2753.030428568948,
+       "flat_pct": 3.6249116267112282,
+       "longest_flat_sessions": 10,
+       "by_word": {
+        "FORCED": 548,
+        "ENTER": 25,
+        "FLIP": 11
+       }
+      },
+      "h2": {
+       "trades": 691,
+       "per_year": 198.4196673518356,
+       "sum_r": -9.752901756473143,
+       "won_pct": 49.782923299565844,
+       "net_usd": -3952.5576334916254,
+       "flat_pct": 4.204481860872527,
+       "longest_flat_sessions": 10,
+       "by_word": {
+        "FORCED": 678,
+        "FLIP": 8,
+        "ENTER": 5
+       }
+      },
+      "holdout": {
+       "trades": 216,
+       "per_year": 204.92502502773343,
+       "sum_r": 33.423803307902794,
+       "won_pct": 55.55555555555556,
+       "net_usd": 825.2783199878322,
+       "flat_pct": 4.421988682295877,
+       "longest_flat_sessions": 9,
+       "by_word": {
+        "FORCED": 215,
+        "FLIP": 1
+       }
+      }
+     },
+     "state_end": {
+      "pos": -1,
+      "idle": 1,
+      "wait_signal": false
+     },
+     "c05": {
+      "all": {
+       "trades": 1275,
+       "per_year": 188.22008815988346,
+       "sum_r": -48.50078224578873,
+       "won_pct": 49.333333333333336,
+       "net_usd": -8224.067228889644,
+       "flat_pct": 3.922671616883239,
+       "longest_flat_sessions": 10,
+       "by_word": {
+        "FORCED": 1226,
+        "ENTER": 30,
+        "FLIP": 19
+       }
+      },
+      "h1": {
+       "trades": 584,
+       "per_year": 177.43001966883574,
+       "sum_r": -23.449458321024064,
+       "won_pct": 48.8013698630137,
+       "net_usd": -4522.141032594253,
+       "flat_pct": 3.6249116267112282,
+       "longest_flat_sessions": 10,
+       "by_word": {
+        "FORCED": 548,
+        "ENTER": 25,
+        "FLIP": 11
+       }
+      },
+      "h2": {
+       "trades": 691,
+       "per_year": 198.4196673518356,
+       "sum_r": -25.051323924764667,
+       "won_pct": 49.782923299565844,
+       "net_usd": -3701.9261962953906,
+       "flat_pct": 4.204481860872527,
+       "longest_flat_sessions": 10,
+       "by_word": {
+        "FORCED": 678,
+        "FLIP": 8,
+        "ENTER": 5
+       }
+      },
+      "holdout": {
+       "trades": 216,
+       "per_year": 204.92502502773343,
+       "sum_r": 30.310779022823805,
+       "won_pct": 55.55555555555556,
+       "net_usd": 322.5195363610528,
+       "flat_pct": 4.421988682295877,
+       "longest_flat_sessions": 9,
+       "by_word": {
+        "FORCED": 215,
+        "FLIP": 1
+       }
+      }
+     }
+    }
+   },
+   "pooled": {
+    "eng": {
+     "all": {
+      "trades": 2708,
+      "per_year": 399.7647048917368,
+      "sum_r": 0.1566840765039288,
+      "net_usd": -7721.106254032184,
+      "flat_pct_mean": 4.147681461063922,
+      "longest_flat_sessions_max": 10
+     },
+     "h1": {
+      "trades": 1274,
+      "per_year": 387.06480318167246,
+      "sum_r": -42.44254121995454,
+      "net_usd": -8375.235924856472,
+      "flat_pct_mean": 3.9154187287100717,
+      "longest_flat_sessions_max": 10
+     },
+     "h2": {
+      "trades": 1434,
+      "per_year": 411.77106075619724,
+      "sum_r": 42.59922529645845,
+      "net_usd": 654.1296708242885,
+      "flat_pct_mean": 4.367502858950339,
+      "longest_flat_sessions_max": 10
+     },
+     "holdout": {
+      "trades": 443,
+      "per_year": 420.2860467003977,
+      "sum_r": 57.15513711179821,
+      "net_usd": 3129.450555420717,
+      "flat_pct_mean": 4.525060630557801,
+      "longest_flat_sessions_max": 9
+     }
+    },
+    "c05": {
+     "all": {
+      "trades": 2708,
+      "per_year": 399.7647048917368,
+      "sum_r": -126.58030809095138,
+      "net_usd": -16979.449932882148,
+      "flat_pct_mean": 4.147681461063922,
+      "longest_flat_sessions_max": 10
+     },
+     "h1": {
+      "trades": 1274,
+      "per_year": 387.06480318167246,
+      "sum_r": -104.14529365791483,
+      "net_usd": -12876.111957912086,
+      "flat_pct_mean": 3.9154187287100717,
+      "longest_flat_sessions_max": 10
+     },
+     "h2": {
+      "trades": 1434,
+      "per_year": 411.77106075619724,
+      "sum_r": -22.435014433036557,
+      "net_usd": -4103.337974970058,
+      "flat_pct_mean": 4.367502858950339,
+      "longest_flat_sessions_max": 10
+     },
+     "holdout": {
+      "trades": 443,
+      "per_year": 420.2860467003977,
+      "sum_r": 43.901656607439406,
+      "net_usd": 427.47851440957425,
+      "flat_pct_mean": 4.525060630557801,
+      "longest_flat_sessions_max": 9
+     }
+    },
+    "worst_fall_pct": -76.83103848139801
+   }
+  },
+  "V2_wait_96": {
+   "metals": {
+    "XAUUSD": {
+     "eng": {
+      "all": {
+       "trades": 1043,
+       "per_year": 153.9714132947125,
+       "sum_r": 13.955462538587199,
+       "won_pct": 50.52732502396932,
+       "net_usd": -1021.8029548030645,
+       "flat_pct": 31.056983743038757,
+       "longest_flat_sessions": 101,
+       "by_word": {
+        "FORCED": 953,
+        "ENTER": 61,
+        "FLIP": 29
+       }
+      },
+      "h1": {
+       "trades": 534,
+       "per_year": 162.23909332732583,
+       "sum_r": -28.172206436546546,
+       "won_pct": 47.565543071161045,
+       "net_usd": -5043.106918801156,
+       "flat_pct": 29.041712192300277,
+       "longest_flat_sessions": 99,
+       "by_word": {
+        "FORCED": 453,
+        "ENTER": 54,
+        "FLIP": 27
+       }
+      },
+      "h2": {
+       "trades": 509,
+       "per_year": 146.1586261679947,
+       "sum_r": 42.12766897513373,
+       "won_pct": 53.63457760314342,
+       "net_usd": 4021.3039639980916,
+       "flat_pct": 32.964305700868636,
+       "longest_flat_sessions": 101,
+       "by_word": {
+        "FORCED": 500,
+        "ENTER": 7,
+        "FLIP": 2
+       }
+      },
+      "holdout": {
+       "trades": 149,
+       "per_year": 141.36031819042722,
+       "sum_r": 25.21577271786331,
+       "won_pct": 57.04697986577181,
+       "net_usd": 2729.982410782328,
+       "flat_pct": 34.874696847211,
+       "longest_flat_sessions": 97,
+       "by_word": {
+        "FORCED": 149
+       }
+      }
+     },
+     "state_end": {
+      "pos": -1,
+      "idle": 1,
+      "wait_signal": false
+     },
+     "c05": {
+      "all": {
+       "trades": 1043,
+       "per_year": 153.9714132947125,
+       "sum_r": -60.066947229846406,
+       "won_pct": 50.43144774688398,
+       "net_usd": -7966.832391090913,
+       "flat_pct": 31.056983743038757,
+       "longest_flat_sessions": 101,
+       "by_word": {
+        "FORCED": 953,
+        "ENTER": 61,
+        "FLIP": 29
+       }
+      },
+      "h1": {
+       "trades": 534,
+       "per_year": 162.23909332732583,
+       "sum_r": -66.73542432222334,
+       "won_pct": 47.37827715355805,
+       "net_usd": -7716.9991226173115,
+       "flat_pct": 29.041712192300277,
+       "longest_flat_sessions": 99,
+       "by_word": {
+        "FORCED": 453,
+        "ENTER": 54,
+        "FLIP": 27
+       }
+      },
+      "h2": {
+       "trades": 509,
+       "per_year": 146.1586261679947,
+       "sum_r": 6.6684770923769,
+       "won_pct": 53.63457760314342,
+       "net_usd": -249.83326847360172,
+       "flat_pct": 32.964305700868636,
+       "longest_flat_sessions": 101,
+       "by_word": {
+        "FORCED": 500,
+        "ENTER": 7,
+        "FLIP": 2
+       }
+      },
+      "holdout": {
+       "trades": 149,
+       "per_year": 141.36031819042722,
+       "sum_r": 18.5768984488399,
+       "won_pct": 57.04697986577181,
+       "net_usd": 411.8279310764606,
+       "flat_pct": 34.874696847211,
+       "longest_flat_sessions": 97,
+       "by_word": {
+        "FORCED": 149
+       }
+      }
+     }
+    },
+    "XAGUSD": {
+     "eng": {
+      "all": {
+       "trades": 979,
+       "per_year": 144.52350298707915,
+       "sum_r": -45.357631187339656,
+       "won_pct": 48.212461695607765,
+       "net_usd": -8181.902902576258,
+       "flat_pct": 28.02810122942879,
+       "longest_flat_sessions": 101,
+       "by_word": {
+        "FORCED": 907,
+        "ENTER": 55,
+        "FLIP": 17
+       }
+      },
+      "h1": {
+       "trades": 469,
+       "per_year": 142.49088908336296,
+       "sum_r": -25.374536701607237,
+       "won_pct": 47.76119402985074,
+       "net_usd": -4217.236475175915,
+       "flat_pct": 25.5916189986503,
+       "longest_flat_sessions": 101,
+       "by_word": {
+        "FORCED": 407,
+        "ENTER": 49,
+        "FLIP": 13
+       }
+      },
+      "h2": {
+       "trades": 510,
+       "per_year": 146.44577474592788,
+       "sum_r": -19.983094485732426,
+       "won_pct": 48.627450980392155,
+       "net_usd": -3964.6664274003433,
+       "flat_pct": 30.33407138859826,
+       "longest_flat_sessions": 100,
+       "by_word": {
+        "FORCED": 500,
+        "ENTER": 6,
+        "FLIP": 4
+       }
+      },
+      "holdout": {
+       "trades": 155,
+       "per_year": 147.05267999675314,
+       "sum_r": 15.318071893895784,
+       "won_pct": 53.5483870967742,
+       "net_usd": -541.7982126509189,
+       "flat_pct": 34.40986257073565,
+       "longest_flat_sessions": 99,
+       "by_word": {
+        "FORCED": 155
+       }
+      }
+     },
+     "state_end": {
+      "pos": -1,
+      "idle": 1,
+      "wait_signal": false
+     },
+     "c05": {
+      "all": {
+       "trades": 979,
+       "per_year": 144.52350298707915,
+       "sum_r": -67.54179457012017,
+       "won_pct": 47.906026557711954,
+       "net_usd": -8875.561819061,
+       "flat_pct": 28.02810122942879,
+       "longest_flat_sessions": 101,
+       "by_word": {
+        "FORCED": 907,
+        "ENTER": 55,
+        "FLIP": 17
+       }
+      },
+      "h1": {
+       "trades": 469,
+       "per_year": 142.49088908336296,
+       "sum_r": -36.19554686582011,
+       "won_pct": 47.12153518123667,
+       "net_usd": -5404.748531972626,
+       "flat_pct": 25.5916189986503,
+       "longest_flat_sessions": 101,
+       "by_word": {
+        "FORCED": 407,
+        "ENTER": 49,
+        "FLIP": 13
+       }
+      },
+      "h2": {
+       "trades": 510,
+       "per_year": 146.44577474592788,
+       "sum_r": -31.346247704300055,
+       "won_pct": 48.627450980392155,
+       "net_usd": -3470.813287088375,
+       "flat_pct": 30.33407138859826,
+       "longest_flat_sessions": 100,
+       "by_word": {
+        "FORCED": 500,
+        "ENTER": 6,
+        "FLIP": 4
+       }
+      },
+      "holdout": {
+       "trades": 155,
+       "per_year": 147.05267999675314,
+       "sum_r": 13.095360260268393,
+       "won_pct": 53.5483870967742,
+       "net_usd": -430.76950908206027,
+       "flat_pct": 34.40986257073565,
+       "longest_flat_sessions": 99,
+       "by_word": {
+        "FORCED": 155
+       }
+      }
+     }
+    }
+   },
+   "pooled": {
+    "eng": {
+     "all": {
+      "trades": 2022,
+      "per_year": 298.4949162817917,
+      "sum_r": -31.402168648752458,
+      "net_usd": -9203.705857379322,
+      "flat_pct_mean": 29.54254248623377,
+      "longest_flat_sessions_max": 101
+     },
+     "h1": {
+      "trades": 1003,
+      "per_year": 304.72998241068876,
+      "sum_r": -53.546743138153786,
+      "net_usd": -9260.343393977071,
+      "flat_pct_mean": 27.31666559547529,
+      "longest_flat_sessions_max": 101
+     },
+     "h2": {
+      "trades": 1019,
+      "per_year": 292.6044009139226,
+      "sum_r": 22.144574489401304,
+      "net_usd": 56.637536597748294,
+      "flat_pct_mean": 31.64918854473345,
+      "longest_flat_sessions_max": 101
+     },
+     "holdout": {
+      "trades": 304,
+      "per_year": 288.4129981871804,
+      "sum_r": 40.53384461175909,
+      "net_usd": 2188.184198131409,
+      "flat_pct_mean": 34.64227970897332,
+      "longest_flat_sessions_max": 99
+     }
+    },
+    "c05": {
+     "all": {
+      "trades": 2022,
+      "per_year": 298.4949162817917,
+      "sum_r": -127.60874179996658,
+      "net_usd": -16842.394210151913,
+      "flat_pct_mean": 29.54254248623377,
+      "longest_flat_sessions_max": 101
+     },
+     "h1": {
+      "trades": 1003,
+      "per_year": 304.72998241068876,
+      "sum_r": -102.93097118804346,
+      "net_usd": -13121.747654589937,
+      "flat_pct_mean": 27.31666559547529,
+      "longest_flat_sessions_max": 101
+     },
+     "h2": {
+      "trades": 1019,
+      "per_year": 292.6044009139226,
+      "sum_r": -24.677770611923155,
+      "net_usd": -3720.646555561977,
+      "flat_pct_mean": 31.64918854473345,
+      "longest_flat_sessions_max": 101
+     },
+     "holdout": {
+      "trades": 304,
+      "per_year": 288.4129981871804,
+      "sum_r": 31.67225870910829,
+      "net_usd": -18.941578005599695,
+      "flat_pct_mean": 34.64227970897332,
+      "longest_flat_sessions_max": 99
+     }
+    },
+    "worst_fall_pct": -75.45012312812867
+   }
+  },
+  "V3_wait_384": {
+   "metals": {
+    "XAUUSD": {
+     "eng": {
+      "all": {
+       "trades": 614,
+       "per_year": 90.6408895138576,
+       "sum_r": 14.036633763791116,
+       "won_pct": 50.814332247557005,
+       "net_usd": 580.3222150372058,
+       "flat_pct": 61.67457326258023,
+       "longest_flat_sessions": 389,
+       "by_word": {
+        "FORCED": 509,
+        "ENTER": 80,
+        "FLIP": 25
+       }
+      },
+      "h1": {
+       "trades": 349,
+       "per_year": 106.03266586373917,
+       "sum_r": -22.076809487112467,
+       "won_pct": 45.845272206303726,
+       "net_usd": -4177.319704082661,
+       "flat_pct": 54.35953467446494,
+       "longest_flat_sessions": 385,
+       "by_word": {
+        "FORCED": 253,
+        "ENTER": 71,
+        "FLIP": 25
+       }
+      },
+      "h2": {
+       "trades": 265,
+       "per_year": 76.09437315229586,
+       "sum_r": 36.113443250903586,
+       "won_pct": 57.35849056603774,
+       "net_usd": 4757.6419191198665,
+       "flat_pct": 68.5977761016083,
+       "longest_flat_sessions": 389,
+       "by_word": {
+        "FORCED": 256,
+        "ENTER": 9
+       }
+      },
+      "holdout": {
+       "trades": 70,
+       "per_year": 66.41088774046916,
+       "sum_r": 23.387566839250912,
+       "won_pct": 62.857142857142854,
+       "net_usd": 3375.1069891424686,
+       "flat_pct": 70.42845594179467,
+       "longest_flat_sessions": 388,
+       "by_word": {
+        "FORCED": 70
+       }
+      }
+     },
+     "state_end": {
+      "pos": -1,
+      "idle": 1,
+      "wait_signal": false
+     },
+     "c05": {
+      "all": {
+       "trades": 614,
+       "per_year": 90.6408895138576,
+       "sum_r": -30.151731438692575,
+       "won_pct": 50.4885993485342,
+       "net_usd": -5630.204667512398,
+       "flat_pct": 61.67457326258023,
+       "longest_flat_sessions": 389,
+       "by_word": {
+        "FORCED": 509,
+        "ENTER": 80,
+        "FLIP": 25
+       }
+      },
+      "h1": {
+       "trades": 349,
+       "per_year": 106.03266586373917,
+       "sum_r": -47.202883355088794,
+       "won_pct": 45.55873925501432,
+       "net_usd": -6489.232188563416,
+       "flat_pct": 54.35953467446494,
+       "longest_flat_sessions": 385,
+       "by_word": {
+        "FORCED": 253,
+        "ENTER": 71,
+        "FLIP": 25
+       }
+      },
+      "h2": {
+       "trades": 265,
+       "per_year": 76.09437315229586,
+       "sum_r": 17.05115191639622,
+       "won_pct": 56.9811320754717,
+       "net_usd": 859.0275210510167,
+       "flat_pct": 68.5977761016083,
+       "longest_flat_sessions": 389,
+       "by_word": {
+        "FORCED": 256,
+        "ENTER": 9
+       }
+      },
+      "holdout": {
+       "trades": 70,
+       "per_year": 66.41088774046916,
+       "sum_r": 20.12317638407338,
+       "won_pct": 62.857142857142854,
+       "net_usd": 1197.3112087997742,
+       "flat_pct": 70.42845594179467,
+       "longest_flat_sessions": 388,
+       "by_word": {
+        "FORCED": 70
+       }
+      }
+     }
+    },
+    "XAGUSD": {
+     "eng": {
+      "all": {
+       "trades": 605,
+       "per_year": 89.31227712684667,
+       "sum_r": -24.985238555729037,
+       "won_pct": 47.603305785123965,
+       "net_usd": -6899.998142849355,
+       "flat_pct": 58.44880713531217,
+       "longest_flat_sessions": 389,
+       "by_word": {
+        "FORCED": 509,
+        "ENTER": 74,
+        "FLIP": 22
+       }
+      },
+      "h1": {
+       "trades": 323,
+       "per_year": 98.13338416615402,
+       "sum_r": -19.047279291773876,
+       "won_pct": 46.13003095975232,
+       "net_usd": -3662.074522290527,
+       "flat_pct": 52.01748184330612,
+       "longest_flat_sessions": 389,
+       "by_word": {
+        "FORCED": 236,
+        "ENTER": 69,
+        "FLIP": 18
+       }
+      },
+      "h2": {
+       "trades": 282,
+       "per_year": 80.97589897716013,
+       "sum_r": -5.937959263955163,
+       "won_pct": 49.29078014184397,
+       "net_usd": -3237.9236205588277,
+       "flat_pct": 64.53563347040074,
+       "longest_flat_sessions": 387,
+       "by_word": {
+        "FORCED": 273,
+        "ENTER": 5,
+        "FLIP": 4
+       }
+      },
+      "holdout": {
+       "trades": 81,
+       "per_year": 76.84688438540003,
+       "sum_r": 5.407555703131239,
+       "won_pct": 51.85185185185185,
+       "net_usd": -1544.33929118783,
+       "flat_pct": 67.1503637833468,
+       "longest_flat_sessions": 387,
+       "by_word": {
+        "FORCED": 81
+       }
+      }
+     },
+     "state_end": {
+      "pos": -1,
+      "idle": 1,
+      "wait_signal": false
+     },
+     "c05": {
+      "all": {
+       "trades": 605,
+       "per_year": 89.31227712684667,
+       "sum_r": -38.94674861160041,
+       "won_pct": 46.942148760330575,
+       "net_usd": -7708.253649910089,
+       "flat_pct": 58.44880713531217,
+       "longest_flat_sessions": 389,
+       "by_word": {
+        "FORCED": 509,
+        "ENTER": 74,
+        "FLIP": 22
+       }
+      },
+      "h1": {
+       "trades": 323,
+       "per_year": 98.13338416615402,
+       "sum_r": -26.46217963049371,
+       "won_pct": 45.51083591331269,
+       "net_usd": -4589.121265100744,
+       "flat_pct": 52.01748184330612,
+       "longest_flat_sessions": 389,
+       "by_word": {
+        "FORCED": 236,
+        "ENTER": 69,
+        "FLIP": 18
+       }
+      },
+      "h2": {
+       "trades": 282,
+       "per_year": 80.97589897716013,
+       "sum_r": -12.484568981106696,
+       "won_pct": 48.58156028368794,
+       "net_usd": -3119.1323848093452,
+       "flat_pct": 64.53563347040074,
+       "longest_flat_sessions": 387,
+       "by_word": {
+        "FORCED": 273,
+        "ENTER": 5,
+        "FLIP": 4
+       }
+      },
+      "holdout": {
+       "trades": 81,
+       "per_year": 76.84688438540003,
+       "sum_r": 4.277182138203564,
+       "won_pct": 51.85185185185185,
+       "net_usd": -1257.4179160349718,
+       "flat_pct": 67.1503637833468,
+       "longest_flat_sessions": 387,
+       "by_word": {
+        "FORCED": 81
+       }
+      }
+     }
+    }
+   },
+   "pooled": {
+    "eng": {
+     "all": {
+      "trades": 1219,
+      "per_year": 179.95316664070427,
+      "sum_r": -10.948604791937921,
+      "net_usd": -6319.675927812149,
+      "flat_pct_mean": 60.0616901989462,
+      "longest_flat_sessions_max": 389
+     },
+     "h1": {
+      "trades": 672,
+      "per_year": 204.1660500298932,
+      "sum_r": -41.124088778886346,
+      "net_usd": -7839.394226373188,
+      "flat_pct_mean": 53.188508258885534,
+      "longest_flat_sessions_max": 389
+     },
+     "h2": {
+      "trades": 547,
+      "per_year": 157.070272129456,
+      "sum_r": 30.17548398694842,
+      "net_usd": 1519.7182985610389,
+      "flat_pct_mean": 66.56670478600452,
+      "longest_flat_sessions_max": 389
+     },
+     "holdout": {
+      "trades": 151,
+      "per_year": 143.2577721258692,
+      "sum_r": 28.795122542382153,
+      "net_usd": 1830.7676979546386,
+      "flat_pct_mean": 68.78940986257074,
+      "longest_flat_sessions_max": 388
+     }
+    },
+    "c05": {
+     "all": {
+      "trades": 1219,
+      "per_year": 179.95316664070427,
+      "sum_r": -69.09848005029299,
+      "net_usd": -13338.458317422486,
+      "flat_pct_mean": 60.0616901989462,
+      "longest_flat_sessions_max": 389
+     },
+     "h1": {
+      "trades": 672,
+      "per_year": 204.1660500298932,
+      "sum_r": -73.66506298558251,
+      "net_usd": -11078.35345366416,
+      "flat_pct_mean": 53.188508258885534,
+      "longest_flat_sessions_max": 389
+     },
+     "h2": {
+      "trades": 547,
+      "per_year": 157.070272129456,
+      "sum_r": 4.566582935289523,
+      "net_usd": -2260.1048637583285,
+      "flat_pct_mean": 66.56670478600452,
+      "longest_flat_sessions_max": 389
+     },
+     "holdout": {
+      "trades": 151,
+      "per_year": 143.2577721258692,
+      "sum_r": 24.400358522276942,
+      "net_usd": -60.10670723519752,
+      "flat_pct_mean": 68.78940986257074,
+      "longest_flat_sessions_max": 388
+     }
+    },
+    "worst_fall_pct": -62.91873140827651
+   }
+  },
+  "V4_bar3": {
+   "metals": {
+    "XAUUSD": {
+     "eng": {
+      "all": {
+       "trades": 682,
+       "per_year": 100.67929421571806,
+       "sum_r": -17.1654224560675,
+       "won_pct": 47.80058651026393,
+       "net_usd": -5147.12310355181,
+       "flat_pct": 54.09299156838112,
+       "longest_flat_sessions": 5855,
+       "by_word": {
+        "ENTER": 369,
+        "FORCED": 266,
+        "FLIP": 47
+       }
+      },
+      "h1": {
+       "trades": 462,
+       "per_year": 140.36415939555155,
+       "sum_r": -6.698282801317077,
+       "won_pct": 47.83549783549784,
+       "net_usd": -2397.321167836488,
+       "flat_pct": 37.77749212674336,
+       "longest_flat_sessions": 2927,
+       "by_word": {
+        "ENTER": 259,
+        "FORCED": 161,
+        "FLIP": 42
+       }
+      },
+      "h2": {
+       "trades": 220,
+       "per_year": 63.17268714530222,
+       "sum_r": -10.467139654750419,
+       "won_pct": 47.72727272727273,
+       "net_usd": -2749.8019357153225,
+       "flat_pct": 69.53453855324948,
+       "longest_flat_sessions": 5855,
+       "by_word": {
+        "ENTER": 110,
+        "FORCED": 105,
+        "FLIP": 5
+       }
+      },
+      "holdout": {
+       "trades": 68,
+       "per_year": 64.51343380502719,
+       "sum_r": -1.219227846979389,
+       "won_pct": 48.529411764705884,
+       "net_usd": -1189.091332807292,
+       "flat_pct": 67.48181083265966,
+       "longest_flat_sessions": 2494,
+       "by_word": {
+        "FORCED": 35,
+        "ENTER": 33
+       }
+      }
+     },
+     "state_end": {
+      "pos": -1,
+      "idle": 0,
+      "wait_signal": false
+     },
+     "c05": {
+      "all": {
+       "trades": 682,
+       "per_year": 100.67929421571806,
+       "sum_r": -65.14771581904496,
+       "won_pct": 47.80058651026393,
+       "net_usd": -8153.265832753585,
+       "flat_pct": 54.09299156838112,
+       "longest_flat_sessions": 5855,
+       "by_word": {
+        "ENTER": 369,
+        "FORCED": 266,
+        "FLIP": 47
+       }
+      },
+      "h1": {
+       "trades": 462,
+       "per_year": 140.36415939555155,
+       "sum_r": -39.89710570837445,
+       "won_pct": 47.83549783549784,
+       "net_usd": -6097.6267264972075,
+       "flat_pct": 37.77749212674336,
+       "longest_flat_sessions": 2927,
+       "by_word": {
+        "ENTER": 259,
+        "FORCED": 161,
+        "FLIP": 42
+       }
+      },
+      "h2": {
+       "trades": 220,
+       "per_year": 63.17268714530222,
+       "sum_r": -25.25061011067051,
+       "won_pct": 47.72727272727273,
+       "net_usd": -2055.639106256377,
+       "flat_pct": 69.53453855324948,
+       "longest_flat_sessions": 5855,
+       "by_word": {
+        "ENTER": 110,
+        "FORCED": 105,
+        "FLIP": 5
+       }
+      },
+      "holdout": {
+       "trades": 68,
+       "per_year": 64.51343380502719,
+       "sum_r": -3.9030714973827916,
+       "won_pct": 48.529411764705884,
+       "net_usd": -588.2437430543737,
+       "flat_pct": 67.48181083265966,
+       "longest_flat_sessions": 2494,
+       "by_word": {
+        "FORCED": 35,
+        "ENTER": 33
+       }
+      }
+     }
+    },
+    "XAGUSD": {
+     "eng": {
+      "all": {
+       "trades": 650,
+       "per_year": 95.95533906190137,
+       "sum_r": -11.265658418690373,
+       "won_pct": 48.0,
+       "net_usd": -5202.671085435132,
+       "flat_pct": 54.587388198233675,
+       "longest_flat_sessions": 3926,
+       "by_word": {
+        "ENTER": 354,
+        "FORCED": 254,
+        "FLIP": 42
+       }
+      },
+      "h1": {
+       "trades": 444,
+       "per_year": 134.895425912608,
+       "sum_r": -15.096498936351852,
+       "won_pct": 47.072072072072075,
+       "net_usd": -3930.4408688504545,
+       "flat_pct": 35.751654990680635,
+       "longest_flat_sessions": 2576,
+       "by_word": {
+        "ENTER": 242,
+        "FORCED": 162,
+        "FLIP": 40
+       }
+      },
+      "h2": {
+       "trades": 206,
+       "per_year": 59.152607054237535,
+       "sum_r": 3.8308405176614793,
+       "won_pct": 50.0,
+       "net_usd": -1272.2302165846777,
+       "flat_pct": 72.41417066108664,
+       "longest_flat_sessions": 3256,
+       "by_word": {
+        "ENTER": 112,
+        "FORCED": 92,
+        "FLIP": 2
+       }
+      },
+      "holdout": {
+       "trades": 65,
+       "per_year": 61.667252901864224,
+       "sum_r": 0.5407603615770775,
+       "won_pct": 49.23076923076923,
+       "net_usd": -1351.8192471612801,
+       "flat_pct": 71.66127728375102,
+       "longest_flat_sessions": 2583,
+       "by_word": {
+        "ENTER": 33,
+        "FORCED": 32
+       }
+      }
+     },
+     "state_end": {
+      "pos": -1,
+      "idle": 1,
+      "wait_signal": false
+     },
+     "c05": {
+      "all": {
+       "trades": 650,
+       "per_year": 95.95533906190137,
+       "sum_r": -25.81638591849175,
+       "won_pct": 47.53846153846154,
+       "net_usd": -6509.776151711116,
+       "flat_pct": 54.587388198233675,
+       "longest_flat_sessions": 3926,
+       "by_word": {
+        "ENTER": 354,
+        "FORCED": 254,
+        "FLIP": 42
+       }
+      },
+      "h1": {
+       "trades": 444,
+       "per_year": 134.895425912608,
+       "sum_r": -25.142057819270928,
+       "won_pct": 46.3963963963964,
+       "net_usd": -5115.399955146368,
+       "flat_pct": 35.751654990680635,
+       "longest_flat_sessions": 2576,
+       "by_word": {
+        "ENTER": 242,
+        "FORCED": 162,
+        "FLIP": 40
+       }
+      },
+      "h2": {
+       "trades": 206,
+       "per_year": 59.152607054237535,
+       "sum_r": -0.6743280992208263,
+       "won_pct": 50.0,
+       "net_usd": -1394.3761965647482,
+       "flat_pct": 72.41417066108664,
+       "longest_flat_sessions": 3256,
+       "by_word": {
+        "ENTER": 112,
+        "FORCED": 92,
+        "FLIP": 2
+       }
+      },
+      "holdout": {
+       "trades": 65,
+       "per_year": 61.667252901864224,
+       "sum_r": -0.32193241471078027,
+       "won_pct": 49.23076923076923,
+       "net_usd": -1102.3948850512543,
+       "flat_pct": 71.66127728375102,
+       "longest_flat_sessions": 2583,
+       "by_word": {
+        "ENTER": 33,
+        "FORCED": 32
+       }
+      }
+     }
+    }
+   },
+   "pooled": {
+    "eng": {
+     "all": {
+      "trades": 1332,
+      "per_year": 196.63463327761943,
+      "sum_r": -28.431080874757875,
+      "net_usd": -10349.794188986943,
+      "flat_pct_mean": 54.3401898833074,
+      "longest_flat_sessions_max": 5855
+     },
+     "h1": {
+      "trades": 906,
+      "per_year": 275.25958530815956,
+      "sum_r": -21.794781737668927,
+      "net_usd": -6327.762036686942,
+      "flat_pct_mean": 36.764573558712,
+      "longest_flat_sessions_max": 2927
+     },
+     "h2": {
+      "trades": 426,
+      "per_year": 122.32529419953975,
+      "sum_r": -6.6362991370889395,
+      "net_usd": -4022.0321523000002,
+      "flat_pct_mean": 70.97435460716807,
+      "longest_flat_sessions_max": 5855
+     },
+     "holdout": {
+      "trades": 133,
+      "per_year": 126.18068670689141,
+      "sum_r": -0.6784674854023114,
+      "net_usd": -2540.910579968572,
+      "flat_pct_mean": 69.57154405820535,
+      "longest_flat_sessions_max": 2583
+     }
+    },
+    "c05": {
+     "all": {
+      "trades": 1332,
+      "per_year": 196.63463327761943,
+      "sum_r": -90.96410173753671,
+      "net_usd": -14663.0419844647,
+      "flat_pct_mean": 54.3401898833074,
+      "longest_flat_sessions_max": 5855
+     },
+     "h1": {
+      "trades": 906,
+      "per_year": 275.25958530815956,
+      "sum_r": -65.03916352764537,
+      "net_usd": -11213.026681643576,
+      "flat_pct_mean": 36.764573558712,
+      "longest_flat_sessions_max": 2927
+     },
+     "h2": {
+      "trades": 426,
+      "per_year": 122.32529419953975,
+      "sum_r": -25.924938209891337,
+      "net_usd": -3450.0153028211253,
+      "flat_pct_mean": 70.97435460716807,
+      "longest_flat_sessions_max": 5855
+     },
+     "holdout": {
+      "trades": 133,
+      "per_year": 126.18068670689141,
+      "sum_r": -4.225003912093571,
+      "net_usd": -1690.638628105628,
+      "flat_pct_mean": 69.57154405820535,
+      "longest_flat_sessions_max": 2583
+     }
+    },
+    "worst_fall_pct": -67.02657963754397
+   }
+  }
+ },
+ "better": {
+  "V1_no_wait": false,
+  "V2_wait_96": false,
+  "V3_wait_384": false,
+  "V4_bar3": false
+ },
+ "verdict": "no shorter wait shown to help"
+}

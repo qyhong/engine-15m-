@@ -8598,3 +8598,17 @@ two $10,000 books) is not more than 5 points deeper than V0's. Among the better 
 trades a year. None better: "no shorter wait shown to help". Reported beside it: trades a year, share of time flat, the
 longest flat stretch, net $, the holdout (2025-11-11 on), each metal, and the result at 0.05% a side. History only;
 changing the rule is a new engine version and the owner's decision.
+
+**H137 result (3 Dec 2026; research/h137_metals_wait.py, research/out/h137_metals_wait/; server, nice 19).** Gold and
+silver pooled, engine's cost. V0 live: 349 trades in 6.8 years (52 a year overall, 6 a year in the second half, none in
+the holdout: in history the open-ended wait last ended in early 2025), flat 88%% of the time, **+17.1R, +$3,426** (first
+half +7.3R, second +9.8R), worst fall -22.8%%. V1 no wait: 400 a year, +0.2R, -$7,721 (first half -42.4R, second +42.6R,
+holdout +57.2R on 443), fall -76.8%%. **V2 the owner's 24 hours (96 sessions): 298 a year, flat 30%%, -31.4R, -$9,204
+(first half -53.5R / -$9,260, second +22.1R / +$57, holdout +40.5R / +$2,188 on 304), fall -75.5%%; gold +14.0R, silver
+-45.4R; at 0.05%% -127.6R.** V3 384 sessions: 180 a year, -10.9R (first half -41.1R, second +30.2R, holdout +28.8R), fall
+-62.9%%. V4 bar 3: 197 a year, -28.4R (both halves negative). **Verdict: "no shorter wait shown to help"** (none is above V0
+in the first half). Said plainly: any end to the wait brings the metals back to trading most of the time, and on the whole
+history that loses (the first half badly); the last year and a half was the good stretch for every variant that trades
+(holdout V1 +57.2R, V2 +40.5R, V3 +28.8R), which is why the live trail book did well on metals in November. The owner had
+already set the rule ("the cooling period should not more than 24 hours"); this is what history says about it. History
+only; not a proven edge.
