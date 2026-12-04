@@ -254,3 +254,18 @@ def test_a_stop_beyond_the_entry_is_no_risk_in_the_total_risk_cap(monkeypatch):
     assert live.risk_budget("ETHUSDT", {"books": books}) == base
     books["BTCUSDT"] = {"eq": 10000.0, "pos": 1, "qty": 2.0, "entry": 100.0, "stop": 98.0}
     assert abs(base - live.risk_budget("ETHUSDT", {"books": books}) - 4.0) < 1e-9
+
+
+def test_the_forced_entry_sentence_names_the_wait_it_ended():
+    # v5.2.14 journal wording: a forced entry after the trail wait says the market's trail_wait_max, not idle_max
+    from engine15 import journal
+    e = {"action": policy.FORCED, "position": "FLAT", "edge_pts": 1.4, "risk": {"high": False}, "reason":
+         "mandate_with_trend", "tide": -0.3, "htf_bias": 0, "asset": "XAUUSD"}
+    s = journal._sentence(e, CFG, flat_before=96)
+    assert "flat for 96 sessions, the limit" in s and s.startswith("ENTER SHORT at the next open BY MANDATE")
+    assert "flat for %d sessions, the limit" % CFG["idle_max"] in journal._sentence(e, CFG, flat_before=CFG["idle_max"])
+    assert "flat for %d sessions, the limit" % CFG["idle_max"] in journal._sentence(e, CFG)
+    btc = dict(e, asset="BTCUSDT")                               # no trail_wait_max: the sessions it was flat
+    assert "flat for 40 sessions, the limit" in journal._sentence(btc, CFG, flat_before=40)
+    for why in ("mandate_with_bias", None):
+        assert "flat for 96 sessions, the limit" in journal._sentence(dict(e, reason=why), CFG, flat_before=96)

@@ -155,7 +155,7 @@ def entry(store, asset, i, raw=None, trade=None):
             e["econ_next"] = _econ.next_event(store["times"][i] + SESSION)
         except Exception:
             pass
-    e["decision"] = _sentence(e, cfg)
+    e["decision"] = _sentence(e, cfg, flat_before=int(book["idle"][i - 1]) if i > 0 else None)
     x = store["X"][asset][i]
     e["data"] = dict((f, round(float(v), 4)) for f, v in zip(FEATURES, x))
     row = store["ev"][asset].iloc[i]
@@ -256,8 +256,20 @@ def cards(e):
     return out
 
 
-def _sentence(e, cfg):
+def _mandate_limit(e, cfg, flat_before):
+    """The flat sessions a forced entry waited for: idle_max, or, when the book was flat longer than that (the wait
+    after a trailing-stop exit), the market's trail_wait_max (v5.2.14), else the sessions it was flat."""
+    n = cfg["idle_max"]
+    if flat_before is None or flat_before <= n:
+        return n
+    wm = cfg.get("trail_wait_max")                                 # the raw CFG holds it per market
+    wm = wm.get(e.get("asset")) if isinstance(wm, dict) else wm
+    return int(wm) if isinstance(wm, (int, float)) and not isinstance(wm, bool) and wm > 0 else int(flat_before)
+
+
+def _sentence(e, cfg, flat_before=None):
     a, pos, edge = e["action"], e["position"], e.get("edge_pts", 0.0)
+    limit = _mandate_limit(e, cfg, flat_before)
     better = "LONG" if edge > 0 else "SHORT"
     bar = cfg["theta_enter_shock"] * 100 if e["risk"]["high"] else cfg["theta_enter"] * 100
     flip = cfg["theta_flip"] * 100
@@ -278,7 +290,7 @@ def _sentence(e, cfg):
     if why == "mandate_with_bias":
         return ("ENTER %s at the next open BY MANDATE: flat for %d sessions, the limit, no side cleared the bar (edge %.1f pts), "
                 "so it takes the higher-timeframe bias: 1h to daily trend %s, price %s the 1h EMA50 and 4h EMA20/50." % (
-                    bias_word, cfg["idle_max"], abs(edge), "down" if bias_word == "SHORT" else "up",
+                    bias_word, limit, abs(edge), "down" if bias_word == "SHORT" else "up",
                     "below" if bias_word == "SHORT" else "above"))
     if why == "counter_bias_clears_bar":
         return "ENTER %s at the next open AGAINST the higher-timeframe bias: its edge of %.1f pts clears the %.0f-pt counter-trend bar." % (
@@ -297,10 +309,10 @@ def _sentence(e, cfg):
     if a == policy.FORCED and e.get("reason") == "mandate_with_trend":
         side = "LONG" if (e.get("tide") or 0.0) > 0 else "SHORT"   # the same tide the policy used (set before this sentence)
         return ("ENTER %s at the next open BY MANDATE: flat for %d sessions, the limit. Neither side cleared the %.0f-pt bar "
-                "(the edge is %.1f pts), so it takes the side of the 4h and daily trend." % (side, cfg["idle_max"], bar, abs(edge)))
+                "(the edge is %.1f pts), so it takes the side of the 4h and daily trend." % (side, limit, bar, abs(edge)))
     if a == policy.FORCED:
         return ("ENTER %s at the next open BY MANDATE: flat for %d sessions, the limit. Neither side cleared the "
-                "%.0f-pt bar; %s is the better of the two (%.1f pts)." % (better, cfg["idle_max"], bar, better.lower(), abs(edge)))
+                "%.0f-pt bar; %s is the better of the two (%.1f pts)." % (better, limit, bar, better.lower(), abs(edge)))
     if a == policy.IDLE and why == "wait_for_signal_after_trail":
         wm = cfg.get("trail_wait_max")                             # the raw CFG holds it per market (v5.2.14)
         wm = wm.get(e.get("asset")) if isinstance(wm, dict) else wm
