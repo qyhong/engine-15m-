@@ -8612,3 +8612,53 @@ history that loses (the first half badly); the last year and a half was the good
 (holdout V1 +57.2R, V2 +40.5R, V3 +28.8R), which is why the live trail book did well on metals in November. The owner had
 already set the rule ("the cooling period should not more than 24 hours"); this is what history says about it. History
 only; not a proven edge.
+
+## H138. Gold and silver sit flat while price runs after a trailing-stop exit: three ways to re-enter (registered 06 Dec 2026, 20:20 UTC, before any H138 number was computed)
+
+**Why.** The owner (6 Dec): **"i do not see the gold and silver always flat are a good move"**, **"propose suggestion to
+improve this"**, **"for the past few days it is obvious that gold and silver are trending up in price"**, then **"Yes, run
+H138"**. On 4 Dec both main-book shorts left by the trail (gold 3671.0 at 08:45, silver 43.70 at 11:15 UTC); by the 22:00
+close gold was 3820.1 (+4.1%) and silver 46.50 (+6.4%) while both books waited (v5.2.14: at most 96 flat sessions for a
+5-point signal). The engine's own trend reading at that close: `htf_bias` 0, tide -0.036.
+
+**Variants (fixed now; gold and silver main books through `backtest.run_book` exactly as H137, live v5.2.14 config with
+`trail_wait_max` 96, birth to 2026-11-30 23:45, odds mixed as live).** The fixes act through a wrapper around
+`policy.decide` inside the research script only (no engine file changes). "In the wait" = flat, the base decision FORCED
+and `idle` above `idle_max` (the mandate held back by the trail wait). "Fast trend" = +1 when the close is above the 4h
+EMA20 (`ma_4h_ema20_px`) and that EMA is rising (`ma_4h_ema20_slope` > 0), -1 for the mirror, else 0 (about 3 days).
+- V0 live (v5.2.14).
+- A "follow the jump": in the wait, once the close is at least 1.0 daily ATR (`ma_1d_atr`) away from the close of the
+  bar the trade exited on, ENTER in the direction of the move.
+- B "faster trend eyes": in the wait, ENTER on the fast trend's side as soon as it is not 0.
+- C "don't fight the trend": no new position (ENTER, FORCED, FLIP) against a non-zero fast trend, anywhere; flat stays
+  IDLE, a held position HOLDs.
+- BC: B and C together.
+
+**Verdict, fixed now (same as H137).** Better = summed R above V0's in the first half (before 8 Jun 2023) AND the second
+half, and pooled worst fall not more than 5 points deeper than V0's. Best = the better one with the most trades a year.
+None: "no re-entry fix shown to help". Reported beside: trades a year, flat share, net $, holdout (2025-11-11 on), each
+metal, 0.05% a side. History only; changing the rule is a new engine version and the owner's decision.
+
+## H139. Gold and silver in a sideways box: a grid and an edge fade (registered 06 Dec 2026, 20:20 UTC, before any H139 number was computed)
+
+**Why.** The owner (6 Dec): **"explore the long and short strategy for gold and silver when the price stable at 1 to 5%
+range with strategy like grid trading"**, then **"when gold and silver are ranging at a 200 usd range for gold for example
+and below 5 dollars for silver. how we can take advantage with strategies that optimise on this sideway move"**.
+
+**The box (fixed now).** At each UTC day's first bar: H, L = the high and low of the previous 5 trading days' closed 15m
+bars; width w = (H - L) / ((H + L) / 2). The box is "on" for the day when w is inside the band. Bands: "owner" = gold
+1%..5.5%, silver 1%..11% (the owner's $200 / $5 at today's prices, 3800 / 46); "tight" = 1%..5% for both. Everything
+open is closed at the next day's first open (the box is drawn again each day). Stop: a 15m close more than one grid step
+outside the box closes everything at the next open, and the box is off for the rest of that day.
+- G "grid": 7 lines evenly across [L, H] (6 steps). A touch of a line below the middle buys one unit (limit at the line;
+  a gap fills at the open), with its take-profit one step higher; a touch above the middle sells one unit, take-profit
+  one step lower. At most 3 units a side; a unit opened in a bar cannot take profit in that bar. Unit = 0.5 x equity
+  notional (at most 1.5x at 3 units).
+- F "edge fade": one position. Buy at L + 15% of the width, sell at H - 15%; take-profit at the middle; same stop and
+  day close. Size 1.5 x equity notional (the grid's most).
+- Cells: G and F x band owner/tight x lookback 5 days (main) and 3 days (beside it). $10,000 a metal.
+
+**Verdict, fixed now.** A cell "holds" if, gold and silver pooled at the engine's cost (cost_side 0.10% a side) AND at
+0.05%, net $ is positive in the first half, the second half and the holdout, with pooled worst fall not deeper than
+-25%. Reported: days on, trades a year, won %, net $, worst fall, each metal. None: "no sideways strategy shown to
+hold". History only; a paper book would be the next step, and only on the owner's word.
