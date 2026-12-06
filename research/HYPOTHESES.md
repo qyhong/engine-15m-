@@ -8710,3 +8710,14 @@ H135).
 holding and adding candidate with the most added setups a year. None: "no extra long rule shown to hold". Reported:
 setups a year, won %, R a year, worst fall in R, holdout, each coin, overlap with A. History only; what members trade
 stays the owner's and the vault session's decision.
+
+**H140 result (6 Dec 2026; research/h140_more_longs.py, research/out/h140_more_longs/; server, nice 19).** A today's
+path (the check: H135's numbers) +86.6R on 496 (73 a year; first half +30.5R, second +56.1R, holdout -9.1R). P pullback:
+-77.3R on 1,563 (229 a year, won 49%; both halves negative). K breakout: -43.1R on 1,401 (first half +15.8R, second
+-58.9R). R oversold bounce: -35.1R on 416 (both halves negative). **T trend-unlocked: +76.6R on 1,348 (198 a year, won
+54%, worst fall -35.1R; first half +47.7R, second +28.9R, holdout -15.6R; BTC +44.6R, ETH +32.0R): holds, but does not
+add** (A plus T's 896 setups outside A: first half +51.2R, second +29.2R against A's +56.1R; the added setups lose in the
+second half). **Verdict: "no extra long rule shown to hold".** Said plainly: none of the new entry ideas (pullback,
+breakout, RSI bounce) makes money on its own. The trail book's own longs taken in a fast up trend, with no Lead bar,
+come close to A's total with almost three times the setups, but each setup earns less and the newer half is weaker,
+so as an addition to A it subtracts. History only; not a proven edge.
