@@ -8662,3 +8662,24 @@ outside the box closes everything at the next open, and the box is off for the r
 0.05%, net $ is positive in the first half, the second half and the holdout, with pooled worst fall not deeper than
 -25%. Reported: days on, trades a year, won %, net $, worst fall, each metal. None: "no sideways strategy shown to
 hold". History only; a paper book would be the next step, and only on the owner's word.
+
+**H138 result (6 Dec 2026; research/h138_metals_reentry.py, research/out/h138_metals_reentry/; server, nice 19).** Gold
+and silver pooled, engine's cost, birth to 2026-11-30. V0 live (v5.2.14; equal to H137's V2, a check): 298 trades a year,
+flat 30%, **-31.4R, -$9,204** (first half -53.5R, second +22.1R, holdout +40.5R / +$2,188), worst fall -75.5%. A jump:
++1.0R, -$9,897 (h1 -40.7R, h2 +41.7R), fall -78.6%; better. B fast trend: 399 a year, flat 5%, +13.6R, -$5,551 (h1
+-37.6R, h2 +51.3R, holdout +60.8R), fall -72.9%; better. C no fight: 275 a year, +10.5R, -$3,404 (h1 +3.3R, h2 +7.2R:
+below V0 in the second half), fall -53.2%; not better. **BC: 404 a year, flat 5%, +52.5R, +$3,911 (h1 +2.6R / -$2,824,
+h2 +49.9R / +$6,735, holdout +52.0R / +$9,168 on 455), fall -62.8%; gold +25.8R, silver +26.7R; better.** At 0.05% a
+side BC is -56.8R / -16.7R / +38.6R (h1 / h2 / holdout), V0 -102.9R / -24.7R / +31.7R. **Verdict: BC** (the better
+variant with the most trades a year). Said plainly: after a trail exit, enter on the 4h EMA20's side when it is clear,
+and never open against it; on history that beats the live rule in both halves and on both metals, but the ride stays
+rough (worst fall -63%) and at 0.05% a side the first two halves still lose. History only; not a proven edge. A rule
+change is a new version and the owner's decision.
+
+**H139 result (6 Dec 2026; research/h139_metals_box.py, research/out/h139_metals_box/; server).** No cell holds: every
+grid and edge-fade cell loses in the first half, the second half and the holdout, at both costs, with falls of -72% to
+-87%. Main cells (5 days): grid owner band 1,250 trades a year, -$15,780, won 55%; grid tight -$14,367; fade owner
+-$16,174, won 46%; fade tight -$15,074. The box is on most days (owner band: gold 1,911 and silver 1,902 of about 2,000
+days), so a 5-day range inside $200 / $5 is ordinary for the metals, not a sideways regime: small take-profits win more
+often than not, and the trend days that break the box take more. **Verdict: "no sideways strategy shown to hold".**
+History only.
