@@ -63,7 +63,9 @@ def open_trade(asset, st, mark, close_time, cfg):
             wm = cfg.get("trail_wait_max")
             flat.update(wait_signal=True, waiting_for="a signal: after a trailing-stop exit there is no forced entry; "
                         "the book enters when one side clears the entry bar" + (
-                            "" if not wm else ", or by the mandate once flat for %d sessions" % int(wm)))
+                            "" if not wm else ", or by the mandate once flat for %d sessions" % int(wm)) + (
+                            "; with a clear faster trend (price vs a rising or falling 4h EMA20) it enters that way at "
+                            "the next open" if cfg.get("fast_trend") else ""))
         return flat
     pos, qty, entry, stop = st["pos"], st["qty"], st["entry"], st["stop"]
     unreal = qty * pos * (mark - entry)
@@ -199,7 +201,9 @@ def asset_cfg(a, cfg):
     t2_exit (v5.2.7): whether the rest is closed at Target 2 (CFG["t2_exit"]; only markets that are in half_t1 too).
     trail_stop (v5.2.8): whether the stop trails after 1R (CFG["trail_stop"]; never a market that is in be_t1).
     trail_wait (v5.2.8): whether a trail exit switches the forced entry off (CFG["trail_wait_signal"]).
-    trail_wait_max (v5.2.14): the most flat sessions that wait lasts (CFG["trail_wait_max"]; None: no end)."""
+    trail_wait_max (v5.2.14): the most flat sessions that wait lasts (CFG["trail_wait_max"]; None: no end).
+    fast_trend (v5.2.15, H138): the fast-trend re-entry and no trade against it (CFG["fast_trend_reentry"]; only
+    markets under the trail wait)."""
     be = a in (CFG.get("be_t1") or ())
     half = be and a in (CFG.get("half_t1") or ())
     trail = (not be) and a in (CFG.get("trail_stop") or ())
@@ -210,7 +214,8 @@ def asset_cfg(a, cfg):
                 be_t1=be, half_t1=half, t2_exit=half and a in (CFG.get("t2_exit") or ()),
                 trail_stop=trail, trail_wait=trail and a in (CFG.get("trail_wait_signal") or ()),
                 trail_wait_max=(CFG.get("trail_wait_max") or {}).get(a) if trail and a in (CFG.get("trail_wait_signal") or ())
-                else None)                                 # v5.2.14: the wait ends after this many flat sessions
+                else None,                                 # v5.2.14: the wait ends after this many flat sessions
+                fast_trend=trail and a in (CFG.get("trail_wait_signal") or ()) and a in (CFG.get("fast_trend_reentry") or ()))
 
 
 def adopt_be_t1(old, px, times, lo, half=False, t2=False):
@@ -687,7 +692,8 @@ def step_group(g, assets, state, log=print, fetch=True, gate=None):
         b = backtest.run_book(prep["px"][a], prep["odds"][a], ev["shock"].values, ev["tide"].values,
                               (cfg["barrier_atr"] * ev["atr1h"]).values, acfg, lo, n, state=old or None,
                               bias=ev["htf_bias"].values, guard=ev["release_soon"].values, t1_of=t1_of, t2_of=t2_of,
-                              trail_aux=trail_aux)
+                              trail_aux=trail_aux,
+                              ftrend=backtest.fast_trend_of(ev, n) if acfg.get("fast_trend") else None)   # v5.2.15
         books[a] = b
         tr = b["trades"]
         closed = tr[tr.why_out != "OPEN"]

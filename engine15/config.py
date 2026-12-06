@@ -17,14 +17,18 @@ ESTATE = os.environ.get("ENGINE15_ESTATE", os.path.join(os.path.dirname(ROOT), "
 LIBRARY_JSON = os.path.join(ESTATE, "research", "local", "library", "strategy_library.json")
 
 # Said once in the journal (each market group's next entry) after "version" changes (live.step_group).
-VERSION_NOTE = ("think15-v5.2.14: after a trailing stop closes a gold or silver trade, the engine waits for a signal "
-                "for at most 24 market hours (96 sessions); then the usual rule is back and it re-enters on the better "
-                "side after four flat sessions. Before this the wait had no end, and gold and silver sat flat from "
-                "23 Nov because their lean seldom reaches the 5-point bar. Owner: the cooling period should not be "
-                "more than 24 hours. Other markets and the members' books do not change.")
+VERSION_NOTE = ("think15-v5.2.15: gold and silver follow their faster trend. After a trailing stop closes a gold or "
+                "silver trade, the engine no longer waits up to 24 hours: when the last few days' trend is clear (price "
+                "above a rising 4h EMA20 is up, below a falling one is down) it re-enters that way at the next open. And "
+                "it never opens a new gold or silver trade against that trend. History (H138, 2020 to Nov 2026) put this "
+                "ahead of the old rule in both halves and on both metals, with deep falls still possible; not a proven "
+                "edge. Owner: make B+C live. Other markets and the members' books do not change.")
 
 CFG = {
-    "version": "think15-v5.2.14",     # v5.2.14 (3 Dec 2026): gold and silver's main books wait at most 24 hours (96 sessions)
+    "version": "think15-v5.2.15",     # v5.2.15 (7 Dec 2026): gold and silver's fast trend (fast_trend_reentry; H138 "BC";
+                                      #   owner: "Make B+C live"): after a trail exit enter on the 4h EMA20 trend when clear,
+                                      #   and never open against it.
+                                      # v5.2.14 (3 Dec 2026): gold and silver's main books wait at most 24 hours (96 sessions)
                                       #   for a signal after a trailing-stop exit, then the mandate returns (trail_wait_max;
                                       #   owner: "the cooling period should not more than 24 hours").
                                       # v5.2.13 (3 Dec 2026): ETH changes over to the trail voice now (setups_voice.FLIP_NOW;
@@ -174,6 +178,12 @@ CFG = {
     # metals' Lead seldom reaches the 5-pt bar). Owner: "Although no force entry. However the cooling period should not
     # more than 24 hours". H137 replays it. A market not named here keeps the open-ended wait.
     "trail_wait_max": {"XAUUSD": 96, "XAGUSD": 96},
+    # v5.2.15 (owner, 7 Dec 2026: "Make B+C live"; H138 variant BC): on these markets (only those under the trail wait)
+    # the faster trend (backtest.fast_trend_of: price vs a rising / falling 4h EMA20) ends the wait after a trail exit
+    # on its side at once, and no new position (ENTER, FORCED, FLIP) is opened against it. History, gold and silver
+    # pooled: +52.5R vs -31.4R for v5.2.14, both halves ahead, worst fall -62.8%; at 0.05% a side the first two halves
+    # still lose. Owner, 6 Dec: "i do not see the gold and silver always flat are a good move".
+    "fast_trend_reentry": ("XAUUSD", "XAGUSD"),
     # v3 (owner, 10 Nov 2026): HOLD when risk is high and the edge is gone, instead of stepping
     # aside. In the replay the step-aside rule made about 770 exits and 1,000 forced re-entries a coin.
     "step_aside": False,

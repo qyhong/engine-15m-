@@ -213,7 +213,7 @@ def test_six_markets_trail_and_the_two_target_markets_do_not():
     for a in ("USDJPY", "SPX"):
         c = live.asset_cfg(a, CFG)
         assert c["trail_stop"] is False and c["trail_wait"] is False and c["be_t1"] is True
-    assert CFG["version"] == "think15-v5.2.14" and CFG["idle_max"] == 4
+    assert CFG["version"] == "think15-v5.2.15" and CFG["idle_max"] == 4
     assert CFG["trail_wait_max"] == {"XAUUSD": 96, "XAGUSD": 96}                   # v5.2.14, owner: at most 24 hours
     for a in SIX:
         assert live.asset_cfg(a, CFG)["trail_wait_max"] == CFG["trail_wait_max"].get(a)
@@ -269,3 +269,95 @@ def test_the_forced_entry_sentence_names_the_wait_it_ended():
     assert "flat for 40 sessions, the limit" in journal._sentence(btc, CFG, flat_before=40)
     for why in ("mandate_with_bias", None):
         assert "flat for 96 sessions, the limit" in journal._sentence(dict(e, reason=why), CFG, flat_before=96)
+
+
+# v5.2.15 (H138 "BC"; owner, 7 Dec 2026: "Make B+C live"): gold and silver follow the faster trend
+FT = dict(WAIT, fast_trend=True)
+
+
+def _run_ft(rows, cfg, strong, ft, lo=1, hi=None, state=None):
+    px = _px(rows)
+    n = len(rows)
+    z = np.zeros(n)
+    aux = {"atr15": np.full(n, 0.2), "sw_lo": np.full(n, np.nan), "sw_hi": np.full(n, np.nan)}
+    f = np.zeros(n, dtype=np.int8)
+    for k, v in dict(ft).items():
+        f[k:] = v
+    return backtest.run_book(px, _odds(n, strong), z.astype(bool), z, np.full(n, 0.5), dict(cfg, htf_bias=False), lo,
+                             hi or n, state=state, trail_aux=aux, ftrend=f)
+
+
+def test_b_the_wait_after_a_trail_exit_ends_on_the_fast_trend():
+    # flat from bar 5; the mandate is held back from bar 8 (idle 4); at bar 9's close idle is above idle_max and the
+    # fast trend is up -> ENTER long, in at bar 10's open
+    b = _run_ft(WIN, FT, {1: 1}, {0: 1})
+    assert not b["held"][5:10].any() and b["held"][10] == 1
+    assert b["reason"][9] == "fast_trend_up_after_trail" and b["state"]["why_in"] == policy.ENTER
+    d = _run_ft(WIN, FT, {1: 1}, {5: -1})                       # the trend turns down after the exit
+    assert d["held"][10] == -1 and d["reason"][9] == "fast_trend_down_after_trail"
+    # no clear trend: the v5.2.8 wait as before
+    w = _run_ft(WIN, FT, {1: 1}, {})
+    assert not w["held"][5:].any() and list(w["reason"][8:]) == ["wait_for_signal_after_trail"] * (len(WIN) - 8)
+
+
+def test_c_no_new_trade_against_the_fast_trend():
+    # the first entry (a long at bar 1) is against a down trend: it is not taken; the book sits out
+    b = _run_ft(WIN, dict(FT, trail_wait=False), {1: 1}, {0: -1})
+    assert b["reason"][1] == "against_fast_trend_down" and b["held"][2] == 0
+    # with the trend the same entry is taken
+    c = _run_ft(WIN, FT, {1: 1}, {0: 1})
+    assert c["held"][2] == 1
+    # a held long is not flipped short against an up trend: it holds
+    h = _run_ft(LOSS[:3] + [(100, 100.1, 99.95, 100)] * 10, FT, {1: 1, 4: -1}, {0: 1})
+    assert h["reason"][4] == "against_fast_trend_up_hold" and h["held"][5] == 1
+
+
+def test_fast_trend_off_unless_exactly_true_and_given():
+    base = _run(WIN, WAIT, {1: 1})
+    for cfg, ft in ((WAIT, {0: 1}), (dict(WAIT, fast_trend=1), {0: 1}), (dict(WAIT, fast_trend=("XAUUSD",)), {0: 1})):
+        b = _run_ft(WIN, cfg, {1: 1}, ft)
+        assert list(b["held"]) == list(base["held"]) and list(b["reason"][1:]) == list(base["reason"][1:])
+    px = _px(WIN)
+    n = len(WIN)
+    z = np.zeros(n)
+    aux = {"atr15": np.full(n, 0.2), "sw_lo": np.full(n, np.nan), "sw_hi": np.full(n, np.nan)}
+    c = backtest.run_book(px, _odds(n, {1: 1}), z.astype(bool), z, np.full(n, 0.5), dict(FT, htf_bias=False), 1, n,
+                          trail_aux=aux)                       # no ftrend array: nothing changes
+    assert list(c["held"]) == list(base["held"])
+
+
+def test_fast_trend_resumes_exactly_across_any_cut():
+    whole = _run_ft(WIN, FT, {1: 1}, {0: 1})
+    for cut in range(2, len(WIN) - 1):
+        a = _run_ft(WIN, FT, {1: 1}, {0: 1}, hi=cut)
+        b = _run_ft(WIN, FT, {1: 1}, {0: 1}, lo=cut, state=a["state"])
+        assert list(b["held"][cut:]) == list(whole["held"][cut:]), cut
+        assert list(b["reason"][cut:]) == list(whole["reason"][cut:]), cut
+
+
+def test_fast_trend_only_gold_and_silver():
+    assert CFG["fast_trend_reentry"] == ("XAUUSD", "XAGUSD")
+    for a in ("XAUUSD", "XAGUSD"):
+        assert live.asset_cfg(a, CFG)["fast_trend"] is True
+    for a in ("BTCUSDT", "ETHUSDT", "WTI", "BRENT", "USDJPY", "SPX"):
+        assert live.asset_cfg(a, CFG)["fast_trend"] is False
+
+
+def test_fast_trend_of_reads_price_and_the_4h_ema20():
+    ev = pd.DataFrame({"px": [10.0, 10.0, 8.0, 8.0, 10.0, np.nan], "ma_4h_ema20_px": [9.0, 9.0, 9.0, 9.0, 11.0, 9.0],
+                       "ma_4h_ema20_slope": [0.1, -0.1, -0.1, 0.1, 0.1, 0.1]})
+    assert list(backtest.fast_trend_of(ev)) == [1, 0, -1, 0, 0, 0]
+    assert list(backtest.fast_trend_of(pd.DataFrame({"px": [1.0, 2.0]}))) == [0, 0]     # no EMA column: nothing
+
+
+def test_fast_trend_sentences():
+    from engine15 import journal
+    e = {"action": policy.ENTER, "position": "FLAT", "edge_pts": -1.0, "risk": {"high": False}, "asset": "XAUUSD",
+         "reason": "fast_trend_up_after_trail"}
+    assert journal._sentence(e, CFG).startswith("ENTER LONG at the next open: flat after a trailing-stop exit, and the "
+                                                "faster trend is up")
+    assert journal._sentence(dict(e, reason="fast_trend_down_after_trail"), CFG).startswith("ENTER SHORT")
+    s = journal._sentence(dict(e, action=policy.IDLE, reason="against_fast_trend_up"), CFG)
+    assert s.startswith("SIT OUT: SHORT leads, but the faster trend is up")
+    h = journal._sentence(dict(e, action=policy.HOLD, position="SHORT", reason="against_fast_trend_down_hold"), CFG)
+    assert h.startswith("HOLD SHORT: the odds point the other way, but the faster trend is down")

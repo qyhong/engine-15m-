@@ -292,6 +292,19 @@ def _sentence(e, cfg, flat_before=None):
                 "so it takes the higher-timeframe bias: 1h to daily trend %s, price %s the 1h EMA50 and 4h EMA20/50." % (
                     bias_word, limit, abs(edge), "down" if bias_word == "SHORT" else "up",
                     "below" if bias_word == "SHORT" else "above"))
+    if why in ("fast_trend_up_after_trail", "fast_trend_down_after_trail"):   # v5.2.15 (H138)
+        up = why.startswith("fast_trend_up")
+        return ("ENTER %s at the next open: flat after a trailing-stop exit, and the faster trend is %s (price %s a %s 4h "
+                "EMA20)." % ("LONG" if up else "SHORT", "up" if up else "down", "above" if up else "below",
+                             "rising" if up else "falling"))
+    if why in ("against_fast_trend_up", "against_fast_trend_down"):
+        up = why.endswith("_up")
+        return ("SIT OUT: %s leads, but the faster trend is %s (price %s a %s 4h EMA20); no new trade against it." % (
+            "SHORT" if up else "LONG", "up" if up else "down", "above" if up else "below", "rising" if up else "falling"))
+    if why in ("against_fast_trend_up_hold", "against_fast_trend_down_hold"):
+        up = "_up_" in why
+        return ("HOLD %s: the odds point the other way, but the faster trend is %s (price %s a %s 4h EMA20); no flip "
+                "against it." % (pos, "up" if up else "down", "above" if up else "below", "rising" if up else "falling"))
     if why == "counter_bias_clears_bar":
         return "ENTER %s at the next open AGAINST the higher-timeframe bias: its edge of %.1f pts clears the %.0f-pt counter-trend bar." % (
             better, abs(edge), cfg.get("theta_counter", 0.15) * 100)

@@ -1441,6 +1441,10 @@
 "zh-TW": "依規定於下一個開盤進場做多",
 "zh-CN": "按规定在下一个开盘入场做多"
 },
+"ENTER LONG at the next open: flat after a trailing-stop exit, and the faster trend is up (price above a rising [[0]] EMA20)": {
+"zh-TW": "於下一個開盤進場做多：移動停損出場後一直空手，而較快的趨勢向上（價格在上升的 [[0]] EMA20 之上）",
+"zh-CN": "在下一个开盘入场做多：移动止损出场后一直空仓，而较快的趋势向上（价格在上升的 [[0]] EMA20 之上）"
+},
 "ENTER SHORT at the next open": {
 "zh-TW": "於下一個開盤進場做空",
 "zh-CN": "在下一个开盘入场做空"
@@ -1448,6 +1452,10 @@
 "ENTER SHORT at the next open BY MANDATE": {
 "zh-TW": "依規定於下一個開盤進場做空",
 "zh-CN": "按规定在下一个开盘入场做空"
+},
+"ENTER SHORT at the next open: flat after a trailing-stop exit, and the faster trend is down (price below a falling [[0]] EMA20)": {
+"zh-TW": "於下一個開盤進場做空：移動停損出場後一直空手，而較快的趨勢向下（價格在下降的 [[0]] EMA20 之下）",
+"zh-CN": "在下一个开盘入场做空：移动止损出场后一直空仓，而较快的趋势向下（价格在下降的 [[0]] EMA20 之下）"
 },
 "ENTER SHORT at the next open: its edge of [[0]] pts clears the [[1]]-pt bar": {
 "zh-TW": "下一根開盤進場做空：其 [[0]] 點的領先幅度超過 [[1]] 點的門檻",
@@ -2033,6 +2041,10 @@
 "zh-TW": "續抱多單：機率偏向不利（[[0]] 點），但未達反手須付出的 [[1]] 點",
 "zh-CN": "继续持有多单：概率偏向不利（[[0]] 点），但未达反手须付出的 [[1]] 点"
 },
+"HOLD LONG: the odds point the other way, but the faster trend is up (price above a rising [[0]] EMA20)": {
+"zh-TW": "續抱多單：機率指向另一邊，但較快的趨勢向上（價格在上升的 [[0]] EMA20 之上）",
+"zh-CN": "继续持有多单：概率指向另一边，但较快的趋势向上（价格在上升的 [[0]] EMA20 之上）"
+},
 "HOLD SHORT through the release window: no flip in the hour before a high-impact US release": {
 "zh-TW": "數據公布時段內續抱空單：高影響美國數據公布前一小時內不反手",
 "zh-CN": "数据发布时段内继续持有空单：高影响美国数据发布前一小时内不反手"
@@ -2044,6 +2056,10 @@
 "HOLD SHORT: the odds lean against it ([[0]] pts) but not by the [[1]] pts a flip must pay for": {
 "zh-TW": "續抱空單：機率偏向不利（[[0]] 點），但未達反手須付出的 [[1]] 點",
 "zh-CN": "继续持有空单：概率偏向不利（[[0]] 点），但未达反手须付出的 [[1]] 点"
+},
+"HOLD SHORT: the odds point the other way, but the faster trend is down (price below a falling [[0]] EMA20)": {
+"zh-TW": "續抱空單：機率指向另一邊，但較快的趨勢向下（價格在下降的 [[0]] EMA20 之下）",
+"zh-CN": "继续持有空单：概率指向另一边，但较快的趋势向下（价格在下降的 [[0]] EMA20 之下）"
 },
 "Hackers breach CIA intelligence network in latest US cyberattack": {
 "zh-TW": "美國最新一起網路攻擊：駭客入侵 CIA 情報網路",
@@ -3780,6 +3796,14 @@
 "SIT OUT, session [[0]] of [[1]]: the better side leads by only [[2]] pts against a [[3]]-pt bar (risk is high)": {
 "zh-TW": "場外觀望，第 [[0]] 個時段（共 [[1]] 個）：較佳的一方僅領先 [[2]] 點，而門檻為 [[3]] 點（風險高）",
 "zh-CN": "场外观望，第 [[0]] 个时段（共 [[1]] 个）：较佳的一方仅领先 [[2]] 点，而门槛为 [[3]] 点（风险高）"
+},
+"SIT OUT: LONG leads, but the faster trend is down (price below a falling [[0]] EMA20)": {
+"zh-TW": "場外觀望：多方領先，但較快的趨勢向下（價格在下降的 [[0]] EMA20 之下）",
+"zh-CN": "场外观望：多方领先，但较快的趋势向下（价格在下降的 [[0]] EMA20 之下）"
+},
+"SIT OUT: SHORT leads, but the faster trend is up (price above a rising [[0]] EMA20)": {
+"zh-TW": "場外觀望：空方領先，但較快的趨勢向上（價格在上升的 [[0]] EMA20 之上）",
+"zh-CN": "场外观望：空方领先，但较快的趋势向上（价格在上升的 [[0]] EMA20 之上）"
 },
 "SLV [[0]] million ([[1]] its [[2]]-day median)": {
 "zh-TW": "SLV [[0]] 百萬（為其 [[2]] 日中位數的 [[1]]）",
@@ -8893,6 +8917,10 @@
 "zh-TW": "價格 [[0]] ATR 範圍內沒有斐波那契價位",
 "zh-CN": "价格 [[0]] ATR 范围内没有斐波那契价位"
 },
+"no flip against it": {
+"zh-TW": "不逆勢反手",
+"zh-CN": "不逆势反手"
+},
 "no graded history yet": {
 "zh-TW": "尚無已評分的歷史",
 "zh-CN": "尚无已评分的历史"
@@ -8908,6 +8936,10 @@
 "no named setup is present": {
 "zh-TW": "目前沒有具名交易設定",
 "zh-CN": "当前没有具名交易设定"
+},
+"no new trade against it": {
+"zh-TW": "不開逆勢的新倉",
+"zh-CN": "不开逆势的新仓"
 },
 "no overnight futures read (no complete futures series for the overnight window)": {
 "zh-TW": "無隔夜期貨讀數（隔夜時段沒有完整的期貨序列）",
@@ -10553,6 +10585,10 @@
 "zh-TW": "當其中一方越過進場門檻時，帳本即進場",
 "zh-CN": "当其中一方越过入场门槛时，账本即入场"
 },
+"the book enters when one side clears the entry bar, or by the mandate once flat for [[0]] sessions": {
+"zh-TW": "當其中一方越過進場門檻時，帳本即進場；或空手滿 [[0]] 個時段後依規定進場",
+"zh-CN": "当其中一方越过入场门槛时，账本即入场；或空仓满 [[0]] 个时段后按规定入场"
+},
 "the book started flat with [[0]] per market": {
 "zh-TW": "帳本以空手起始，每個市場 [[0]]",
 "zh-CN": "账本以空仓起始，每个市场 [[0]]"
@@ -11216,6 +11252,10 @@
 "with": {
 "zh-TW": "順向",
 "zh-CN": "顺向"
+},
+"with a clear faster trend (price vs a rising or falling [[0]] EMA20) it enters that way at the next open": {
+"zh-TW": "若較快的趨勢明確（價格相對上升或下降的 [[0]] EMA20），即於下一個開盤順勢進場",
+"zh-CN": "若较快的趋势明确（价格相对上升或下降的 [[0]] EMA20），即在下一个开盘顺势入场"
 },
 "with the higher-timeframe bias LONG": {
 "zh-TW": "順較高時間框架的做多偏向",

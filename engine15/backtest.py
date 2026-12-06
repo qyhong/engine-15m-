@@ -89,8 +89,19 @@ def leverage(cfg, price, stop_dist):
     return float(min(cap, max(1.0, cfg.get("risk_per_trade", 0.02) / (stop_dist / price))))
 
 
+def fast_trend_of(ev, n=None):
+    """v5.2.15 (H138): the faster trend per session, +1 / -1 / 0, from one asset's evidence frame: +1 when the close
+    (`px`) is above the 4h EMA20 (`ma_4h_ema20_px`) and that EMA is rising (`ma_4h_ema20_slope` > 0), -1 for the
+    mirror, else 0 (about the last three days). A missing column or value reads 0 (the rule then does nothing)."""
+    n = len(ev) if n is None else n
+    col = lambda k: ev[k].values.astype(float) if k in ev else np.full(n, np.nan)   # noqa: E731
+    p, e, s = col("px"), col("ma_4h_ema20_px"), col("ma_4h_ema20_slope")
+    with np.errstate(invalid="ignore"):
+        return np.where((p > e) & (s > 0), 1, np.where((p < e) & (s < 0), -1, 0)).astype(np.int8)
+
+
 def run_book(px, odds, shock, tide, unit, cfg, lo, hi, cost_mult=1.0, state=None, bias=None, guard=None, t1_of=None,
-             t2_of=None, trail_aux=None):
+             t2_of=None, trail_aux=None, ftrend=None):
     """One asset's paper book over sessions lo .. hi-1. -> dict of per-session arrays and trades.
     `state` (the dict a previous call returned under "state") resumes a book exactly where it
     stopped: the live engine advances one session at a time this way.
@@ -120,6 +131,11 @@ def run_book(px, odds, shock, tide, unit, cfg, lo, hi, cost_mult=1.0, state=None
     With cfg["trail_wait"] exactly True as well, a "TRAIL" exit switches the forced entry off: the book stays flat
     until one side clears the entry bar (policy.ENTER); a FORCED decision is turned into IDLE with the reason
     "wait_for_signal_after_trail" (state["wait_signal"]). An exit at the entry stop or on a flip keeps the mandate.
+    The fast trend (v5.2.15, H138; only where cfg["fast_trend"] is exactly True AND ftrend is given, the per-session
+    +1 / -1 / 0 of fast_trend_of): B, flat with the mandate held back (the decision FORCED and idle above idle_max,
+    i.e. the wait after a trail exit), a non-zero fast trend enters on its side at once (ENTER, reason
+    "fast_trend_up_after_trail" / "..._down_..."); C, no new position (ENTER, FORCED, FLIP) against a non-zero fast
+    trend anywhere: flat stays IDLE ("against_fast_trend_up" / "..._down"), a held position HOLDs ("..._hold").
     -> also "parts": [(bar, price, quantity, net usd, tag)] for the halves closed in lo .. hi-1."""
     o, h, l, c = px["open"], px["high"], px["low"], px["close"]
     n = len(c)
@@ -148,6 +164,7 @@ def run_book(px, odds, shock, tide, unit, cfg, lo, hi, cost_mult=1.0, state=None
     if isinstance(wait_max, bool) or not isinstance(wait_max, (int, np.integer)) or wait_max <= 0:
         wait_max = None
     trail_on, wait_sig = False, False
+    ft_rule = cfg.get("fast_trend") is True and ftrend is not None   # v5.2.15 (H138): gold and silver only (live.asset_cfg)
     if trail:
         t_atr, t_lo, t_hi = trail_aux["atr15"], trail_aux["sw_lo"], trail_aux["sw_hi"]
     t1, t1_hit, stop0, t2 = None, False, np.nan, None
@@ -253,6 +270,14 @@ def run_book(px, odds, shock, tide, unit, cfg, lo, hi, cost_mult=1.0, state=None
                                        tide[i] if tide[i] == tide[i] else 0.0, cfg,
                                        bias=0 if bias is None or bias[i] != bias[i] else int(bias[i]),
                                        guard=False if guard is None else bool(guard[i]))
+        if ft_rule:                                               # v5.2.15 (H138), before the trail wait reads FORCED
+            f = int(ftrend[i]) if ftrend[i] == ftrend[i] else 0
+            word = "up" if f > 0 else "down"
+            if f != 0 and pos == 0 and a == policy.FORCED and idle > cfg["idle_max"]:   # B: the wait ends on the trend
+                a, target, why = policy.ENTER, f, "fast_trend_%s_after_trail" % word
+            elif f != 0 and a in (policy.ENTER, policy.FORCED, policy.FLIP) and target == -f:   # C: never against it
+                a, target, why = ((policy.IDLE, 0, "against_fast_trend_" + word) if pos == 0 else
+                                  (policy.HOLD, pos, "against_fast_trend_%s_hold" % word))
         if wait_sig and pos == 0 and a == policy.FORCED and not (wait_max and idle >= wait_max):   # v5.2.8: after a
             # trail exit only a signal enters (H137: or the mandate, once trail_wait_max flat sessions have passed)
             a, target, why = policy.IDLE, 0, "wait_for_signal_after_trail"
