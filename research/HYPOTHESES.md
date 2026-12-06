@@ -8683,3 +8683,30 @@ grid and edge-fade cell loses in the first half, the second half and the holdout
 days), so a 5-day range inside $200 / $5 is ordinary for the metals, not a sideways regime: small take-profits win more
 often than not, and the trend days that break the box take more. **Verdict: "no sideways strategy shown to hold".**
 History only.
+
+## H140. More long setups on BTC and ETH: four extra long rules beside today's path (registered 06 Dec 2026, 21:12 UTC, before any H140 number was computed)
+
+**Why.** The owner (6 Dec): **"Find more longs potential setup. So the engine can identify more trade opportunity"**. The
+members take longs only. H135 found that the long rules that hold are the trail book's long setups filtered by an
+opening-Lead bar (A: BTC 5.0 / ETH 3.0, 73 setups a year); joining every long failed. This asks whether other, different
+long setups add to A.
+
+**Candidates (fixed now; BTC and ETH, 15m closes, the engine's evidence columns, closed bars only).** "Fast up" =
+close (`px`) above the 4h EMA20 (`ma_4h_ema20_px`) and that EMA rising (`ma_4h_ema20_slope` > 0), as v5.2.15.
+- P "pullback in an uptrend": fast up, the previous close above the 1h EMA20 (`ma_1h_ema20_px`), this bar's low at or
+  below it and its close above it.
+- K "breakout": fast up and the close above the highest high of the previous 96 bars (24 hours).
+- R "oversold bounce": the close above the daily EMA50 (`ma_1d_ema50_px`) and the 1h RSI (`tq_rsi1h`) crossing up
+  through 30 (previous at or below 30, now above).
+- T "trend-unlocked": every long setup of the trail book (H133 live trades) opened in a fast-up trend, no Lead bar.
+P, K and R enter at the next bar's open; stop = entry - 2 x 1.5 x ATR(1h) (the engine's stop); the trail book's trailing
+stop (`exits.trail_step` on ATR(15m) and the last 15m swing low); out at the stop (at the open when a bar opens
+through it); one position per coin per rule. Cost 0.10% a side, funding not counted. R = the result in units of the
+entry-stop distance, costs in. Span 2020-02-05 to 2026-11-30 23:45, halves at 8 Jun 2023, holdout from 2025-11-11 (as
+H135).
+
+**Verdict, fixed now.** A candidate "holds" if its summed R is above zero in the first half AND the second half. It
+"adds" if A plus its setups taken only while A holds no long on that coin beats A alone in both halves. "Best" = the
+holding and adding candidate with the most added setups a year. None: "no extra long rule shown to hold". Reported:
+setups a year, won %, R a year, worst fall in R, holdout, each coin, overlap with A. History only; what members trade
+stays the owner's and the vault session's decision.
