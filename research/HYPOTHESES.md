@@ -8658,7 +8658,7 @@ outside the box closes everything at the next open, and the box is off for the r
   day close. Size 1.5 x equity notional (the grid's most).
 - Cells: G and F x band owner/tight x lookback 5 days (main) and 3 days (beside it). $10,000 a metal.
 
-**Verdict, fixed now.** A cell "holds" if, gold and silver pooled at the engine's cost (cost_side 0.10% a side) AND at
+**Verdict, fixed now.** A cell "holds" if, gold and silver pooled at the engine's cost (asset_cost: gold 0.02%, silver 0.03% a side) AND at
 0.05%, net $ is positive in the first half, the second half and the holdout, with pooled worst fall not deeper than
 -25%. Reported: days on, trades a year, won %, net $, worst fall, each metal. None: "no sideways strategy shown to
 hold". History only; a paper book would be the next step, and only on the owner's word.
