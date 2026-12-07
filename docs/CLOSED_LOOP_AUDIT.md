@@ -106,3 +106,6 @@ What this changes in section 2:
   price is the book's entry; the three late joins of 20-21 Nov are +175.3 / +12.8 / +40.1 bps against the entry but
   -12.6 / +6.9 / +11.3 against the decision price. Reading: on these entries the exchange itself costs about nothing on
   average and a few bps either way per fill; what costs the member is joining late, which the vault's join window allows.
+- **D (7 Dec 2026): built.** `telegram_notify.slow_update`: one card when a 15-minute run has not written its page 10
+  minutes after its close, one when it lands (tests/test_slow_run.py). Restarts keep out of the owner's quiet windows
+  (15 minutes either side of 00/04/08/12/16/20 UTC).

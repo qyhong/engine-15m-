@@ -338,6 +338,39 @@ def counts(score, page):
     return c, v, net
 
 
+SLOW_MIN = 10.0                                                      # a run still not done this long after its close
+
+
+def slow_update(prev, page, now=None):
+    """Slow run (owner, 7 Dec 2026, audit fix D): -> (state {"close", "warned"}, card or None). The engine writes the
+    page about 2-3 minutes after each 15-minute close; when the page is still older than the last close SLOW_MIN minutes
+    after it, that run is slow: one card for that close, and one when its page lands. Read only, alert only. The vault
+    stops joining once a book is 30 minutes old; "Engine quiet" (STALE_MIN) still covers a stopped engine."""
+    prev = prev if isinstance(prev, dict) else {}
+    now = now or datetime.now(timezone.utc)
+    try:
+        gen = datetime.strptime(page["generated_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except Exception:
+        return prev, None
+    close = now.replace(minute=now.minute - now.minute % 15, second=0, microsecond=0)
+    key = close.strftime("%Y-%m-%dT%H:%M:%SZ")
+    w = prev.get("warned")
+    if w:
+        wt = datetime.strptime(w, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        if gen >= wt:
+            return {"close": key, "warned": None}, (
+                u"%s <b>Engine run finished</b>\nThe %s UTC run wrote its page at %s UTC, %.0f min after the close."
+                % (OK, w[11:16], page["generated_utc"][11:16], (gen - wt).total_seconds() / 60.0))
+        return dict(prev, close=key), None
+    late = (now - close).total_seconds() / 60.0
+    if gen < close and late >= SLOW_MIN:
+        return {"close": key, "warned": key}, (
+            u"%s <b>Engine run slow</b>\nThe %s UTC run has not finished after %.0f min (last page %s UTC). Member "
+            u"updates wait for it; the vault stops joining once a book is 30 min old."
+            % (WARN, key[11:16], late, page["generated_utc"][11:16]))
+    return dict(prev, close=key), None
+
+
 def page_age_min(page, now=None):
     try:
         t = datetime.strptime(page["generated_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
@@ -1892,6 +1925,12 @@ def check(st, tok, send=True, now=None):
             ev.append(feeds)
     except Exception as e:                                            # a page shaped unexpectedly never stops the other alerts
         print(time.strftime("%Y-%m-%d %H:%M:%S"), "data health failed: %s" % type(e).__name__, flush=True)
+    try:                                                              # a run still not done 10 min after its close (alert only)
+        st["slow"], card = slow_update(st.get("slow"), page, now)
+        if card:
+            ev.append(card)
+    except Exception as e:                                            # never stops the other alerts
+        print(time.strftime("%Y-%m-%d %H:%M:%S"), "slow run check failed: %s" % type(e).__name__, flush=True)
     try:                                                              # Setups book below its history (drift_watch.py; alert only)
         st["drift"], card = drift_watch.update(st.get("drift"), _load(SETUPS), drift_watch.load_bands())
         if card:
