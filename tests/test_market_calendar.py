@@ -74,8 +74,9 @@ def test_the_vector_form_agrees():
 
 
 def test_not_part_of_the_reading_signature():
-    sig = evcache.code_signature.__code__.co_consts
+    sig = evcache.code_signature.__code__.co_consts + evcache._reading_files.__code__.co_consts   # file list (M3)
     assert not any("market_calendar" in str(c) for c in sig)
+    assert any("evidence.py" in str(c) for c in sig)                 # the check still looks at the list
 
 
 def due(asset, last, now):

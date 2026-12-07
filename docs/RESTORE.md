@@ -3,6 +3,15 @@
 Written 20 Nov 2026. The steps were drilled in tests (`tests/test_vault_feed.py`, the restore drill;
 `tests/test_state_copies.py`). They have NOT been drilled on the live box.
 
+Laptop drill, 8 Dec 2026: the daily backup of 7 Dec (`backup/server/mind15_20261207.tgz`) was unpacked into a scratch
+folder and `state_copies.py` was run on it: 48 hourly copies listed, `restore` refused while the service counted as
+running, restored with it stopped (the file in use matched the copy byte for byte, the old one kept as
+`.before-restore-<stamp>`, `shadow_state.json` untouched). Two things learned:
+- `list` prints the **newest copy first**. Picking the last line picks the oldest copy (two days back).
+- `show` used to describe only `b_targets` under `setups_book`. BTC and ETH have been on the trail voice since
+  27 Nov / 3 Dec, so the vault copies `b_trail_setups`: `show` now also prints it as `trail_book`. Compare the feed's
+  `positions` with `trail_book` for a market on the trail voice (`setups_voice_state.json` says which).
+
 ## What the memory is
 
 | File (in `/data/mind15/data/`) | What it holds | If it is lost or rolled back while a BTC or ETH setup is open |
@@ -42,8 +51,8 @@ is its system.
    sudo -u mind15 /data/venv/bin/python tools/server/state_copies.py show <STAMP>
    ```
 
-   Choose the newest copy in which the open setup appears with the **same side and the same `opened_utc`** as on the
-   Setups page, and with `exits_will_be_sent: true`. If no copy shows that setup, a restore cannot help it: leave the
+   Choose the newest copy (the top of `list`) in which the open setup appears with the **same side and the same
+   `opened_utc`** as on the Setups page, and with `exits_will_be_sent: true`. If no copy shows that setup, a restore cannot help it: leave the
    file as it is (the alarm stays until the setup is over) and tell the owner.
 
 2. Stop the engine right after a `step done` line, restore, start it:
@@ -82,7 +91,8 @@ before trusting any scoreboard. Never restore a copy older than the daily one wi
 copy, the more is replayed.
 
 Do **not** restore `shadow_state.json` from one stamp and leave a newer `vault_feed_state.json` in place when the two
-disagree about which setup is open: the feed would close the setup it remembers.
+disagree about which setup is open: the feed would close the setup it remembers. For a market on the trail voice the
+book to compare is `trail_book`, not `setups_book`.
 
 ## After any restore
 

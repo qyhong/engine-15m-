@@ -1,0 +1,30 @@
+{
+ "note": "Members' drift alarm band: the members' join rule (engine15/members_view.decide) on the trail Setups book's history (H133 live run, costs in), BTC and ETH pooled, runs of 20 joined trades in a row. Built by research/build_members_bands.py.",
+ "built_utc": "2026-12-07T21:29:21Z",
+ "book": "b_trail_setups (members' rule)",
+ "markets": [
+  "BTCUSDT",
+  "ETHUSDT"
+ ],
+ "bars": {
+  "BTCUSDT": 5.0,
+  "ETHUSDT": 3.0
+ },
+ "window": 20,
+ "history_trades": 493,
+ "history_runs": 474,
+ "history_sum_r": 86.0,
+ "decisions": {
+  "short": 1883,
+  "Lead not above the bar": 1422,
+  "joined": 493,
+  "FORCED after a losing first stop": 3
+ },
+ "sum_r_p05": -9.14,
+ "sum_r_p10": -4.57,
+ "sum_r_median": 3.55,
+ "won_pct_p05": 30.0,
+ "won_pct_p10": 40.0,
+ "won_pct_median": 60.0,
+ "worst_fall_r": -20.31
+}

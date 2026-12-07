@@ -104,6 +104,12 @@ BACK AT A CAPITULATION LOW (owner, 24 Nov 2026: a plain notice when price enters
   sends twice; no event older than ZONE_WINDOW_S (48 hours) is sent. To the owner's own chat only. Its own guard: a
   failure is printed once and never stops the rest, and it never changes capit_check's cards.
 
+MEMBERS' TRADES BELOW THEIR HISTORY (plan M1 + M10, owner 7 Dec 2026: "Ok do the 10 tasks"): engine15/members_view.py
+  replays on paper which BTC/ETH setups the VIP members' join rule takes (longs, opening Lead strictly above 5.0 BTC /
+  3.0 ETH, the FORCED skip after a losing first stop; rule as the AI Trading session gave it on 8 Dec 2026) and sends one
+  card when their last 20 joined trades fall below history's 5th percentile (engine15/members_bands.json), one when back.
+  It reads data/vault_feed_state.json (the Lead and word the vault was told) and setups.json; alert only.
+
 THE KEY: read from a file the owner places (TOKEN_FILE, chmod 600); never printed, logged or stored anywhere else.
 THE CHAT: the first chat that sends /start is locked in (state file); every other chat is ignored. No key file = it waits.
 """
@@ -114,7 +120,7 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 
-from . import drift_watch, livecheck, setups_voice, signals
+from . import drift_watch, livecheck, members_view, setups_voice, signals
 from .config import DATA_DIR, JOURNAL_DIR, OUT_DIR, ROOT
 
 TOKEN_FILE = os.environ.get("MIND15_TELEGRAM_TOKEN_FILE", os.path.join(ROOT, "secrets", "telegram_token"))
@@ -339,6 +345,33 @@ def counts(score, page):
 
 
 SLOW_MIN = 10.0                                                      # a run still not done this long after its close
+
+# Night hold (owner, 8 Dec 2026, relayed by the AI Trading session: "night pings, 22:00-07:00 SGT, are only for money
+# alerts"). The drift and members' alarms are not money alerts: at night their cards wait in the state ("night_held")
+# and go out at the first check after 07:00 SGT, in order.
+NIGHT_SGT = (22, 7)
+
+
+def is_night(now):
+    h = (now + timedelta(hours=8)).hour
+    return h >= NIGHT_SGT[0] or h < NIGHT_SGT[1]
+
+
+def hold_or_send(st, ev, card, now):
+    if not card:
+        return
+    if is_night(now):
+        held = st.setdefault("night_held", [])
+        held.append(card)
+        del held[:-20]
+    else:
+        ev.append(card)
+
+
+def release_held(st, ev, now):
+    if st.get("night_held") and not is_night(now):
+        ev.extend(st["night_held"])
+        st["night_held"] = []
 
 
 def slow_update(prev, page, now=None):
@@ -1970,11 +2003,17 @@ def check(st, tok, send=True, now=None):
     except Exception as e:                                            # never stops the other alerts
         print(time.strftime("%Y-%m-%d %H:%M:%S"), "slow run check failed: %s" % type(e).__name__, flush=True)
     try:                                                              # Setups book below its history (drift_watch.py; alert only)
+        release_held(st, ev, now)                                     # cards held overnight go out after 07:00 SGT
         st["drift"], card = drift_watch.update(st.get("drift"), _load(SETUPS), drift_watch.load_bands())
-        if card:
-            ev.append(card)
+        hold_or_send(st, ev, card, now)
     except Exception as e:                                            # never stops the other alerts
         print(time.strftime("%Y-%m-%d %H:%M:%S"), "drift check failed: %s" % type(e).__name__, flush=True)
+    try:                                                              # members' paper copy below its history (members_view.py)
+        st["members"], card = members_view.update(st.get("members"), _load(SETUPS), _load(VAULT_STATE),
+                                                  members_view.load_bands())
+        hold_or_send(st, ev, card, now)
+    except Exception as e:                                            # never stops the other alerts
+        print(time.strftime("%Y-%m-%d %H:%M:%S"), "members check failed: %s" % type(e).__name__, flush=True)
     try:                                                              # prices stopped / back (setups.json, read only)
         st["feed_stale"], card = feed_stale_update(st.get("feed_stale"), _load(SETUPS), now)
         if card:

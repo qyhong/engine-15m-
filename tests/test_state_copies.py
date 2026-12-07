@@ -56,6 +56,8 @@ def test_a_copy_holds_the_files_a_manifest_and_what_they_say(data):
     book = m["files"]["shadow_state.json"]["holds"]["setups_book"]
     assert book["BTCUSDT"]["side"] == "LONG" and book["BTCUSDT"]["opened_utc"] == "2026-11-18T09:00:00Z"
     assert book["ETHUSDT"] == {"side": "FLAT", "opened_utc": None, "t1_taken": False, "entry": None}
+    trail = m["files"]["shadow_state.json"]["holds"]["trail_book"]           # the vault's book on the trail voice
+    assert set(trail) == {"BTCUSDT", "ETHUSDT"} and all(set(v) == set(book["ETHUSDT"]) for v in trail.values())
     assert get(data / "state_copies" / st, "vault_feed_state.json") == FEED
 
 
@@ -147,3 +149,14 @@ def test_the_capitulation_long_state_is_copied_and_described(data):
     assert held["holds"] == {"rebound_longs": {"p9_rebound_a BTCUSDT": "OPEN", "p9_rebound_a ETHUSDT": "none",
                                                "p9_rebound_b BTCUSDT": "WAITING", "p9_rebound_b ETHUSDT": "none"},
                              "closed": 1, "started_utc": "2026-11-24 13:00"}
+
+
+def test_the_summary_shows_the_trail_book_the_vault_copies():
+    # restore drill, 8 Dec 2026: BTC and ETH are on the trail voice, so a restore is checked against b_trail_setups
+    doc = {"books": {"b_targets": {"BTCUSDT": {"pos": -1, "t_in_ms": T0 * 1000, "entry": 1.0}},
+                     "b_trail_setups": {"BTCUSDT": {"pos": -1, "t_in_ms": (T0 + 900) * 1000, "entry": 2.0}}}}
+    h = sc.describe("shadow_state.json", doc)
+    assert sc.TRAIL_BOOK == "b_trail_setups"
+    assert h["setups_book"]["BTCUSDT"]["entry"] == 1.0 and h["trail_book"]["BTCUSDT"]["entry"] == 2.0
+    assert h["trail_book"]["BTCUSDT"]["opened_utc"] != h["setups_book"]["BTCUSDT"]["opened_utc"]
+    assert h["trail_book"]["ETHUSDT"]["side"] == "FLAT"

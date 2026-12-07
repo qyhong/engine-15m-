@@ -112,6 +112,18 @@ wait_gap() {
   done
   echo "STOP: no gap found in 40 minutes"; exit 1
 }
+# Restart quiet window (AI Trading session for the owner, 7 Dec 2026): no restart within 15 minutes either side of
+# 00/04/08/12/16/20 UTC, the vault side's 4-hour marks. wait_quiet: until the UTC clock is outside those windows.
+in_quiet() { local m=$(( 10#$(date -u +%H) * 60 + 10#$(date -u +%M) )); [ $(( m % 240 )) -ge 225 ] || [ $(( m % 240 )) -lt 15 ]; }
+wait_quiet() {
+  for i in $(seq 1 150); do
+    in_quiet || return 0
+    [ "$i" = 1 ] && echo "   inside the restart quiet window (15 min either side of a 4-hour mark, UTC): waiting"
+    sleep 20
+  done
+  echo "STOP: still inside the quiet window after 50 minutes"; exit 1
+}
+wait_quiet
 # 20 Nov 2026: unpacking and checking take about 100 s, so a 2-minute margin put the restart 15 s before a close and the
 # engine missed that bar (the vault's book then aged 30 minutes, its limit). Start with 6 minutes in hand.
 wait_gap 360
@@ -141,6 +153,7 @@ if [ -n "$EXTRA" ]; then
 fi
 
 echo "== 6/6 restarting the engine and the Telegram bot"
+wait_quiet
 # the restart itself needs room before the next close: with under 2 minutes left, let that step run first
 wait_gap 120
 "${SSH[@]}" "sudo systemctl restart mind15 mind15-telegram; sleep 8; a=\$(systemctl is-active mind15); b=\$(systemctl is-active mind15-telegram); v=\$(cd /data/mind15 && /data/venv/bin/python -c \"from engine15.config import CFG; print(CFG['version'])\"); echo \"engine: \$a   telegram bot: \$b   version on the box: \$v\"; [ \"\$a\" = active ] && [ \"\$b\" = active ] && [ \"\$v\" = '$WANT' ]" \

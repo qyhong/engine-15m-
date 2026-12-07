@@ -42,7 +42,9 @@ SERVICE = "mind15"
 STAMP_RE = re.compile(r"^\d{8}T\d{6}Z\Z")
 MANIFEST = "MANIFEST.json"
 VAULT_MARKETS = ("BTCUSDT", "ETHUSDT")
-BOOK = "b_targets"                       # the book the vault copies (engine15/setups.py BOOK)
+BOOK = "b_targets"                       # the targets book (engine15/setups.py BOOK)
+TRAIL_BOOK = "b_trail_setups"            # the book the vault copies for a market on the trail voice (BTC, ETH since
+                                         # 27 Nov 2026; engine15/setups_voice.py); shown as "trail_book" (drill, 8 Dec)
 
 
 def stamp(now=None):
@@ -71,15 +73,18 @@ def describe(name, doc):
                     "books_last_sent": dict((s, (b or {}).get("as_of")) for s, b in sorted((doc.get("book") or {}).items())),
                     "memory_lost_alarm": sorted(alarm) if isinstance(alarm, dict) else []}
         if name == "shadow_state.json":
-            books = (doc.get("books") or {}).get(BOOK) or {}
-            out = {}
-            for s in VAULT_MARKETS:
-                b = books.get(s) or {}
-                out[s] = {"side": {1: "LONG", -1: "SHORT"}.get(b.get("pos"), "FLAT"),
-                          "opened_utc": _utc(b.get("t_in_ms")) if b.get("pos") else None,
-                          "t1_taken": bool(b.get("t1_hit")), "entry": b.get("entry") if b.get("pos") else None}
+            def slots(book):
+                books = (doc.get("books") or {}).get(book) or {}
+                out = {}
+                for s in VAULT_MARKETS:
+                    b = books.get(s) or {}
+                    out[s] = {"side": {1: "LONG", -1: "SHORT"}.get(b.get("pos"), "FLAT"),
+                              "opened_utc": _utc(b.get("t_in_ms")) if b.get("pos") else None,
+                              "t1_taken": bool(b.get("t1_hit")), "entry": b.get("entry") if b.get("pos") else None}
+                return out
             last = ((doc.get("groups") or {}).get("crypto") or {}).get("last_ms")
-            return {"setups_book": out, "crypto_last_bar_utc": _utc(last) if last else None}
+            return {"setups_book": slots(BOOK), "trail_book": slots(TRAIL_BOOK),
+                    "crypto_last_bar_utc": _utc(last) if last else None}
         if name == "setups_voice_state.json":
             marks = doc.get("markets") if isinstance(doc.get("markets"), dict) else {}
             return {"voices": dict((s, {"rule": (e or {}).get("rule"), "from_utc": (e or {}).get("from_utc"),

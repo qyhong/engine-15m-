@@ -165,22 +165,54 @@ class FeatureRows:
 # --------------------------------------------------------------------------------------------
 # signatures and fingerprints
 # --------------------------------------------------------------------------------------------
-def code_signature():
-    """Hash of everything that decides the readings: evidence, levels, indicators, data, econ, owner,
-    every source module, this file, CFG, and the pandas / numpy versions."""
-    h = hashlib.sha256()
+# CFG keys the readings never depend on although their name appears as a word in the files below
+# ("version" is the store layout's own meta key in this file, not CFG["version"]).
+SIG_SKIP_KEYS = ("version",)
+
+
+def _reading_files():
     base = os.path.join(ROOT, "engine15")
     files = ["evidence.py", "levels.py", "indicators.py", "data.py", "econ.py", "owner.py", "evcache.py",
              "extdata.py", "livefeeds.py", "calhistory.py"]
     src = os.path.join(base, "sources")
     files += [os.path.join("sources", f) for f in sorted(os.listdir(src)) if f.endswith(".py")]
+    return base, files
+
+
+def reading_cfg(texts=None, cfg=None):
+    """The part of CFG the readings can read: every key whose name appears quoted ("key" or 'key') in
+    the reading files. Plan M3 (8 Dec 2026): a version bump or a book-only setting (size_by_stop,
+    monthly_support, theta_*, stop_units, ...) no longer rebuilds the whole cache (~11 minutes a step)."""
+    cfg = CFG if cfg is None else cfg
+    if texts is None:
+        base, files = _reading_files()
+        texts = []
+        for f in files:
+            p = os.path.join(base, f)
+            if os.path.exists(p):
+                with open(p, "rb") as fh:
+                    texts.append(fh.read().decode("utf-8", "replace"))
+    blob = "\n".join(texts)
+    return dict((k, cfg[k]) for k in sorted(cfg) if k not in SIG_SKIP_KEYS
+                and ('"%s"' % k in blob or "'%s'" % k in blob))
+
+
+def code_signature():
+    """Hash of everything that decides the readings: evidence, levels, indicators, data, econ, owner,
+    every source module, this file, the CFG keys those files name (reading_cfg), and the pandas / numpy
+    versions."""
+    h = hashlib.sha256()
+    base, files = _reading_files()
+    texts = []
     for f in files:
         p = os.path.join(base, f)
         if os.path.exists(p):
-            h.update(f.encode())
             with open(p, "rb") as fh:
-                h.update(fh.read())
-    h.update(json.dumps(CFG, sort_keys=True, default=str).encode())
+                raw = fh.read()
+            h.update(f.encode())
+            h.update(raw)
+            texts.append(raw.decode("utf-8", "replace"))
+    h.update(json.dumps(reading_cfg(texts), sort_keys=True, default=str).encode())
     h.update(("pandas %s numpy %s" % (pd.__version__, np.__version__)).encode())
     return h.hexdigest()
 
