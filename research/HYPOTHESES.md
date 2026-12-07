@@ -8789,3 +8789,12 @@ and the holdout at BOTH costs, the pooled worst fall is not deeper than -25%, an
 (both metals together) in each half; a cell under 60 days in a half is "too few days to judge". None holds: "no
 sideways strategy shown to hold, with or without a flat-trend filter" (the grid idea is then dropped). History only; a
 paper book would be the next step, and only on the owner's word.
+
+**H142 result (7 Dec 2026; research/h142_metals_flat_grid.py, research/out/h142_metals_flat_grid/; server, nice 19).**
+Checks equal H139 (G -$15,780, F -$16,174 at the engine's cost). Days in the band and passing the filter (gold / silver
+of about 1,900 in band): E 516 / 532, A 719 / 674, M 766 / 407, X 138 / 72. **No cell holds.** The filters cut the
+loss and the fall but none turns the grid or the fade positive. Grid at the engine's cost: E -$6,051 (h1 -$1,308, h2
+-$4,743, holdout -$2,440; fall -31.4%), A -$9,414, M -$8,493, X (all three, 210 days) -$1,627 (h1 +$137, h2 -$1,764,
+holdout -$652; fall -9.9%). Fade: E -$4,926, A -$9,662, M -$8,464, X -$955 (h1 +$372, h2 -$1,328). At 0.05% a side every
+cell loses in every half. Grid trades win 55-58% of the time; the losers are larger. **Verdict: "no sideways strategy
+shown to hold, with or without a flat-trend filter"**: the grid idea is dropped. History only.
