@@ -101,3 +101,8 @@ What this changes in section 2:
   charges 10 bps a side for fee and slippage together, so on these entries it is not optimistic. Too few to be sure;
   exits (stops in a fast move) and longs are not in the sample; the execution-only gap (fill vs the price at the join's
   decision) is asked for.
+- **A, execution only (7 Dec 2026).** The same 19 joins, fill vs the price at the vault's join decision: mean -2.0 bps,
+  median +1.2 bps, 10 of 19 worse, range -40.8 to +25.4 (BTC median +6.3 on 14, ETH -12.8 on 5). In 16 rows the decision
+  price is the book's entry; the three late joins of 20-21 Nov are +175.3 / +12.8 / +40.1 bps against the entry but
+  -12.6 / +6.9 / +11.3 against the decision price. Reading: on these entries the exchange itself costs about nothing on
+  average and a few bps either way per fill; what costs the member is joining late, which the vault's join window allows.
