@@ -8880,3 +8880,77 @@ Reported: how often the floor binds (share of entries with 0.02 / stop% under 1)
 **Verdict, fixed now.** NF is "better" if its pooled worst fall is at least 5 points shallower than V0's AND its net $ in
 each half is no more than $500 below V0's in that half. Else "not better"; under 50 entries where the floor binds:
 "too few cases to judge". History only; a sizing change is the owner's decision.
+
+**H144 result (7 Dec 2026; research/h144_falling_filter.py, research/out/h144_falling_filter/; server).** V0 equals
+H135's A (496 trades, +86.6R; h1 +30.5R, h2 +56.1R, holdout -9.1R, fall -20.3R), a check. S200 (above the 200-day
+average): 306 trades, +63.3R, h1 +14.4R, h2 +48.9R, holdout -3.3R, fall -10.1R. S50: 338, +68.5R, h1 +16.9R, h2 +51.6R,
+holdout -2.9R, fall -16.3R. M30 (30-day return above zero): 351, +72.3R, h1 +24.3R, h2 +48.0R, holdout -3.5R, fall
+-13.6R. All three cut the holdout loss by about 6R and the fall, but none keeps 90% of V0's first-half R (27.5R needed;
+M30 24.3R). **Verdict: "no falling-market filter shown to help".** Said plainly: skipping longs in a falling market saves
+money in falls like the last year, and costs more in the years when those longs worked. History only.
+
+**H145 result (7 Dec 2026; research/h145_short_bar.py, research/out/h145_short_bar/; server).** All shorts: 1,883,
+-97.6R (h1 -72.4R, h2 -25.2R, holdout +15.7R). Bar 5.0: 906, -56.0R. Bar 7.5: 319, +11.6R (h1 -5.8R, h2 +17.4R, holdout
++0.6R, fall -19.8R). Bar 10.0: 145, +2.2R (h1 -5.7R). Bar 12.5: 37, -5.8R. **Verdict: "no short bar shown to hold"**: a
+7.5 bar removes most of the shorts' loss, but the kept shorts still lose in the first half. A first look on the book's
+own trades, not a re-run. History only.
+
+**H146 result (7 Dec 2026; research/h146_metals_nofloor.py, research/out/h146_metals_nofloor/; server).** V0 equals H138's
+BC (2,734 trades, +52.5R, +$3,911, worst fall -62.8%), a check. The 1x floor binds on 551 entries (20%), so there are
+enough cases. NF: +53.2R, +$4,290, worst fall -57.3% (5.5 points shallower). Halves: h1 -$1,765 vs V0 -$2,824 (better),
+h2 +$6,055 vs +$6,735 ($680 below, over the $500 allowed). **Verdict: "not better"**: dropping the floor makes the worst
+fall a little shallower, but gives up too much in the second half. History only; sizing stays as it is.
+
+## H147. RL tasks 3-5 gate: do the trained Phase 6 models add anything over the trend rule alone, long-short or longs only? (registered 07 Dec 2026, 21:21 UTC, before any H147 number was computed)
+
+**Why.** Owner (7 Dec): **"Ok do the 10 tasks"** (RL tasks 3 drift-proof inputs, 4 reward, 5 members' rules). A Phase 7
+retrain is about 8 hours of training and one more round on the Bonferroni count (docs/RL_NEXT.md: "more rounds now
+hurt"). The 7 Dec diagnosis (research/out/rl_diag/RL_DIAG_20261207.md) found the AI sits out because its own recent
+quality is poor, not because of drift, and that the Phase 6 books' gains come from the trend backup. So first a check on
+the models already trained, with no retraining: is there anything a retrain could build on?
+
+**Positions (fixed now).** Phase 6 as frozen (configs/rl/phase6.yaml), saved models (research/out/rl/models6/b6a25c5d),
+seeds 0-2, BTC and ETH, out-of-sample bars only, 0.10% a side, executed positions after the risk manager.
+T: the trend reference alone (the daily 30-day momentum target). M: m_trend (AI, trend backup). A: m_none (AI always).
+Longs only (the members' rule, task 5): TL = max(T, 0), ML = max(M, 0), AL = max(A, 0); BH = buy and hold.
+Spans: DEV (Phase 6's dev span, to 11 Nov 2025) and LATE (after it, to the end of the out-of-sample bars).
+Score: annualised net Sharpe of 15-minute net returns (backtest.run), seed mean.
+
+**Verdict, fixed now.** Q1 (tasks 3, 4): "the AI adds something" if M's Sharpe beats T's by at least 0.10 on BOTH coins
+in BOTH spans, or A's does. Q2 (task 5): "longs-only AI adds something" if AL or ML beats TL by at least 0.10 on both
+coins in both spans. If neither: **no Phase 7 retrain**; tasks 3-5 close with this result, and RL direction stays parked
+until a genuinely new input (14 Nov agreement). If either passes: a Phase 7 retrain is proposed to the owner (not
+started). History only; no RL book passes or fails on this.
+
+## H148. Crash test of the members' book: how deep can a bad year go? (registered 07 Dec 2026, 21:22 UTC, before any H148 number was computed; descriptive, no verdict)
+
+**Why.** Owner (7 Dec): **"Ok do the 10 tasks"** (RL task 9: crash tests / Monte Carlo). The vault has a daily loss brake
+but no maximum-drawdown limit (AI Trading session, 7 Dec; docs/CLOSED_LOOP_AUDIT.md). H143 found no drawdown brake that
+helps; this measures the range of falls the members' book can meet, so the owner can set a limit with numbers in hand.
+
+**Method (fixed now).** The members' trades as in H143 (H135 A: H133 live trail longs, opening Lead >= 5.0 BTC / 3.0
+ETH), R per trade, in entry order. 10,000 paths, each one year of trades (the history's trades per year), drawn as
+blocks of 10 consecutive trades with replacement (keeps losing streaks together). Reported per path: worst fall from a
+peak in R, longest losing run, year's sum R; their 5th / 50th / 95th / 99th percentiles, and the history's own worst
+fall and longest run beside them. Translated to account % at 1% and 2% risk per R (simple sum, no compounding).
+Descriptive only: no verdict, changes nothing.
+
+**H148 result (7 Dec 2026; research/h148_member_crash.py, research/out/h148_member_crash/; server).** 496 members'
+trades over 6.6 years (75 a year), +86.6R, 58.9% won; history's worst fall 20.3R, longest losing run 10. Over 10,000
+one-year paths: worst fall 4.3R / 8.6R / 18.6R / 25.0R (5th / 50th / 95th / 99th percentile); longest losing run 3 / 5 /
+9 / 12; year's sum -8.2R / +13.4R / +35.4R / +45.6R; 15.6% of years lose. In account terms (simple sum): at 1% risk per
+R a typical year's worst fall is about 9%, one year in twenty about 19%; at 2% risk about 17% and 37%. Said plainly: a
+fall of about 20R has already happened once, and the draws say a year like that comes about once in twenty. Descriptive
+only; a drawdown limit on the vault is the owner's and the AI Trading session's decision.
+
+**H147 result (7 Dec 2026; research/out/h147_rl_gate/result.json).** **Deviation from the plan, stated first:** the
+registered re-scoring needs the Phase 4 input cache (research/out/rl/phase4_cache), which is gone from the laptop and is
+not on the box; rebuilding it from today's data would change the walk-forward folds, so the saved models would no longer
+line up (research/h147_rl_gate.py stops there). Q1 was read instead from the frozen Phase 6 report (12 Nov 2026), and the
+LATE span (11 Nov 2025 to 11 Nov 2026) only as implied returns, (1 + full) / (1 + dev) - 1. DEV Sharpe: M beats T by
++0.38 (BTC) and +0.17 (ETH); A by +0.25 and +0.11. But LATE, implied: BTC T +6.0%, M -13.2%, A -32.1% (buy and hold
+-32.6%); ETH T +51.1%, M +19.4%, A -8.5% (buy and hold -43.7%). The trend rule alone beat both AI variants on both
+coins in the late year, so Q1 fails. Q2 (longs only) needs the positions and was not computed. The forward books say
+the same (research/out/rl_diag/RL_DIAG_20261207.md: the AI's own share about -$80, the trend backup's about +$10,600).
+**Verdict: "the AI adds nothing shown over the trend rule"; decision: no Phase 7 retrain.** RL tasks 3-5 close here. RL
+on direction stays parked until a genuinely new input (14 Nov agreement); the RL books keep running on paper as before.

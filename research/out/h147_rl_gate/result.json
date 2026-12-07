@@ -1,0 +1,12 @@
+{
+ "note": "H147 as run on 7 Dec 2026: the registered re-scoring needs research/out/rl/phase4_cache (gone from the laptop, not on the box); rebuilding it from today's data changes the walk-forward folds, so the saved models would no longer line up. Q1 read instead from the frozen Phase 6 report (research/out/rl/phase6_report.md, 12 Nov 2026), 0.10% a side, seed means. LATE returns implied as (1 + full) / (1 + dev) - 1 (seed-mean returns, approximate). Q2 (longs only) needs the positions: not computed.",
+ "sharpe": {
+  "BTCUSDT": {"T": {"full": 0.63, "dev": 0.67}, "M": {"full": 0.87, "dev": 1.05}, "A": {"full": 0.66, "dev": 0.92}, "BH": {"full": 0.64, "dev": 0.83}},
+  "ETHUSDT": {"T": {"full": 0.83, "dev": 0.82}, "M": {"full": 0.96, "dev": 0.99}, "A": {"full": 0.76, "dev": 0.93}, "BH": {"full": 0.60, "dev": 0.79}}
+ },
+ "net_return_pct": {
+  "BTCUSDT": {"T": {"full": 237.7, "dev": 218.6, "late_implied": 6.0}, "M": {"full": 458.6, "dev": 543.3, "late_implied": -13.2}, "A": {"full": 195.1, "dev": 334.9, "late_implied": -32.1}, "BH": {"full": 249.3, "dev": 418.4, "late_implied": -32.6}},
+  "ETHUSDT": {"T": {"full": 727.8, "dev": 447.8, "late_implied": 51.1}, "M": {"full": 709.1, "dev": 577.5, "late_implied": 19.4}, "A": {"full": 379.0, "dev": 423.6, "late_implied": -8.5}, "BH": {"full": 172.2, "dev": 383.7, "late_implied": -43.7}}
+ },
+ "verdict": {"Q1_ai_adds": false, "Q2_longs_only_ai_adds": "not computed", "decision": "no Phase 7 retrain"}
+}

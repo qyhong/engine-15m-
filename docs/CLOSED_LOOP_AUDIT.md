@@ -109,3 +109,12 @@ What this changes in section 2:
 - **D (7 Dec 2026): built.** `telegram_notify.slow_update`: one card when a 15-minute run has not written its page 10
   minutes after its close, one when it lands (tests/test_slow_run.py). Restarts keep out of the owner's quiet windows
   (15 minutes either side of 00/04/08/12/16/20 UTC).
+- **B on the members' trades (8 Dec 2026): built.** `engine15/members_view.py` replays on paper which BTC/ETH setups the
+  members' join rule takes (longs, Lead strictly above 5.0 BTC / 3.0 ETH, the FORCED skip after a losing first stop; the
+  rule as the AI Trading session read it from the live vault on 8 Dec) and alarms on their last 20 joined trades against
+  the same rule's history (engine15/members_bands.json, research/build_members_bands.py: 493 trades, +86.0R; low below
+  -9.1R or 30% won). The join-price checks (window, 0.35R, limit) are left out. Tests: tests/test_members_view.py.
+- **Crash test (8 Dec 2026, H148).** On the members' history, one year in twenty falls about 19R from a peak; a 20R fall
+  has happened once. The vault has no maximum-drawdown limit: numbers for the owner and the AI Trading session.
+- **A, exits (8 Dec 2026).** The owner said yes in the AI Trading session; that session built the exit fills record
+  (price meant vs got, fee) behind a switch that installs OFF. Once its export runs, exit slippage joins this section.
