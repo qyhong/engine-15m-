@@ -8824,3 +8824,14 @@ V0's AND its summed R is at least 80% of V0's in the first half (entries before 
 least 20 trades must be taken at reduced size or skipped, else "too few cases to judge". Reported: summed R, R a year,
 worst fall, holdout (2025-11-11 on), trades braked, each coin. If several are better: the one with the most summed R.
 None: "no brake shown to help". History only; a member rule is the owner's and the vault session's decision.
+
+**H143 result (7 Dec 2026; research/h143_member_brake.py, research/out/h143_member_brake/; laptop).** 496 member longs.
+V0 equals H135's A (+86.6R, worst fall -20.3R; h1 +30.5R, h2 +56.1R, holdout -9.1R), a check. D1 half after a 10R fall:
++76.6R, fall -16.1R (21% smaller), h1 +27.4R, h2 +49.2R, holdout -12.7R, 71 braked: not better (the fall is not 25%
+smaller). D2 pause after a fall: +66.6R, fall -18.6R: not better. L1 half after 3 losses: +88.8R, fall -18.2R (10%
+smaller), h1 +26.9R, h2 +61.9R, holdout -4.5R, 61 braked: not better (fall). L2 pause after 4 losses: +83.4R, fall
+-15.4R (24% smaller), h1 +19.9R (below 80% of V0's), h2 +63.4R, holdout -4.7R, 35 skipped: not better. **Verdict: "no
+brake shown to help"**: the fall-based brakes cost more R than they save in fall, because they switch on after the
+damage and stay on into the recovery; the losing-run brakes keep the R but cut the fall by 10-24%, short of the bar.
+Said plainly: on history, no brake on the members' longs clears the test set before it; L1 (half size after three losses
+in a row) is the closest and is not a verdict. History only.
