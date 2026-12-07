@@ -25,7 +25,7 @@ import h126_bounce_add as h126  # noqa: E402
 import h137_metals_wait as h137  # noqa: E402
 
 COINS = ("BTCUSDT", "ETHUSDT")
-VARIANTS = ("V0_live", "F1_size", "F2_far", "F3_monthly", "F23", "F123")
+VARIANTS = ("V0_live", "F1_size", "F2_far", "F3_monthly", "F23", "F123", "F13")   # F13: added after the result, descriptive only
 MA_N = (5, 10, 20, 25, 50, 100)
 FAR, BAND, RISK = 0.06, 0.03, 0.02
 _decide, _lev = policy.decide, backtest.leverage
@@ -105,11 +105,11 @@ def book(prep, a, mode, near, mid):
     ok = np.isfinite(prep["odds"]["live"][a][:, 0])
     lo = max(int(np.argmax(ok)) if ok.any() else n, prep["birth_idx"], 1)
     CTX.clear()
-    CTX.update(i=lo, far=mode in ("F2_far", "F23", "F123"), monthly=mode in ("F3_monthly", "F23", "F123"),
+    CTX.update(i=lo, far=mode in ("F2_far", "F23", "F123"), monthly=mode in ("F3_monthly", "F23", "F123", "F13"),
                stop_pct=stop_pct, near=near, blocked={"far": 0, "monthly": 0},
                blocked_h={"far": {"h1": 0, "h2": 0}, "monthly": {"h1": 0, "h2": 0}}, lo_mid=mid)
     policy.decide = wrapped
-    if mode in ("F1_size", "F123"):
+    if mode in ("F1_size", "F123", "F13"):
         backtest.leverage = lev_by_stop
     try:
         b, tr, lo2 = h137.book(prep, a, {}, 1.0)
@@ -164,6 +164,9 @@ def main(argv=None):
         if name == "V0_live":
             continue
         p = v["pooled"]
+        if name == "F13":
+            verdict[name] = "descriptive (not registered)"
+            continue
         if name in ("F1_size", "F123"):
             better = p["worst_fall_pct"] >= v0["worst_fall_pct"] + 5.0 and p["h1"]["net_usd"] > 0 and p["h2"]["net_usd"] > 0
         else:

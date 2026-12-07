@@ -8751,3 +8751,17 @@ shallower than V0's AND net $ is positive in both halves. Reported: trades a yea
 on), each coin, how many decisions each rule blocked, and the sessions spent inside F3's band. If F3 blocks fewer than 20
 decisions in history its verdict is "too few cases to judge". History only; not a proven edge; the members' sizes and
 rules stay the vault session's and the owner's.
+
+**H141 result (7 Dec 2026; research/h141_far_stops.py, research/out/h141_far_stops/; server, nice 19).** BTC and ETH
+main books pooled, 0.10% a side, birth to 2026-11-30. **V0 live: 3,021 trades (443 a year), -79.0R, -$18,864 (first half
+-63.5R / -$17,333, second -15.5R / -$1,531, holdout +9.8R), worst fall -97.7%** (the main crypto book loses on history;
+H120 found the same for the Setups book with forced entries). F1 size by the stop: -74.2R, -$13,776, fall -77.6% (20
+points shallower) but net $ negative in both halves: not better by the registered rule. F2 skip far stops (21,216
+decisions blocked): -90.0R, worse in the first half: not better. **F3 no shorts within 3% above a monthly EMA/SMA
+(32,232 decisions blocked; the band holds 23% of BTC's and 26% of ETH's sessions, mostly the 5-25 month averages): -40.4R
+(first half -26.7R, second -13.7R), -$17,594, fall -94.9%, holdout +4.3R: better.** F23 -54.6R: better. F123 -49.8R,
+-$11,639, fall -66.4%, net $ negative in both halves: not better. Descriptive, added after the result (not registered):
+F1 + F3 -35.6R, -$10,517 (first half -$7,158, second -$3,359), fall -66.0%. **Verdict: F3 and F23 better; F1, F2, F123
+not better.** Said plainly: not shorting just above a monthly average halves the main crypto book's loss in R on
+history and sizing by the stop takes a third off the deepest fall, but every version still loses over 2020-2026; the
+members' long path (H135 A, +86.6R) is a different book. History only; not a proven edge.
