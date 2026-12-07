@@ -92,3 +92,12 @@ What this changes in section 2:
   5th percentile in R or share won, one when both are back above the 10th. On history the unfiltered book (both sides,
   no Lead bar) sums -72R over 3,801 trades (shorts -98R, longs +25R), so the band is that of a weak book; the members'
   Lead bar is what makes their history positive (H135). Tests: tests/test_drift_watch.py.
+- **A, first read (7 Dec 2026): entry fills vs the book's entry.** One-off export by the AI Trading session on the
+  owner's yes (19 member joins, coin, side and bps only; /data/research_scratch/fills/entry_slippage.csv on the box).
+  All 19 are shorts (members were not yet long-only); 12 setups. Against the book entry, positive = worse for the member:
+  setups opened from 24 Nov (the export's start) 14 joins, mean +1.8 bps, median +3.5 bps; the 5 joins of setups opened
+  20-23 Nov and joined later average +31.9 bps (late joins, by the vault's own join window, not exchange slippage). At a
+  typical stop about 300 bps away, +3.5 bps is about 0.01R. The paper book books its entry at the deciding close and
+  charges 10 bps a side for fee and slippage together, so on these entries it is not optimistic. Too few to be sure;
+  exits (stops in a fast move) and longs are not in the sample; the execution-only gap (fill vs the price at the join's
+  decision) is asked for.
