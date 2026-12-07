@@ -563,6 +563,44 @@ def calibration_now(now=None):
                                  end=now.strftime("%Y-%m-%d"), budget_s=CALIB_BUDGET_S)
 
 
+CALIB_WEEKS = 2                                                       # weeks in a row "overconfident" before the alarm
+
+
+def calib_alarm(prev, res):
+    """Calibration alarm (owner, 7 Dec 2026, Mind 15 task 7): -> (state {market: {"over": weeks in a row, "alarm"}},
+    card or None), from one weekly calibration read. One card when a market has read "overconfident" (fewer hits than
+    its stated odds allow, livecheck.verdict) CALIB_WEEKS weekly reads in a row; one when it reads "about right" again.
+    "too few" and "n/a" change nothing. Alert only."""
+    prev = prev if isinstance(prev, dict) else {}
+    cur, bad, good = {}, [], []
+    for a, s in ((res or {}).get("markets") or {}).items():
+        p = prev.get(a) if isinstance(prev.get(a), dict) else {}
+        v = (s or {}).get("verdict")
+        over, alarm = int(p.get("over", 0)), bool(p.get("alarm"))
+        if v == "overconfident":
+            over += 1
+            if over >= CALIB_WEEKS and not alarm:
+                alarm = True
+                bad.append((a, s))
+        elif v in ("about right", "underconfident"):
+            over = 0
+            if alarm:
+                alarm = False
+                good.append(a)
+        cur[a] = {"over": over, "alarm": alarm}
+    for a in prev:                                                    # a market missing from this read keeps its state
+        cur.setdefault(a, prev[a])
+    L = []
+    for a, s in bad:
+        L.append(u"%s <b>%s odds overconfident for %d weeks</b>\nIt came true %s of the time on %d graded calls, fewer than "
+                 u"its stated odds allow. Nothing was changed: an alert, look at the cards." % (
+                     WARN, _mk(a), CALIB_WEEKS, "?" if s.get("hit_pct") is None else "%.0f%%" % s["hit_pct"],
+                     int(s.get("n") or 0)))
+    for a in good:
+        L.append(u"%s <b>%s odds about right again</b> on the weekly calibration read." % (OK, _mk(a)))
+    return cur, (u"\n\n".join(L) if L else None)
+
+
 def calibration_card(res):
     """The weekly calibration card: one line per market, then the stated odds against what came, all markets pooled."""
     head = u"%s <b>Mind 15 · live calibration</b>\n" % TARGET
@@ -1970,6 +2008,9 @@ def check(st, tok, send=True, now=None):
                     res = calibration_now(now)
                     if any(s.get("n") for s in res["markets"].values()):
                         _send(tok, st["chat_id"], calibration_card(res))
+                    st["calib_alarm"], card = calib_alarm(st.get("calib_alarm"), res)
+                    if card:
+                        _send(tok, st["chat_id"], card)
                 except Exception as e:
                     print(time.strftime("%Y-%m-%d %H:%M:%S"), "calibration failed: %s" % type(e).__name__, flush=True)
             if st.get("rank_week") != week:                          # the weekly ranking: same first summary of the week, once

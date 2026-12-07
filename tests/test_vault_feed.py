@@ -281,7 +281,11 @@ class Feed:
 
 
 @pytest.fixture
-def feed(tmp_path, fake, pki):
+def feed(tmp_path, fake, pki, monkeypatch):
+    # The fake vault runs on this machine; under the full suite's load one reply took longer than the live 3-second
+    # call limit (7 Dec 2026, test_a_refused_exit_does_not_hold_the_book), so these tests give it more time. The live
+    # TIMEOUT_S is unchanged; test_vault_down_timeout sets its own short limit to test a timeout.
+    monkeypatch.setattr(vf, "TIMEOUT_S", 15.0)
     return Feed(tmp_path, fake.port, pki)
 
 

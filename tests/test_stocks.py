@@ -126,6 +126,10 @@ def world(tmp_path, monkeypatch):
     def no_network(*a, **k):
         raise AssertionError("the test tried to open a socket")
     monkeypatch.setattr(socket, "socket", no_network)
+    # The step's budget runs on the real clock; under the full suite's load one ticker ran out of it (7 Dec 2026,
+    # test_closed_market_keeps_the_last_stance). These tests give it more time; the live BUDGET_S is unchanged.
+    run0 = stocks.run
+    monkeypatch.setattr(stocks, "run", lambda *a, budget_s=600.0, **k: run0(*a, budget_s=budget_s, **k))
     monkeypatch.delenv(stocks.WEB_ENV, raising=False)
     monkeypatch.delenv(stocks.STOCKS_ENV, raising=False)
     bars = {"AAA": cash_bars(seed=1).iloc[:-10], "BBB": cash_bars(seed=2, p0=50.0).iloc[:-10]}     # end mid-session
