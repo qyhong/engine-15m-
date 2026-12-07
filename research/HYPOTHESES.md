@@ -8765,3 +8765,27 @@ F1 + F3 -35.6R, -$10,517 (first half -$7,158, second -$3,359), fall -66.0%. **Ve
 not better.** Said plainly: not shorting just above a monthly average halves the main crypto book's loss in R on
 history and sizing by the stop takes a third off the deepest fall, but every version still loses over 2020-2026; the
 members' long path (H135 A, +86.6R) is a different book. History only; not a proven edge.
+
+## H142. Gold and silver grid only when the trend is flat (registered 07 Dec 2026, 15:41 UTC, before any H142 number was computed)
+
+**Why.** H139 found no sideways strategy that holds: a 5-day box inside $200 / $5 is on almost every day, so the grid
+and the edge fade traded into trend days that broke the box. The owner (7 Dec), asked whether to test the grid again
+with a filter that only allows it when the trend is flat, or drop it: **"Yes"** (taken as: test it).
+
+**What is fixed now.** Everything from H139's main cells: the box from the previous 5 trading days, the "owner" band
+(gold 1%..5.5%, silver 1%..11%), G the 7-line grid (unit 0.5x equity, at most 3 a side), F the edge fade (1.5x), the
+stop one grid step outside the box, everything closed at the next day's first open, $10,000 a metal, the same halves
+(MID 2023-06-08), holdout from 2025-11-11, END 2026-11-30 23:45, costs asset_cost and 0.05% a side. NEW: the box is on
+for a day only if it is in the band AND the day's flat filter passes, read at the day's first bar from closed bars only:
+- E "efficiency": over the box's 5 days, |last close - first open| / (H - L) <= 0.25 (price went nowhere net).
+- A "ADX": daily ADX(14) (Wilder, UTC daily bars built from the 15m bars, days before this one only) < 20.
+- M "4h EMA flat": the 4h EMA20 (closed 4h bars only) moved at most 0.2% of price over its last 6 bars (24 hours).
+- X "all three".
+Cells: G and F x E, A, M, X = 8. Beside them, unfiltered G and F as a check (must equal H139's G_owner_5d -$15,780 and
+F_owner_5d -$16,174 at the engine's cost).
+
+**Verdict, fixed now.** A cell "holds" if, gold and silver pooled, net $ is positive in the first half, the second half
+and the holdout at BOTH costs, the pooled worst fall is not deeper than -25%, and the filter leaves at least 60 days on
+(both metals together) in each half; a cell under 60 days in a half is "too few days to judge". None holds: "no
+sideways strategy shown to hold, with or without a flat-trend filter" (the grid idea is then dropped). History only; a
+paper book would be the next step, and only on the owner's word.
