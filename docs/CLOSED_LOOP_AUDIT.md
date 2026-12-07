@@ -81,3 +81,14 @@ What this changes in section 2:
 - Gap 2 (drawdown): the members have a daily loss brake but no drawdown limit, so fix C is relevant to them too.
 - The execution inner loop the brief asks for (rejections, partial fills, stale books, reconciliation, kill and pause,
   reduce-only exits) largely exists in the vault already.
+
+## 5. Progress
+
+- **C (7 Dec 2026): tested, none passes.** H143 (research/HYPOTHESES.md): on the members' 496 history longs, no brake
+  (half or pause, after a 10R fall or after 3-4 losses in a row) cut the worst fall by 25% while keeping 80% of the R
+  in both halves. Half size after 3 losses was the closest (more R, fall 10% smaller). Not proposed for the vault.
+- **B (7 Dec 2026): built, not deployed.** `engine15/drift_watch.py` with `engine15/drift_bands.json`
+  (research/build_drift_bands.py); one Telegram card when the vault book's last 20 BTC/ETH trades fall below history's
+  5th percentile in R or share won, one when both are back above the 10th. On history the unfiltered book (both sides,
+  no Lead bar) sums -72R over 3,801 trades (shorts -98R, longs +25R), so the band is that of a weak book; the members'
+  Lead bar is what makes their history positive (H135). Tests: tests/test_drift_watch.py.

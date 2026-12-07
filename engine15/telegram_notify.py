@@ -114,7 +114,7 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 
-from . import livecheck, setups_voice, signals
+from . import drift_watch, livecheck, setups_voice, signals
 from .config import DATA_DIR, JOURNAL_DIR, OUT_DIR, ROOT
 
 TOKEN_FILE = os.environ.get("MIND15_TELEGRAM_TOKEN_FILE", os.path.join(ROOT, "secrets", "telegram_token"))
@@ -1892,6 +1892,12 @@ def check(st, tok, send=True, now=None):
             ev.append(feeds)
     except Exception as e:                                            # a page shaped unexpectedly never stops the other alerts
         print(time.strftime("%Y-%m-%d %H:%M:%S"), "data health failed: %s" % type(e).__name__, flush=True)
+    try:                                                              # Setups book below its history (drift_watch.py; alert only)
+        st["drift"], card = drift_watch.update(st.get("drift"), _load(SETUPS), drift_watch.load_bands())
+        if card:
+            ev.append(card)
+    except Exception as e:                                            # never stops the other alerts
+        print(time.strftime("%Y-%m-%d %H:%M:%S"), "drift check failed: %s" % type(e).__name__, flush=True)
     try:                                                              # prices stopped / back (setups.json, read only)
         st["feed_stale"], card = feed_stale_update(st.get("feed_stale"), _load(SETUPS), now)
         if card:
