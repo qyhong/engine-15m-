@@ -32,8 +32,9 @@ STEPS = 6
 GRID_UNIT, FADE_SIZE, FADE_EDGE = 0.5, 1.5, 0.15
 
 
-def run(px, days, kind, band, look, cost):
-    """-> (trades list of (t_in_idx, pnl_usd), equity array, days_on)."""
+def run(px, days, kind, band, look, cost, allow=None):
+    """-> (trades list of (t_in_idx, pnl_usd), equity array, days_on). allow (H142): per day number, False keeps the box
+    off that day; None = every day allowed (H139 as registered)."""
     o, h, l, c = px
     n = len(c)
     eq = EQ0
@@ -64,7 +65,7 @@ def run(px, days, kind, band, look, cost):
                 a, z = day_start[d - look], i
                 H, L = h[a:z].max(), l[a:z].min()
                 w = (H - L) / ((H + L) / 2.0)
-                if band[0] <= w <= band[1]:
+                if band[0] <= w <= band[1] and (allow is None or bool(allow[d])):
                     on, box, days_on = True, (H, L), days_on + 1
                     step = (H - L) / STEPS
                     if kind == "G":
