@@ -8835,3 +8835,48 @@ brake shown to help"**: the fall-based brakes cost more R than they save in fall
 damage and stay on into the recovery; the losing-run brakes keep the R but cut the fall by 10-24%, short of the bar.
 Said plainly: on history, no brake on the members' longs clears the test set before it; L1 (half size after three losses
 in a row) is the closest and is not a verdict. History only.
+
+## H144. A falling-market filter for the VIP members' BTC/ETH longs (registered 07 Dec 2026, 21:08 UTC, before any H144 number was computed)
+
+**Why.** The members' path (H135 candidate A) made +86.6R on history but -9.1R in the holdout year, while the market
+fell. The owner (7 Dec): **"Ok do the 10 tasks"** (Mind 15 task 4: test a falling-market filter before joining).
+
+**Trades (fixed now).** H135 A exactly (H133 live trail longs, opening Lead >= 5.0 BTC / 3.0 ETH), each in its own R.
+A filter keeps a trade only if, at its entry bar, the coin's own trend reading passes, from CLOSED UTC daily closes built
+from the engine's 15-minute bars (data/<coin>_15m.csv; the day of the entry not included):
+- V0 no filter. S200: last daily close above the 200-day simple average. S50: above the 50-day simple average.
+  M30: the 30-day return (last daily close vs 30 days before) above zero (the momentum yardstick's direction).
+
+**Verdict, fixed now.** A filter is "better" if its summed R is at least 90% of V0's in the first half AND in the second
+half (entries before / from 2023-06-08), its holdout R (entries from 2025-11-11) is at least 3R above V0's, and its worst
+fall (summed R in exit order) is no deeper than V0's. Several better: the most summed R. None: "no falling-market filter
+shown to help". Reported: trades kept, R, halves, holdout, fall, each coin. History only; a join rule is the owner's and
+the vault session's decision.
+
+## H145. A stricter bar for the trail Setups book's shorts (registered 07 Dec 2026, 21:08 UTC, before any H145 number was computed)
+
+**Why.** On history the trail Setups book's shorts (both coins, no Lead bar) sum -97.6R over H133's live run (longs
++25.2R); the members take no shorts, but the page, the signals and the vault book still show them. Owner (7 Dec):
+**"Ok do the 10 tasks"** (Mind 15 task 5).
+
+**Method (fixed now).** A first look, NOT a re-run of the book: H133 live trades, shorts only, kept when the opening
+Lead in the short's direction (lead_dir) is at least B, B in {V0: all, 5, 7.5, 10, 12.5}; each trade in its own R.
+(A real bar would also change what the book does after a skipped short; that needs an engine re-run, done only if a bar
+holds here.)
+
+**Verdict, fixed now.** A bar "holds" if the kept shorts' summed R is above zero in the first half AND the second half,
+with at least 100 shorts kept. Several: the lowest bar that holds. None: "no short bar shown to hold". History only.
+
+## H146. Gold and silver main books without the 1x floor on size (registered 07 Dec 2026, 21:08 UTC, before any H146 number was computed)
+
+**Why.** The metals main books size each trade so a stop-out loses about 2% (backtest.leverage), between 1x and the 5x
+cap; with the live v5.2.15 BC rule the worst fall on history was -62.8% (H138). Owner (7 Dec): **"Ok do the 10 tasks"**
+(Mind 15 task 6: smaller bets on gold and silver when the stop is far).
+
+**Variants (fixed now).** H138's BC on the live v5.2.15 config, gold and silver, same cost, halves, holdout and END.
+V0: live sizing, clip(0.02 / stop%, 1, 5). NF: no floor, min(5, 0.02 / stop%) (a stop wider than 2% gives less than 1x).
+Reported: how often the floor binds (share of entries with 0.02 / stop% under 1).
+
+**Verdict, fixed now.** NF is "better" if its pooled worst fall is at least 5 points shallower than V0's AND its net $ in
+each half is no more than $500 below V0's in that half. Else "not better"; under 50 entries where the floor binds:
+"too few cases to judge". History only; a sizing change is the owner's decision.
