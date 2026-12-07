@@ -156,7 +156,7 @@ def build_page(store, state, entries, journal_tail=24):
             "release_soon": e.get("release_soon", False),
             "cards": e.get("cards", []), "voices": e.get("voices", []),
             "for_long": e.get("for_long", []), "for_short": e.get("for_short", []),
-            "level_reads": e.get("level_reads"), "raw": e.get("raw"),
+            "level_reads": e.get("level_reads"), "monthly": e.get("monthly"), "raw": e.get("raw"),
             "question": e.get("question"), "owner": e.get("owner"),
             "trade": e.get("trade"), "closed_trades": _closed(a),
             "journal": [{"time": x["time"], "action": x["action"], "position": x["position"], "price": x["price"],

@@ -203,7 +203,8 @@ def asset_cfg(a, cfg):
     trail_wait (v5.2.8): whether a trail exit switches the forced entry off (CFG["trail_wait_signal"]).
     trail_wait_max (v5.2.14): the most flat sessions that wait lasts (CFG["trail_wait_max"]; None: no end).
     fast_trend (v5.2.15, H138): the fast-trend re-entry and no trade against it (CFG["fast_trend_reentry"]; only
-    markets under the trail wait)."""
+    markets under the trail wait).
+    size_by_stop, monthly_support (v5.2.16, H141 F1 and F3): CFG["size_by_stop"], CFG["monthly_support"]."""
     be = a in (CFG.get("be_t1") or ())
     half = be and a in (CFG.get("half_t1") or ())
     trail = (not be) and a in (CFG.get("trail_stop") or ())
@@ -215,7 +216,18 @@ def asset_cfg(a, cfg):
                 trail_stop=trail, trail_wait=trail and a in (CFG.get("trail_wait_signal") or ()),
                 trail_wait_max=(CFG.get("trail_wait_max") or {}).get(a) if trail and a in (CFG.get("trail_wait_signal") or ())
                 else None,                                 # v5.2.14: the wait ends after this many flat sessions
-                fast_trend=trail and a in (CFG.get("trail_wait_signal") or ()) and a in (CFG.get("fast_trend_reentry") or ()))
+                fast_trend=trail and a in (CFG.get("trail_wait_signal") or ()) and a in (CFG.get("fast_trend_reentry") or ()),
+                size_by_stop=a in (CFG.get("size_by_stop") or ()), monthly_support=a in (CFG.get("monthly_support") or ()))
+
+
+def _monthly_support(a, times, close, log=print):
+    """v5.2.16: monthly.near_support for the main book; on any failure None (the rule then does nothing) and a log line."""
+    try:
+        from . import monthly
+        return monthly.near_support(a, times, close)
+    except Exception as e:                                         # never stop the step over the monthly levels
+        log("%s: monthly levels failed, the monthly-support rule is off this step: %r" % (a, e))
+        return None
 
 
 def adopt_be_t1(old, px, times, lo, half=False, t2=False):
@@ -693,7 +705,9 @@ def step_group(g, assets, state, log=print, fetch=True, gate=None):
                               (cfg["barrier_atr"] * ev["atr1h"]).values, acfg, lo, n, state=old or None,
                               bias=ev["htf_bias"].values, guard=ev["release_soon"].values, t1_of=t1_of, t2_of=t2_of,
                               trail_aux=trail_aux,
-                              ftrend=backtest.fast_trend_of(ev, n) if acfg.get("fast_trend") else None)   # v5.2.15
+                              ftrend=backtest.fast_trend_of(ev, n) if acfg.get("fast_trend") else None,   # v5.2.15
+                              msupport=_monthly_support(a, times, prep["px"][a]["close"], log) if acfg.get("monthly_support")
+                              else None)                                                 # v5.2.16
         books[a] = b
         tr = b["trades"]
         closed = tr[tr.why_out != "OPEN"]

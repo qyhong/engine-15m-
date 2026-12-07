@@ -148,6 +148,12 @@ def entry(store, asset, i, raw=None, trade=None):
     e["tide"] = 0.0 if td != td else round(float(td), 3)          # the mean of the 4h and daily trend scores
     e["bias_mas"] = dict((k, None if ev.get(c) is None or ev.get(c) != ev.get(c) else round(float(ev.get(c)), 4))
                          for k, c in (("ema50_1h", "bias_ema50_1h_px"), ("ema20_4h", "bias_ema20_4h_px"), ("ema50_4h", "bias_ema50_4h_px")))
+    if i == len(store["times"]) - 1 and asset in (store["cfg"].get("monthly_support") or ()):   # v5.2.16: monthly averages
+        try:
+            from . import monthly
+            e["monthly"] = monthly.describe(asset, store["times"][:i + 1], store["px"][asset]["close"][:i + 1])
+        except Exception:
+            e["monthly"] = None
     e["release_soon"] = bool(ev.get("release_soon", False))
     if e["release_soon"]:
         try:
@@ -292,6 +298,17 @@ def _sentence(e, cfg, flat_before=None):
                 "so it takes the higher-timeframe bias: 1h to daily trend %s, price %s the 1h EMA50 and 4h EMA20/50." % (
                     bias_word, limit, abs(edge), "down" if bias_word == "SHORT" else "up",
                     "below" if bias_word == "SHORT" else "above"))
+    if why in ("near_monthly_support", "near_monthly_support_hold"):     # v5.2.16 (H141)
+        mo = (e.get("monthly") or {}).get("levels") or []
+        sup = [r for r in mo if 0 <= r["dist_pct"] <= 3]
+        at = (" (the %s-month %s at %s, %.1f%% below)" % (sup[0]["name"][3:], sup[0]["name"][:3], ("%.2f" % sup[0]["price"])
+                                                          if sup[0]["price"] < 10000 else "%.0f" % sup[0]["price"],
+                                                          sup[0]["dist_pct"])) if sup else ""
+        if why == "near_monthly_support":
+            return ("SIT OUT: SHORT leads, but price is within 3%% above a monthly moving average%s; no new short into "
+                    "monthly support." % at)
+        return ("HOLD %s: the odds point to SHORT, but price is within 3%% above a monthly moving average%s; no flip "
+                "short into monthly support." % (pos, at))
     if why in ("fast_trend_up_after_trail", "fast_trend_down_after_trail"):   # v5.2.15 (H138)
         up = why.startswith("fast_trend_up")
         return ("ENTER %s at the next open: flat after a trailing-stop exit, and the faster trend is %s (price %s a %s 4h "
@@ -358,6 +375,12 @@ def render(e):
         tr, e["structure"], e["regime"], "HIGH (last hour %sx normal)" % e["risk"]["shock_ratio"] if e["risk"]["high"] else "normal"))
     if e.get("levels"):
         lines.append("- Levels: %s" % e["levels"])
+    if e.get("monthly") and e["monthly"].get("levels"):                # v5.2.16
+        mo = e["monthly"]
+        lines.append("- Monthly averages (nearest): %s%s." % ("; ".join(
+            "%s %s (%+.1f%%)" % (r["name"], ("%.2f" % r["price"]) if r["price"] < 10000 else "%.0f" % r["price"],
+                                -r["dist_pct"]) for r in mo["levels"][:4]),
+            ". Price is within 3% above one: no new short" if mo.get("near_support") else ""))
     on = ", ".join("%s %s" % (k, v) for k, v in e["strategies"].items() if v != "FLAT")
     lines.append("- Library strategies: %s." % (on or "all flat"))
     if "odds" in e:

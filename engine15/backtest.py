@@ -89,6 +89,13 @@ def leverage(cfg, price, stop_dist):
     return float(min(cap, max(1.0, cfg.get("risk_per_trade", 0.02) / (stop_dist / price))))
 
 
+def size_by_stop(cfg, price, stop_dist):
+    """v5.2.16 (H141 F1): times equity so a stop-out loses about risk_per_trade, never above 1x (no stop: 1x)."""
+    if not stop_dist or stop_dist != stop_dist or price <= 0:
+        return 1.0
+    return float(min(1.0, cfg.get("risk_per_trade", 0.02) / (stop_dist / price)))
+
+
 def fast_trend_of(ev, n=None):
     """v5.2.15 (H138): the faster trend per session, +1 / -1 / 0, from one asset's evidence frame: +1 when the close
     (`px`) is above the 4h EMA20 (`ma_4h_ema20_px`) and that EMA is rising (`ma_4h_ema20_slope` > 0), -1 for the
@@ -101,7 +108,7 @@ def fast_trend_of(ev, n=None):
 
 
 def run_book(px, odds, shock, tide, unit, cfg, lo, hi, cost_mult=1.0, state=None, bias=None, guard=None, t1_of=None,
-             t2_of=None, trail_aux=None, ftrend=None):
+             t2_of=None, trail_aux=None, ftrend=None, msupport=None):
     """One asset's paper book over sessions lo .. hi-1. -> dict of per-session arrays and trades.
     `state` (the dict a previous call returned under "state") resumes a book exactly where it
     stopped: the live engine advances one session at a time this way.
@@ -136,6 +143,12 @@ def run_book(px, odds, shock, tide, unit, cfg, lo, hi, cost_mult=1.0, state=None
     i.e. the wait after a trail exit), a non-zero fast trend enters on its side at once (ENTER, reason
     "fast_trend_up_after_trail" / "..._down_..."); C, no new position (ENTER, FORCED, FLIP) against a non-zero fast
     trend anywhere: flat stays IDLE ("against_fast_trend_up" / "..._down"), a held position HOLDs ("..._hold").
+    Size by the stop (v5.2.16, H141 F1; only where cfg["size_by_stop"] is exactly True): a new position carries
+    min(1, risk_per_trade / stop distance as a share of price) times equity, so a stop-out loses about risk_per_trade
+    (never more than 1x; `leverage` is not used). Monthly support (v5.2.16, H141 F3; only where cfg["monthly_support"] is
+    exactly True AND msupport is given, monthly.near_support's per-session flag): no new short (ENTER, FORCED, FLIP to
+    -1) while the close is in the 3% band above a monthly average: flat stays IDLE ("near_monthly_support"), a held
+    long HOLDs ("near_monthly_support_hold").
     -> also "parts": [(bar, price, quantity, net usd, tag)] for the halves closed in lo .. hi-1."""
     o, h, l, c = px["open"], px["high"], px["low"], px["close"]
     n = len(c)
@@ -165,6 +178,8 @@ def run_book(px, odds, shock, tide, unit, cfg, lo, hi, cost_mult=1.0, state=None
         wait_max = None
     trail_on, wait_sig = False, False
     ft_rule = cfg.get("fast_trend") is True and ftrend is not None   # v5.2.15 (H138): gold and silver only (live.asset_cfg)
+    by_stop = cfg.get("size_by_stop") is True                     # v5.2.16 (H141 F1): BTC and ETH only (live.asset_cfg)
+    ms_rule = cfg.get("monthly_support") is True and msupport is not None   # v5.2.16 (H141 F3)
     if trail:
         t_atr, t_lo, t_hi = trail_aux["atr15"], trail_aux["sw_lo"], trail_aux["sw_hi"]
     t1, t1_hit, stop0, t2 = None, False, np.nan, None
@@ -224,7 +239,7 @@ def run_book(px, odds, shock, tide, unit, cfg, lo, hi, cost_mult=1.0, state=None
             if pos != 0 and target != pos:
                 close(i, o[i], a)
             if target != 0 and pos == 0:
-                lev = leverage(cfg, o[i], cfg["stop_units"] * unit[i - 1])
+                lev = leverage(cfg, o[i], cfg["stop_units"] * unit[i - 1]) if not by_stop else                     size_by_stop(cfg, o[i], cfg["stop_units"] * unit[i - 1])
                 q = eq * lev / o[i]
                 rb = cfg.get("risk_budget_usd")                   # total-risk cap across all books (live only)
                 r = q * cfg["stop_units"] * unit[i - 1]
@@ -278,6 +293,9 @@ def run_book(px, odds, shock, tide, unit, cfg, lo, hi, cost_mult=1.0, state=None
             elif f != 0 and a in (policy.ENTER, policy.FORCED, policy.FLIP) and target == -f:   # C: never against it
                 a, target, why = ((policy.IDLE, 0, "against_fast_trend_" + word) if pos == 0 else
                                   (policy.HOLD, pos, "against_fast_trend_%s_hold" % word))
+        if ms_rule and target == -1 and a in (policy.ENTER, policy.FORCED, policy.FLIP) and bool(msupport[i]):
+            a, target, why = ((policy.IDLE, 0, "near_monthly_support") if pos == 0 else   # v5.2.16 (H141 F3)
+                              (policy.HOLD, pos, "near_monthly_support_hold"))
         if wait_sig and pos == 0 and a == policy.FORCED and not (wait_max and idle >= wait_max):   # v5.2.8: after a
             # trail exit only a signal enters (H137: or the mandate, once trail_wait_max flat sessions have passed)
             a, target, why = policy.IDLE, 0, "wait_for_signal_after_trail"

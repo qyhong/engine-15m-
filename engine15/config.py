@@ -17,15 +17,19 @@ ESTATE = os.environ.get("ENGINE15_ESTATE", os.path.join(os.path.dirname(ROOT), "
 LIBRARY_JSON = os.path.join(ESTATE, "research", "local", "library", "strategy_library.json")
 
 # Said once in the journal (each market group's next entry) after "version" changes (live.step_group).
-VERSION_NOTE = ("think15-v5.2.15: gold and silver follow their faster trend. After a trailing stop closes a gold or "
-                "silver trade, the engine no longer waits up to 24 hours: when the last few days' trend is clear (price "
-                "above a rising 4h EMA20 is up, below a falling one is down) it re-enters that way at the next open. And "
-                "it never opens a new gold or silver trade against that trend. History (H138, 2020 to Nov 2026) put this "
-                "ahead of the old rule in both halves and on both metals, with deep falls still possible; not a proven "
-                "edge. Owner: make B+C live. Other markets and the members' books do not change.")
+VERSION_NOTE = ("think15-v5.2.16: BTC and ETH respect the monthly chart and size by the stop. Their main books "
+                "open no new short while price is within 3% above a monthly moving average (EMA or SMA of 5, 10, 20, "
+                "25, 50 or 100 months, from closed months; BTC's 100-month SMA is near 43,000), and each new BTC or ETH "
+                "trade is sized so its stop loses about 2% of the book (before, crypto was always full size, so a far "
+                "stop could lose 10%). The journal shows the nearest monthly averages. History (H141, 2020 to Nov 2026): "
+                "the losses of these books fell by about half and the deepest fall from 98% to 66%, but they still lost "
+                "over the span; not a proven edge. Owner: make F1+F3 live. The members' book and the vault do not change.")
 
 CFG = {
-    "version": "think15-v5.2.15",     # v5.2.15 (7 Dec 2026): gold and silver's fast trend (fast_trend_reentry; H138 "BC";
+    "version": "think15-v5.2.16",     # v5.2.16 (7 Dec 2026): BTC and ETH main books: size by the stop and no shorts in the
+                                      #   3% band above a monthly average (size_by_stop, monthly_support; H141 F1 + F3; owner:
+                                      #   "Make F1+F3 live"); the journal and page show the monthly averages.
+                                      # v5.2.15 (7 Dec 2026): gold and silver's fast trend (fast_trend_reentry; H138 "BC";
                                       #   owner: "Make B+C live"): after a trail exit enter on the 4h EMA20 trend when clear,
                                       #   and never open against it.
                                       # v5.2.14 (3 Dec 2026): gold and silver's main books wait at most 24 hours (96 sessions)
@@ -184,6 +188,14 @@ CFG = {
     # pooled: +52.5R vs -31.4R for v5.2.14, both halves ahead, worst fall -62.8%; at 0.05% a side the first two halves
     # still lose. Owner, 6 Dec: "i do not see the gold and silver always flat are a good move".
     "fast_trend_reentry": ("XAUUSD", "XAGUSD"),
+    # v5.2.16 (owner, 7 Dec 2026: "Where if take a shorting stance and far stop loss. The loss will be huge"; "Make F1+F3
+    # live"; H141). size_by_stop: these main books size a new trade so a stop-out loses about risk_per_trade (never above
+    # 1x; crypto was always 1x, so a 10% stop lost 10%). monthly_support: no new short while the close is in the 3% band
+    # above a monthly EMA/SMA 5..100 (engine15/monthly.py). History, BTC and ETH main books pooled: -79.0R / -$18,864 /
+    # fall -97.7% -> F3 -40.4R (registered: better), F1 + F3 -35.6R / -$10,517 / fall -66.0% (descriptive); still negative.
+    # Main books only: b_targets, b_trail_setups and the vault feed do not read these keys.
+    "size_by_stop": ("BTCUSDT", "ETHUSDT"),
+    "monthly_support": ("BTCUSDT", "ETHUSDT"),
     # v3 (owner, 10 Nov 2026): HOLD when risk is high and the edge is gone, instead of stepping
     # aside. In the replay the step-aside rule made about 770 exits and 1,000 forced re-entries a coin.
     "step_aside": False,

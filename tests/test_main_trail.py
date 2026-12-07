@@ -213,7 +213,7 @@ def test_six_markets_trail_and_the_two_target_markets_do_not():
     for a in ("USDJPY", "SPX"):
         c = live.asset_cfg(a, CFG)
         assert c["trail_stop"] is False and c["trail_wait"] is False and c["be_t1"] is True
-    assert CFG["version"] == "think15-v5.2.15" and CFG["idle_max"] == 4
+    assert CFG["version"] == "think15-v5.2.16" and CFG["idle_max"] == 4
     assert CFG["trail_wait_max"] == {"XAUUSD": 96, "XAGUSD": 96}                   # v5.2.14, owner: at most 24 hours
     for a in SIX:
         assert live.asset_cfg(a, CFG)["trail_wait_max"] == CFG["trail_wait_max"].get(a)

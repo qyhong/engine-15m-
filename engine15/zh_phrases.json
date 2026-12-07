@@ -2045,6 +2045,18 @@
 "zh-TW": "續抱多單：機率指向另一邊，但較快的趨勢向上（價格在上升的 [[0]] EMA20 之上）",
 "zh-CN": "继续持有多单：概率指向另一边，但较快的趋势向上（价格在上升的 [[0]] EMA20 之上）"
 },
+"HOLD LONG: the odds point to SHORT, but price is within [[0]] above a monthly moving average": {
+"zh-TW": "續抱多單：機率指向空方，但價格位於月線移動平均線上方 [[0]] 以內",
+"zh-CN": "继续持有多单：概率指向空方，但价格位于月线移动平均线上方 [[0]] 以内"
+},
+"HOLD LONG: the odds point to SHORT, but price is within [[0]] above a monthly moving average (the [[1]]-month EMA at [[2]], [[3]] below)": {
+"zh-TW": "續抱多單：機率指向空方，但價格位於月線移動平均線上方 [[0]] 以內（[[1]] 個月 EMA 位於 [[2]]，低於現價 [[3]]）",
+"zh-CN": "继续持有多单：概率指向空方，但价格位于月线移动平均线上方 [[0]] 以内（[[1]] 个月 EMA 位于 [[2]]，低于现价 [[3]]）"
+},
+"HOLD LONG: the odds point to SHORT, but price is within [[0]] above a monthly moving average (the [[1]]-month SMA at [[2]], [[3]] below)": {
+"zh-TW": "續抱多單：機率指向空方，但價格位於月線移動平均線上方 [[0]] 以內（[[1]] 個月 SMA 位於 [[2]]，低於現價 [[3]]）",
+"zh-CN": "继续持有多单：概率指向空方，但价格位于月线移动平均线上方 [[0]] 以内（[[1]] 个月 SMA 位于 [[2]]，低于现价 [[3]]）"
+},
 "HOLD SHORT through the release window: no flip in the hour before a high-impact US release": {
 "zh-TW": "數據公布時段內續抱空單：高影響美國數據公布前一小時內不反手",
 "zh-CN": "数据发布时段内继续持有空单：高影响美国数据发布前一小时内不反手"
@@ -3800,6 +3812,18 @@
 "SIT OUT: LONG leads, but the faster trend is down (price below a falling [[0]] EMA20)": {
 "zh-TW": "場外觀望：多方領先，但較快的趨勢向下（價格在下降的 [[0]] EMA20 之下）",
 "zh-CN": "场外观望：多方领先，但较快的趋势向下（价格在下降的 [[0]] EMA20 之下）"
+},
+"SIT OUT: SHORT leads, but price is within [[0]] above a monthly moving average": {
+"zh-TW": "場外觀望：空方領先，但價格位於月線移動平均線上方 [[0]] 以內",
+"zh-CN": "场外观望：空方领先，但价格位于月线移动平均线上方 [[0]] 以内"
+},
+"SIT OUT: SHORT leads, but price is within [[0]] above a monthly moving average (the [[1]]-month EMA at [[2]], [[3]] below)": {
+"zh-TW": "場外觀望：空方領先，但價格位於月線移動平均線上方 [[0]] 以內（[[1]] 個月 EMA 位於 [[2]]，低於現價 [[3]]）",
+"zh-CN": "场外观望：空方领先，但价格位于月线移动平均线上方 [[0]] 以内（[[1]] 个月 EMA 位于 [[2]]，低于现价 [[3]]）"
+},
+"SIT OUT: SHORT leads, but price is within [[0]] above a monthly moving average (the [[1]]-month SMA at [[2]], [[3]] below)": {
+"zh-TW": "場外觀望：空方領先，但價格位於月線移動平均線上方 [[0]] 以內（[[1]] 個月 SMA 位於 [[2]]，低於現價 [[3]]）",
+"zh-CN": "场外观望：空方领先，但价格位于月线移动平均线上方 [[0]] 以内（[[1]] 个月 SMA 位于 [[2]]，低于现价 [[3]]）"
 },
 "SIT OUT: SHORT leads, but the faster trend is up (price above a rising [[0]] EMA20)": {
 "zh-TW": "場外觀望：空方領先，但較快的趨勢向上（價格在上升的 [[0]] EMA20 之上）",
@@ -8921,6 +8945,10 @@
 "zh-TW": "不逆勢反手",
 "zh-CN": "不逆势反手"
 },
+"no flip short into monthly support": {
+"zh-TW": "不在月線支撐上方反手做空",
+"zh-CN": "不在月线支撑上方反手做空"
+},
 "no graded history yet": {
 "zh-TW": "尚無已評分的歷史",
 "zh-CN": "尚无已评分的历史"
@@ -8936,6 +8964,10 @@
 "no named setup is present": {
 "zh-TW": "目前沒有具名交易設定",
 "zh-CN": "当前没有具名交易设定"
+},
+"no new short into monthly support": {
+"zh-TW": "不在月線支撐上方開新空單",
+"zh-CN": "不在月线支撑上方开新空单"
 },
 "no new trade against it": {
 "zh-TW": "不開逆勢的新倉",
