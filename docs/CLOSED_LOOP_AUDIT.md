@@ -63,8 +63,21 @@ Deliberately not proposed:
 - An execution controller inside Mind 15. Mind 15 sends no orders; execution belongs to the vault.
 - Raising size or signal sensitivity to win back losses.
 
-## 4. Vault side (asked of the AI Trading session, 7 Dec 2026)
+## 4. Vault side (the AI Trading session's answer, 7 Dec 2026, from vault main e0ddc27; read only, no member figures)
 
-Fill tracking, per-account limits (leverage, daily loss, drawdown, liquidation distance), kill switch or reduce-only
-mode, stale or bad book handling, exchange errors and position reconciliation, alerts. The answer goes here when it
-arrives.
+| Area | Status | What the vault does |
+| --- | --- | --- |
+| Fill tracking | PARTIAL | Since 24 Nov each join's entry fill (Binance average price and quantity) is recorded, but nothing uses it. Exit fills are kept as exit records, not as slippage. Fees not recorded. Slippage against the book's entry, stop or exit is not computed or reported. |
+| Per-account limits | EXISTS, one gap | Leverage ceilings (overall and per coin), per-order and per-coin size caps, a daily loss brake (% of balance), a refusal when the stop is wider than 1/(2 x leverage), no entry when the stop is too close to liquidation. **No max-drawdown limit** (only the daily brake). |
+| Kill / pause | EXISTS | Kill levels 1-3, manual (owner or CLI), only ever stop trading. Members can pause themselves. Automatic pause per member on a second rejected join, an unknown entry state, a failed or lost protective stop, or quantity found without a resting stop. Exits are reduce-only. |
+| Stale or bad book | EXISTS | A book older than 30 minutes, or an older stamp replayed, is refused; unknown keys are refused; joins only inside the entry window or near the entry, never past T1; on a fast flip the exit goes first. |
+| Exchange problems | EXISTS | Rejections counted (the second pauses the member), partial fills handled, retries with back-off, exchange quantity reconciled against the vault's, a missing stop pauses and alarms. A separate scheduled exchange-side stop check is queued, not built. |
+| Alerts | EXISTS | Router alarms to a log on the SG box plus a Telegram ping (counts and times only). |
+
+What this changes in section 2:
+- Gap 1 (fills) stands: the entry fills are recorded but never compared; exit slippage and fees are not recorded.
+  An entry-only export (coin, side, slippage in bps; about a dozen joins since 24 Nov) is easy, and needs the owner's
+  word before anything leaves the box. Exit slippage needs a new record on the vault side.
+- Gap 2 (drawdown): the members have a daily loss brake but no drawdown limit, so fix C is relevant to them too.
+- The execution inner loop the brief asks for (rejections, partial fills, stale books, reconciliation, kill and pause,
+  reduce-only exits) largely exists in the vault already.
