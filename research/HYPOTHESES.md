@@ -8798,3 +8798,29 @@ loss and the fall but none turns the grid or the fade positive. Grid at the engi
 holdout -$652; fall -9.9%). Fade: E -$4,926, A -$9,662, M -$8,464, X -$955 (h1 +$372, h2 -$1,328). At 0.05% a side every
 cell loses in every half. Grid trades win 55-58% of the time; the losers are larger. **Verdict: "no sideways strategy
 shown to hold, with or without a flat-trend filter"**: the grid idea is dropped. History only.
+
+## H143. A drawdown brake for the VIP members' BTC/ETH longs (registered 07 Dec 2026, 18:22 UTC, before any H143 number was computed)
+
+**Why.** The closed-loop audit (docs/CLOSED_LOOP_AUDIT.md, 7 Dec) found that the members have a daily loss brake in the
+vault but no rule for a long fall, and no Mind 15 book reacts to its own drawdown. The owner, offered a drift alarm (B)
+and a drawdown brake tested on history first (C): **"Can we start B and C"**.
+
+**Trades (fixed now).** The members' path as H135 candidate A: the trail Setups book's LONG setups from H133's live run
+(research/out/h133_centred_prior/trades_live_<coin>.csv), joined when the opening Lead is at least 5.0 (BTC) / 3.0 (ETH);
+each trade in its own R (costs in). BTC and ETH pooled, ordered by entry time. A brake's state at a trade's entry is read
+ONLY from trades of the full-size path that closed before that entry (no look-ahead; the brake watches the rule's own
+curve, so a paused path can still come back).
+
+**Variants (fixed now).**
+- V0: every trade at full size (today).
+- D1 half after a fall: when the full-size path's summed R is 10R or more below its peak, new trades at half size; back
+  to full once the fall is 5R or less.
+- D2 pause after a fall: the same levels, but new trades are skipped instead of halved.
+- L1 half after a losing run: after 3 closed losses in a row, new trades at half size until the next closed win.
+- L2 pause after a losing run: after 4 closed losses in a row, skip new trades until the next closed win.
+
+**Verdict, fixed now.** A variant is "better" if its worst fall (summed R in exit order) is at least 25% smaller than
+V0's AND its summed R is at least 80% of V0's in the first half (entries before 2023-06-08) AND in the second half; at
+least 20 trades must be taken at reduced size or skipped, else "too few cases to judge". Reported: summed R, R a year,
+worst fall, holdout (2025-11-11 on), trades braked, each coin. If several are better: the one with the most summed R.
+None: "no brake shown to help". History only; a member rule is the owner's and the vault session's decision.
