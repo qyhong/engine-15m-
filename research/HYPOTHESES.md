@@ -8721,3 +8721,33 @@ second half). **Verdict: "no extra long rule shown to hold".** Said plainly: non
 breakout, RSI bounce) makes money on its own. The trail book's own longs taken in a fast up trend, with no Lead bar,
 come close to A's total with almost three times the setups, but each setup earns less and the newer half is weaker,
 so as an addition to A it subtracts. History only; not a proven edge.
+
+## H141. BTC and ETH shorts with far stops and near monthly support: size by the stop, skip far stops, no shorts near a monthly average (registered 07 Dec 2026, 11:53 UTC, before any H141 number was computed)
+
+**Why.** The owner (7 Dec): **"The btc and eth do not have higher weightage scoring when price is trading all time low
+also on monthly chart"**, **"Important exponential or simple moving average like 5,10,20,25,100,200 where can see btc
+41-42k are key support on monthly time frame for btc"**, **"Where if take a shorting stance and far stop loss. The loss
+will be huge"**, then **"Yee"** (yes, run it). Crypto trades are full size (1x, `backtest.leverage`), so a stop-out loses
+the stop distance: the BTC short opened 5 Dec at 44,764 has its stop 10.3% away (about 10% of the book). BTC's 100-month
+SMA (Binance closes from Aug 2017) is about 43,180.
+
+**Book and variants (fixed now).** BTC and ETH main books through `backtest.run_book` exactly as H138 does for the metals
+(live v5.2.15 config: the trail, the wait; odds mixed as live; birth to 2026-11-30 23:45; cost 0.10% a side), changes
+through wrappers in the research script only (no engine file changes):
+- V0 live.
+- F1 "size by the stop": `leverage` = min(1, 0.02 / stop distance as a share of price), so a stop-out loses about 2% of
+  the book (below 1x allowed; never above 1x).
+- F2 "skip far stops": no new position (ENTER, FORCED, FLIP) when its stop (2 x 1.5 x ATR(1h) at the deciding close)
+  is more than 6% of the price away; flat stays IDLE, a held position HOLDs.
+- F3 "no shorts near monthly support": no new short while the close is between the level and 3% above it, for any of
+  the monthly EMA and SMA 5, 10, 20, 25, 50, 100 computed from CLOSED months before the current one (an average that
+  cannot be computed is skipped). BTC monthly closes from Bitstamp BTC/USD daily (from 2011) before Binance's Aug 2017
+  start, Binance after; ETH from Binance (Aug 2017 on).
+- F23 = F2 + F3; F123 = all three.
+
+**Verdict, fixed now.** F2, F3, F23 are "better" if summed R is above V0's in the first half (before 8 Jun 2023) AND the
+second half, BTC and ETH pooled. F1 and F123 change size, not R: "better" if the pooled worst fall is at least 5 points
+shallower than V0's AND net $ is positive in both halves. Reported: trades a year, net $, worst fall, holdout (2025-11-11
+on), each coin, how many decisions each rule blocked, and the sessions spent inside F3's band. If F3 blocks fewer than 20
+decisions in history its verdict is "too few cases to judge". History only; not a proven edge; the members' sizes and
+rules stay the vault session's and the owner's.
