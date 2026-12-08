@@ -90,3 +90,74 @@ def test_night_cards_wait_until_seven_sgt():
     tn.release_held(st, ev, day)
     tn.hold_or_send(st, ev, "card B", day)
     assert ev == ["card A", "card B"] and st["night_held"] == []
+
+
+def _fall_run(rs, st=None):
+    """Settle one joined BTC long per R in `rs` (one check each) and collect the fall-from-best cards."""
+    st = st if st is not None else {}
+    rows = st.pop("_rows", [])
+    cards = []
+    for r in rs:
+        i = len(rows)
+        op = "2026-12-%02dT%02d:00:00Z" % (10 + i // 12, (2 * i) % 24)
+        cl = "2026-12-%02dT%02d:30:00Z" % (10 + i // 12, (2 * i) % 24)
+        st, _ = mv.update(st, {"closed_setups": list(rows)}, feed("BTCUSDT", "LONG", op, 8.0, "ENTER"), None,
+                          now_utc="2026-12-08T00:00:00Z")
+        rows.append({"symbol": "BTCUSDT", "side": "LONG", "opened_utc": op, "closed_utc": cl, "r": r,
+                     "why_out": "TRAIL_STOP"})
+        st, _ = mv.update(st, {"closed_setups": list(rows)}, {"pos": {}}, None)
+        c = mv.drawdown_update(st)
+        if c:
+            cards.append(c)
+    st["_rows"] = rows
+    return st, cards
+
+
+def test_fall_warns_at_15r_then_trips_at_20r_each_once():
+    st, cards = _fall_run([3.0] + [-1.0] * 14)          # best +3, now -11: 14R down
+    assert cards == [] and st["dd"]["level"] == 0 and st["dd"]["peak"] == 3.0
+    st, cards = _fall_run([-1.0], st)                    # 15R down
+    assert len(cards) == 1 and "15R below its best" in cards[0] and "paper copy" in cards[0]
+    assert "not their real results" in cards[0]
+    st, cards = _fall_run([-1.0] * 5 + [1.0, -1.0], st)  # 20R, back to 19R, 20R again
+    assert len(cards) == 1 and "20R breaker would trip now" in cards[0] and st["dd"]["level"] == 20.0
+    st, cards = _fall_run([-2.0, 3.0, -3.0], st)        # deeper, bouncing, never back under 10R: no repeat
+    assert cards == []
+    assert st["dd"]["n"] == 26 and set(st["dd"]) == {"cum", "peak", "n", "level"}
+
+
+def test_fall_recovers_under_10r_and_can_warn_again():
+    st, cards = _fall_run([-1.0] * 15)
+    assert len(cards) == 1 and "15R" in cards[0]
+    st, cards = _fall_run([2.0, 2.0], st)                # 11R down: not yet recovered
+    assert cards == []
+    st, cards = _fall_run([1.5], st)                     # 9.5R down
+    assert len(cards) == 1 and "back within 10R" in cards[0] and st["dd"]["level"] == 0
+    st, cards = _fall_run([-6.0], st)                    # 15.5R down again: a new crossing
+    assert len(cards) == 1 and "15R below its best" in cards[0]
+
+
+def test_fall_jump_past_both_sends_the_20r_card_only_and_skips_unjoined():
+    st = {"settled": [
+        {"symbol": "BTCUSDT", "opened_utc": "2026-12-08T01:00:00Z", "closed_utc": "2026-12-08T02:00:00Z", "r": -9.0,
+         "joined": False},
+        {"symbol": "ETHUSDT", "opened_utc": "2026-12-08T01:00:00Z", "closed_utc": "2026-12-08T03:00:00Z", "r": -12.0,
+         "joined": True},
+        {"symbol": "BTCUSDT", "opened_utc": "2026-12-08T00:00:00Z", "closed_utc": "2026-12-08T01:00:00Z", "r": -9.0,
+         "joined": True}]}
+    c = mv.drawdown_update(st)
+    assert "20R breaker" in c and "15R below" not in c and st["dd"]["cum"] == -21.0 and st["dd"]["n"] == 2
+    assert mv.drawdown_update(st) is None                # nothing new, nothing repeated
+    assert mv.drawdown_update(None) is None
+
+
+def test_fall_cards_are_held_at_night():
+    from datetime import datetime, timezone
+    from engine15 import telegram_notify as tn
+    st, cards = _fall_run([-1.0] * 15)
+    tst, ev = {}, []
+    night = datetime(2026, 12, 8, 16, 0, tzinfo=timezone.utc)          # 00:00 SGT
+    tn.hold_or_send(tst, ev, cards[0], night)
+    assert ev == [] and tst["night_held"] == [cards[0]]
+    tn.release_held(tst, ev, datetime(2026, 12, 8, 23, 5, tzinfo=timezone.utc))      # 07:05 SGT
+    assert ev == [cards[0]]

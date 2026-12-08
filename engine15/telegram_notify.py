@@ -109,6 +109,9 @@ MEMBERS' TRADES BELOW THEIR HISTORY (plan M1 + M10, owner 7 Dec 2026: "Ok do the
   3.0 ETH, the FORCED skip after a losing first stop; rule as the AI Trading session gave it on 8 Dec 2026) and sends one
   card when their last 20 joined trades fall below history's 5th percentile (engine15/members_bands.json), one when back.
   It reads data/vault_feed_state.json (the Lead and word the vault was told) and setups.json; alert only.
+  The same copy's fall from its best point (members_view.drawdown_update; advice item 1, 8 Dec 2026): one card when the
+  summed R of its joined trades first falls 15R below its peak, one at 20R (the proposed vault breaker,
+  docs/MAX_DD_BREAKER_PROPOSAL.md, would trip; it is not built), one when back under 10R. Paper copy only; night hold.
 
 THE KEY: read from a file the owner places (TOKEN_FILE, chmod 600); never printed, logged or stored anywhere else.
 THE CHAT: the first chat that sends /start is locked in (state file); every other chat is ignored. No key file = it waits.
@@ -2014,6 +2017,10 @@ def check(st, tok, send=True, now=None):
         hold_or_send(st, ev, card, now)
     except Exception as e:                                            # never stops the other alerts
         print(time.strftime("%Y-%m-%d %H:%M:%S"), "members check failed: %s" % type(e).__name__, flush=True)
+    try:                                                              # members' paper copy: fall from its best (15R / 20R / back)
+        hold_or_send(st, ev, members_view.drawdown_update(st.get("members")), now)
+    except Exception as e:                                            # never stops the other alerts
+        print(time.strftime("%Y-%m-%d %H:%M:%S"), "members fall check failed: %s" % type(e).__name__, flush=True)
     try:                                                              # prices stopped / back (setups.json, read only)
         st["feed_stale"], card = feed_stale_update(st.get("feed_stale"), _load(SETUPS), now)
         if card:

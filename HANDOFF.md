@@ -472,6 +472,11 @@ page repo (the AI Trading session deploys).
 
 ## Open items
 See the task tables and the dated status notes at the end of `docs/CHARTER.md`.
+- **Dated checks.** 10 Dec 2026 and 10 Feb 2027: the charter reviews. 7-8 Jan 2027: the RL interim reads (above).
+  **8 Mar 2027: the centred cards** (`m_centred_trail`, H133-H135): kept off on 8 Dec 2026 per the risk advice
+  (`docs/RISK_RECOMMENDATIONS_20261208.md`, "Follow-up, 8 Dec"); look again with about 20 paper long joins. New Lead
+  bars need their own registered test first, and the AI Trading session told before any switch. Exit fills (H149): read
+  once 30 member exits exist (`research/read_exit_fills.py`).
 - **Bars note (15 Nov 2026):** `data.load("BTCUSDT"/"ETHUSDT")` returns Binance SPOT 15m bars (the stored bar matches the
   spot kline exactly); funding comes from the USD-M perpetual. The perpetual's own klines are fetched by
   `sources/cryptox.py` for the spot-vs-perp card.
