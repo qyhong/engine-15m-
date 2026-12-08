@@ -9050,3 +9050,33 @@ reported point by point so it is seen which part fails. The wording either way i
 has been looked at many times, the last year was already read by H133, and the centring rule itself was chosen with
 this history in view. Research only: no engine code, live setting, book or vault filter changes on this result.
 Code: research/h150_weather_score.py (written after this registration), run on the server at nice 19.
+
+**H150 result (8 Dec 2026; research/h150_weather_score.py, research/out/h150_weather_score/; server, nice 19, 696 s).**
+The centred Lead rebuilt by H133's code reproduces H133 exactly (53.91% / 55.90%, 46,161 strong calls, holdout 51.90% on
+4,638). All five points hold: **"not luck on history"**. On history, not proven; no forward evidence yet.
+1. **PASS.** First half: up calls right 55.11% (10,476) against a usual 50.21% up; down calls right 53.14% (16,300)
+   against a usual 49.79% down. Second half: up 57.58% (9,699) against 50.12%; down 54.21% (9,686) against 49.88%.
+2. **PASS.** First half: Lead 53.91%, always down 49.91%, follow the last 30 days 52.77%. Second half: Lead 55.90%,
+   always down 48.31%, 30 days 52.32%. The 30-day parrot is the better one in both; the margin in the first half is
+   1.1 points.
+3. **PASS.** Where the Lead and the 30-day parrot disagree, the Lead is right 51.88% (8,064 rows) in the first half and
+   56.31% (5,491) in the second.
+4. **PASS.** Against 10,000 date-shifted Leads (every source at least 30 days away; shifted mean 49.92%): whole span
+   real 54.75%, best shifted draw 54.55%, p = 0.0001; first half p = 0.0189 (95th percentile of the draws 53.03%, best
+   56.54%); second half p = 0.0001.
+5. **PASS.** Rising years pooled (BTC and ETH alike: 2020, 2021, 2023, 2024): up calls 55.87% against 50.88%, down calls
+   52.91% against 49.12%; Lead 54.29% against 48.82% (always down) and 52.92% (30 days). Falling years pooled (2022,
+   2025, 2026): up 57.24% against 49.19%, down 54.54% against 50.81%; Lead 55.58% against 50.01% and 51.97%.
+
+Weak spots, description only (they decide nothing, and are said so the result is not over-read): **2020 fails by
+itself** (Lead 49.08%, below the 30-day parrot's 52.17%; down calls 48.02% barely above the usual 47.42%, up calls
+below the usual share). **The holdout (11 Nov 2025 on) is thin**: Lead 51.90% against parrots at 49.40% and 49.91%;
+its down calls are right 50.98% against a usual 50.82% down, which is no better than the usual weather; its up calls
+53.64% against 49.18%. ETH alone in the first half is below the 30-day parrot (52.54% against 52.96%) and under half
+where it disagrees with it (49.37%). The first-half margins (point 2 by 1.1 points, point 4 at p = 0.019) are the
+narrowest of the passes. The score is about the direction of strong calls within 24 hours, not about the trail book's
+money: H145's "shorts lose on history" and the members' longs-only rule stand as they were. Smoke runs before the full
+run (a slice to Feb 2021, 300 draws, to test the code) printed that slice's numbers; none is reported. History was
+looked at many times, the centring rule was chosen with this history in view, and the last year was already read by
+H133. Nothing live changes on this result; the forward read of the live centred Lead (the review's alternative B) is
+still the only clean evidence.
