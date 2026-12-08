@@ -118,3 +118,30 @@ the AI Trading session told first.
 
 **You would need to say yes to:** the AI Trading session switching the record ON, and a small export leaving the
 box (coin, side, bps and fee only; no member figures).
+
+---
+
+## Follow-up, 8 Dec
+
+**1. The 20R breaker.** Not built in the vault (that is the AI Trading session's, on your yes there). The spec to
+forward is docs/MAX_DD_BREAKER_PROPOSAL.md. Mind 15 now watches its paper copy of the members' trades and sends a
+card at 15R below its best, at 20R ("the proposed breaker would trip now") and when back under 10R. Paper copy
+only, not the members' real results.
+
+**2. Centred cards: kept off.** Live paper record of `m_centred_trail`, read on the server (scoreboard of 05:03 UTC,
+8 Dec; BTC and ETH, trades closed since its start on 3 Dec 09:00 UTC):
+
+| Book | Trades | Sum R | Won | Longs |
+| --- | --- | --- | --- | --- |
+| `m_centred_trail` (centred, paper) | 8 | +4.95R | 6 | 0 |
+| `b_trail_setups` (today's book, same days) | 6 | +2.57R | 4 | 0 |
+
+- Every trade was a short. Both books are short on both coins now.
+- So there is no long trade yet: nothing on what members would get. Four days of shorts in a falling market say
+  nothing either way.
+- Decision record: **kept off on 8 Dec 2026 per the risk advice; look again on 8 Mar 2027, about 20 paper long
+  joins.** New Lead bars would need their own registered test. `centred_prior_groups` stays empty.
+
+**3. Exit prices.** The AI Trading session switched its exit-fills record ON at 04:59 UTC on 8 Dec. Mind 15 has a
+reader for its export (`research/read_exit_fills.py`), registered as H149 before any number exists. Read after 30
+exits.
