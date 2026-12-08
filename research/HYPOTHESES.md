@@ -9081,7 +9081,7 @@ looked at many times, the centring rule was chosen with this history in view, an
 H133. Nothing live changes on this result; the forward read of the live centred Lead (the review's alternative B) is
 still the only clean evidence.
 
-## H151. A better helper for the members' longs: can BTC AND ETH both make 49R on the centred Lead without curve-fitting? (registered 08 Dec 2026, 12:20 UTC, before any H151 number was computed)
+## H151. A better helper for the members' longs: can BTC AND ETH both make 49R on the centred Lead without curve-fitting? (registered 08 Dec 2026, 12:16 UTC, before any H151 number was computed)
 
 **Why.** Since think15-v5.2.17 (8 Dec, 11:35 UTC) BTC and ETH run on the centred Lead (H133). On history the members'
 BTC longs went from +37.5R to +49.3R, but their ETH longs fell from +49.1R to +23.2R at the same 3.0 bar (H134, H135).
