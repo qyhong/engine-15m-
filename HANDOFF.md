@@ -477,6 +477,9 @@ See the task tables and the dated status notes at the end of `docs/CHARTER.md`.
   centred Lead on 8 Dec 2026 ("Yes, swap now"; think15-v5.2.17, deployed 11:35 UTC). The 8 Mar date stays as a read
   of the live centred Lead (about 20 long joins); skill-or-luck review: `docs/SUNNY_RAINY_REVIEW_20261208.md`. Exit fills (H149): read
   once 30 member exits exist (`research/read_exit_fills.py`).
+  **H152 (ETH on the old Lead, paper):** `m_old_lead_trail` beside `m_centred_trail` since think15-v5.2.18. 8 Mar 2027
+  look, no verdict; read at 30 closed OLD ETH joins or 8 Jun 2027:
+  `py -3 research/h152_read.py data/shadow_state.json` (read only).
 - **Bars note (15 Nov 2026):** `data.load("BTCUSDT"/"ETHUSDT")` returns Binance SPOT 15m bars (the stored bar matches the
   spot kline exactly); funding comes from the USD-M perpetual. The perpetual's own klines are fetched by
   `sources/cryptox.py` for the spot-vs-perp card.

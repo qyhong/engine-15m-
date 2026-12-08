@@ -195,6 +195,15 @@ try:
     MINDS[centred_mind.NAME] = {"title": centred_mind.TITLE, "module": centred_mind, "label": centred_mind.LABEL}
 except Exception:                                                # ... nor on this one
     pass
+try:
+    # H152 (registered 8 Dec 2026; owner: "let fable 5.2 manage this", "You control"): m_centred_trail's twin on the
+    # OLD Lead, the level intercepts of before v5.2.17 (engine15/old_lead_mind.py). After m_centred_trail, whose
+    # readings-times-weights it reuses. NOT passed, paper only; the live engine, the Setups page, the signals and the
+    # vault never read it.
+    from . import old_lead_mind  # noqa: E402  (it imports shadows only inside its functions)
+    MINDS[old_lead_mind.NAME] = {"title": old_lead_mind.TITLE, "module": old_lead_mind, "label": old_lead_mind.LABEL}
+except Exception:                                                # ... nor on this one
+    pass
 TARGET_COLS =["fib_1h_dir", "fib_1h_t1_px", "fib_1h_t2_px", "fib_4h_dir", "fib_4h_t1_px", "fib_4h_t2_px",
                "reach_24h_med_pct"]
 TRADE_COLS = ["t_in_ms", "t_out_ms", "i_in", "i_out", "side", "p_in", "p_out", "why_in", "why_out", "pnl_pct",

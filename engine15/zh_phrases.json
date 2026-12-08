@@ -3165,6 +3165,10 @@
 "zh-TW": "原油波動率",
 "zh-CN": "原油波动率"
 },
+"Old-Lead mind (H152): the trail rule on [[0]] and [[1]] with every card even at a zero reading, as before the centred Lead": {
+"zh-TW": "舊版領先值心智（H152）：在 [[0]] 和 [[1]] 上採用移動停損規則，每張卡片在讀數為零時保持中立，與改用居中領先值之前相同",
+"zh-CN": "旧版领先值心智（H152）：在 [[0]] 和 [[1]] 上采用移动止损规则，每张卡片在读数为零时保持中立，与改用居中领先值之前相同"
+},
 "Oman crude OSP falls to [[0]] a barrel for January": {
 "zh-TW": "阿曼原油 1 月官方售價降至每桶 [[0]]",
 "zh-CN": "阿曼原油 1 月官方售价降至每桶 [[0]]"

@@ -1059,4 +1059,8 @@ max DD 79%); momentum -100%; random -95% +- spread. Waiting for the owner's revi
   docs/RISK_RECOMMENDATIONS_20261208.md (a 20R circuit-breaker on new joins; centred cards stay off, look again 8 Mar
   2027, later overruled the same day by the owner: v5.2.17; switch on the exit-fills record and read it after 30 exits). Recommendations only: decisions are the owner's,
   the vault's with the AI Trading session.
+- **think15-v5.2.18: the H152 paper shadow `m_old_lead_trail`** (8 Dec 2026; owner: "let fable 5.2 manage this", "You
+  control"). `m_centred_trail`'s twin on the Lead as it stood before v5.2.17 (`engine15/old_lead_mind.py`), to see
+  forward whether ETH's longs do better on the old Lead. Changes nothing live; paper only, never the page's Setups, the
+  signals or the vault. Read with `research/h152_read.py`: no verdict before 30 closed joined ETH longs, or 8 Jun 2027.
 

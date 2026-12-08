@@ -17,16 +17,18 @@ ESTATE = os.environ.get("ENGINE15_ESTATE", os.path.join(os.path.dirname(ROOT), "
 LIBRARY_JSON = os.path.join(ESTATE, "research", "local", "library", "strategy_library.json")
 
 # Said once in the journal (each market group's next entry) after "version" changes (live.step_group).
-VERSION_NOTE = ("think15-v5.2.17: BTC and ETH read their cards from a fair middle. Before, each card counted as no view "
-                "only at a reading of zero, so cards whose readings are never negative (Support and resistance most of all) "
-                "kept leaning one way; now each card is even at its usual reading over its training rows (H133). The Lead "
-                "on BTC and ETH changes, and it is usually smaller than before. History (H133): the members' book went "
-                "from +44.0R to +72.9R, better in both halves; oil got worse, so only crypto changes. Paper shadow since "
-                "3 Dec (m_centred_trail). Not a proven edge. Owner: \"Yes, swap now\" (8 Dec 2026). A running setup keeps "
-                "the Lead it opened with.")
+VERSION_NOTE = ("think15-v5.2.18: nothing live changes. A second paper mind (m_old_lead_trail, H152) runs the trailing-stop "
+                "rule on BTC and ETH with the Lead as it stood before v5.2.17, beside the paper mind on the centred "
+                "Lead, to see forward whether ETH does better on the old one. It never reaches members. No verdict "
+                "before 30 closed ETH longs that pass its bar. The engine's own decisions, entries and Lead do not "
+                "change.")
 
 CFG = {
-    "version": "think15-v5.2.17",     # v5.2.17 (8 Dec 2026): BTC and ETH voices even at their training-average reading
+    "version": "think15-v5.2.18",     # v5.2.18 (8 Dec 2026): adds the H152 paper shadow m_old_lead_trail (engine15/
+                                      #   old_lead_mind.py: m_centred_trail's twin on the pre-v5.2.17 Lead) and the opening
+                                      #   Lead kept in both paper minds' own records. Changes nothing live: no constant, no
+                                      #   reading, no book the page, the signals or the vault read.
+                                      # v5.2.17 (8 Dec 2026): BTC and ETH voices even at their training-average reading
                                       #   (centred_prior_groups = ("crypto",); H133; owner: "Yes, swap now").
                                       # v5.2.16 (7 Dec 2026): BTC and ETH main books: size by the stop and no shorts in the
                                       #   3% band above a monthly average (size_by_stop, monthly_support; H141 F1 + F3; owner:
