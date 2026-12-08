@@ -8954,3 +8954,37 @@ coins in the late year, so Q1 fails. Q2 (longs only) needs the positions and was
 the same (research/out/rl_diag/RL_DIAG_20261207.md: the AI's own share about -$80, the trend backup's about +$10,600).
 **Verdict: "the AI adds nothing shown over the trend rule"; decision: no Phase 7 retrain.** RL tasks 3-5 close here. RL
 on direction stays parked until a genuinely new input (14 Nov agreement); the RL books keep running on paper as before.
+
+## H149. What member exits really cost: slippage and fees on the vault's exit fills (registered 08 Dec 2026, 05:16 UTC, before any exit-fill row was read; none existed on the laptop; descriptive, with fixed reading lines)
+
+**Why.** The paper books assume 10 bps a side for crypto, fee and slippage together (CFG["cost_side"] 0.0010); nobody
+has measured what the members' real exits cost. Entries were read on 19 joins (about 0 to 4 bps, all shorts); exits
+never, and stops fill in fast moves. Risk advice item 3 (docs/RISK_RECOMMENDATIONS_20261208.md, 8 Dec): switch the
+exit-fills record on, read it after 30 exits. The AI Trading session switched the record ON at 04:59 UTC on 8 Dec
+2026; its exporter (vault side, that session's, on the owner's yes) writes one CSV row per member exit: coin, side,
+exit kind, trade opened utc, exit utc, meant price, avg price, slippage_bps_positive_worse, fee bps of notional (empty
+= unknown; no member, amount or quantity). Mind 15 never reads the vault itself; it reads that file only.
+
+**Question.** Per exit kind and per side: how far from the meant price do member exits fill, and what do fees add, in
+bps and in R; is that within the paper book's 10 bps a side?
+
+**Method (fixed now).** research/read_exit_fills.py, on the exported CSV. Per (exit kind, side) and for all rows pooled:
+count; mean and median slippage (bps, positive = worse); mean fee (bps of notional); mean slippage + fee; the share of
+rows with an unknown slippage or fee (a slippage cell left empty is taken from the two prices when both are there, and
+counted apart); every row with slippage over 100 bps, listed for a look by hand (a third of an R at a typical 300 bps
+stop). Cost in R per trade = (slippage + fee) / the trade's own stop distance in bps (entry to first stop of the
+b_trail_setups trade on that coin and side opened at most 60 minutes before the row's "trade opened utc", from the book's
+trade files when given); when the stop is not found, at 300 bps, and the report says how many rows used it. Beside it:
+the excess over the paper's 10 bps, in bps and in R at 300 bps.
+
+**Reading lines, fixed now (all rows pooled, rows with both slippage and fee known).**
+- Fewer than 30 such exits: **"too few to read"** (a peek at 10 only checks that the record works).
+- Mean slippage + fee per exit above 25 bps: **"worrying"** (about 0.05R a trade at a 300 bps stop beyond the paper
+  cost, near a third of the 0.17R an average member trade made in history); then the main tests are re-run at the real
+  cost.
+- Otherwise, at or below 10 bps: **"within what the paper book assumes"**; above 10 and up to 25 bps: **"worse than
+  paper but under the line"**.
+- Any single exit with slippage over 100 bps: looked at by hand whatever the verdict.
+The same lines are printed for each (exit kind, side) group as description only; the stop exits on longs are the first
+group to look at (members are long only since 3 Dec). Descriptive: no rule changes on this read alone; any change to
+the paper cost is a new version and the owner's decision.
