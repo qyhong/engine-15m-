@@ -115,6 +115,27 @@ def test_disk_low_alert_once_then_ok(monkeypatch):
     assert any("disk OK again" in e for e in ev) and not st["disk_low"]
 
 
+def test_members_fall_card_goes_out_by_day_and_waits_at_night(monkeypatch):
+    """members_view.drawdown_update is wired into check() through hold_or_send (advice item 1, 8 Dec 2026)."""
+    monkeypatch.setattr(tn, "_load", lambda p, d=None: page() if p.endswith("page.json") else score())
+    monkeypatch.setattr(tn, "refit_marks", lambda: [0, 0])
+    monkeypatch.setattr(tn, "disk_free_gb", lambda path=None: 50.0)
+
+    def members():
+        return {"since": "2026-12-01T00:00:00Z", "seen": {},
+                "settled": [{"symbol": "BTCUSDT", "opened_utc": "2026-12-08T%02d:00:00Z" % h,
+                             "closed_utc": "2026-12-08T%02d:30:00Z" % h, "r": -1.0, "joined": True} for h in range(15)]}
+    day = datetime(2026, 12, 9, 2, 0, tzinfo=timezone.utc)            # 10:00 SGT
+    st, ev = tn.check({"members": members()}, None, now=day)
+    assert sum("Members' paper copy: 15R below its best" in e for e in ev) == 1
+    st, ev = tn.check(st, None, now=day)
+    assert not any("Members' paper copy" in e for e in ev)            # once per crossing
+    night = datetime(2026, 12, 9, 15, 0, tzinfo=timezone.utc)         # 23:00 SGT
+    st, ev = tn.check({"members": members()}, None, now=night)
+    assert not any("Members' paper copy" in e for e in ev)
+    assert any("15R below its best" in c for c in st.get("night_held", []))
+
+
 # ------------------------------------------------------------------ data health and the weekly calibration card
 def feeds_page(t, **readings):
     p = page()

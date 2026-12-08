@@ -24,6 +24,14 @@ between two checks, or before this module started) counts as "Lead unknown": not
 The alarm: the members' last WINDOW joined trades against the same rule's runs on history (engine15/members_bands.json,
 research/build_members_bands.py; H135 candidate A), LOW below history's 5th percentile of summed R or share won, BACK
 at or above the 10th on both. The members trade about 75 times a year, so the first reading comes after WINDOW trades.
+
+The fall from the best point (advice item 1, docs/RISK_RECOMMENDATIONS_20261208.md; 8 Dec 2026): drawdown_update sums
+the copy's joined trades' R in close order (each trade counted once, marked "dd" in "settled") and keeps only the running
+sum, its peak (from 0 at the start of the watch), the count and the level reached ("dd" in the state). Cards, each once
+per crossing: DD_WARN (15R) below the best, DD_TRIP (20R: the proposed vault breaker, docs/MAX_DD_BREAKER_PROPOSAL.md,
+would trip now), and "recovered" when the fall is back under DD_BACK (10R) after either. A jump past both in one check
+sends the 20R card only. Paper copy only, never the members' real results; the breaker itself is not built here (it
+would live in the vault). Night hold as above.
 """
 import json
 import os
@@ -34,6 +42,7 @@ BARS = {"BTCUSDT": 5.0, "ETHUSDT": 3.0}
 LONGS_ONLY_FROM = "2026-12-03T07:26:50Z"
 LAG_MIN, MAX_HOURS = 15, 24
 KEEP = 300                       # settled setups kept in the state
+DD_WARN, DD_TRIP, DD_BACK = 15.0, 20.0, 10.0   # R below the copy's best point: warn, proposed breaker, recovered
 
 
 def _ms(s):
@@ -162,3 +171,45 @@ def update(prev, setups, feed, bands, now_utc=None):
         return st, (u"✅ <b>Members' trades back inside their history</b>\n"
                     u"Last %d setups the members' rule takes (paper copy): %+.1fR, %.0f%% won." % (v["n"], v["sum_r"], v["won_pct"]))
     return st, None
+
+
+def drawdown_update(st):
+    """-> card or None. Counts the copy's joined settled trades not counted yet (close order) into st["dd"]: running
+    sum of R, its peak (from 0) and the level reached (0, DD_WARN or DD_TRIP). One card per crossing; read only."""
+    if not isinstance(st, dict):
+        return None
+    d = st.get("dd") if isinstance(st.get("dd"), dict) else {}
+    d = st["dd"] = {"cum": float(d.get("cum", 0.0)), "peak": float(d.get("peak", 0.0)), "n": int(d.get("n", 0)),
+                    "level": d.get("level", 0) if d.get("level") in (0, DD_WARN, DD_TRIP) else 0}
+    new = sorted((x for x in st.get("settled", []) if x.get("joined") and not x.get("dd")
+                  and isinstance(x.get("r"), (int, float))),
+                 key=lambda x: (x.get("closed_utc") or "", x.get("symbol") or ""))
+    worst = d["peak"] - d["cum"]
+    for x in new:
+        x["dd"] = 1
+        d["cum"] = round(d["cum"] + x["r"], 4)
+        d["peak"] = max(d["peak"], d["cum"])
+        d["n"] += 1
+        worst = max(worst, d["peak"] - d["cum"])
+    fall = d["peak"] - d["cum"]
+    nums = (fall, d["peak"], d["cum"], d["n"])
+    if d["level"] != DD_TRIP and worst >= DD_TRIP:
+        d["level"] = DD_TRIP
+        return (u"\U0001F6D1 <b>Members' paper copy: 20R below its best</b>\n"
+                u"The proposed 20R breaker would trip now.\n"
+                u"Down %.1fR from its best point (best %+.1fR, now %+.1fR, %d trades).\n"
+                u"That breaker is not built: the vault has no such limit yet, so members still join as before. "
+                u"A person should look.\n"
+                u"This is the paper copy of the members' trades, not their real results. Nothing was changed." % nums)
+    if d["level"] == 0 and worst >= DD_WARN:
+        d["level"] = DD_WARN
+        return (u"⚠️ <b>Members' paper copy: 15R below its best</b>\n"
+                u"Down %.1fR from its best point (best %+.1fR, now %+.1fR, %d trades).\n"
+                u"History: about one year in twenty falls 19R. The proposed breaker is at 20R.\n"
+                u"This is the paper copy of the members' trades, not their real results. Nothing was changed." % nums)
+    if d["level"] and fall < DD_BACK:
+        d["level"] = 0
+        return (u"✅ <b>Members' paper copy: back within 10R of its best</b>\n"
+                u"Down %.1fR from its best point (best %+.1fR, now %+.1fR, %d trades).\n"
+                u"Paper copy, not the members' real results." % nums)
+    return None
