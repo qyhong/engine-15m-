@@ -9080,3 +9080,109 @@ run (a slice to Feb 2021, 300 draws, to test the code) printed that slice's numb
 looked at many times, the centring rule was chosen with this history in view, and the last year was already read by
 H133. Nothing live changes on this result; the forward read of the live centred Lead (the review's alternative B) is
 still the only clean evidence.
+
+## H151. A better helper for the members' longs: can BTC AND ETH both make 49R on the centred Lead without curve-fitting? (registered 08 Dec 2026, 12:20 UTC, before any H151 number was computed)
+
+**Why.** Since think15-v5.2.17 (8 Dec, 11:35 UTC) BTC and ETH run on the centred Lead (H133). On history the members'
+BTC longs went from +37.5R to +49.3R, but their ETH longs fell from +49.1R to +23.2R at the same 3.0 bar (H134, H135).
+The owner (8 Dec): **"Deploy research to see how to improve the ETH with fixed helper to improve ETH to at least 49.1R"**,
+then: **"Can the helper improve to a better version. Let fable 5.2 manage this. To bring both BTC and ETH to above 49R."**
+Aiming at a number is exactly how a rule gets fitted to its history, so the list is short, each entry has a reason given
+before its numbers, the one winner is chosen on the first half only, and it must then hold where it was not chosen.
+
+**Known before registering (all from H133, H134, H135's files; nothing new was computed).** Long setups, each in its own
+R, joined when the opening Lead at the deciding close is at least the bar (H135's convention, `h130.joined`):
+- OLD (the old Lead; H133's "live" run): BTC 5.0 +37.5R on 197 (first half +21.4R, second +16.1R, holdout -10.9R on 20);
+  ETH 3.0 **+49.1R** on 299 (first half +9.1R on 148, second +40.0R on 151, holdout +1.8R on 32).
+- TODAY (the centred Lead; H133's "centred" run): BTC 5.0 **+49.3R** on 231 (first half +31.3R, second +18.0R, holdout
+  -10.3R on 21); ETH 3.0 +23.2R on 358 (first half -3.3R on 184, second +26.5R on 174, holdout +2.1R on 42).
+- H135 F (walk-forward bar on the centred Lead, picks BTC 1.0 / ETH 4.0), whole span: BTC +62.5R on 548 (first half
+  +39.3R, second +23.2R), ETH +28.8R on 279 (first half +6.9R, second +21.8R). So candidate 1 below is ALREADY KNOWN to
+  miss on ETH; it stays in the list because it is the plain bar answer and leaving it out would hide that.
+- H134 "btc_only" (ETH on the old intercepts, BTC centred, shared trust): BTC +37.9R, ETH +35.6R. Already known to miss
+  on both coins; it is quoted beside the table, not run again and not a candidate.
+- H150: the centred Lead's strong calls are "not luck on history"; ETH alone was its weakest part in the first half.
+- Said plainly now: the second half is the hard part. The old Lead's ETH longs made +40.0R there; the centred Lead made
+  +26.5R at 3.0 and +21.8R at 4.0. No worst fall per coin, no percentile bar, no BTC-agrees, no two-Lead, no per-coin
+  trust or centring number has been computed.
+
+**The span, the halves and the unit (as H133 to H135).** BTCUSDT and ETHUSDT, the trail Setups book (`h130.book`,
+`h130.TRAIL`, the engine's own `shadows.run`) from each coin's first session with odds to 2026-11-30 23:45 UTC. LONG
+setups only. Each setup in its own R (costs in). First half: setups opened before 2023-06-08 00:00 UTC; second half:
+from then on; holdout: opened from 2025-11-11 on. Worst fall: `h126.fall_r` on one coin's joined longs in exit order.
+A setup's Lead is its opening Lead at the close that decided the entry (`lead_dir`).
+
+**Candidates (fixed now: eight, no ninth; no setting inside any of them is tuned on results except where the rule
+below says "first half").** Unless said, the book is TODAY's (centred) and the bars are the vault's (BTC 5.0, ETH 3.0).
+
+Bar or join-rule changes (the engine's Lead is untouched):
+1. **Walk-forward bar** (vault bar change; H135 F as it stood). Per coin, bars 0, 1, ..., 8; the bar with the most
+   first-half R (ties: the lower). Reason: the 5.0 / 3.0 bars were set on the old Lead's scale.
+2. **ETH bar matched to the old bar's pickiness** (vault bar change; BTC stays 5.0). q = the share of OLD's first-half
+   ETH long setups whose Lead was at least 3.0; the new bar is the value that the same share q of TODAY's first-half
+   ETH long setups reach (`numpy.quantile(lead_dir, 1 - q)`, rounded to 2 decimals). Reason: the centred Lead has
+   another scale (H133's caveat), so "3.0" lets more setups in (358 against 299); this resets it without reading any
+   result, only the two Leads' own spread in the first half.
+3. **ETH long only when BTC's Lead agrees** (vault rule change: the vault holds both books; no engine change). ETH joins
+   when its Lead is at least 3.0 AND BTC's centred Lead at the same close is above zero. Reason: H150 found ETH alone
+   the weak part and BTC the stronger read; the two coins fall together. Zero is the only level with no knob.
+4. **ETH long only when both Leads pass** (ENGINE CHANGE: the engine would keep the old Lead beside the centred one and
+   the feed would carry it or a pass flag; the vault must accept the new key first). ETH joins when its centred Lead is
+   at least 3.0 AND its old Lead (H133's "live" odds) at the same close is at least 3.0. Reason: the old Lead picked
+   ETH longs well and the centred one calls direction better; asking both is the cautious mix. BTC unchanged.
+
+A better helper (ENGINE CHANGES: each changes how the Lead is computed for both coins' books, so each is a new engine
+version and changes the number the vault filters on; bars stay BTC 5.0 / ETH 3.0 on the variant's own Lead; the trail
+book is re-run on the variant's odds, as H134 did):
+5. **Centring per coin.** x_bar for a coin's calls is the average reading over THAT coin's own training rows of the
+   refit (today: both coins pooled). Trust as live (both coins' graded calls together). Reason: H133's own logic; a
+   pooled average leaves each coin a standing lean wherever the two coins' average readings differ.
+6. **Trust per coin.** Calls as today (pooled centring); each coin's card trust is learned on its own graded calls only
+   (`leanprep.trust_tail` on one coin). Reason: H134 saw the shared trust dominated by one coin's calls; a card can be
+   good on BTC and poor on ETH.
+7. **Both: centring per coin and trust per coin** (5 and 6 together; the fits stay shared). Reason: the full form of
+   "ETH gets its own helper" without splitting the training data.
+8. **Centre only the readings that never go negative.** As today, but in d = (w_up - w_down) . x_bar only the readings
+   whose smallest value over the refit's training rows (both coins) is at or above zero are counted; a signed reading
+   keeps even odds at zero. Trust as live. Reason: H133's diagnosis was about never-negative readings (a level's
+   strength, how near resistance is); for a signed reading the training average is the market's own drift, and
+   centring on it removes a lean that was information.
+
+**How the ONE winner is chosen: on the first half only.** Only setups opened before 2023-06-08 count. A candidate is
+**eligible** when, in the first half, each coin's joined long R is at or above OLD's for that coin (BTC +21.4R, ETH
++9.1R, the exact figures from the run) and each coin joins at least half as many first-half longs as OLD did (BTC 92,
+ETH 148, so at least 46 and 74). The winner is the eligible candidate with the most first-half R of BTC and ETH
+together; an engine-change candidate (4 to 8) wins over the best eligible bar/join candidate (1 to 3) only if it is
+more than 3.0R ahead in the first half (the smaller change is preferred); ties: the lower number in the list. No
+second-half, holdout or whole-span number takes part in the choice. No candidate eligible: the verdict is "not shown"
+at once. Every candidate's full row is printed either way, but only the winner is graded, and no second winner is
+picked if the first fails.
+
+**The pass rule for the winner, fixed now (each coin; yardstick = OLD for that coin, from the same run).**
+1. Whole span: BTC longs at or above **+49.0R** AND ETH longs at or above **+49.1R**.
+2. Both halves: each coin's first-half R at or above OLD's (BTC +21.4R, ETH +9.1R) AND second-half R at or above OLD's
+   (BTC +16.1R, ETH +40.0R).
+3. Holdout (opened from 2025-11-11): each coin not below OLD's (BTC -10.9R, ETH +1.8R); BTC also not more than 1.0R
+   below TODAY's (-10.3R).
+4. Worst fall: each coin's no deeper than OLD's worst fall for that coin by more than 2.0R.
+5. The members' paper copy (`engine15/members_view.decide`: Lead STRICTLY above the bar, the FORCED skip after a losing
+   first stop; candidates 3 and 4's extra condition on top): each coin's whole-span R not below OLD's under the same
+   copy. (H135's convention above is "at least"; this point checks that the result does not hang on that.)
+**"Passes on history"** only if the winner holds all five. Anything else: **"not shown"**, reported point by point.
+Checks that stop the run on a mismatch: OLD reproduces BTC +37.5R on 197 and ETH +49.1R on 299; TODAY reproduces BTC
++49.3R on 231 and ETH +23.2R on 358.
+
+**Multiple testing, said now.** Eight candidates (the first holds nine bars per coin), on a history that has been read
+many times: the centring rule was chosen with it in view, H133 to H135 read both halves and the holdout per coin at
+the 3.0 and 4.0 bars, and the target +49.1R is itself a number from this history. Choosing on the first half and
+grading where it was not chosen takes out most of the selection among the eight, but not the earlier looks, and the
+whole-span figure in point 1 still contains the half the winner was picked on. The holdout holds about 20 to 40 longs
+a coin: it can show harm, not skill. So a pass would mean "holds on history, by a rule set before its numbers", never
+a proven edge; the forward paper read would still be the only clean evidence. A fail is the likelier outcome and is a
+result: it would say the members' ETH longs at 49R belonged to the old Lead's standing lean, not to anything a
+principled change brings back.
+
+**What this does not do.** Research only. No engine code, vault bar, `members_view`, live setting or deploy changes on
+this result. A vault bar or rule (1 to 3) is the owner's decision with the AI Trading session; an engine change (4 to
+8) is a new engine version on the owner's word, after a paper shadow. Code: research/h151_eth_longs_centred.py
+(written after this registration), run on the server at nice 19 from a COPY of the cached fits.
