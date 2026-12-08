@@ -30,13 +30,15 @@ CFG = {
                                       #   (centred_prior_groups = ("crypto",); H133; owner: "Yes, swap now").
                                       # v5.2.16 (7 Dec 2026): BTC and ETH main books: size by the stop and no shorts in the
                                       #   3% band above a monthly average (size_by_stop, monthly_support; H141 F1 + F3; owner:
-                                      #   "Make F1+F3 live"); the journal and page show the monthly averages.
+                                      #   "Make F1+F3 live"); the journal and page show the monthly averages. Kept against its test: F1 (size
+                                      #   by the stop) did not pass H141, and the F1+F3 pair was chosen after seeing results.
                                       # v5.2.15 (7 Dec 2026): gold and silver's fast trend (fast_trend_reentry; H138 "BC";
                                       #   owner: "Make B+C live"): after a trail exit enter on the 4h EMA20 trend when clear,
                                       #   and never open against it.
                                       # v5.2.14 (3 Dec 2026): gold and silver's main books wait at most 24 hours (96 sessions)
                                       #   for a signal after a trailing-stop exit, then the mandate returns (trail_wait_max;
-                                      #   owner: "the cooling period should not more than 24 hours").
+                                      #   owner: "the cooling period should not more than 24 hours"). Kept against its test: H137 found it
+                                      #   worse on history (-31.4R against the open-ended wait's +17.1R).
                                       # v5.2.13 (3 Dec 2026): ETH changes over to the trail voice now (setups_voice.FLIP_NOW;
                                       #   owner: "Yes, switch ETH now"); the H133 paper mind m_centred_trail; the metals path
                                       #   in vault_feed behind SEND_METALS = False. No constant of the engine changed.

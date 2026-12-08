@@ -141,6 +141,8 @@ only, not the members' real results.
   nothing either way.
 - Decision record: **kept off on 8 Dec 2026 per the risk advice; look again on 8 Mar 2027, about 20 paper long
   joins.** New Lead bars would need their own registered test. `centred_prior_groups` stays empty.
+- **Overruled later on 8 Dec 2026:** the owner said "Yes, swap now"; think15-v5.2.17 (BTC and ETH on the centred
+  Lead) was deployed at 11:35 UTC.
 
 **3. Exit prices.** The AI Trading session switched its exit-fills record ON at 04:59 UTC on 8 Dec. Mind 15 has a
 reader for its export (`research/read_exit_fills.py`), registered as H149 before any number exists. Read after 30

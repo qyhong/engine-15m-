@@ -1032,7 +1032,7 @@ max DD 79%); momentum -100%; random -95% +- spread. Waiting for the owner's revi
   books in `shadows.MINDS`. C3, C4, C6 to come. Paper only; the vault, the Setups page and the live cards unchanged.
 - **ETH changed over to the trail voice: think15-v5.2.13** (3 Dec 2026 15:51 UTC; owner: "Yes, switch ETH now"). From
   then on the vault copies the trail book on both coins. The same version started the H133 paper mind
-  `m_centred_trail` (centred cards; the live switch `centred_prior_groups` stays `()`, off).
+  `m_centred_trail` (centred cards; the live switch `centred_prior_groups` stayed `()`, off, until v5.2.17 on 8 Dec).
 - **Vault-side rules, 2-3 Dec 2026** (the AI Trading session's switches, read from the live vault on 8 Dec): ETH's own
   Lead bar 3.0 (BTC 5.0), strictly above; both members longs only since 3 Dec 07:26 UTC; the FORCED re-entry skip after
   a losing first stop (since 27 Nov). Mind 15 sends the book; these filters are the vault's.
@@ -1043,7 +1043,8 @@ max DD 79%); momentum -100%; random -95% +- spread. Waiting for the owner's revi
   halves).
 - **think15-v5.2.16: BTC and ETH main books size by the stop and open no short within 3% above a monthly average**
   (7 Dec 2026; owner: make F1+F3 live). H141: F3 passed its rule; F1 (size by the stop) did not; the F1+F3 pair was
-  looked at only after the results. The books still lose over 2020-2026. The vault's book is not changed.
+  looked at only after the results. The books still lose over 2020-2026. The vault's book is not changed. Live on the
+  owner's word, against the test (like v5.2.14).
 - **Closed-loop audit and alarms** (7 Dec 2026; docs/CLOSED_LOOP_AUDIT.md). Live: the Setups drift alarm (19:49 UTC),
   the slow-run warning and the overconfidence alarm (22:34 UTC). First fill read: entries cost about 0 bps; joining late
   is the cost. Built, waiting for the push and deploy: the members' paper copy and its alarm (`engine15/members_view.py`),
@@ -1056,6 +1057,6 @@ max DD 79%); momentum -100%; random -95% +- spread. Waiting for the owner's revi
   rule alone beat the AI in the last year). H148: about one year in twenty the members' trades fall about 19R.
 - **Post-mortem and risk advice, 8 Dec 2026** (owner: a Fable 5.2 review). docs/POSTMORTEM_20261208.md (the week) and
   docs/RISK_RECOMMENDATIONS_20261208.md (a 20R circuit-breaker on new joins; centred cards stay off, look again 8 Mar
-  2027; switch on the exit-fills record and read it after 30 exits). Recommendations only: decisions are the owner's,
+  2027, later overruled the same day by the owner: v5.2.17; switch on the exit-fills record and read it after 30 exits). Recommendations only: decisions are the owner's,
   the vault's with the AI Trading session.
 
