@@ -1,6 +1,6 @@
 """Line endings stay as they are (8 Dec 2026, post-mortem: three commits flipped a file's line endings and showed a
 small change as a whole-file rewrite, once in the money-path engine15/backtest.py). tools/eol_lock.json records each
-code file's style (crlf or lf, as checked out on the laptop on 8 Dec); a file written back with the other style fails here, and so
+code file's style (crlf or lf, as git stores it; the laptop copies were made to match on 8 Dec); a file written back with the other style fails here, and so
 the deploy, which runs every test. To change a file's style on purpose, change its entry in the lock in the same commit.
 A file not in the lock (a new one) is not checked."""
 import json
