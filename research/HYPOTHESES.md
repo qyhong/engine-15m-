@@ -8988,3 +8988,65 @@ the excess over the paper's 10 bps, in bps and in R at 300 bps.
 The same lines are printed for each (exit kind, side) group as description only; the stop exits on longs are the first
 group to look at (members are long only since 3 Dec). Descriptive: no rule changes on this read alone; any change to
 the paper cost is a new version and the owner's decision.
+
+## H150. Weather score: is the centred Lead's call on BTC/ETH skill or luck? (registered 08 Dec 2026, 11:44 UTC, before any H150 number was computed)
+
+**Why.** The review of 8 Dec (docs/SUNNY_RAINY_REVIEW_20261208.md, recommendation (b)) found that H133 fixed the stuck
+card but never asked the real question of the centred Lead: when it says "up", is it up more often than usual, when it
+says "down", is it down more often than usual, and does it beat a parrot? The live paper book (8 trades, all shorts, a
+falling market) cannot tell. The owner, asked to register and run the review's "weather score": **"Yes, run it"**.
+Since think15-v5.2.17 (8 Dec) the centred Lead is the live BTC/ETH Lead, so this reads the thing that is live.
+
+**Known before registering.** H133's pooled strong-call hit rates of the centred Lead: first half 53.91%, second half
+55.90%, 46,161 calls, holdout (11 Nov 2025 on) 51.90% on 4,638. They are H150's reproduction check (a mismatch stops
+the run). Nothing else of H150 is known: no up/down split, no usual share, no parrot, no date shift and no per-year
+number of the centred Lead has been computed. History was looked at many times, and the last year was already read by H133.
+
+**The rows (fixed now).** BTCUSDT and ETHUSDT, the centred Lead exactly as H133 computes it (research/h133_centred_prior.py:
+the cached fits, `centred_probs`, `odds_of`; the Lead is P(up) - P(down) of the mixed odds), each coin from its first
+session with odds (H133's start row) to 2026-11-30 23:45 UTC. A **strong call** is a session whose centred Lead is at or
+beyond 5 points either way (|Lead| >= 0.05): above = an "up call", below = a "down call". The grade is H133's 24-hour
+grade (the triple barrier of `labels.triple_barrier`, 1.5 x the 1-hour ATR14 each side, 96 sessions): only sessions
+graded up or down count, and only when the grade is known by the end of the span (H132's `hits` selection, unchanged).
+A call is right when its side is the grade. Both coins pooled in every read-out; each coin apart is description only.
+The **usual share** of up (of down) in a cell is the share graded up (down) among ALL of the cell's sessions that are
+graded up or down, whatever the Lead says (both coins pooled). The same shares among the strong-call rows only are
+printed beside it, as description.
+
+**The halves, exactly H133's.** By the session's own time: first half before 2023-06-08 00:00 UTC, second half from
+then on. The holdout (2025-11-11 on) is printed and decides nothing.
+
+**The two parrots, scored on the very same strong-call rows.** "Always down": says down on every row. "Follow the last
+30 days": says up when the coin's 15-minute close at that session is above its close 2,880 sessions (30 days) earlier,
+otherwise down (also when that earlier bar is missing). The **better parrot** of a cell is the one with the higher hit
+rate in that cell.
+
+**The date shift (H80's design; significance comes from here, not from counts, because 24-hour grades on 15-minute
+rows overlap).** Each coin's centred Lead series is shifted circularly in time over the common window of the two coins
+(W sessions): row t takes the Lead of row t - delta, wrapped round, delta = 2,880 + floor(u x (W - 2 x 2,880 - 672))
+sessions (30 days + u x (window - 60 days - 7 days)), u uniform on [0, 1) and COMMON to BTC and ETH in a draw. So every
+row's source is at least 30 days away both ways round the circle. Grades and prices stay where they are; the shifted
+Lead's own strong calls are scored on the rows they land on. 10,000 draws, seed 20261208150, draw k from
+`numpy.random.default_rng([seed, k])`. Statistic: the pooled hit rate of strong calls. p = (1 + draws whose hit rate
+is greater than or equal to the real one) / (1 + draws), for the whole span and, with the same draws, for the rows of
+each half; a draw with no strong call in a cell is never counted as at least as good. The lower-tail share is printed too.
+
+**Rising years against falling years.** Per coin and calendar year (UTC): the year is **rising** for that coin when the
+coin's last 15-minute close of the year is above its last close of the year before, else **falling**; for 2026 the
+"last close" is the close at 2026-11-30 23:45 UTC. A row belongs to the year of its session time and takes its own
+coin's label. "Rising years pooled" = all rows of both coins in their rising years; the same for falling. Every calendar
+year is also printed by itself (description).
+
+**The five pass points, fixed now (as the review wrote them).**
+1. Up calls are right more often than the usual share of up, AND down calls are right more often than the usual share of
+   down, in the first half AND in the second half. (Strictly above; a cell without an up call or without a down call fails.)
+2. The Lead's hit rate is above the better parrot's on the same rows, in both halves.
+3. Where the Lead disagrees with the 30-day parrot, the Lead is right more than half the time, in both halves.
+4. The real hit rate beats the date-shifted Lead at p of 0.01 or less overall and 0.10 or less in each half.
+5. Points 1 and 2 also hold on rising years pooled and on falling years pooled.
+
+**Verdict, fixed now.** **"Not luck on history"** only if all five hold. Anything else: **"luck, or not shown"**,
+reported point by point so it is seen which part fails. The wording either way is "on history", never "proven": history
+has been looked at many times, the last year was already read by H133, and the centring rule itself was chosen with
+this history in view. Research only: no engine code, live setting, book or vault filter changes on this result.
+Code: research/h150_weather_score.py (written after this registration), run on the server at nice 19.
