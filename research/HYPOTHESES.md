@@ -9250,3 +9250,47 @@ read many times; even candidate 2's gain over TODAY is on history only, with the
 Not a proven edge. Nothing live changes on this result: the vault's bars are the owner's decision with the AI Trading
 session; an engine change would be a new version on the owner's word after a paper shadow, and none here earned one.
 The trades of every run are on the server (/data/research_scratch/h151/out), not in the repository.
+
+## H152. Each coin on its own helper, forward on paper: does ETH do better on the OLD Lead than on the centred one? (registered 08 Dec 2026, 14:58 UTC, before the shadow book was built or any forward number existed)
+
+**Why.** On history (H133 to H135, H151) the members' BTC longs did better on the centred Lead (+49.3R against +37.5R)
+and their ETH longs did better on the OLD Lead (+49.1R against +23.2R). "Each coin on its own helper" (BTC centred, ETH
+old) makes +98.4R together against OLD +86.6R and TODAY +72.5R, but that pairing was picked AFTER seeing those
+numbers, so history cannot grade it. The owner, 8 Dec 2026, asked to "let fable 5.2 manage this" and then "You control";
+a Fable 5.2 review recommended a forward paper test with its pass rule written first, and no live change. BTC's half of
+the pairing IS the live engine (v5.2.17), so the forward question is ETH's alone.
+
+**Known before registering.** H151's results (above), nothing forward. Said plainly: (1) the pairing was chosen on
+history; (2) Fable's caveat, from H151's own registration: a pass may only show that the old Lead's standing down-lean
+acted as a pickier filter on longs, not that the old helper reads ETH better. The control below is there for that.
+
+**The books (forward only, from the first live bar after the deploy that adds them; nothing before it counts).**
+- **OLD** = a new shadow mind `m_old_lead_trail`, built exactly as `m_centred_trail` (engine15/centred_mind.py: the live
+  weekly fits, the live trust learner on the mind's own graded calls over the same WINDOW, the live mixing, the trail
+  Setups rule {"trail": True, "early": True}, BTC and ETH, $10,000 each), EXCEPT the intercepts: even_prior's level
+  intercepts (up = down, their sum unchanged), i.e. the Lead as it stood before v5.2.17. Paper only: it never reaches
+  the page's Setups, the signals or the vault.
+- **CENTRED** = `m_centred_trail` over the same days (the same construction with the centred intercepts; the live
+  engine's Lead).
+- A book's **joined ETH longs** = its ETHUSDT LONG setups whose opening Lead at the close that decided the entry is at
+  least the bar; each setup in its own R, costs in, counted when closed. Bars: OLD 3.0 (the vault's ETH bar as it stood
+  on the old Lead); CENTRED 3.0 (the vault's bar today) and, as the pickiness control, CENTRED 3.73 (H151 candidate 2's
+  bar, fixed on H151's first half).
+
+**When it is read.** No verdict before OLD has **30 closed joined ETH longs**. Read at the first daily check after the
+30th closes, or on **8 Jun 2027** whichever comes first (on 8 Jun 2027 with fewer than 30: "too few to read", no
+verdict, and the owner decides whether to extend). A look on 8 Mar 2027 (beside the dated read of the live centred Lead)
+reports the counts and R only, with no verdict.
+
+**The pass rule (all of it, over the same days).**
+1. OLD's joined ETH longs total R is at least **3.0R above** CENTRED 3.0's (H151's margin for an engine change).
+2. OLD's joined ETH longs total R is also above CENTRED 3.73's (the pickiness control). If 1 holds and 2 fails, the
+   verdict is "pickier filter, not the old helper", and the step it supports is a bar change, not a second Lead.
+3. OLD's joined ETH longs total R is above zero.
+4. OLD's worst fall on its joined ETH longs (h126.fall_r, exit order) is no deeper than CENTRED 3.0's by more than 3.0R.
+Pass = all four. Anything else is "not shown". BTC: both books' BTC rows are printed beside (bar 5.0), not graded.
+
+**What a pass would and would not mean.** A pass says only that ETH did better on the old Lead over these months. It is
+not a proven edge, and it changes nothing by itself: putting ETH on the old Lead live is a new engine version (the
+engine computes both Leads, the feed carries ETH's from the old one) and a vault change by the AI Trading session, both
+on the owner's word.
