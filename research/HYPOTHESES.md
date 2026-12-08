@@ -9186,3 +9186,67 @@ principled change brings back.
 this result. A vault bar or rule (1 to 3) is the owner's decision with the AI Trading session; an engine change (4 to
 8) is a new engine version on the owner's word, after a paper shadow. Code: research/h151_eth_longs_centred.py
 (written after this registration), run on the server at nice 19 from a COPY of the cached fits.
+
+**H151 result (8 Dec 2026; research/h151_eth_longs_centred.py, research/out/h151_eth_longs_centred/; server, nice 19,
+679 s, the 356 fits from a copy of the cache).** Both checks reproduce (OLD BTC 197 +37.5R, ETH 299 +49.1R; TODAY BTC
+231 +49.3R, ETH 358 +23.2R). **Verdict: "not shown".** No candidate brings both coins to 49R; none brings ETH to
+49.1R at all, and every change to the helper itself costs BTC 9R to 22R. Long setups, own R, Lead at least the bar
+(whole span; first half, second half; holdout; setups a year; share won; worst fall; then the members' paper copy):
+
+| rule | coin | bar | longs | R | first half | second half | holdout (n) | a year | won | worst fall | copy R (n) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| OLD (old Lead) | BTC | 5 | 197 | +37.5 | +21.4 | +16.1 | -10.9 (20) | 29 | 60% | -12.7 | +37.5 (197) |
+| OLD (old Lead) | ETH | 3 | 299 | +49.1 | +9.1 | +40.0 | +1.8 (32) | 44 | 58% | -13.4 | +48.5 (296) |
+| TODAY (centred Lead) | BTC | 5 | 231 | +49.3 | +31.3 | +18.0 | -10.3 (21) | 34 | 62% | -13.0 | +49.3 (231) |
+| TODAY (centred Lead) | ETH | 3 | 358 | +23.2 | -3.3 | +26.5 | +2.1 (42) | 52 | 54% | -21.5 | +23.5 (352) |
+| 1. Walk-forward bar (vault bar) | BTC | 1 | 548 | +62.5 | +39.3 | +23.2 | -5.8 (70) | 80 | 55% | -17.2 | +56.6 (530) |
+| 1. Walk-forward bar (vault bar) | ETH | 4 | 279 | +28.8 | +6.9 | +21.8 | +5.4 (27) | 41 | 56% | -13.7 | +28.2 (277) |
+| 2. ETH bar matched to the old pickiness (vault bar) | BTC | 5 | 231 | +49.3 | +31.3 | +18.0 | -10.3 (21) | 34 | 62% | -13.0 | +49.3 (231) |
+| 2. ETH bar matched to the old pickiness (vault bar) | ETH | 3.73 | 295 | +38.1 | +11.2 | +26.9 | +5.5 (30) | 43 | 58% | -11.3 | +37.5 (293) |
+| 3. ETH only when BTC's Lead agrees (vault rule) | ETH | 3 | 346 | +21.6 | -6.4 | +28.0 | +2.1 (42) | 51 | 54% | -23.0 | +21.9 (340) |
+| 4. ETH only when both Leads pass (ENGINE: second Lead) | ETH | 3 | 299 | +32.3 | +8.2 | +24.1 | +0.1 (35) | 44 | 56% | -13.4 | +34.5 (297) |
+| 5. Centring per coin (ENGINE: the Lead) | BTC | 5 | 239 | +39.9 | +24.1 | +15.8 | -10.3 (21) | 35 | 59% | -13.0 | +39.9 (239) |
+| 5. Centring per coin (ENGINE: the Lead) | ETH | 3 | 352 | +28.6 | +0.5 | +28.1 | +2.1 (42) | 52 | 55% | -19.5 | +27.9 (347) |
+| 6. Trust per coin (ENGINE: the Lead) | BTC | 5 | 230 | +27.9 | +16.7 | +11.2 | -7.5 (22) | 34 | 59% | -9.4 | +27.9 (230) |
+| 6. Trust per coin (ENGINE: the Lead) | ETH | 3 | 362 | +42.3 | +7.0 | +35.4 | +5.1 (43) | 53 | 56% | -17.9 | +42.9 (358) |
+| 7. Centring and trust per coin (ENGINE: the Lead) | BTC | 5 | 235 | +27.4 | +16.2 | +11.3 | -7.5 (22) | 34 | 58% | -9.4 | +27.4 (235) |
+| 7. Centring and trust per coin (ENGINE: the Lead) | ETH | 3 | 347 | +42.6 | +4.4 | +38.1 | +5.1 (43) | 51 | 57% | -19.4 | +43.2 (343) |
+| 8. Centre only never-negative readings (ENGINE: the Lead) | BTC | 5 | 234 | +28.0 | +11.2 | +16.9 | -9.4 (25) | 34 | 58% | -13.4 | +28.0 (234) |
+| 8. Centre only never-negative readings (ENGINE: the Lead) | ETH | 3 | 372 | +21.7 | +2.7 | +19.0 | +4.4 (46) | 55 | 54% | -22.8 | +23.7 (367) |
+
+(In 3 and 4 BTC is TODAY's row, unchanged. H134's btc_only, quoted and not rerun: BTC +37.9R, ETH +35.6R.)
+
+**The choice, on the first half only.** Eligible (each coin's first-half R at or above OLD's, with at least half its
+joins): only **candidate 2** (BTC +31.3R, ETH +11.2R; both coins +42.5R). Not eligible: 1 (ETH +6.9R, below OLD's
++9.1R), 3 (ETH -6.4R), 4 (ETH +8.2R), 5 (ETH +0.5R), 6 (BTC +16.7R below +21.4R; ETH +7.0R), 7 (BTC +16.2R; ETH
++4.4R), 8 (BTC +11.2R; ETH +2.7R). So candidate 2 is the winner: ETH's bar moved from 3.0 to **3.73**, the level
+that the same share of first-half ETH long setups reach on the centred Lead (28.5% of 544) as reached 3.0 on the old
+Lead (28.3% of 523). It reads no result, only the two Leads' spread. A vault bar change; BTC stays at 5.0.
+
+**The five points for candidate 2.**
+1. Whole span, BTC at least +49.0R and ETH at least +49.1R: **FAIL.** BTC +49.3R holds; ETH **+38.1R**, 11.0R short.
+2. Both halves at or above OLD's: **FAIL.** BTC +31.3R / +18.0R against +21.4R / +16.1R holds; ETH first half +11.2R
+   against +9.1R holds; ETH second half **+26.9R against +40.0R** does not.
+3. Holdout not below OLD's: **PASS.** BTC -10.3R (21) against -10.9R, and equal to TODAY's; ETH +5.5R (30) against +1.8R.
+4. Worst fall within 2R of OLD's: **PASS.** BTC -13.0R against -12.7R; ETH -11.3R against -13.4R.
+5. The members' paper copy (strictly above, FORCED skip) not below OLD's: **FAIL.** BTC +49.3R against +37.5R holds;
+   ETH +37.5R (293) against +48.5R (296) does not.
+Registered verdict: **"not shown"** (points 1, 2 and 5 fail, all three on ETH). No second winner is picked.
+
+**Reading, said plainly.** (a) Against TODAY, the matched bar is the one clear, cheap finding: ETH +23.2R -> +38.1R
+with fewer setups (358 -> 295), better in both halves and the holdout, and a worst fall of -11.3R instead of -21.5R;
+BTC untouched. It recovers about 15R of the 26R ETH lost in the swap, not all of it; it fails the test set for it and
+is description, not a verdict. (b) The 49R of the old Lead's ETH longs sat in the second half (+40.0R); nothing on the
+centred Lead comes near it there except trust per coin (+35.4R, +38.1R with centring per coin too), and those take BTC
+down to about +28R: the shared trust is what lifted BTC in the swap. Per-coin trust moves R from BTC to ETH; the two
+coins together make +70.2R and +70.0R against TODAY's +72.5R. (c) Asking BTC's Lead to agree changes almost nothing
+(346 of 358 ETH longs kept); asking for both Leads gives the old run's count (299) but +32.3R, not +49.1R, because the
+centred book takes other setups than the old book did. (d) Centring only the never-negative readings (98 to 131 of
+437 readings) is worse than centring all of them on both coins. (e) Candidate 1's first-half table for ETH is jagged
+(bar 3: -3.3R, bar 4: +6.9R, bar 5: +3.0R, bar 6: +5.0R), which says a single integer bar there is noise-led; 3.73 sits
+inside that range for a reason given before its number. Multiple testing as registered: eight candidates on a history
+read many times; even candidate 2's gain over TODAY is on history only, with the first half the half it was set on
+(its second half is +26.9R against TODAY's +26.5R: no gain where it was not set), and its holdout holds 30 longs.
+Not a proven edge. Nothing live changes on this result: the vault's bars are the owner's decision with the AI Trading
+session; an engine change would be a new version on the owner's word after a paper shadow, and none here earned one.
+The trades of every run are on the server (/data/research_scratch/h151/out), not in the repository.
