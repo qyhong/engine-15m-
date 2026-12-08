@@ -17,16 +17,18 @@ ESTATE = os.environ.get("ENGINE15_ESTATE", os.path.join(os.path.dirname(ROOT), "
 LIBRARY_JSON = os.path.join(ESTATE, "research", "local", "library", "strategy_library.json")
 
 # Said once in the journal (each market group's next entry) after "version" changes (live.step_group).
-VERSION_NOTE = ("think15-v5.2.16: BTC and ETH respect the monthly chart and size by the stop. Their main books "
-                "open no new short while price is within 3% above a monthly moving average (EMA or SMA of 5, 10, 20, "
-                "25, 50 or 100 months, from closed months; BTC's 100-month SMA is near 43,000), and each new BTC or ETH "
-                "trade is sized so its stop loses about 2% of the book (before, crypto was always full size, so a far "
-                "stop could lose 10%). The journal shows the nearest monthly averages. History (H141, 2020 to Nov 2026): "
-                "the losses of these books fell by about half and the deepest fall from 98% to 66%, but they still lost "
-                "over the span; not a proven edge. Owner: make F1+F3 live. The members' book and the vault do not change.")
+VERSION_NOTE = ("think15-v5.2.17: BTC and ETH read their cards from a fair middle. Before, each card counted as no view "
+                "only at a reading of zero, so cards whose readings are never negative (Support and resistance most of all) "
+                "kept leaning one way; now each card is even at its usual reading over its training rows (H133). The Lead "
+                "on BTC and ETH changes, and it is usually smaller than before. History (H133): the members' book went "
+                "from +44.0R to +72.9R, better in both halves; oil got worse, so only crypto changes. Paper shadow since "
+                "3 Dec (m_centred_trail). Not a proven edge. Owner: \"Yes, swap now\" (8 Dec 2026). A running setup keeps "
+                "the Lead it opened with.")
 
 CFG = {
-    "version": "think15-v5.2.16",     # v5.2.16 (7 Dec 2026): BTC and ETH main books: size by the stop and no shorts in the
+    "version": "think15-v5.2.17",     # v5.2.17 (8 Dec 2026): BTC and ETH voices even at their training-average reading
+                                      #   (centred_prior_groups = ("crypto",); H133; owner: "Yes, swap now").
+                                      # v5.2.16 (7 Dec 2026): BTC and ETH main books: size by the stop and no shorts in the
                                       #   3% band above a monthly average (size_by_stop, monthly_support; H141 F1 + F3; owner:
                                       #   "Make F1+F3 live"); the journal and page show the monthly averages.
                                       # v5.2.15 (7 Dec 2026): gold and silver's fast trend (fast_trend_reentry; H138 "BC";
@@ -213,7 +215,7 @@ CFG = {
     # card leaned down on 99-100% of live BTC/ETH rows). () = off. The owner: paper first (m_centred_trail), the swap
     # scheduled for 8 Dec 2026 ("schedule the swap on 8 dec"), crypto only (oil got worse in H133). Naming a group
     # changes the Lead the vault filters on: the owner's word that day, a version bump, the AI Trading session told.
-    "centred_prior_groups": (),
+    "centred_prior_groups": ("crypto",),   # 8 Dec 2026, owner: "Yes, swap now" (think15-v5.2.17)
     "trend_tiebreak": True,
     # v5 (11 Nov 2026), from the owner's post-mortem of the BTC longs of 10 Nov: BTC was below its
     # 1h, 4h and daily moving averages with every timeframe trending down, ETH's short worked, and

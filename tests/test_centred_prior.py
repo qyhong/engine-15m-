@@ -28,8 +28,9 @@ def walk(prep, d, centred):
 
 
 def test_off_in_the_shipped_code_and_only_for_named_groups():
-    assert CFG["centred_prior_groups"] == ()                    # the swap is the owner's word on 8 Dec, not before
-    assert not leanprep.centred_for(CFG, "crypto")
+    assert CFG["centred_prior_groups"] == ("crypto",)           # the owner's swap, 8 Dec 2026 (think15-v5.2.17)
+    assert leanprep.centred_for(CFG, "crypto") and not leanprep.centred_for(CFG, "energy")
+    assert not leanprep.centred_for(dict(CFG, centred_prior_groups=()), "crypto")
     on = dict(CFG, centred_prior_groups=("crypto",))
     assert leanprep.centred_for(on, "crypto") and not leanprep.centred_for(on, "energy")
     assert leanprep._fit_sig(dict(CFG, centred_prior=True)) == leanprep._fit_sig(dict(CFG, centred_prior=False))
