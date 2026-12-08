@@ -1030,3 +1030,32 @@ max DD 79%); momentum -100%; random -95% +- spread. Waiting for the owner's revi
   already happened on 18 Nov (WTI the same day, gold and silver 25 Nov), each a step left unadjusted in the stored bars.
   Built: `engine15/rolls.py` (the switch calendar), H122 registered, `engine15/cards6.py` C1 / C2 / C5 and five paper
   books in `shadows.MINDS`. C3, C4, C6 to come. Paper only; the vault, the Setups page and the live cards unchanged.
+- **ETH changed over to the trail voice: think15-v5.2.13** (3 Dec 2026 15:51 UTC; owner: "Yes, switch ETH now"). From
+  then on the vault copies the trail book on both coins. The same version started the H133 paper mind
+  `m_centred_trail` (centred cards; the live switch `centred_prior_groups` stays `()`, off).
+- **Vault-side rules, 2-3 Dec 2026** (the AI Trading session's switches, read from the live vault on 8 Dec): ETH's own
+  Lead bar 3.0 (BTC 5.0), strictly above; both members longs only since 3 Dec 07:26 UTC; the FORCED re-entry skip after
+  a losing first stop (since 27 Nov). Mind 15 sends the book; these filters are the vault's.
+- **think15-v5.2.14: gold and silver wait at most 24 hours for a signal after a trail exit** (4 Dec 2026; the owner's
+  rule, "the cooling period should not more than 24 hours"). H137 had found it worse on history (-31.4R against the old
+  open-ended wait's +17.1R; better only in the last year and a half). Live on the owner's word, against the test.
+- **think15-v5.2.15: gold and silver follow the faster trend** (7 Dec 2026; H138 BC, which beat the live rule in both
+  halves).
+- **think15-v5.2.16: BTC and ETH main books size by the stop and open no short within 3% above a monthly average**
+  (7 Dec 2026; owner: make F1+F3 live). H141: F3 passed its rule; F1 (size by the stop) did not; the F1+F3 pair was
+  looked at only after the results. The books still lose over 2020-2026. The vault's book is not changed.
+- **Closed-loop audit and alarms** (7 Dec 2026; docs/CLOSED_LOOP_AUDIT.md). Live: the Setups drift alarm (19:49 UTC),
+  the slow-run warning and the overconfidence alarm (22:34 UTC). First fill read: entries cost about 0 bps; joining late
+  is the cost. Built, waiting for the push and deploy: the members' paper copy and its alarm (`engine15/members_view.py`),
+  the settings-aware cache key, the restore-drill fixes, the quiet-window guard in tools/deploy.sh and the line-ending
+  test. Owner rules relayed by the AI Trading session: no engine restart within 15 minutes either side of
+  00/04/08/12/16/20 UTC; non-money alarms wait from 22:00 to 07:00 SGT.
+- **Research, 1-8 Dec 2026: H123-H148.** 26 registered, 6 passed; none changed the vault's book. Dropped among others:
+  adds on bounces, the metals grid with a flat-trend filter (H142), a drawdown brake on the members' longs (H143),
+  falling-market filters (H144), a short bar (H145), no size floor on metals (H146) and an RL retrain (H147: the trend
+  rule alone beat the AI in the last year). H148: about one year in twenty the members' trades fall about 19R.
+- **Post-mortem and risk advice, 8 Dec 2026** (owner: a Fable 5.2 review). docs/POSTMORTEM_20261208.md (the week) and
+  docs/RISK_RECOMMENDATIONS_20261208.md (a 20R circuit-breaker on new joins; centred cards stay off, look again 8 Mar
+  2027; switch on the exit-fills record and read it after 30 exits). Recommendations only: decisions are the owner's,
+  the vault's with the AI Trading session.
+

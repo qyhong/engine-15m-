@@ -43,7 +43,7 @@ The H123 shadow `b_trail_ema10` (the trail book, its stop never inside the daily
 The H133 shadow mind `m_centred_trail` (`engine15/centred_mind.py`, `shadows.MINDS`; 3 Dec 2026) runs the trail rule on
 BTC and ETH on odds whose cards are even at their training-average reading instead of at zero (CFG["even_prior"] leaves
 a standing lean); history said +44.0R -> +72.9R on the members' book, the owner chose paper first. NOT passed.
-The engine version is `CFG["version"]` in `engine15/config.py` (think15-v5.2.12 on 27 Nov 2026); what each version changed
+The engine version is `CFG["version"]` in `engine15/config.py` (think15-v5.2.16 on 7 Dec 2026); what each version changed
 is in `VERSION_NOTE` there and in THOUGHT_PROCESS.md "Now". It runs on the Singapore box, not on this laptop (HANDOFF.md).
 `out/live/scoreboard.json` judges every book on live trades only.
 Hypotheses are registered in `research/HYPOTHESES.md` before they are graded.
@@ -88,7 +88,7 @@ Any concern"; docs/TRAIL_SWITCH_PLAN.md, H119). The book is `b_trail_setups` (`{
 same `run()`, so the rule above about leaving `b_targets` exactly as it was covers this book too, and for BTC and ETH
 it is now the book the vault copies (`setups_voice.TRAIL_MARKETS` and `vault_feed.SEND_TRAIL = True`, vault package
 f7609091 or later). Each coin changed over when its targets setup ended: BTC at 15:15 UTC on 27 Nov (first trail setup
-a short at 16:45, both VIP members joined); ETH waits for its short of 25 Nov 19:30. `vault_feed.py` still holds the
+a short at 16:45, both VIP members joined); ETH on 3 Dec 2026 (think15-v5.2.13, owner: "Yes, switch ETH now"). `vault_feed.py` still holds the
 targets path for every other market and for a coin taken out of `TRAIL_MARKETS`. Tests run with both switches OFF
 (`tests/conftest.py`); the shipped values are read from the source by `tests/shipped_values.py`.
 `tests/test_money_path_trail_golden.py` is a golden test like the first one: never rewritten to make a change pass.
@@ -127,7 +127,11 @@ The list as files is `tools/money_files.txt`. Rules for it:
 - Since 28 Nov 2026 each market in setups.json also carries `bar_age_min` and `stale` (`engine15/feed_watch.py`: three
   15-minute bars due and missing while the market's whole group is open). The vault body does not read them; the
   Telegram service sends "Prices stopped" / "Prices back" from them.
-- A restart is short, but a deploy that rebuilds the reading cache (a card or `CFG` change) takes about 15 minutes: the
+- No engine restart within 15 minutes either side of 00/04/08/12/16/20 UTC (the owner's quiet windows around the
+  vault's 4-hour marks; tools/deploy.sh waits them out). The vault filters joins itself (Lead above 5.0 BTC / 3.0 ETH,
+  longs only, the FORCED skip); `engine15/members_view.py` keeps a paper copy of that rule for an alarm only.
+- A restart is short, but a deploy that rebuilds the reading cache (a change to a reading file, or to a `CFG` key the
+  reading files name: `evcache.reading_cfg`; a version bump or a book-only setting no longer does) takes about 15 minutes: the
   book ages, the vault stops joining after 30 minutes, and exits wait. Do it when BTC and ETH are flat or far from an exit.
 - The feed's memory is `data/vault_feed_state.json`; the book's is `data/shadow_state.json`. Losing or rolling back either
   while a setup is open loses exits or sends wrong ones: follow `docs/RESTORE.md`, never copy an old file in by hand.
