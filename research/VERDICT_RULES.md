@@ -445,3 +445,47 @@ low end of the range is positive", "won_pct": 73.3}`.
   falling markets, all with their market's own 30-day move, per H65), many at the same hours, so they show much less
   than 30 independent results would; on history (H65, H87, H89) the same rule is flat per trade, loses in about half of
   12-month stretches, and its result rests on single years.
+
+## 11. Book: `b_trail`: the second check, amended wording (approved 9 Dec 2026)
+
+Approved by the owner on 9 Dec 2026 about 11:55 UTC, before 10 Dec 00:00 UTC and before any graded reading. Asked to approve the wording proposed on 22 Nov 2026 (`research/out/b_trail_second_check/status_20261122.md` section 5), the owner answered "Follow your suggestion", the suggestion being "Yes, approve it". This answers that note's Q1 (section A-B), Q2 (the yardstick, section D) and Q3 (the outcomes, section E). Q4 (a clustering-aware reading) was not asked separately: section F already reports results by entry day beside the verdict, never as a condition. Disclosed: before the approval the session had seen the 2026-12-09 11:03 UTC scoreboard, whose `b_trail` row showed 138 closed trades, +$12,023.15 realised, and the running text "ahead: even the low end of the range is positive" (that row is printed on every scoreboard; the script's facts and the draft review `docs/REVIEW_20261210.md` repeat it). So B applies (the reading at A is the second and the last check), and the wording was approved knowing the running verdict, not blind to it. Nothing in the wording was changed after that was seen. Sections 4 and 7 stand where this does not amend them. The text, as proposed:
+
+**B trail second check, amended wording (proposed 22 Nov 2026, at 50 trades, before the check was due).**
+
+**A. When.** The check is read from the first server `out/live/scoreboard.json` whose `generated_utc` is on or after
+**2026-12-10 00:00 UTC** and whose `b_trail` row shows 60 or more trades. With it are read the `page.json` and
+`data/shadow_state.json` written in the same 15-minute step. Every closed live b_trail trade up to that moment counts,
+however many there are. None is dropped, and the count is not cut back to 60.
+
+**B. The 100-trade check.** If the count at A is 100 or more, the reading at A is both the second check and the
+last check. No later reading at 100 takes place. The row "'ahead' at 60 but not at 30" does not apply (the verdict at
+30 was "ahead"). After A there is no further decision point unless the owner sets one in writing first.
+
+**C. Verdict.** The `verdict` text of the `b_trail` row in that scoreboard (`engine15/reports.py` `_stats`: all closed
+trades pooled, compared with zero, 90% range). The verdict at 30 is the recorded one: "ahead" (18 Nov 2026 13:18 UTC).
+
+**D. Yardstick.** Shadow book `main` ("Main rule (v5), fresh copy": the main entries, holding to the stop or the
+flip, no trail), started at the same moment as b_trail on every market. The live main books are not the yardstick:
+they trail on six markets since think15-v5.2.8.
+- Condition 1: the sum over the 8 markets of b_trail's `equity_marked` minus `main`'s, from that state, is above
+  zero. This equals the `vs_main_usd` of the b_trail row in `page.json` `shadows.scoreboard`.
+- Condition 2: for each market, b_trail's `equity_marked` minus `main`'s, from that state. At least 5 of the 8 are
+  above zero. A difference of exactly zero, or a market missing from either book, counts as not ahead. Each market is
+  marked at its last close in that state, as the engine marks it.
+- Condition 3: at least 50 closed trades.
+
+**E. Outcomes** (the trail already runs on six main books by the owner's choice of 21 Nov 2026):
+- "ahead" and conditions 1 to 3 all hold: I put to the owner (i) whether to keep the v5.2.8 trail on the six markets,
+  and (ii) whether to extend it to USDJPY and the S&P 500 in a new version, registered first. Only a proposal.
+- "ahead" but condition 1 or 2 fails (trailing made less than holding over the same time): no extension. I put to the
+  owner, with the figures, whether to keep or withdraw the v5.2.8 trail on the six markets. The owner decides.
+- "undecided": no extension. The same question as the row above goes to the owner, marked "undecided". Then the book
+  runs on as a shadow.
+- "behind": post-mortem, then the retire-or-reference proposal, and the v5.2.8 question as above.
+
+**F. Reported beside, never conditions:** results by side (long/short), by entry day and by market group; the number
+of distinct entry days and of trades opened in the same hour on several markets; the share of the net from the 6
+largest trades; trades entered after 21 Nov 2026 shown separately; the worst fall of b_trail's realised curve; the
+live main books' record on the six trailing markets since v5.2.8, labelled as a different rule (wait for a signal after
+a trail exit); the history replay (-$47,444 against +$187,617 to each live start; -$48,808 against +$329,439 over
+2020-2026). A pass is written "ahead on N live trades, in one market spell (dates)", never as an edge.
