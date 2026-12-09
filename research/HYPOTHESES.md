@@ -9794,3 +9794,47 @@ record stands as facts only, with the words "no verdict: not registered".
   the scoreboard's rule). The commercial gate (100 signals, 60 days, "ahead") is unchanged.
 
 **What it changes.** Nothing by itself. Three verdicts, none new ideas; counted in the multiplicity of H153-H164.
+
+## H166. Six FX majors in history: does the engine's main rule earn on EURUSD, GBPUSD, AUDUSD, USDCAD, USDCHF, NZDUSD after costs? (registered 09 Dec 2026, 14:40 UTC, before any of these six pairs' bars was downloaded or any number on them was computed)
+
+**Why.** The owner, 9 Dec 2026: "add the FX major pairs (EURUSD, GBPUSD, USDJPY, AUDUSD, USDCAD, USDCHF, NZDUSD) to
+Mind 15. Shadow first: paper books and history test only, no member/vault feed, no live sends. Report the history
+result per pair (gain %, worst fall %, trades) before anything goes live." USDJPY is already a market (group `fx`).
+
+**Disclosed.** No bar of the six pairs had been loaded by this project when this was written; the download started
+at 14:19 UTC (Dukascopy refused or throttled every request until this block was written). Known before: USDJPY's own
+replay record (H62/H65, 22 Nov: 722 trades, +8.5R; first half -5.5R) and that FX pairs move far less than crypto.
+
+**Data.** Per pair: Dukascopy BID 15-minute bars built from its 1-minute files (store `C:\tmp\kronos\data\markets_fx`,
+a copy of the Kronos fetcher with only the six pairs, window from 2019-01-01), then Yahoo's last ~60 days of 15m on
+top, joined by the `extdata.build_history` rule (one ratio: the median of yahoo/dukascopy close over the first 96
+shared bars). FX hours as USDJPY (Sunday 17:00 to Friday 17:00 New York). A pair with more than 2% of its weekday
+sessions missing after 2019 is reported and not graded.
+
+**The engine.** The live code at run time (think15-v5.2.18 or the version then live; the version is written in the
+results). The six form ONE new group of their own (`fxmaj`): their own voices, trust and odds, learning only from the
+six, with the `fx` group's voting cards (`voting_for("fx")`). USDJPY's group and every other group are untouched. A
+card with no reading for a pair is silent there (no Kronos, order-book or news readings exist in history). Replay as
+the warm-up always is: `backtest.prepare` with birth 2020-01-01, weekly refits, closed bars only.
+
+**The book graded: the main book under USDJPY's live rules** (`run_book` with `live.asset_cfg("USDJPY")`'s fields:
+cost 0.0001 a side, leverage cap 100, the stop to entry and half out at Target 1, the rest at Target 2; risk per
+trade as configured). One $10,000 paper book per pair. USDJPY's own main book is replayed by the same script and
+code over the same window and reported beside it as the reference, not graded.
+
+**Read-outs per pair** (every one reported for all seven pairs): gain % (end equity against $10,000), worst fall %
+(the largest peak-to-trough fall of the marked equity), closed trades; the same for the first half and the second
+half (split at the window's middle date); the year from 2025-11-11; gain at 1.5x and 2.2x costs; buy-and-hold; the
+share of 50 shifted-odds controls (`evaluate(controls=50)`, seed 7) the engine beats; win rate (reported only).
+
+**Window.** From the first session with odds to the last stored session at the moment the six downloads finish (that
+moment is written to the results before any number is read).
+
+**What "passes" means, per pair, all four:** (1) gain above 0 over the whole window; (2) gain above 0 in BOTH halves;
+(3) gain above 0 at 2.2x costs; (4) the engine beats at least 90% of the 50 shifted-odds draws. A pair that passes may
+be proposed to the owner as a PAPER shadow book (forward only, in a version after v5.2.19); a pair that fails is
+reported with its numbers and not proposed. **Multiplicity:** six pairs; one passing by luck would be unremarkable.
+
+**Never.** No result here adds a pair to the page's Setups, the signals, the vault, Telegram sends or any member
+surface. Paper shadow books need the owner's word; anything beyond paper needs it again. The replay can reject, never
+prove; nothing here is, or can become, a proven edge.
