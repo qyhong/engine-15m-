@@ -1,4 +1,16 @@
-# Mind 15: where things stand (updated 24 Nov 2026: think15-v5.2.10; the vault feed is on the REAL-MONEY path)
+# Mind 15: where things stand (header updated 9 Dec 2026: think15-v5.2.18 live since 8 Dec 16:34 UTC; the vault feed is on the REAL-MONEY path)
+
+Versions since v5.2.10 (one line each; the detail is in the sections below and in `VERSION_NOTE`, engine15/config.py):
+- v5.2.11 (27 Nov): the vault's book says how a setup was opened (`opened_by`: ENTER / FORCED / FLIP).
+- v5.2.12 (27 Nov): BTC and ETH on the trail voice (page, signals, vault).
+- v5.2.13 (3 Dec): ETH changes over to the trail voice; the H133 paper mind `m_centred_trail`.
+- v5.2.14 (4 Dec): gold and silver wait at most 24 hours (96 sessions) for a signal after a trail exit.
+- v5.2.15 (7 Dec): gold and silver follow the faster trend (H138 BC).
+- v5.2.16 (7 Dec): BTC and ETH main books size by the stop and open no short just above a monthly average (H141 F1+F3).
+- v5.2.17 (8 Dec): BTC and ETH on the centred Lead (H133 swap; read on 8 Mar 2027).
+- v5.2.18 (8 Dec): the H152 paper shadow `m_old_lead_trail` (ETH on the old Lead); nothing live changes.
+The paragraphs below were written at v5.2.10 and are kept as they were.
+
 
 Main-book exit rules by market (config.py `be_t1`, `half_t1`, `t2_exit`, `trail_stop`, `trail_wait_signal`): USDJPY
 sells half at Target 1 and the rest at Target 2 with the stop to the entry after Target 1 (v5.2.7); the S&P 500 sells
