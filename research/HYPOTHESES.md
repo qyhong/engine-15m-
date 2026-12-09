@@ -9294,3 +9294,503 @@ Pass = all four. Anything else is "not shown". BTC: both books' BTC rows are pri
 not a proven edge, and it changes nothing by itself: putting ETH on the old Lead live is a new engine version (the
 engine computes both Leads, the feed carries ETH's from the old one) and a vault change by the AI Trading session, both
 on the owner's word.
+
+## H153. The weather score, forward: is the LIVE centred Lead's call on BTC/ETH better than usual weather and a parrot? (registered 09 Dec 2026, 13:07 UTC, before any forward strong call of the centred Lead was graded for this read; the forward test of H150)
+
+**Why.** The owner, 9 Dec 2026: "Make sure to test all the 65". H150 called the centred Lead "not luck on history",
+all five points, and said itself that the forward read of the live Lead is the only clean evidence. Since
+think15-v5.2.17 (8 Dec 2026) the centred Lead is the live BTC/ETH Lead. History can reject; it cannot prove.
+
+**Known before registering.** H150's history numbers (above). Nothing forward: no forward strong call has been
+scored. The journal's own `graded_now` counts have been shown on the page since 10 Nov; they are the engine's running
+tally on a different grade selection and are not this read.
+
+**The rows (fixed now).** BTCUSDT and ETHUSDT. The Lead is the live one, as the engine wrote it: `edge_pts` of each
+session's journal line (`journal/<day>.jsonl`), from 2026-12-09 00:00 UTC (the first whole UTC day after the swap
+of 8 Dec; the journal carries no version field) to 2027-06-07 23:45 UTC. A **strong call** is a session with |Lead| at or above 5.0 points: above = an up call, below = a down call. The
+grade is H150's: `labels.triple_barrier` on the stored 15-minute bars, 1.5 x the 1-hour ATR14 each side, 96 sessions;
+only sessions graded up or down count, and only when the grade is known by the end of the window. Both coins pooled;
+each coin apart is description. Usual shares, the two parrots ("always down", "follow the last 30 days") and
+"right" are H150's definitions, unchanged, on the forward rows.
+
+**The four forward points (fixed now).**
+1. Up calls are right more often than the usual share of up, AND down calls are right more often than the usual share
+   of down, over the window. Strictly above; a window with fewer than 100 up calls or fewer than 100 down calls fails
+   the point and is reported as "one-sided window".
+2. The Lead's hit rate is above the better parrot's on the same rows.
+3. Where the Lead disagrees with the 30-day parrot, the Lead is right more than half the time (at least 200 such rows).
+4. The real hit rate beats the date-shifted Lead (H150's shift: at least 30 days away both ways round the window, u
+   common to both coins, 10,000 draws, seed 20261209153) at p of 0.05 or less.
+H150's point 5 (rising against falling years) cannot be asked of six months and is dropped.
+
+**When it is read.** Once, on **8 Jun 2027**, if the window holds at least **1,000 graded strong calls**. Fewer: "too
+few to read", and the owner decides whether to extend. On 8 Mar 2027 (the dated look already set for the live centred
+Lead) the counts are reported, with no hit rate and no verdict. History's pace was about 6,800 graded strong calls a
+year over both coins, so about 3,400 are expected.
+
+**Verdict, fixed now.** **"Not luck forward, so far"** only if all four hold. Anything else: **"luck, or not shown,
+forward"**, point by point. Never "proven". Calls 24 hours long on 15-minute rows overlap, so six months hold far
+fewer independent calls than the count suggests; point 4 is the only one that accounts for that. If the whole window
+is one falling market, point 1 will say so (one-sided) and the read fails rather than passes.
+
+**What it changes.** Nothing. The live Lead, the members' bars and the vault filter stay the owner's and the AI
+Trading session's decisions. Code: `research/h153_weather_forward.py` (to be written), read only. One primary verdict.
+
+## H154. Gold and silver's fast trend against its own twin: the main book with H138's change and the same book with it undone (registered 09 Dec 2026, 13:07 UTC, before the twin books were built or any forward number of them existed; the forward test of H138)
+
+**Why.** H138's variant BC was "better" on history and went live in the gold and silver main books with
+think15-v5.2.15 (7 Dec 2026, owner: "Make B+C live"). Since then there is no untouched book to compare the live books
+with, so their forward record cannot say what the change did. The owner, 9 Dec: "Make sure to test all the 65".
+
+**Known before registering.** H138's history result. The live gold and silver main books closed 6 trades from 10 Nov
+to 9 Dec and opened none between 7 Dec and the 9 Dec pull. No twin exists; no forward number of one.
+
+**The books (paper only; forward only, from the first live bar after the deploy that adds them).** Two fresh copies
+of the main book on XAUUSD and XAGUSD, $10,000 each, both starting flat at the same bar, both advanced by
+`backtest.run_book` exactly as `engine15/live.py` advances the main books (same odds, readings, trail arrays, fees):
+- **ON** = `t_main_live`: `live.asset_cfg` as it stands (the fast trend on).
+- **OFF** = `t_main_no_ft`: the same with `fast_trend` False, so `ftrend` is not passed. Everything else as live,
+  `trail_wait_max` 96 included. This is the v5.2.14 rule.
+They are not rules of `shadows.run`; they live in their own module, registered in `shadows.MINDS`, write only their
+own state and never reach the page's Setups, the signals or the vault. The live main books are printed beside the
+pair and are not graded (they were not flat at the pair's start).
+
+**When it is read.** At the first daily check after BOTH copies have **30 closed trades** (gold and silver pooled;
+parts of one entry count once) AND there are at least **10 UTC days on which the two copies ended the day in
+different positions on at least one metal** ("days apart"). On **9 Jun 2027** with either condition unmet: "too few
+to read". Pace: history gave about 8 trades a week (ON) and 6 (OFF) on the two metals together; the live books have
+made 1.5 a week. So 4 to 20 weeks after the deploy.
+
+**The measure and verdict (fixed now).** Per UTC day, d = (ON's net dollars on trades closed that day) - (OFF's),
+both metals summed, over the days on which either copy closed a trade. The 90% range of the mean daily d is the
+scoreboard's own (mean plus or minus 1.645 standard deviations / root of the number of days).
+- **"Ahead of its twin"**: the low end of the range is above zero AND ON's worst fall of marked equity (the two
+  metals summed) is not more than 5 points deeper than OFF's (H138's own guard).
+- **"Behind its twin"**: the high end is below zero.
+- Otherwise **"no difference shown"**.
+Printed beside, description only: each metal, trades a week, share of sessions flat, the live books over the same days.
+
+**What it changes.** Nothing by itself. "Behind its twin" is a reason to bring the owner the UNDO written in
+`config.py` (take the metals out of `fast_trend_reentry`); "ahead" is not a proven edge. Dollars, not R, because
+`run_book`'s trade rows carry no first stop; if the twin module records it, R is printed beside. One primary verdict.
+
+## H155. BTC and ETH: no shorts near a monthly average against its own twin, and what sizing by the stop did (registered 09 Dec 2026, 13:07 UTC, before the twin book was built or any forward number of it existed; the forward test of H141)
+
+**Why.** H141's F3 was "better" on history and F1 was "not better" by its registered rule; both went live in the BTC
+and ETH main books with think15-v5.2.16 (7 Dec 2026, owner: "Make F1+F3 live"). No untouched book is left to compare
+with. The owner, 9 Dec: "Make sure to test all the 65".
+
+**Known before registering.** H141's history result. The live BTC and ETH main books closed 35 trades from 10 Nov to
+9 Dec, all shorts, and opened none between 7 Dec and the 9 Dec pull. No twin exists.
+
+**F3, the books (paper only; forward only).** As H154: **ON** = `t_main_live` on BTCUSDT and ETHUSDT (the same book
+name as H154's, two more markets); **OFF** = `t_main_no_ms`: the same with `monthly_support` False, so `msupport`
+is not passed. `size_by_stop` stays on in both, so the pair differs in the band rule only. Both start flat at the
+same bar; neither reaches the page's Setups, the signals or the vault.
+
+**F3, when it is read.** At the first daily check after BOTH copies have **30 closed trades** (BTC and ETH pooled)
+AND ON has had at least **20 decisions blocked by the band** (journal reason `near_monthly_support`; H141's own
+"fewer than 20 is too few") AND there are at least **10 days apart** (as H154). On **9 Jun 2027** with any of the
+three unmet: "too few to read". Pace: the live books made 8.5 closed trades a week; the band held 23% of BTC's and
+26% of ETH's sessions in history, and BTC is within a few percent of its 100-month average now. About 4 weeks after
+the deploy if price stays there; longer if it leaves.
+
+**F3, verdict (fixed now).** H154's measure and words on this pair: "ahead of its twin" (low end of the 90% range of
+the mean daily d above zero), "behind its twin" (high end below zero), else "no difference shown". No fall guard
+(H141 set none for F3). Blocked decisions, sessions inside the band and each coin are printed beside.
+
+**F1, no book needed (fixed now).** `research/h155_twin_read.py` restates ON's own closed trades at 1x: each trade's
+net dollars times (1x quantity / the quantity it carried), fees scaled alike, compounding left out on both sides.
+Over the same trades: **"size by the stop is better forward"** only if the worst fall of the sized series is at
+least 5 points shallower than the 1x series' AND the sized series' net is above zero (H141's rule for F1, without the
+halves). Otherwise "not better forward". Read at the same moment as F3. Size does not change R, so this line is
+about the depth of falls only.
+
+**Not tested.** F2, F23 and F123. F2 is not engine code and was worse by itself; F23 met its history bar but is not
+live. A forward test of either needs new code in `backtest.run_book` and is the owner's call.
+
+**What it changes.** Nothing by itself. The UNDO for each part is one tuple in `config.py`. Two primary verdicts.
+
+## H156. The 40% trust cap against no cap, forward on paper (registered 09 Dec 2026, 13:07 UTC, before the no-cap mind was built or any forward number of it existed; replaces the forward grading written in H43)
+
+**Why.** H43 is the owner's choice (15 Nov 2026: "Ok lets set it as 40%"), not selected by a test. Its forward
+grading was to be "the main books' live record from v5.2 on, compared at the 10 Dec review with v5.1.2's record before
+it". **That comparison cannot honestly be made**: v5.1.2 ran about five days, and since v5.2 the main books changed in
+at least eight further versions (break-even and half at Target 1, the trail, the waits, the fast trend, size by the
+stop, the monthly band, the centred Lead). A before-and-after read would grade those and the market, not the cap.
+This block replaces it with a twin. The owner, 9 Dec: "Make sure to test all the 65".
+
+**Known before registering.** H42 (more balanced blends predicted marginally better and traded worse), H132 (on live
+BTC and ETH the leader sits at 40% and each of the other twelve voters at 5%, which is the floor and the cap; on
+history a voting card led above the cap in 20% of sessions), H120 B. No forward number of a no-cap book exists.
+
+**Step 1, today, no engine change (description).** From the journal's `voices` (each voter's `trust` per session),
+per group and per week since 15 Nov 2026: the share of sessions in which a voter's trust is at 0.40. Reported so the
+reader knows how often the cap acted. It decides nothing.
+
+**Step 2, the books (paper only; forward only).**
+- **CAP** = `m_centred_trail` (the live construction: centred fits, live trust learner, the 40% cap, the trail Setups
+  rule `{"trail": True, "early": True}`, BTC and ETH, $10,000 each).
+- **NO CAP** = a new shadow mind `m_nocap_trail`, built exactly as `m_centred_trail` EXCEPT that `trust_cap` is None
+  in its own mixing (both `model.cap_shares` calls leave the shares as learned; the floor stays). It starts flat at
+  its first live bar; only CAP's trades opened from that bar on are paired with it. Registered in `shadows.MINDS`;
+  it never reaches the page's Setups, the signals or the vault.
+BTC and ETH only: that is where the money follows the Lead. The cap's effect on the other six markets' main books
+stays untested forward, and that is said in every read.
+
+**When it is read.** At the first daily check after BOTH minds have **30 closed trades** from NO CAP's first bar AND
+there are at least **10 days apart** (as H154, on either coin). On **9 Jun 2027** with either unmet: "too few to
+read"; if the two books never differed, "the cap has not acted", which is an answer. Pace: `m_centred_trail` closed
+9 trades in its first six days. About 3 to 5 weeks after the deploy.
+
+**Verdict (fixed now).** In R (both books carry each trade's R). Per UTC day, d = CAP's summed R on trades closed
+that day - NO CAP's; the 90% range of the mean daily d as H154. **"The cap is ahead of no cap"** (low end above
+zero), **"the cap is behind no cap"** (high end below zero), else **"no difference shown"**. Beside it, description:
+each coin, long and short apart, share of sessions each book's leader held more than 40%.
+
+**What it changes.** Nothing by itself. The cap is the owner's choice and stays so; a different cap is a new engine
+version on the owner's word. A 30/50% ladder is NOT registered here: one twin, one question. One primary verdict.
+
+## H157. The 30-day filter and the wait after a stop-out against the Setups rule, forward, paired by week (registered 09 Dec 2026, 13:07 UTC, before any paired forward number was computed; the forward test of H72)
+
+**Why.** H72 passed on 2023-2025 and showed no difference in its last year; it said the forward shadow books
+`b_trend30` and `b_wait_stop` "stay the live test" but fixed no forward rule of its own. H67's and H68's own first
+reads (30 closed trades against `b_targets` over the same days) are simple comparisons; this is H72's paired test on
+forward data. The owner, 9 Dec: "Make sure to test all the 65".
+
+**Known before registering.** From the 9 Dec pull, counts and net dollars only: `b_trend30` 42 closed trades (14 on
+BTC and ETH), `b_wait_stop` 20 (10), `b_targets` 70 (25); scoreboard words "undecided", "too few", "undecided". No
+paired difference, by week or otherwise, has been computed.
+
+**Books and window.** The three live shadow books as the engine runs them, their closed trades from the files
+`out/live/shadow_trades_<book>_<market>.csv`, each trade's own R. Window: trades ENTERED from Monday 23 Nov 2026
+00:00 UTC (the first whole week after the two books started on 22 Nov) to Sunday 23 May 2027 23:59 UTC: 26 whole
+weeks. A trade belongs to the week of its entry; a trade still open at the read is left out of all three books alike.
+
+**Statistic (H72's, by week instead of by month).** For each rule (A: `b_trend30`; B: `b_wait_stop`) and each week:
+d = the rule's summed R on trades entered that week - `b_targets`'s, BTC and ETH pooled; a week without trades
+counts 0. Test: mean weekly d above zero, one-sided, week-clustered bootstrap (whole weeks resampled, 10,000 draws,
+seed 20261209157), p = (1 + draws with mean <= 0) / (1 + 10,000). Holm over the two rules. H72's rule C (both
+together on the targets book) has no forward book and is not tested; `b_trail_tw` is the trail book's version and
+has its own read (H124).
+
+**When it is read.** Once, on **24 May 2027**, if each of the two books has at least **30 closed BTC and ETH trades**
+in the window (expected by about the end of December for the filter and mid January for the wait, at 5.8 and 4.1 a
+week). Fewer: "too few to read". On 15 Feb 2027 the counts are reported with no difference and no verdict.
+
+**Verdict (fixed now), per rule.** **"Holds forward"** only if BOTH: (1) BTC and ETH mean weekly d above zero with
+Holm-adjusted p below 0.05; (2) the eight-market mean weekly d is not negative. **"Worse forward"** if the BTC and
+ETH mean weekly d is below zero with the mirror p below 0.05. Otherwise **"not shown forward"**. Said now: 26 weeks
+is little. History's difference was about 0.6R a week against several R of week-to-week noise, so "not shown" is the
+likely word even if the difference is real; and the window so far is one falling market in which every trade was
+with the 30-day move, so the filter has had little to block.
+
+**What it changes.** Nothing. `b_targets` is no longer the book the vault copies for BTC and ETH (the trail voice
+since v5.2.12); a pass here says nothing about the trail book. Code: `research/h157_paired_forward.py`, read only.
+Two primary verdicts.
+
+## H158. The members' Lead bars and the best long rule, forward: joined longs against every long on the live trail Setups book (registered 09 Dec 2026, 13:07 UTC, before any forward long setup existed on BTC or ETH; the forward test of H131 and H135)
+
+**Why.** H131: BTC's bar 5.0 "not shown to hold", ETH's 3.0 "close to an in-sample choice"; H135: A, B, E, F hold on
+history, C and D do not, "best = F" by a rule that compared unlike spans. Both were history only. The members take
+longs only since 3 Dec, at the bars BTC 5.0 / ETH 3.0, on a Lead that changed on 8 Dec (centred, v5.2.17). The owner,
+9 Dec: "Make sure to test all the 65". One block: the two ideas read the same trades.
+
+**Known before registering.** From the 9 Dec pull: the trail Setups book closed 24 BTC and ETH trades since 26 Nov,
+ALL SHORTS; `m_old_lead_trail` closed 2, both shorts. No forward long setup exists on either coin in any book, so
+nothing this block grades has happened yet. H152 already compares ETH on the old Lead with ETH on the centred Lead;
+this block does not repeat it.
+
+**The trades (fixed now).** LONG setups on BTCUSDT and ETHUSDT opened from the registration time on, each in its own
+R, costs in, counted when closed:
+- on the LIVE Lead: the trail Setups book `b_trail_setups`, each setup's opening Lead = the journal's `edge_pts` at
+  the close that decided the entry (the value the feed sends as `lead_pts`);
+- on the OLD Lead: `m_old_lead_trail`'s own long setups with the opening Lead kept in its book record.
+A setup **joins** a bar when its opening Lead is strictly above the bar (the vault's rule). The FORCED-after-a-losing-
+stop skip and the vault's entry-window checks are left out, as in `members_view`: close to, not equal to, what the
+members get.
+
+**H131 forward, per coin (two verdicts).** The bar under test is today's: BTC 5.0, ETH 3.0, live Lead. **"Holds
+forward"** only if the joined longs' summed R is above zero AND above the summed R of every long setup of that coin
+over the same days. Otherwise **"not shown to hold forward"**. Read per coin at **30 closed joined longs**; on **9 Dec
+2027** with fewer: "too few to read". Described only: bars 0 to 8 on the same setups. Pace: on history the same
+bars on the centred Lead joined about 86 longs a year on the two coins, so about 8 to 9 months per coin, and longer
+while the market keeps falling.
+
+**H135 forward (one verdict, six description rows).** Candidates on the same days, all LONG, named as in H135:
+B = live Lead, bars 5.0 / 3.0 (the members' path today). D = every long, live Lead. F = live Lead, bars 1.0 / 4.0
+(H135's first-half picks). A = old Lead, bars 5.0 / 3.0. C = every long, old Lead. E = old Lead, bars 2.0 / 2.0.
+A candidate **"holds forward"** with at least 30 closed longs and summed R above zero; with fewer, "too few". The
+**"best forward"** is the holding candidate with the most summed R over the same days (ties: the smaller worst
+fall). The verdict: **"H135's choice repeats forward"** only if F is the best forward; if another candidate is,
+"H135's choice does not repeat: best forward = X"; if none holds, **"no long rule shown to hold forward"**. Read
+when B has **30 closed joined longs** (both coins pooled); cap **9 Dec 2027**. Pace: about 4 to 5 months at
+history's rate once longs appear.
+
+**Not tested.** Candidate G (the near-low long): 7 triggers a year, no paper book here; thirty forward trades would
+take about four years. H107's long: failed, not rerun.
+
+**What it changes.** Nothing. The bars, the long-only rule and any switch are the owner's and the AI Trading
+session's. A bar that "holds forward" over thirty trades is thirty trades, not a proven edge. Code:
+`research/h158_long_bars_forward.py`, read only. Three primary verdicts.
+
+## H159. Gold and silver join bars, forward: the bar that follows the Lead's own size, on the live trail Setups book (registered 09 Dec 2026, 13:07 UTC, before any forward gold or silver setup was split by its opening Lead; the forward test of H136)
+
+**Why.** H136 on history: both sides "best = B, which does not lift frequency"; longs only "no fuller bar shown to
+hold"; the only bar that trades often (C, the metal's own top 10% of opening Leads) did not hold. The owner wants
+more gold and silver trades for the members; the metals are not switched on. The owner, 9 Dec: "Make sure to test
+all the 65".
+
+**Known before registering.** From the 9 Dec pull: the trail Setups book closed 15 gold and silver trades since 26
+Nov (2 longs, 13 shorts); count only. None was split by opening Lead.
+
+**The trades (fixed now).** `b_trail_setups` on XAUUSD and XAGUSD, setups opened from the registration time on;
+opening Lead = the journal's `edge_pts` at the deciding close, in the setup's own direction; each setup's R recomputed
+from entry, exit and first stop at three costs a side as H136: the engine's (0.02% gold, 0.03% silver), 0.05%, 0.10%.
+- **Every setup** (no bar).
+- **C** = join when the opening Lead in the setup's direction is at or above the 90th percentile of that metal's
+  opening Leads over the previous 365 days of setups (past setups only: H130's per-setup files to 30 Nov 2026, then
+  the live book's own).
+Each on both sides and on longs only.
+
+**Verdict (fixed now; two verdicts: C both sides, C longs only).** **"Holds forward"** with at least **30 closed
+joined setups** and summed R above zero at 0.05% AND at 0.10%. **"Does not hold forward"** with 30 or more and either
+at or below zero. Fewer on **9 Dec 2027**: "too few to read". "Every setup" is printed beside at the three costs,
+description only. Pace: history gave C about 41 setups a year on both sides (about 9 months to thirty) and 28 on
+longs (over a year: the longs-only line will probably end "too few").
+
+**Not tested.** A (bar 5.0) and B (4.5): 3 to 4 setups a year, none in 2026.
+
+**What it changes.** Nothing. Switching the metals on, and their bar, are the owner's and the vault session's
+decisions; what the vault's exchange charges decides more than this read. Code: `research/h159_metals_bar_forward.py`.
+Two primary verdicts.
+
+## H160. The placebo family, forward: the same seven tests on trades and sessions the first run never saw (registered 09 Dec 2026, 13:07 UTC, before any forward placebo number was computed; the forward test of H80, H81b, H82b, H83, H84, H85, H86; H81 and H82 have none)
+
+**Why.** The family asked on history, to 2025-11-10, whether each part of the Setups rule does anything against the
+same rule with that part scrambled. Results so far: H80 not distinguishable (p 0.1143); H81b a little better than
+its own recent mix (p 0.0338, not blind); H82b not distinguishable (p 0.0802); H83 not distinguishable (p 0.0550);
+H85 not distinguishable (p 0.1037); H86 distinguishable (p 0.0025, the market groups do not agree). **H84's history
+result is not found** (no `research/out/queue/H84/`); that gap stays open and is not closed by this block. The
+owner, 9 Dec: "Make sure to test all the 65".
+
+**No forward test, and why.** **H81 is void**: its placebo hands a trade the side of a later trade. **H82 was
+withdrawn** before it ran, for the same flaw. Neither can be run on any data. H81b and H82b are their tests.
+
+**Known before registering.** The history results above. Forward: trade counts and net dollars of `b_targets`,
+`b_trend30` and `b_wait_stop` from the 9 Dec pull. No placebo draw on any forward row.
+
+**Common to the seven.** Code `research/queue/placebo.py`, each study's design, statistic, +1-corrected p-values and
+gates exactly as registered in its own block; only the window, the source of the real book and the seeds change.
+- **Window start**: each book's first live bar (`b_targets` 11 Nov 2026; `b_trend30` and `b_wait_stop` 22 Nov 2026).
+- **The real book is the LIVE book.** Its inputs (odds, higher-timeframe bias, tide, shock flag, release guard) are
+  taken from the journal as the engine had them at each close, not refitted; the stop unit and the targets come
+  from the evidence store, which a refit does not change. **Gate:** the engine's own
+  `shadows.run` on those inputs must give the live book's closed trades (same entry bar and side) for at least 98%
+  of trades in every market; a market that fails is left out and named, and if BTC or ETH fails the study stops as
+  "cannot be run as registered".
+- **Seeds**: 2026120980, 81, 82, 83, 84, 85, 86 with the family's draw-key scheme. Draw counts as first registered.
+- **Primary statistic**: the pooled mean R per trade over the eight markets, whole forward window. No halves (one
+  window); BTC+ETH and the other six are printed, description only.
+
+**Three read dates.**
+- **H81b, H82b (trade-level, light):** at the first daily check after `b_targets` has **300 closed trades entered
+  from 22 Nov 2026 12:00 UTC** on the eight markets. At 17 a week: about **22 Mar 2027**.
+- **H84, H86 (a replay with a scrambled trigger / stop unit):** window to 21 May 2027 23:45 UTC; read **22 May 2027**.
+- **H80, H83, H85 (a time shift of at least 30 or 60 days round the window):** window to 21 Nov 2027 23:45 UTC; read
+  **22 Nov 2027**. A shorter window leaves the shift almost no room.
+
+**Conclusion wording (fixed now).** Seven forward p-values, so the bar is 0.05 / 7 = **0.0071**.
+- p at or below 0.0071: **"the real book IS distinguishable from its placebo forward at p = x"**.
+- p above 0.0071 and at or below 0.05: **"a hint only, one of seven, at p = x"**.
+- otherwise **"NOT distinguishable forward at p = x"**. A low lower-tail p is reported as "worse than its placebo".
+Never "proven". A study that was not distinguishable on history and is not distinguishable forward says, twice, that
+the part adds nothing measurable. For H83 and H84 the real book is the variant found on history; forward, that
+objection no longer applies, which is the point of running them.
+
+**Why it may say little.** A year of forward trades is about a sixth of the history window. H80, H83 and H85 on one
+year have few truly different shifts. The window so far is one falling market. Seven tests on the same trades are
+not independent.
+
+**What it changes.** Nothing in the engine, the books or the vault, whatever any study says. Seven primary
+verdicts; about 175 secondary cells, none of which decides anything.
+
+## H161. The three books' year, costs and calendar year, forward: descriptions with fixed reading lines (registered 09 Dec 2026, 13:07 UTC, before any of these forward numbers was computed; the forward re-run of H87, H88, H89; descriptive, nothing passes)
+
+**Why.** H87 (what a year can look like), H88 (where the book breaks even on fees) and H89 (is the result one or two
+years) described `b_targets`, `b_trend30` and `b_wait_stop` on history. They have no pass bar and get none. What is
+fixed here is how the forward record is laid beside them. The owner, 9 Dec: "Make sure to test all the 65".
+
+**Known before registering.** As H160.
+
+**H87 forward (one path against a band).** For each of the three books, the forward 12-month sum of R, by entry
+month, from its first live bar (eight markets; BTC+ETH apart). Read **22 Nov 2027**. Lines: **"inside history's
+range"** when the sum lies between H87's 5% and 95% quantiles of the 12-month sum for that book and slice;
+**"below history's range"** or **"above history's range"** otherwise. One year is one draw: it can contradict the
+band, it cannot confirm it. H87's "chance of a losing 12 months" (54% / 56% for the current rule) is not graded.
+
+**H88 forward (exact arithmetic on live trades).** The same fee and slip surface on the three books' forward closed
+trades. Read with H160's first date (300 closed `b_targets` trades, about 22 Mar 2027), BTC+ETH needing at least 100
+of them. One line per book, on BTC+ETH at 0.05% a side and no slip, mean R per trade with a day-clustered 90% range:
+**"covers the member's fee forward"** (low end above zero), **"does not cover it"** (high end below zero), else
+**"undecided"**. The forward break-even fee is printed beside history's (0.086% a side for the current rule on BTC
+and ETH). `b_trail_setups`, the book the members follow now, is printed beside, description only.
+
+**H89 forward.** Calendar 2027 as one more year for each book: mean R per trade with a month-clustered 95%
+interval, and whether adding 2027 to the history window turns the sign of the whole. Read **3 Jan 2028**. Words:
+"2027 is a positive year" (interval above zero), "a negative year" (below), else "a year that cannot be told from
+zero". One year answers little; said now.
+
+**What it changes.** Nothing. Code: `research/h161_family_forward.py`, read only. No primary verdict; five reading lines.
+
+## H162. Duplicate cards, forward: do the two near-duplicate pairs and "no duplicates" still describe the cards? (registered 09 Dec 2026, 13:07 UTC, before any forward overlap number was computed; the forward re-run of H54; descriptive, nothing passes)
+
+**Why.** H54 measured, on history to 2025-11-10, which voices lean together: no duplicates (S >= 0.85), two
+near-duplicate pairs (`meanrev` with `stochrsi`, S 0.75; `momentum` with `flow`, crypto only). It is a description
+with no pass bar. The engine has changed since (H122's cards outside the engine, the centred fits). The owner, 9 Dec:
+"Make sure to test all the 65".
+
+**Known before registering.** H54's results. No forward overlap number.
+
+**Data.** The journal: each session's `voices` (every voting voice's `up`, `down`, `trust`), per market, from 17 Nov
+2026 06:15 UTC (H54's registration) to 16 May 2027 23:45 UTC. A voice's pull = up - down. Only voices the journal
+lists (the voters) can be measured; H54's 71 voices included non-voters, which the journal does not carry. That
+narrowing is said in the report. H54's holdout year (2025-11-11 to 2026-11-10) is not read here.
+
+**Measure.** H54's M1 (Spearman rank correlation of two voices' pulls over the sessions where both speak), per
+market, at least 2,000 such sessions; the group's value = the mean over its markets; S across groups as H54. One
+window, no halves.
+
+**Reading lines (fixed now).** Read **17 May 2027**.
+1. **"The near-duplicates repeat forward"** when each of the two pairs that is measurable has |M1| at or above 0.70
+   with H54's sign in every group where H54 measured it; else "do not repeat", pair by pair.
+2. **"Still no duplicates"** when no pair of voters has S at or above 0.85; else the pairs are listed.
+Higher-timeframe readings are step functions, so six months hold few independent observations; no significance is
+claimed, as in H54.
+
+**What it changes.** Nothing. Removing, merging or re-weighting a card is a new engine version and the owner's
+decision. Code: `research/h162_overlap_forward.py`. No primary verdict; two reading lines.
+
+## H163. Three descriptions of the Setups book, forward: the entry delay, the post-mortem's cells, and turns in a sudden rally (registered 09 Dec 2026, 13:07 UTC, before any of these forward numbers was computed; the forward re-run of H64, H65, H66; descriptive, nothing passes)
+
+**Why.** H64, H65 and H66 described the Setups book (`b_targets`) on the replay; none has a pass bar. Each gets one
+fixed line saying whether the forward record looks like the description. The owner, 9 Dec: "Make sure to test all
+the 65".
+
+**Known before registering.** Their history results; H65's and H64's small live tables of 22 Nov (29 and 13
+trades), which are excluded here by the start date. From the 9 Dec pull: `b_targets` 70 closed trades, 25 on BTC and
+ETH, all 25 shorts. Nothing split by any cell below.
+
+**Common.** `b_targets` as the engine runs it; trades ENTERED from 22 Nov 2026 12:00 UTC. `b_trail_setups` (the book
+the members follow since 27 Nov) is printed beside each part, description only.
+
+**Part A, H64: the one-bar delay.** For every closed BTC and ETH trade: cost = side x (open of the bar after the
+entry bar - the book's entry) / the book's entry, in percent, positive = worse; also in R. Read at **100 closed
+trades** (about mid March 2027 at 6 a week). Line: **"agrees with history"** when the mean cost's 90% range (trade
+level) includes zero AND the mean is within plus or minus 0.10% of price; otherwise **"differs: the delay cost / saved
+x%"**. Since v5.2.9 the book's entry is the deciding close, so this is the cost of being one bar late on today's
+book. What members' real ENTRY fills cost is the vault's record to keep (H149 covers exits); it is not built here.
+
+**Part B, H65: the consistent cells.** Ten cells with the sign history gave them: long (+), short (-); with the
+market's 30-day move (+), against it (-); higher-timeframe bias with the trade (+); tide with the trade (+); stop
+distance tightest third (-), middle third (+), widest third (+), cut at H65's own first-half cut points per market;
+after a stop, the next trade on the other side (-). Readings from the journal at the deciding close. Read at **300
+closed trades** on the eight markets (about 22 Mar 2027). A cell is readable with at least 30 forward trades.
+Line: **"the post-mortem repeats forward"** when at least 8 readable cells of 10 (or 7 of 8 or 9; 6 of 6 or 7) have
+mean R of history's sign; **"does not repeat"** when half or fewer do; else **"mixed"**; fewer than 6 readable:
+"too few". Under coin flips 8 of 10 happens about 1 time in 18. The cells are not independent, and in a falling
+market "short" will be positive and "against the 30-day move" nearly empty: both are said in the read. The largest
+cell (the 30-day move) is already under its own forward test (`b_trend30`, H67, H157).
+
+**Part C, H66: sudden rallies while short.** Episodes as H66 defined them (the book holds a short and the close 96
+bars later is at least 5% higher; the next episode is looked for after those 96 bars), BTC and ETH, the book's
+equity marked at 1x from its trades and the stored bars. Read at **30 episodes** (about 6 a month on history: April
+to May 2027) or on **22 Nov 2027**, with fewer than 30 "too few". Line: **"repeats forward"** when the book lost in
+at least 75% of the episodes AND turned long within the 24 hours in fewer than half (history: 93% and 26%); otherwise
+"does not repeat". Part A of H66 (how a short turned long) is printed as counts, no line.
+
+**What it changes.** Nothing. Code: `research/h163_setups_descriptions_forward.py`, read only. No primary verdict;
+three reading lines.
+
+## H164. The member wallet and the crash test, forward: one path beside each description (registered 09 Dec 2026, 13:07 UTC, before any of these forward numbers was computed; the forward re-run of H73 and H148; descriptive, nothing passes)
+
+**Why.** H73 walked one wallet through the Setups book's BTC and ETH trades on history at realistic fees; H148 drew
+10,000 one-year paths of the members' long trades. Both say "nothing can pass". A forward year is one path through
+either. The owner, 9 Dec: "Make sure to test all the 65". (H63's paper desk already walks three wallets forward at
+the paper book's fee; this adds H73's fee and books.)
+
+**Known before registering.** Their history results. The paper desk's forward state (14 trades, running). The
+members' copy (`engine15/members_view.py`) has no joined long yet: no forward long setup exists.
+
+**Part A, H73.** `h63.walk` and `h63.member_sizer`, imported unchanged, on the forward BTC and ETH trades of
+`b_targets`, `b_trend30`, `b_wait_stop`, and beside them `b_trail_setups`, from Tuesday 1 Dec 2026 00:00 UTC; one
+$10,000 wallet per book; sizing S2 ("100% per coin"), fee 0.05% a side as the primary cell, 0.10% and 0.02% beside;
+funding from the stored series. Read **1 Jun 2027** (six whole calendar months). BEFORE the forward wallet is
+walked, the script writes to a file the 5% and 95% quantiles of six-month compounded paths drawn from H73's 80
+history months for each book's primary cell (10,000 draws, seed 20261209164). Line, per book: **"inside history's
+range"**, **"below it"** or **"above it"**. The two variants' history months were flattered (found on that
+history), so "below" for them would be no surprise. Not modelled, as H73: the member's actual fee, slippage, the
+vault's join window. Members follow the trail book and take longs only; the `b_targets` wallet is the registered
+study's book, not the members' account.
+
+**Part B, H148.** The members' copy's joined trades in R from the start of its watch (`members_view`'s running sum,
+peak and fall). Two lines:
+1. Any day the fall from the best point exceeds **25.0R** (H148's 99th percentile for a year): **"the crash test
+   understated the fall"**, said at once.
+2. On **8 Dec 2027**: the year's worst fall and summed R beside H148's bands (worst fall 4.3R to 18.6R, year's sum
+   -8.2R to +35.4R, 5th to 95th percentile): **"not contradicted"** when both are inside, otherwise which side.
+One year is one draw of ten thousand: it can contradict H148, it cannot confirm it. With fewer than 30 joined trades
+in the year, line 2 reads "too few trades for a year like history's" (history: 75 a year).
+
+**What it changes.** Nothing. A drawdown limit on the vault is the owner's and the AI Trading session's decision.
+Code: `research/h164_wallet_forward.py` for Part A; Part B needs none. No primary verdict; two reading lines.
+
+### Ledger of H153 to H164 (the end of the registration)
+
+- **Ideas added: none.** Twelve blocks, all forward tests or forward re-runs of ideas already counted (H43, H54, H64,
+  H65, H66, H72, H73, H80, H81b, H82b, H83 to H89, H131, H135, H136, H138, H141, H148, H150). H81 and H82 get no
+  test and never will.
+- **Primary verdicts that can come out in an idea's favour: 19.** H153: 1. H154: 1. H155: 2. H156: 1. H157: 2
+  (Holm). H158: 3. H159: 2. H160: 7 (bar 0.05 / 7). H161 to H164: none.
+- **Reading lines that decide nothing: about 20** (H158's six candidate rows, H161 five, H162 two, H163 three, H164
+  two, plus per-market rows of the twins).
+- **By chance alone** about one of the 19 would come out favourable at the 5% level if they were independent. They
+  are not: the same weeks, the same two coins and often the same trades run through them. One favourable verdict is
+  unremarkable.
+- **New paper books: four** (`t_main_live`, `t_main_no_ft`, `t_main_no_ms`, `m_nocap_trail`), one paper-only engine
+  version. Each starts flat at its first live bar. None is a rule of `shadows.run`; `run()` under `b_targets` and
+  `b_trail_setups` is not touched; none reaches the page's Setups, the signals or the vault.
+- **House rules.** The history replay can reject, never prove; these forward reads decide, each by the rule written
+  above before its first number. Thirty closed trades at the least wherever trades are counted. No look before a
+  read date except the count-only looks named in the blocks. No block's result changes the engine, a book or the
+  vault without the owner's word. Nothing here is, or can become, a proven edge.
+
+## H165. Verdict rules for three forward reads that had none: `b_trend30` (H67), `b_trail_ema10` (H123) and the S1 followable record (H53) (registered 09 Dec 2026, 13:07 UTC; written AFTER their 30-trade facts were seen, so it fixes the NEXT reading only)
+
+**Why.** The owner, 9 Dec 2026: "Make sure to test all the 65". A read made on 9 Dec by each block's own words
+(scratchpad report READS_20261209, its script and output) found: H67 says "first read at 30 closed trades against
+`b_targets` over the same days" (lines 3936-3938) and fixes no statistic, moment or verdict words; H123 fixes history
+bars only and no forward rule (lines 8003-8007, 8116-8120); H53 says "interim reading at 30 filled trades" (lines
+2614-2620) without saying whether a fill or a closed followable trade is counted.
+
+**Disclosed.** Seen before writing this: for `b_trend30` 42 closed trades, +$139.76, "undecided" on the scoreboard, and
+its difference against `b_targets` over the same days at the 30th close and now; for `b_trail_ema10` 31 closed trades,
++$1,425.04, "undecided", and the same against `b_trail_setups`; for S1, 28 fills, 25 closed followable trades,
+-$2,504.77. Because the 30-trade numbers were seen, the 30-trade moment is NOT graded by this block. Each 30-trade
+record stands as facts only, with the words "no verdict: not registered".
+
+**The next reading, fixed now.**
+- **`b_trend30` and `b_trail_ema10`: at 60 closed trades.** The first server `out/live/scoreboard.json` whose row for the
+  book shows 60 or more trades; every closed trade up to that moment counts. Base book: `b_targets` for `b_trend30`,
+  `b_trail_setups` for `b_trail_ema10`. "Same days" = base trades OPENED AND CLOSED between the book's first live bar
+  and that moment (the stricter reading; the other is reported beside). **"Ahead of its base"** only if BOTH hold: (1)
+  the book's own scoreboard verdict is "ahead" (low end of the 90% range per trade above zero, `reports._stats`); (2)
+  its summed net USD over those days is above the base's. **"Behind its base"** if its summed net is below the base's
+  AND its scoreboard verdict is not "ahead". Otherwise **"no difference shown"**. Reported beside, never conditions:
+  marked equity of both, BTC and ETH alone, the trades the two books share, longs and shorts apart.
+- **S1 (H53): "30 filled trades" means 30 CLOSED followable trades** of `b_targets` signals (the record's own counter,
+  `signals.scoreboard`; trail signals are not pooled). The interim reading is the first record that shows 30 closed;
+  the words are H53's own ("ahead" = the low end of the 90% range per trade above zero; else "undecided" or "behind" by
+  the scoreboard's rule). The commercial gate (100 signals, 60 days, "ahead") is unchanged.
+
+**What it changes.** Nothing by itself. Three verdicts, none new ideas; counted in the multiplicity of H153-H164.
