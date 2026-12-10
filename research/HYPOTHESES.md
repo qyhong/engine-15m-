@@ -10147,3 +10147,25 @@ passes on most pairs; no cell is picked out afterwards as "the one that works".
 **Never.** No result here adds a pair or a book to the page's Setups, the signals, the vault, Telegram sends or any
 member surface. Paper shadow books need the owner's word; anything beyond paper needs it again. The replay can reject,
 never prove; nothing here is, or can become, a proven edge.
+
+**Result (10 Dec 2026, 15:19 UTC; `research/out/h169_fx_top_books/report.md`, engine think15-v5.2.20, window 2020-01-01 to
+2026-12-10, the same as H166's).** The check held: H166's main book replayed on this run's inputs gave H166's gain, worst
+fall and trades on all seven markets. **No book passes on any pair: 0 of 24 cells; every cell fails on gain alone, and
+all 24 lose in the second half and at 2.2x costs.** Gain / worst fall / trades:
+`b_trail`: EURUSD -75.07% / -88.12% / 1621; GBPUSD -87.97% / -90.13% / 1616; AUDUSD -84.53% / -91.29% / 1671; USDCAD
+-89.19% / -92.33% / 1570; USDCHF -81.23% / -86.77% / 1549; NZDUSD -91.00% / -94.25% / 1640. Worse than H166's main row on
+all six (about twice the trades, so twice the costs).
+`b_targets`: identical to H166's main row on every pair and on USDJPY (EURUSD -55.82% / -77.29% / 811; GBPUSD -67.44% /
+-71.74% / 793; AUDUSD -71.46% / -85.10% / 861; USDCAD -66.45% / -78.79% / 818; USDCHF -53.19% / -68.97% / 772; NZDUSD
+-77.47% / -85.85% / 843), as disclosed at registration: under USDJPY's settings it is the same rule, not a second test.
+`b_ema20_1h_t1`: EURUSD -60.83% / -82.90% / 884; GBPUSD -80.71% / -84.35% / 921; AUDUSD -82.85% / -89.88% / 950; USDCAD
+-68.20% / -81.47% / 920; USDCHF -66.99% / -77.28% / 888; NZDUSD -87.99% / -92.74% / 968. Worse than main on all six.
+`b_sma20_1h_t1`: EURUSD -57.95% / -83.46% / 895; GBPUSD -77.96% / -82.22% / 944; AUDUSD -79.64% / -88.68% / 967; USDCAD
+-64.78% / -80.38% / 925; USDCHF -67.42% / -77.09% / 915; NZDUSD -84.75% / -90.48% / 965. Worse than main on five of six
+(USDCAD 1.67 points better, still -64.78%).
+Reported only: the two moving-average trails had a positive first half on EURUSD (+46.74%, +54.22%) and lost 73% in
+the second; `b_trail` beat 100% of its shifted draws on EURUSD and 90% on GBPUSD while losing 75% and 88% (timing in the
+odds that does not survive the book and its costs, as in H166). Reference USDJPY (not graded): `b_trail` -61.36% /
+-69.93% / 1537; `b_targets` -4.23% / -53.02% / 720; `b_ema20_1h_t1` -35.24% / -64.31% / 877; `b_sma20_1h_t1` +1.49% /
+-65.09% / 872 (first half +32.12%, second -23.18%, -63.79% at 2.2x costs: it would not pass either). By the registered
+rule no paper shadow book is proposed for any book on any of the six pairs.

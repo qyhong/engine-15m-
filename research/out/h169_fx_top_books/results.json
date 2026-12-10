@@ -1,0 +1,2417 @@
+{
+ "registered": "H169, research/HYPOTHESES.md",
+ "version": "think15-v5.2.20",
+ "h166_version": "think15-v5.2.19",
+ "rules_of": "USDJPY",
+ "engine_root": "C:/Ai Dataset/engine-15m",
+ "started_utc": "2026-12-10T14:11:30Z",
+ "books": {
+  "b_trail": {
+   "rule": {
+    "trail": true
+   },
+   "cfg": {},
+   "title": "B: trailing swing / 2 ATR stop after 1R"
+  },
+  "b_targets": {
+   "rule": {
+    "targets": true,
+    "early": true
+   },
+   "cfg": {},
+   "title": "B: half at Target 1, rest at Target 2"
+  },
+  "b_ema20_1h_t1": {
+   "rule": {
+    "ma_trail": "1h ema20",
+    "ma_arm": "t1"
+   },
+   "cfg": {},
+   "title": "EMA trail: EMA20 on 1h after Target 1 (history: -$26k vs hold +$329k)"
+  },
+  "b_sma20_1h_t1": {
+   "rule": {
+    "ma_trail": "1h sma20",
+    "ma_arm": "t1"
+   },
+   "cfg": {},
+   "title": "SMA trail: SMA20 on 1h after Target 1 (history: -$25k vs hold +$329k)"
+  }
+ },
+ "book_settings": {
+  "cost_side": 0.0001,
+  "leverage_cap": 100.0,
+  "fill_delay_bars": 0,
+  "early_fill": false
+ },
+ "bars_sha256": {
+  "EURUSD": "3ccd17108ebf42d88ca56d44df50fd146dc6e71393661e248b0e74202609e483",
+  "GBPUSD": "58f37dd86374574f791677ed233fa2d00d4e5542385490c4d9175d5193d8650a",
+  "AUDUSD": "34eb4995f174c74068fc10b0754979fb3d56b47ddb7288adea5e24143511350a",
+  "USDCAD": "97cc33949562141190c788720d47df70f3e7d5199a037c4563a458284a934a68",
+  "USDCHF": "fc85a4440c4dd979652b8726015caa3e888959a9614096541864a2ee29e48419",
+  "NZDUSD": "604d7288ffd3eb214d8d876f19681ba79e284ad9168a5e6f742f64fe2865540b"
+ },
+ "engine_sha256": {
+  "shadows.py": "35026c891774f03f33fe7eb438e87273769b99da00e6fe69c5ab560d740e735a",
+  "exits.py": "44ade004c94598bf13a8889541faa3e46e09f268121eb5ec9910eae201c7ed13",
+  "backtest.py": "93baaa47ae1b297fa71e3fee5344b05ada113c0792f0b7609ac2e03536dead68",
+  "policy.py": "d233e65da61f8a5bd1d2bd8148aca82b04fbec58068600ff502c8d8f57b94987",
+  "live.py": "1f5fbe7ef3ab7106cc257a850c7b3c6cb52dba4898725322b8b925b26744008a",
+  "config.py": "4d4c1b2223e2d2d15c1f79fcdb9a0a84cec98facf5cf34a4116779b4220a9ec4"
+ },
+ "not_graded": [],
+ "main_check": {
+  "EURUSD": {
+   "gain_pct": -55.82,
+   "worst_fall_pct": -77.29,
+   "trades": 811
+  },
+  "GBPUSD": {
+   "gain_pct": -67.44,
+   "worst_fall_pct": -71.74,
+   "trades": 793
+  },
+  "AUDUSD": {
+   "gain_pct": -71.46,
+   "worst_fall_pct": -85.1,
+   "trades": 861
+  },
+  "USDCAD": {
+   "gain_pct": -66.45,
+   "worst_fall_pct": -78.79,
+   "trades": 818
+  },
+  "USDCHF": {
+   "gain_pct": -53.19,
+   "worst_fall_pct": -68.97,
+   "trades": 772
+  },
+  "NZDUSD": {
+   "gain_pct": -77.47,
+   "worst_fall_pct": -85.85,
+   "trades": 843
+  },
+  "USDJPY": {
+   "gain_pct": -4.23,
+   "worst_fall_pct": -53.02,
+   "trades": 720
+  }
+ },
+ "h166_main": {
+  "EURUSD": {
+   "periods": {
+    "all": {
+     "from": "2020-01-01 22:00:00+00:00",
+     "to": "2026-12-10 05:45:00+00:00",
+     "gain_pct": -55.82,
+     "worst_fall_pct": -77.29,
+     "trades": 811,
+     "rows": 1126,
+     "win_rate_pct": 40.8
+    },
+    "h1": {
+     "from": "2020-01-01 22:00:00+00:00",
+     "to": "2023-06-22 01:45:00+00:00",
+     "gain_pct": 7.57,
+     "worst_fall_pct": -46.54,
+     "trades": 421,
+     "rows": 588,
+     "win_rate_pct": 43.2
+    },
+    "h2": {
+     "from": "2023-06-22 02:00:00+00:00",
+     "to": "2026-12-10 05:45:00+00:00",
+     "gain_pct": -58.93,
+     "worst_fall_pct": -71.81,
+     "trades": 390,
+     "rows": 538,
+     "win_rate_pct": 38.2
+    },
+    "from_2025-11-11": {
+     "from": "2025-11-11 00:00:00+00:00",
+     "to": "2026-12-10 05:45:00+00:00",
+     "gain_pct": 15.13,
+     "worst_fall_pct": -21.04,
+     "trades": 104,
+     "rows": 152,
+     "win_rate_pct": 46.2
+    }
+   },
+   "gain_at_cost_x": {
+    "1.5": -71.41,
+    "2.2": -84.46
+   },
+   "buy_and_hold": {
+    "gain_pct": -2.97,
+    "worst_fall_pct": -22.74
+   },
+   "shifted": {
+    "draws": 50,
+    "median_gain_pct": -57.0,
+    "p95_gain_pct": -41.74,
+    "beats_pct": 56.0
+   },
+   "legs": {
+    "1_gain_above_0": false,
+    "2_both_halves_above_0": false,
+    "3_gain_at_2.2x_costs_above_0": false,
+    "4_beats_90pct_of_shifted": false
+   },
+   "passes": false
+  },
+  "GBPUSD": {
+   "periods": {
+    "all": {
+     "from": "2020-01-01 22:00:00+00:00",
+     "to": "2026-12-10 05:45:00+00:00",
+     "gain_pct": -67.44,
+     "worst_fall_pct": -71.74,
+     "trades": 793,
+     "rows": 1095,
+     "win_rate_pct": 40.1
+    },
+    "h1": {
+     "from": "2020-01-01 22:00:00+00:00",
+     "to": "2023-06-22 01:45:00+00:00",
+     "gain_pct": -15.13,
+     "worst_fall_pct": -53.38,
+     "trades": 383,
+     "rows": 532,
+     "win_rate_pct": 42.3
+    },
+    "h2": {
+     "from": "2023-06-22 02:00:00+00:00",
+     "to": "2026-12-10 05:45:00+00:00",
+     "gain_pct": -61.64,
+     "worst_fall_pct": -68.95,
+     "trades": 410,
+     "rows": 563,
+     "win_rate_pct": 38.0
+    },
+    "from_2025-11-11": {
+     "from": "2025-11-11 00:00:00+00:00",
+     "to": "2026-12-10 05:45:00+00:00",
+     "gain_pct": -38.09,
+     "worst_fall_pct": -47.11,
+     "trades": 127,
+     "rows": 172,
+     "win_rate_pct": 35.4
+    }
+   },
+   "gain_at_cost_x": {
+    "1.5": -77.7,
+    "2.2": -86.88
+   },
+   "buy_and_hold": {
+    "gain_pct": -1.6,
+    "worst_fall_pct": -26.98
+   },
+   "shifted": {
+    "draws": 50,
+    "median_gain_pct": -79.67,
+    "p95_gain_pct": -69.31,
+    "beats_pct": 96.0
+   },
+   "legs": {
+    "1_gain_above_0": false,
+    "2_both_halves_above_0": false,
+    "3_gain_at_2.2x_costs_above_0": false,
+    "4_beats_90pct_of_shifted": true
+   },
+   "passes": false
+  },
+  "AUDUSD": {
+   "periods": {
+    "all": {
+     "from": "2020-01-01 22:00:00+00:00",
+     "to": "2026-12-10 05:45:00+00:00",
+     "gain_pct": -71.46,
+     "worst_fall_pct": -85.1,
+     "trades": 861,
+     "rows": 1182,
+     "win_rate_pct": 39.4
+    },
+    "h1": {
+     "from": "2020-01-01 22:00:00+00:00",
+     "to": "2023-06-22 01:45:00+00:00",
+     "gain_pct": -42.64,
+     "worst_fall_pct": -58.76,
+     "trades": 441,
+     "rows": 600,
+     "win_rate_pct": 39.7
+    },
+    "h2": {
+     "from": "2023-06-22 02:00:00+00:00",
+     "to": "2026-12-10 05:45:00+00:00",
+     "gain_pct": -50.24,
+     "worst_fall_pct": -68.91,
+     "trades": 420,
+     "rows": 582,
+     "win_rate_pct": 39.0
+    },
+    "from_2025-11-11": {
+     "from": "2025-11-11 00:00:00+00:00",
+     "to": "2026-12-10 05:45:00+00:00",
+     "gain_pct": 40.98,
+     "worst_fall_pct": -23.13,
+     "trades": 123,
+     "rows": 180,
+     "win_rate_pct": 46.3
+    }
+   },
+   "gain_at_cost_x": {
+    "1.5": -79.12,
+    "2.2": -86.53
+   },
+   "buy_and_hold": {
+    "gain_pct": -5.99,
+    "worst_fall_pct": -25.95
+   },
+   "shifted": {
+    "draws": 50,
+    "median_gain_pct": -64.03,
+    "p95_gain_pct": -43.7,
+    "beats_pct": 18.0
+   },
+   "legs": {
+    "1_gain_above_0": false,
+    "2_both_halves_above_0": false,
+    "3_gain_at_2.2x_costs_above_0": false,
+    "4_beats_90pct_of_shifted": false
+   },
+   "passes": false
+  },
+  "USDCAD": {
+   "periods": {
+    "all": {
+     "from": "2020-01-01 22:00:00+00:00",
+     "to": "2026-12-10 05:45:00+00:00",
+     "gain_pct": -66.45,
+     "worst_fall_pct": -78.79,
+     "trades": 818,
+     "rows": 1137,
+     "win_rate_pct": 40.3
+    },
+    "h1": {
+     "from": "2020-01-01 22:00:00+00:00",
+     "to": "2023-06-22 01:45:00+00:00",
+     "gain_pct": -42.07,
+     "worst_fall_pct": -57.48,
+     "trades": 418,
+     "rows": 576,
+     "win_rate_pct": 40.4
+    },
+    "h2": {
+     "from": "2023-06-22 02:00:00+00:00",
+     "to": "2026-12-10 05:45:00+00:00",
+     "gain_pct": -42.09,
+     "worst_fall_pct": -59.32,
+     "trades": 400,
+     "rows": 561,
+     "win_rate_pct": 40.2
+    },
+    "from_2025-11-11": {
+     "from": "2025-11-11 00:00:00+00:00",
+     "to": "2026-12-10 05:45:00+00:00",
+     "gain_pct": 10.28,
+     "worst_fall_pct": -29.77,
+     "trades": 131,
+     "rows": 191,
+     "win_rate_pct": 45.8
+    }
+   },
+   "gain_at_cost_x": {
+    "1.5": -79.61,
+    "2.2": -89.85
+   },
+   "buy_and_hold": {
+    "gain_pct": 10.12,
+    "worst_fall_pct": -18.1
+   },
+   "shifted": {
+    "draws": 50,
+    "median_gain_pct": -63.7,
+    "p95_gain_pct": -52.17,
+    "beats_pct": 34.0
+   },
+   "legs": {
+    "1_gain_above_0": false,
+    "2_both_halves_above_0": false,
+    "3_gain_at_2.2x_costs_above_0": false,
+    "4_beats_90pct_of_shifted": false
+   },
+   "passes": false
+  },
+  "USDCHF": {
+   "periods": {
+    "all": {
+     "from": "2020-01-01 22:00:00+00:00",
+     "to": "2026-12-10 05:45:00+00:00",
+     "gain_pct": -53.19,
+     "worst_fall_pct": -68.97,
+     "trades": 772,
+     "rows": 1082,
+     "win_rate_pct": 41.6
+    },
+    "h1": {
+     "from": "2020-01-01 22:00:00+00:00",
+     "to": "2023-06-22 01:45:00+00:00",
+     "gain_pct": -35.56,
+     "worst_fall_pct": -63.16,
+     "trades": 377,
+     "rows": 524,
+     "win_rate_pct": 41.6
+    },
+    "h2": {
+     "from": "2023-06-22 02:00:00+00:00",
+     "to": "2026-12-10 05:45:00+00:00",
+     "gain_pct": -27.36,
+     "worst_fall_pct": -52.53,
+     "trades": 395,
+     "rows": 558,
+     "win_rate_pct": 41.5
+    },
+    "from_2025-11-11": {
+     "from": "2025-11-11 00:00:00+00:00",
+     "to": "2026-12-10 05:45:00+00:00",
+     "gain_pct": -34.4,
+     "worst_fall_pct": -42.9,
+     "trades": 120,
+     "rows": 166,
+     "win_rate_pct": 38.3
+    }
+   },
+   "gain_at_cost_x": {
+    "1.5": -67.6,
+    "2.2": -80.66
+   },
+   "buy_and_hold": {
+    "gain_pct": -11.81,
+    "worst_fall_pct": -25.01
+   },
+   "shifted": {
+    "draws": 50,
+    "median_gain_pct": -66.26,
+    "p95_gain_pct": -51.77,
+    "beats_pct": 90.0
+   },
+   "legs": {
+    "1_gain_above_0": false,
+    "2_both_halves_above_0": false,
+    "3_gain_at_2.2x_costs_above_0": false,
+    "4_beats_90pct_of_shifted": true
+   },
+   "passes": false
+  },
+  "NZDUSD": {
+   "periods": {
+    "all": {
+     "from": "2020-01-01 22:00:00+00:00",
+     "to": "2026-12-10 05:45:00+00:00",
+     "gain_pct": -77.47,
+     "worst_fall_pct": -85.85,
+     "trades": 843,
+     "rows": 1163,
+     "win_rate_pct": 39.5
+    },
+    "h1": {
+     "from": "2020-01-01 22:00:00+00:00",
+     "to": "2023-06-22 01:45:00+00:00",
+     "gain_pct": -35.3,
+     "worst_fall_pct": -51.75,
+     "trades": 426,
+     "rows": 587,
+     "win_rate_pct": 40.6
+    },
+    "h2": {
+     "from": "2023-06-22 02:00:00+00:00",
+     "to": "2026-12-10 05:45:00+00:00",
+     "gain_pct": -65.18,
+     "worst_fall_pct": -73.16,
+     "trades": 417,
+     "rows": 576,
+     "win_rate_pct": 38.4
+    },
+    "from_2025-11-11": {
+     "from": "2025-11-11 00:00:00+00:00",
+     "to": "2026-12-10 05:45:00+00:00",
+     "gain_pct": 5.04,
+     "worst_fall_pct": -23.98,
+     "trades": 108,
+     "rows": 154,
+     "win_rate_pct": 42.6
+    }
+   },
+   "gain_at_cost_x": {
+    "1.5": -83.23,
+    "2.2": -88.91
+   },
+   "buy_and_hold": {
+    "gain_pct": -19.25,
+    "worst_fall_pct": -28.15
+   },
+   "shifted": {
+    "draws": 50,
+    "median_gain_pct": -84.47,
+    "p95_gain_pct": -71.6,
+    "beats_pct": 86.0
+   },
+   "legs": {
+    "1_gain_above_0": false,
+    "2_both_halves_above_0": false,
+    "3_gain_at_2.2x_costs_above_0": false,
+    "4_beats_90pct_of_shifted": false
+   },
+   "passes": false
+  },
+  "USDJPY": {
+   "periods": {
+    "all": {
+     "from": "2020-01-01 22:00:00+00:00",
+     "to": "2026-11-16 10:15:00+00:00",
+     "gain_pct": -4.23,
+     "worst_fall_pct": -53.02,
+     "trades": 720,
+     "rows": 1019,
+     "win_rate_pct": 42.1
+    },
+    "h1": {
+     "from": "2020-01-01 22:00:00+00:00",
+     "to": "2023-06-09 20:45:00+00:00",
+     "gain_pct": -19.77,
+     "worst_fall_pct": -53.02,
+     "trades": 339,
+     "rows": 475,
+     "win_rate_pct": 40.7
+    },
+    "h2": {
+     "from": "2023-06-11 21:00:00+00:00",
+     "to": "2026-11-16 10:15:00+00:00",
+     "gain_pct": 19.37,
+     "worst_fall_pct": -49.49,
+     "trades": 381,
+     "rows": 544,
+     "win_rate_pct": 43.3
+    },
+    "from_2025-11-11": {
+     "from": "2025-11-11 00:00:00+00:00",
+     "to": "2026-11-16 10:15:00+00:00",
+     "gain_pct": -15.16,
+     "worst_fall_pct": -28.1,
+     "trades": 83,
+     "rows": 117,
+     "win_rate_pct": 41.0
+    }
+   },
+   "gain_at_cost_x": {
+    "1.5": -31.96,
+    "2.2": -57.85
+   },
+   "buy_and_hold": {
+    "gain_pct": 46.83,
+    "worst_fall_pct": -16.16
+   },
+   "shifted": {
+    "draws": 50,
+    "median_gain_pct": -24.85,
+    "p95_gain_pct": 11.06,
+    "beats_pct": 80.0
+   }
+  }
+ },
+ "h166_span": {
+  "window": [
+   "2020-01-01 22:00:00+00:00",
+   "2026-12-10 05:45:00+00:00"
+  ],
+  "middle": "2023-06-22 02:00:00+00:00"
+ },
+ "h166_reference_span": {
+  "window": [
+   "2020-01-01 22:00:00+00:00",
+   "2026-11-16 10:15:00+00:00"
+  ],
+  "middle": "2023-06-11 21:00:00+00:00"
+ },
+ "last_session": "2026-12-10 05:45:00+00:00",
+ "pairs": {
+  "b_trail": {
+   "EURUSD": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -75.07,
+      "worst_fall_pct": -88.12,
+      "trades": 1621,
+      "rows": 1621,
+      "win_rate_pct": 50.6
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-22 01:45:00+00:00",
+      "gain_pct": -23.06,
+      "worst_fall_pct": -58.18,
+      "trades": 821,
+      "rows": 821,
+      "win_rate_pct": 52.1
+     },
+     "h2": {
+      "from": "2023-06-22 02:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -67.6,
+      "worst_fall_pct": -79.04,
+      "trades": 800,
+      "rows": 800,
+      "win_rate_pct": 49.0
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": 8.18,
+      "worst_fall_pct": -31.38,
+      "trades": 240,
+      "rows": 240,
+      "win_rate_pct": 53.8
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -89.82,
+     "2.2": -97.09
+    },
+    "buy_and_hold": {
+     "gain_pct": -2.97,
+     "worst_fall_pct": -22.74
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -84.9,
+     "p95_gain_pct": -79.93,
+     "beats_pct": 100.0
+    },
+    "exits": {
+     "TRAIL": 811,
+     "STOP": 775,
+     "FLIP": 35
+    },
+    "legs": {
+     "1_gain_above_0": false,
+     "2_both_halves_above_0": false,
+     "3_gain_at_2.2x_costs_above_0": false,
+     "4_beats_90pct_of_shifted": true
+    },
+    "passes": false
+   },
+   "GBPUSD": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -87.97,
+      "worst_fall_pct": -90.13,
+      "trades": 1616,
+      "rows": 1616,
+      "win_rate_pct": 48.9
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-22 01:45:00+00:00",
+      "gain_pct": -53.12,
+      "worst_fall_pct": -62.96,
+      "trades": 815,
+      "rows": 815,
+      "win_rate_pct": 49.2
+     },
+     "h2": {
+      "from": "2023-06-22 02:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -74.33,
+      "worst_fall_pct": -80.09,
+      "trades": 801,
+      "rows": 801,
+      "win_rate_pct": 48.6
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -44.14,
+      "worst_fall_pct": -54.62,
+      "trades": 231,
+      "rows": 231,
+      "win_rate_pct": 46.3
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -94.49,
+     "2.2": -98.15
+    },
+    "buy_and_hold": {
+     "gain_pct": -1.6,
+     "worst_fall_pct": -26.98
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -91.62,
+     "p95_gain_pct": -87.72,
+     "beats_pct": 90.0
+    },
+    "exits": {
+     "STOP": 807,
+     "TRAIL": 780,
+     "FLIP": 29
+    },
+    "legs": {
+     "1_gain_above_0": false,
+     "2_both_halves_above_0": false,
+     "3_gain_at_2.2x_costs_above_0": false,
+     "4_beats_90pct_of_shifted": true
+    },
+    "passes": false
+   },
+   "AUDUSD": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -84.53,
+      "worst_fall_pct": -91.29,
+      "trades": 1671,
+      "rows": 1671,
+      "win_rate_pct": 49.6
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-22 01:45:00+00:00",
+      "gain_pct": -60.51,
+      "worst_fall_pct": -72.71,
+      "trades": 848,
+      "rows": 848,
+      "win_rate_pct": 49.6
+     },
+     "h2": {
+      "from": "2023-06-22 02:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -60.83,
+      "worst_fall_pct": -72.17,
+      "trades": 823,
+      "rows": 823,
+      "win_rate_pct": 49.5
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": 7.59,
+      "worst_fall_pct": -35.58,
+      "trades": 248,
+      "rows": 248,
+      "win_rate_pct": 53.6
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -91.67,
+     "2.2": -96.5
+    },
+    "buy_and_hold": {
+     "gain_pct": -5.99,
+     "worst_fall_pct": -25.95
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -84.3,
+     "p95_gain_pct": -77.34,
+     "beats_pct": 48.0
+    },
+    "exits": {
+     "STOP": 816,
+     "TRAIL": 813,
+     "FLIP": 42
+    },
+    "legs": {
+     "1_gain_above_0": false,
+     "2_both_halves_above_0": false,
+     "3_gain_at_2.2x_costs_above_0": false,
+     "4_beats_90pct_of_shifted": false
+    },
+    "passes": false
+   },
+   "USDCAD": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -89.19,
+      "worst_fall_pct": -92.33,
+      "trades": 1570,
+      "rows": 1570,
+      "win_rate_pct": 49.5
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-22 01:45:00+00:00",
+      "gain_pct": -67.97,
+      "worst_fall_pct": -77.22,
+      "trades": 825,
+      "rows": 825,
+      "win_rate_pct": 48.5
+     },
+     "h2": {
+      "from": "2023-06-22 02:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -66.26,
+      "worst_fall_pct": -70.23,
+      "trades": 745,
+      "rows": 745,
+      "win_rate_pct": 50.6
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -7.62,
+      "worst_fall_pct": -23.84,
+      "trades": 223,
+      "rows": 223,
+      "win_rate_pct": 54.3
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -95.82,
+     "2.2": -98.89
+    },
+    "buy_and_hold": {
+     "gain_pct": 10.12,
+     "worst_fall_pct": -18.1
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -90.09,
+     "p95_gain_pct": -85.79,
+     "beats_pct": 72.0
+    },
+    "exits": {
+     "TRAIL": 768,
+     "STOP": 763,
+     "FLIP": 39
+    },
+    "legs": {
+     "1_gain_above_0": false,
+     "2_both_halves_above_0": false,
+     "3_gain_at_2.2x_costs_above_0": false,
+     "4_beats_90pct_of_shifted": false
+    },
+    "passes": false
+   },
+   "USDCHF": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -81.23,
+      "worst_fall_pct": -86.77,
+      "trades": 1549,
+      "rows": 1549,
+      "win_rate_pct": 50.5
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-22 01:45:00+00:00",
+      "gain_pct": -75.07,
+      "worst_fall_pct": -80.86,
+      "trades": 806,
+      "rows": 806,
+      "win_rate_pct": 49.6
+     },
+     "h2": {
+      "from": "2023-06-22 02:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -24.72,
+      "worst_fall_pct": -62.56,
+      "trades": 743,
+      "rows": 743,
+      "win_rate_pct": 51.4
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -49.14,
+      "worst_fall_pct": -56.37,
+      "trades": 234,
+      "rows": 234,
+      "win_rate_pct": 46.6
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -91.22,
+     "2.2": -96.97
+    },
+    "buy_and_hold": {
+     "gain_pct": -11.81,
+     "worst_fall_pct": -25.01
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -84.04,
+     "p95_gain_pct": -76.16,
+     "beats_pct": 78.0
+    },
+    "exits": {
+     "TRAIL": 776,
+     "STOP": 736,
+     "FLIP": 37
+    },
+    "legs": {
+     "1_gain_above_0": false,
+     "2_both_halves_above_0": false,
+     "3_gain_at_2.2x_costs_above_0": false,
+     "4_beats_90pct_of_shifted": false
+    },
+    "passes": false
+   },
+   "NZDUSD": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -91.0,
+      "worst_fall_pct": -94.25,
+      "trades": 1640,
+      "rows": 1640,
+      "win_rate_pct": 48.4
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-22 01:45:00+00:00",
+      "gain_pct": -67.93,
+      "worst_fall_pct": -75.64,
+      "trades": 832,
+      "rows": 832,
+      "win_rate_pct": 48.3
+     },
+     "h2": {
+      "from": "2023-06-22 02:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -71.92,
+      "worst_fall_pct": -77.61,
+      "trades": 808,
+      "rows": 808,
+      "win_rate_pct": 48.4
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -25.32,
+      "worst_fall_pct": -42.96,
+      "trades": 250,
+      "rows": 250,
+      "win_rate_pct": 50.8
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -95.03,
+     "2.2": -97.83
+    },
+    "buy_and_hold": {
+     "gain_pct": -19.25,
+     "worst_fall_pct": -28.15
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -92.5,
+     "p95_gain_pct": -89.2,
+     "beats_pct": 74.0
+    },
+    "exits": {
+     "STOP": 826,
+     "TRAIL": 778,
+     "FLIP": 36
+    },
+    "legs": {
+     "1_gain_above_0": false,
+     "2_both_halves_above_0": false,
+     "3_gain_at_2.2x_costs_above_0": false,
+     "4_beats_90pct_of_shifted": false
+    },
+    "passes": false
+   }
+  },
+  "b_targets": {
+   "EURUSD": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -55.82,
+      "worst_fall_pct": -77.29,
+      "trades": 811,
+      "rows": 811,
+      "win_rate_pct": 40.8
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-22 01:45:00+00:00",
+      "gain_pct": 7.57,
+      "worst_fall_pct": -46.54,
+      "trades": 421,
+      "rows": 421,
+      "win_rate_pct": 43.2
+     },
+     "h2": {
+      "from": "2023-06-22 02:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -58.93,
+      "worst_fall_pct": -71.81,
+      "trades": 390,
+      "rows": 390,
+      "win_rate_pct": 38.2
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": 15.13,
+      "worst_fall_pct": -21.04,
+      "trades": 104,
+      "rows": 104,
+      "win_rate_pct": 46.2
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -71.41,
+     "2.2": -84.46
+    },
+    "buy_and_hold": {
+     "gain_pct": -2.97,
+     "worst_fall_pct": -22.74
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -57.0,
+     "p95_gain_pct": -41.74,
+     "beats_pct": 56.0
+    },
+    "exits": {
+     "STOP": 460,
+     "T1+T2": 198,
+     "T1+STOP_BE": 116,
+     "FLIP": 36,
+     "T1+FLIP": 1
+    },
+    "legs": {
+     "1_gain_above_0": false,
+     "2_both_halves_above_0": false,
+     "3_gain_at_2.2x_costs_above_0": false,
+     "4_beats_90pct_of_shifted": false
+    },
+    "passes": false
+   },
+   "GBPUSD": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -67.44,
+      "worst_fall_pct": -71.74,
+      "trades": 793,
+      "rows": 793,
+      "win_rate_pct": 40.1
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-22 01:45:00+00:00",
+      "gain_pct": -15.13,
+      "worst_fall_pct": -53.38,
+      "trades": 383,
+      "rows": 383,
+      "win_rate_pct": 42.3
+     },
+     "h2": {
+      "from": "2023-06-22 02:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -61.64,
+      "worst_fall_pct": -68.95,
+      "trades": 410,
+      "rows": 410,
+      "win_rate_pct": 38.0
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -38.09,
+      "worst_fall_pct": -47.11,
+      "trades": 127,
+      "rows": 127,
+      "win_rate_pct": 35.4
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -77.7,
+     "2.2": -86.88
+    },
+    "buy_and_hold": {
+     "gain_pct": -1.6,
+     "worst_fall_pct": -26.98
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -79.67,
+     "p95_gain_pct": -69.31,
+     "beats_pct": 96.0
+    },
+    "exits": {
+     "STOP": 463,
+     "T1+T2": 189,
+     "T1+STOP_BE": 112,
+     "FLIP": 28,
+     "T1+FLIP": 1
+    },
+    "legs": {
+     "1_gain_above_0": false,
+     "2_both_halves_above_0": false,
+     "3_gain_at_2.2x_costs_above_0": false,
+     "4_beats_90pct_of_shifted": true
+    },
+    "passes": false
+   },
+   "AUDUSD": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -71.46,
+      "worst_fall_pct": -85.1,
+      "trades": 861,
+      "rows": 861,
+      "win_rate_pct": 39.4
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-22 01:45:00+00:00",
+      "gain_pct": -42.64,
+      "worst_fall_pct": -58.76,
+      "trades": 441,
+      "rows": 441,
+      "win_rate_pct": 39.7
+     },
+     "h2": {
+      "from": "2023-06-22 02:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -50.24,
+      "worst_fall_pct": -68.91,
+      "trades": 420,
+      "rows": 420,
+      "win_rate_pct": 39.0
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": 40.98,
+      "worst_fall_pct": -23.13,
+      "trades": 123,
+      "rows": 123,
+      "win_rate_pct": 46.3
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -79.12,
+     "2.2": -86.53
+    },
+    "buy_and_hold": {
+     "gain_pct": -5.99,
+     "worst_fall_pct": -25.95
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -64.03,
+     "p95_gain_pct": -43.7,
+     "beats_pct": 18.0
+    },
+    "exits": {
+     "STOP": 501,
+     "T1+T2": 207,
+     "T1+STOP_BE": 112,
+     "FLIP": 39,
+     "T1+FLIP": 2
+    },
+    "legs": {
+     "1_gain_above_0": false,
+     "2_both_halves_above_0": false,
+     "3_gain_at_2.2x_costs_above_0": false,
+     "4_beats_90pct_of_shifted": false
+    },
+    "passes": false
+   },
+   "USDCAD": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -66.45,
+      "worst_fall_pct": -78.79,
+      "trades": 818,
+      "rows": 818,
+      "win_rate_pct": 40.3
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-22 01:45:00+00:00",
+      "gain_pct": -42.07,
+      "worst_fall_pct": -57.48,
+      "trades": 418,
+      "rows": 418,
+      "win_rate_pct": 40.4
+     },
+     "h2": {
+      "from": "2023-06-22 02:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -42.09,
+      "worst_fall_pct": -59.32,
+      "trades": 400,
+      "rows": 400,
+      "win_rate_pct": 40.2
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": 10.28,
+      "worst_fall_pct": -29.77,
+      "trades": 131,
+      "rows": 131,
+      "win_rate_pct": 45.8
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -79.61,
+     "2.2": -89.85
+    },
+    "buy_and_hold": {
+     "gain_pct": 10.12,
+     "worst_fall_pct": -18.1
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -63.7,
+     "p95_gain_pct": -52.17,
+     "beats_pct": 34.0
+    },
+    "exits": {
+     "STOP": 466,
+     "T1+T2": 207,
+     "T1+STOP_BE": 109,
+     "FLIP": 33,
+     "T1+FLIP": 3
+    },
+    "legs": {
+     "1_gain_above_0": false,
+     "2_both_halves_above_0": false,
+     "3_gain_at_2.2x_costs_above_0": false,
+     "4_beats_90pct_of_shifted": false
+    },
+    "passes": false
+   },
+   "USDCHF": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -53.19,
+      "worst_fall_pct": -68.97,
+      "trades": 772,
+      "rows": 772,
+      "win_rate_pct": 41.6
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-22 01:45:00+00:00",
+      "gain_pct": -35.56,
+      "worst_fall_pct": -63.16,
+      "trades": 377,
+      "rows": 377,
+      "win_rate_pct": 41.6
+     },
+     "h2": {
+      "from": "2023-06-22 02:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -27.36,
+      "worst_fall_pct": -52.53,
+      "trades": 395,
+      "rows": 395,
+      "win_rate_pct": 41.5
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -34.4,
+      "worst_fall_pct": -42.9,
+      "trades": 120,
+      "rows": 120,
+      "win_rate_pct": 38.3
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -67.6,
+     "2.2": -80.66
+    },
+    "buy_and_hold": {
+     "gain_pct": -11.81,
+     "worst_fall_pct": -25.01
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -66.26,
+     "p95_gain_pct": -51.77,
+     "beats_pct": 90.0
+    },
+    "exits": {
+     "STOP": 434,
+     "T1+T2": 194,
+     "T1+STOP_BE": 112,
+     "FLIP": 28,
+     "T1+FLIP": 4
+    },
+    "legs": {
+     "1_gain_above_0": false,
+     "2_both_halves_above_0": false,
+     "3_gain_at_2.2x_costs_above_0": false,
+     "4_beats_90pct_of_shifted": true
+    },
+    "passes": false
+   },
+   "NZDUSD": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -77.47,
+      "worst_fall_pct": -85.85,
+      "trades": 843,
+      "rows": 843,
+      "win_rate_pct": 39.5
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-22 01:45:00+00:00",
+      "gain_pct": -35.3,
+      "worst_fall_pct": -51.75,
+      "trades": 426,
+      "rows": 426,
+      "win_rate_pct": 40.6
+     },
+     "h2": {
+      "from": "2023-06-22 02:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -65.18,
+      "worst_fall_pct": -73.16,
+      "trades": 417,
+      "rows": 417,
+      "win_rate_pct": 38.4
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": 5.04,
+      "worst_fall_pct": -23.98,
+      "trades": 108,
+      "rows": 108,
+      "win_rate_pct": 42.6
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -83.23,
+     "2.2": -88.91
+    },
+    "buy_and_hold": {
+     "gain_pct": -19.25,
+     "worst_fall_pct": -28.15
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -84.47,
+     "p95_gain_pct": -71.6,
+     "beats_pct": 86.0
+    },
+    "exits": {
+     "STOP": 487,
+     "T1+T2": 194,
+     "T1+STOP_BE": 124,
+     "FLIP": 36,
+     "T1+FLIP": 2
+    },
+    "legs": {
+     "1_gain_above_0": false,
+     "2_both_halves_above_0": false,
+     "3_gain_at_2.2x_costs_above_0": false,
+     "4_beats_90pct_of_shifted": false
+    },
+    "passes": false
+   }
+  },
+  "b_ema20_1h_t1": {
+   "EURUSD": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -60.83,
+      "worst_fall_pct": -82.9,
+      "trades": 884,
+      "rows": 884,
+      "win_rate_pct": 37.2
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-22 01:45:00+00:00",
+      "gain_pct": 46.74,
+      "worst_fall_pct": -48.41,
+      "trades": 436,
+      "rows": 436,
+      "win_rate_pct": 41.1
+     },
+     "h2": {
+      "from": "2023-06-22 02:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -73.31,
+      "worst_fall_pct": -82.56,
+      "trades": 448,
+      "rows": 448,
+      "win_rate_pct": 33.5
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": 31.4,
+      "worst_fall_pct": -19.64,
+      "trades": 100,
+      "rows": 100,
+      "win_rate_pct": 41.0
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -76.19,
+     "2.2": -88.15
+    },
+    "buy_and_hold": {
+     "gain_pct": -2.97,
+     "worst_fall_pct": -22.74
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -70.67,
+     "p95_gain_pct": -54.69,
+     "beats_pct": 86.0
+    },
+    "exits": {
+     "STOP": 516,
+     "TRAIL_MA": 338,
+     "FLIP": 30
+    },
+    "legs": {
+     "1_gain_above_0": false,
+     "2_both_halves_above_0": false,
+     "3_gain_at_2.2x_costs_above_0": false,
+     "4_beats_90pct_of_shifted": false
+    },
+    "passes": false
+   },
+   "GBPUSD": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -80.71,
+      "worst_fall_pct": -84.35,
+      "trades": 921,
+      "rows": 921,
+      "win_rate_pct": 36.6
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-22 01:45:00+00:00",
+      "gain_pct": -43.91,
+      "worst_fall_pct": -61.16,
+      "trades": 472,
+      "rows": 472,
+      "win_rate_pct": 37.9
+     },
+     "h2": {
+      "from": "2023-06-22 02:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -65.61,
+      "worst_fall_pct": -74.46,
+      "trades": 449,
+      "rows": 449,
+      "win_rate_pct": 35.2
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -34.94,
+      "worst_fall_pct": -46.15,
+      "trades": 140,
+      "rows": 140,
+      "win_rate_pct": 35.0
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -87.7,
+     "2.2": -93.45
+    },
+    "buy_and_hold": {
+     "gain_pct": -1.6,
+     "worst_fall_pct": -26.98
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -85.31,
+     "p95_gain_pct": -79.84,
+     "beats_pct": 88.0
+    },
+    "exits": {
+     "STOP": 559,
+     "TRAIL_MA": 334,
+     "FLIP": 28
+    },
+    "legs": {
+     "1_gain_above_0": false,
+     "2_both_halves_above_0": false,
+     "3_gain_at_2.2x_costs_above_0": false,
+     "4_beats_90pct_of_shifted": false
+    },
+    "passes": false
+   },
+   "AUDUSD": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -82.85,
+      "worst_fall_pct": -89.88,
+      "trades": 950,
+      "rows": 950,
+      "win_rate_pct": 38.1
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-22 01:45:00+00:00",
+      "gain_pct": -50.39,
+      "worst_fall_pct": -64.4,
+      "trades": 481,
+      "rows": 481,
+      "win_rate_pct": 37.8
+     },
+     "h2": {
+      "from": "2023-06-22 02:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -65.43,
+      "worst_fall_pct": -74.31,
+      "trades": 469,
+      "rows": 469,
+      "win_rate_pct": 38.4
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -2.85,
+      "worst_fall_pct": -39.46,
+      "trades": 143,
+      "rows": 143,
+      "win_rate_pct": 42.0
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -87.98,
+     "2.2": -92.7
+    },
+    "buy_and_hold": {
+     "gain_pct": -5.99,
+     "worst_fall_pct": -25.95
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -81.43,
+     "p95_gain_pct": -69.28,
+     "beats_pct": 38.0
+    },
+    "exits": {
+     "STOP": 552,
+     "TRAIL_MA": 361,
+     "FLIP": 37
+    },
+    "legs": {
+     "1_gain_above_0": false,
+     "2_both_halves_above_0": false,
+     "3_gain_at_2.2x_costs_above_0": false,
+     "4_beats_90pct_of_shifted": false
+    },
+    "passes": false
+   },
+   "USDCAD": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -68.2,
+      "worst_fall_pct": -81.47,
+      "trades": 920,
+      "rows": 920,
+      "win_rate_pct": 39.8
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-22 01:45:00+00:00",
+      "gain_pct": -51.44,
+      "worst_fall_pct": -64.68,
+      "trades": 474,
+      "rows": 474,
+      "win_rate_pct": 38.0
+     },
+     "h2": {
+      "from": "2023-06-22 02:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -34.51,
+      "worst_fall_pct": -53.79,
+      "trades": 446,
+      "rows": 446,
+      "win_rate_pct": 41.7
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": 26.93,
+      "worst_fall_pct": -19.91,
+      "trades": 139,
+      "rows": 139,
+      "win_rate_pct": 46.0
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -81.98,
+     "2.2": -91.87
+    },
+    "buy_and_hold": {
+     "gain_pct": 10.12,
+     "worst_fall_pct": -18.1
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -77.88,
+     "p95_gain_pct": -66.22,
+     "beats_pct": 86.0
+    },
+    "exits": {
+     "STOP": 511,
+     "TRAIL_MA": 370,
+     "FLIP": 39
+    },
+    "legs": {
+     "1_gain_above_0": false,
+     "2_both_halves_above_0": false,
+     "3_gain_at_2.2x_costs_above_0": false,
+     "4_beats_90pct_of_shifted": false
+    },
+    "passes": false
+   },
+   "USDCHF": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -66.99,
+      "worst_fall_pct": -77.28,
+      "trades": 888,
+      "rows": 888,
+      "win_rate_pct": 39.1
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-22 01:45:00+00:00",
+      "gain_pct": -61.2,
+      "worst_fall_pct": -74.53,
+      "trades": 448,
+      "rows": 448,
+      "win_rate_pct": 37.9
+     },
+     "h2": {
+      "from": "2023-06-22 02:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -14.92,
+      "worst_fall_pct": -57.93,
+      "trades": 440,
+      "rows": 440,
+      "win_rate_pct": 40.2
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -35.07,
+      "worst_fall_pct": -44.9,
+      "trades": 141,
+      "rows": 141,
+      "win_rate_pct": 38.3
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -78.67,
+     "2.2": -88.43
+    },
+    "buy_and_hold": {
+     "gain_pct": -11.81,
+     "worst_fall_pct": -25.01
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -73.48,
+     "p95_gain_pct": -56.67,
+     "beats_pct": 74.0
+    },
+    "exits": {
+     "STOP": 507,
+     "TRAIL_MA": 347,
+     "FLIP": 34
+    },
+    "legs": {
+     "1_gain_above_0": false,
+     "2_both_halves_above_0": false,
+     "3_gain_at_2.2x_costs_above_0": false,
+     "4_beats_90pct_of_shifted": false
+    },
+    "passes": false
+   },
+   "NZDUSD": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -87.99,
+      "worst_fall_pct": -92.74,
+      "trades": 968,
+      "rows": 968,
+      "win_rate_pct": 38.1
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-22 01:45:00+00:00",
+      "gain_pct": -51.79,
+      "worst_fall_pct": -64.23,
+      "trades": 492,
+      "rows": 492,
+      "win_rate_pct": 39.6
+     },
+     "h2": {
+      "from": "2023-06-22 02:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -75.1,
+      "worst_fall_pct": -80.58,
+      "trades": 476,
+      "rows": 476,
+      "win_rate_pct": 36.6
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -4.45,
+      "worst_fall_pct": -31.39,
+      "trades": 131,
+      "rows": 131,
+      "win_rate_pct": 39.7
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -91.5,
+     "2.2": -94.77
+    },
+    "buy_and_hold": {
+     "gain_pct": -19.25,
+     "worst_fall_pct": -28.15
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -91.22,
+     "p95_gain_pct": -87.32,
+     "beats_pct": 88.0
+    },
+    "exits": {
+     "STOP": 563,
+     "TRAIL_MA": 371,
+     "FLIP": 34
+    },
+    "legs": {
+     "1_gain_above_0": false,
+     "2_both_halves_above_0": false,
+     "3_gain_at_2.2x_costs_above_0": false,
+     "4_beats_90pct_of_shifted": false
+    },
+    "passes": false
+   }
+  },
+  "b_sma20_1h_t1": {
+   "EURUSD": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -57.95,
+      "worst_fall_pct": -83.46,
+      "trades": 895,
+      "rows": 895,
+      "win_rate_pct": 38.1
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-22 01:45:00+00:00",
+      "gain_pct": 54.22,
+      "worst_fall_pct": -45.95,
+      "trades": 444,
+      "rows": 444,
+      "win_rate_pct": 41.4
+     },
+     "h2": {
+      "from": "2023-06-22 02:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -72.73,
+      "worst_fall_pct": -82.59,
+      "trades": 451,
+      "rows": 451,
+      "win_rate_pct": 34.8
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": 32.53,
+      "worst_fall_pct": -20.75,
+      "trades": 101,
+      "rows": 101,
+      "win_rate_pct": 42.6
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -74.77,
+     "2.2": -87.67
+    },
+    "buy_and_hold": {
+     "gain_pct": -2.97,
+     "worst_fall_pct": -22.74
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -72.15,
+     "p95_gain_pct": -47.28,
+     "beats_pct": 88.0
+    },
+    "exits": {
+     "STOP": 520,
+     "TRAIL_MA": 346,
+     "FLIP": 29
+    },
+    "legs": {
+     "1_gain_above_0": false,
+     "2_both_halves_above_0": false,
+     "3_gain_at_2.2x_costs_above_0": false,
+     "4_beats_90pct_of_shifted": false
+    },
+    "passes": false
+   },
+   "GBPUSD": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -77.96,
+      "worst_fall_pct": -82.22,
+      "trades": 944,
+      "rows": 944,
+      "win_rate_pct": 37.5
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-22 01:45:00+00:00",
+      "gain_pct": -38.28,
+      "worst_fall_pct": -58.66,
+      "trades": 488,
+      "rows": 488,
+      "win_rate_pct": 39.5
+     },
+     "h2": {
+      "from": "2023-06-22 02:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -64.29,
+      "worst_fall_pct": -72.29,
+      "trades": 456,
+      "rows": 456,
+      "win_rate_pct": 35.3
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -38.88,
+      "worst_fall_pct": -47.42,
+      "trades": 137,
+      "rows": 137,
+      "win_rate_pct": 34.3
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -86.14,
+     "2.2": -92.77
+    },
+    "buy_and_hold": {
+     "gain_pct": -1.6,
+     "worst_fall_pct": -26.98
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -85.78,
+     "p95_gain_pct": -77.94,
+     "beats_pct": 94.0
+    },
+    "exits": {
+     "STOP": 564,
+     "TRAIL_MA": 353,
+     "FLIP": 27
+    },
+    "legs": {
+     "1_gain_above_0": false,
+     "2_both_halves_above_0": false,
+     "3_gain_at_2.2x_costs_above_0": false,
+     "4_beats_90pct_of_shifted": true
+    },
+    "passes": false
+   },
+   "AUDUSD": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -79.64,
+      "worst_fall_pct": -88.68,
+      "trades": 967,
+      "rows": 967,
+      "win_rate_pct": 39.2
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-22 01:45:00+00:00",
+      "gain_pct": -40.39,
+      "worst_fall_pct": -56.19,
+      "trades": 488,
+      "rows": 488,
+      "win_rate_pct": 39.8
+     },
+     "h2": {
+      "from": "2023-06-22 02:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -65.83,
+      "worst_fall_pct": -77.06,
+      "trades": 479,
+      "rows": 479,
+      "win_rate_pct": 38.6
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": 1.81,
+      "worst_fall_pct": -41.16,
+      "trades": 145,
+      "rows": 145,
+      "win_rate_pct": 42.1
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -85.8,
+     "2.2": -91.44
+    },
+    "buy_and_hold": {
+     "gain_pct": -5.99,
+     "worst_fall_pct": -25.95
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -78.82,
+     "p95_gain_pct": -68.14,
+     "beats_pct": 48.0
+    },
+    "exits": {
+     "STOP": 556,
+     "TRAIL_MA": 371,
+     "FLIP": 40
+    },
+    "legs": {
+     "1_gain_above_0": false,
+     "2_both_halves_above_0": false,
+     "3_gain_at_2.2x_costs_above_0": false,
+     "4_beats_90pct_of_shifted": false
+    },
+    "passes": false
+   },
+   "USDCAD": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -64.78,
+      "worst_fall_pct": -80.38,
+      "trades": 925,
+      "rows": 925,
+      "win_rate_pct": 39.6
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-22 01:45:00+00:00",
+      "gain_pct": -37.73,
+      "worst_fall_pct": -56.71,
+      "trades": 469,
+      "rows": 469,
+      "win_rate_pct": 38.2
+     },
+     "h2": {
+      "from": "2023-06-22 02:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -43.44,
+      "worst_fall_pct": -58.82,
+      "trades": 456,
+      "rows": 456,
+      "win_rate_pct": 41.0
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": 23.76,
+      "worst_fall_pct": -21.7,
+      "trades": 139,
+      "rows": 139,
+      "win_rate_pct": 45.3
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -80.19,
+     "2.2": -91.16
+    },
+    "buy_and_hold": {
+     "gain_pct": 10.12,
+     "worst_fall_pct": -18.1
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -72.07,
+     "p95_gain_pct": -61.02,
+     "beats_pct": 86.0
+    },
+    "exits": {
+     "STOP": 512,
+     "TRAIL_MA": 374,
+     "FLIP": 39
+    },
+    "legs": {
+     "1_gain_above_0": false,
+     "2_both_halves_above_0": false,
+     "3_gain_at_2.2x_costs_above_0": false,
+     "4_beats_90pct_of_shifted": false
+    },
+    "passes": false
+   },
+   "USDCHF": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -67.42,
+      "worst_fall_pct": -77.09,
+      "trades": 915,
+      "rows": 915,
+      "win_rate_pct": 39.7
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-22 01:45:00+00:00",
+      "gain_pct": -59.25,
+      "worst_fall_pct": -72.37,
+      "trades": 464,
+      "rows": 464,
+      "win_rate_pct": 38.4
+     },
+     "h2": {
+      "from": "2023-06-22 02:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -20.04,
+      "worst_fall_pct": -55.57,
+      "trades": 451,
+      "rows": 451,
+      "win_rate_pct": 41.0
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -36.27,
+      "worst_fall_pct": -42.72,
+      "trades": 144,
+      "rows": 144,
+      "win_rate_pct": 38.2
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -79.3,
+     "2.2": -89.03
+    },
+    "buy_and_hold": {
+     "gain_pct": -11.81,
+     "worst_fall_pct": -25.01
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -76.41,
+     "p95_gain_pct": -64.72,
+     "beats_pct": 90.0
+    },
+    "exits": {
+     "STOP": 517,
+     "TRAIL_MA": 364,
+     "FLIP": 34
+    },
+    "legs": {
+     "1_gain_above_0": false,
+     "2_both_halves_above_0": false,
+     "3_gain_at_2.2x_costs_above_0": false,
+     "4_beats_90pct_of_shifted": true
+    },
+    "passes": false
+   },
+   "NZDUSD": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -84.75,
+      "worst_fall_pct": -90.48,
+      "trades": 965,
+      "rows": 965,
+      "win_rate_pct": 38.2
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-22 01:45:00+00:00",
+      "gain_pct": -42.32,
+      "worst_fall_pct": -56.63,
+      "trades": 491,
+      "rows": 491,
+      "win_rate_pct": 39.9
+     },
+     "h2": {
+      "from": "2023-06-22 02:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -73.57,
+      "worst_fall_pct": -78.95,
+      "trades": 474,
+      "rows": 474,
+      "win_rate_pct": 36.5
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-12-10 05:45:00+00:00",
+      "gain_pct": -0.4,
+      "worst_fall_pct": -24.82,
+      "trades": 133,
+      "rows": 133,
+      "win_rate_pct": 42.1
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -89.21,
+     "2.2": -93.35
+    },
+    "buy_and_hold": {
+     "gain_pct": -19.25,
+     "worst_fall_pct": -28.15
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -88.7,
+     "p95_gain_pct": -83.05,
+     "beats_pct": 88.0
+    },
+    "exits": {
+     "STOP": 561,
+     "TRAIL_MA": 371,
+     "FLIP": 33
+    },
+    "legs": {
+     "1_gain_above_0": false,
+     "2_both_halves_above_0": false,
+     "3_gain_at_2.2x_costs_above_0": false,
+     "4_beats_90pct_of_shifted": false
+    },
+    "passes": false
+   }
+  }
+ },
+ "span": {
+  "window": [
+   "2020-01-01 22:00:00+00:00",
+   "2026-12-10 05:45:00+00:00"
+  ],
+  "middle": "2023-06-22 02:00:00+00:00"
+ },
+ "reference": {
+  "b_trail": {
+   "USDJPY": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-11-16 10:15:00+00:00",
+      "gain_pct": -61.36,
+      "worst_fall_pct": -69.93,
+      "trades": 1537,
+      "rows": 1537,
+      "win_rate_pct": 49.9
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-09 20:45:00+00:00",
+      "gain_pct": -26.41,
+      "worst_fall_pct": -57.07,
+      "trades": 731,
+      "rows": 731,
+      "win_rate_pct": 49.0
+     },
+     "h2": {
+      "from": "2023-06-11 21:00:00+00:00",
+      "to": "2026-11-16 10:15:00+00:00",
+      "gain_pct": -47.49,
+      "worst_fall_pct": -67.86,
+      "trades": 806,
+      "rows": 806,
+      "win_rate_pct": 50.7
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-11-16 10:15:00+00:00",
+      "gain_pct": -42.86,
+      "worst_fall_pct": -51.01,
+      "trades": 225,
+      "rows": 225,
+      "win_rate_pct": 48.4
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -82.17,
+     "2.2": -93.97
+    },
+    "buy_and_hold": {
+     "gain_pct": 46.83,
+     "worst_fall_pct": -16.16
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -46.48,
+     "p95_gain_pct": -23.49,
+     "beats_pct": 14.0
+    },
+    "exits": {
+     "TRAIL": 767,
+     "STOP": 742,
+     "FLIP": 28
+    }
+   }
+  },
+  "b_targets": {
+   "USDJPY": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-11-16 10:15:00+00:00",
+      "gain_pct": -4.23,
+      "worst_fall_pct": -53.02,
+      "trades": 720,
+      "rows": 720,
+      "win_rate_pct": 42.1
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-09 20:45:00+00:00",
+      "gain_pct": -19.77,
+      "worst_fall_pct": -53.02,
+      "trades": 339,
+      "rows": 339,
+      "win_rate_pct": 40.7
+     },
+     "h2": {
+      "from": "2023-06-11 21:00:00+00:00",
+      "to": "2026-11-16 10:15:00+00:00",
+      "gain_pct": 19.37,
+      "worst_fall_pct": -49.49,
+      "trades": 381,
+      "rows": 381,
+      "win_rate_pct": 43.3
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-11-16 10:15:00+00:00",
+      "gain_pct": -15.16,
+      "worst_fall_pct": -28.1,
+      "trades": 83,
+      "rows": 83,
+      "win_rate_pct": 41.0
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -31.96,
+     "2.2": -57.85
+    },
+    "buy_and_hold": {
+     "gain_pct": 46.83,
+     "worst_fall_pct": -16.16
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -24.85,
+     "p95_gain_pct": 11.06,
+     "beats_pct": 80.0
+    },
+    "exits": {
+     "STOP": 399,
+     "T1+T2": 195,
+     "T1+STOP_BE": 103,
+     "FLIP": 22,
+     "T1+FLIP": 1
+    }
+   }
+  },
+  "b_ema20_1h_t1": {
+   "USDJPY": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-11-16 10:15:00+00:00",
+      "gain_pct": -35.24,
+      "worst_fall_pct": -64.31,
+      "trades": 877,
+      "rows": 877,
+      "win_rate_pct": 39.0
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-09 20:45:00+00:00",
+      "gain_pct": -10.67,
+      "worst_fall_pct": -62.48,
+      "trades": 430,
+      "rows": 430,
+      "win_rate_pct": 37.4
+     },
+     "h2": {
+      "from": "2023-06-11 21:00:00+00:00",
+      "to": "2026-11-16 10:15:00+00:00",
+      "gain_pct": -27.5,
+      "worst_fall_pct": -64.31,
+      "trades": 447,
+      "rows": 447,
+      "win_rate_pct": 40.5
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-11-16 10:15:00+00:00",
+      "gain_pct": -27.34,
+      "worst_fall_pct": -40.08,
+      "trades": 108,
+      "rows": 108,
+      "win_rate_pct": 36.1
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -58.02,
+     "2.2": -77.13
+    },
+    "buy_and_hold": {
+     "gain_pct": 46.83,
+     "worst_fall_pct": -16.16
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -34.17,
+     "p95_gain_pct": 17.32,
+     "beats_pct": 44.0
+    },
+    "exits": {
+     "STOP": 500,
+     "TRAIL_MA": 344,
+     "FLIP": 33
+    }
+   }
+  },
+  "b_sma20_1h_t1": {
+   "USDJPY": {
+    "periods": {
+     "all": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2026-11-16 10:15:00+00:00",
+      "gain_pct": 1.49,
+      "worst_fall_pct": -65.09,
+      "trades": 872,
+      "rows": 872,
+      "win_rate_pct": 38.6
+     },
+     "h1": {
+      "from": "2020-01-01 22:00:00+00:00",
+      "to": "2023-06-09 20:45:00+00:00",
+      "gain_pct": 32.12,
+      "worst_fall_pct": -60.8,
+      "trades": 431,
+      "rows": 431,
+      "win_rate_pct": 38.1
+     },
+     "h2": {
+      "from": "2023-06-11 21:00:00+00:00",
+      "to": "2026-11-16 10:15:00+00:00",
+      "gain_pct": -23.18,
+      "worst_fall_pct": -65.09,
+      "trades": 441,
+      "rows": 441,
+      "win_rate_pct": 39.2
+     },
+     "from_2025-11-11": {
+      "from": "2025-11-11 00:00:00+00:00",
+      "to": "2026-11-16 10:15:00+00:00",
+      "gain_pct": -27.39,
+      "worst_fall_pct": -37.55,
+      "trades": 106,
+      "rows": 106,
+      "win_rate_pct": 34.0
+     }
+    },
+    "gain_at_cost_x": {
+     "1.5": -33.93,
+     "2.2": -63.79
+    },
+    "buy_and_hold": {
+     "gain_pct": 46.83,
+     "worst_fall_pct": -16.16
+    },
+    "shifted": {
+     "draws": 50,
+     "median_gain_pct": -20.36,
+     "p95_gain_pct": 38.06,
+     "beats_pct": 82.0
+    },
+    "exits": {
+     "STOP": 494,
+     "TRAIL_MA": 346,
+     "FLIP": 32
+    }
+   }
+  }
+ },
+ "reference_span": {
+  "window": [
+   "2020-01-01 22:00:00+00:00",
+   "2026-11-16 10:15:00+00:00"
+  ],
+  "middle": "2023-06-11 21:00:00+00:00"
+ },
+ "main_check_same_as_h166": {
+  "EURUSD": true,
+  "GBPUSD": true,
+  "AUDUSD": true,
+  "USDCAD": true,
+  "USDCHF": true,
+  "NZDUSD": true,
+  "USDJPY": true
+ },
+ "same_window_as_h166": true,
+ "finished_utc": "2026-12-10T15:19:41Z"
+}
