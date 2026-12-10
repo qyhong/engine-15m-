@@ -9,7 +9,7 @@ Versions since v5.2.10 (one line each; the detail is in the sections below and i
 - v5.2.16 (7 Dec): BTC and ETH main books size by the stop and open no short just above a monthly average (H141 F1+F3).
 - v5.2.17 (8 Dec): BTC and ETH on the centred Lead (H133 swap; read on 8 Mar 2027).
 - v5.2.18 (8 Dec): the H152 paper shadow `m_old_lead_trail` (ETH on the old Lead); nothing live changes.
-- v5.2.21 (10 Dec; NOT deployed, NOT installed: branch only): the six FX majors' paper books and regime card
+- v5.2.21 (10 Dec; live 16:19 UTC, FX timer installed 16:38 UTC): the six FX majors' paper books and regime card
   (H167, H168; `engine15/fx_majors.py`, a process of its own; section "FX majors" below). Nothing live changes.
 - v5.2.20 (10 Dec; see `/data/mind15/DEPLOYED.json` for whether it is live): the v5.2.8 trail comes off the six main books
   (`trail_stop` and `trail_wait_signal` emptied; owner "Ok withdraq" after the b_trail second check,
@@ -473,7 +473,7 @@ Plan, contract and order: `docs/TRAIL_SWITCH_PLAN.md`; the forward read: H119.
   owner chose to leave history as it is, 28 Nov).
 - Tests: `tests/test_cards6.py`, `tests/test_rolls.py`.
 
-## FX majors: paper books and regime card (think15-v5.2.21, 10 Dec 2026; paper only, NOT passed; NOT installed yet)
+## FX majors: paper books and regime card (think15-v5.2.21, 10 Dec 2026; paper only, NOT passed; installed on the box 10 Dec 2026)
 
 Owner, 10 Dec 2026: "Yes. But put it up at the page also" (the six pairs as paper books) and "For the fx pairs.
 Identify what regime they are at. Can minds15 have the decision cards that give core scoring on the regime and it is
@@ -511,7 +511,7 @@ because the owner asked, labelled NOT passed.
   `book.range90_usd` and `book.verdict`, the scoreboard's method); the card's forward read at 360 graded calls pooled
   or 10 Jun 2027. The first graded calls arrive about four weeks after the first step.
 
-**Install on the box (not done; needs the owner's word and a normal deploy of this version first).** As root, after
+**Install on the box (DONE 10 Dec 2026: deploy 16:19 UTC, seed 16:20-16:36 UTC on the box in 973 s, first step by hand 16:37 UTC in 36 s, timer enabled 16:38 UTC; owner: "Yes. But put it up at the page also").** As root, after
 `tools/deploy.sh` has put v5.2.21 on the box (FULL test suite first: config.py is a money file):
 
     # 1. the bars' history (only if /data/kronos/data/markets_fx holds the six pairs; else copy the six csv files
