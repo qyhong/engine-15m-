@@ -9838,3 +9838,13 @@ reported with its numbers and not proposed. **Multiplicity:** six pairs; one pas
 **Never.** No result here adds a pair to the page's Setups, the signals, the vault, Telegram sends or any member
 surface. Paper shadow books need the owner's word; anything beyond paper needs it again. The replay can reject, never
 prove; nothing here is, or can become, a proven edge.
+
+**Result (10 Dec 2026, 06:31 UTC; `research/out/h166_fx_majors/report.md`, engine think15-v5.2.19, window 2020-01-01 to
+2026-12-10).** All six pairs were graded (at most 0.49% of weekday sessions missing). **No pair passes; each fails on
+gain alone.** Gain / worst fall / trades: EURUSD -55.82% / -77.29% / 811; GBPUSD -67.44% / -71.74% / 793; AUDUSD
+-71.46% / -85.10% / 861; USDCAD -66.45% / -78.79% / 818; USDCHF -53.19% / -68.97% / 772; NZDUSD -77.47% / -85.85% / 843.
+Only EURUSD's first half was above zero (+7.57%); all six lose at 2.2x costs (-80.66% to -89.85%). Against 50 shifted-odds
+draws: GBPUSD 96%, USDCHF 90%, NZDUSD 86%, EURUSD 56%, USDCAD 34%, AUDUSD 18% (reported only; a pair that beats its
+shifted draws but loses money has timing in its odds that does not survive this book). Buy and hold over the same
+window: -19.25% to +10.12%. Reference USDJPY (not graded): -4.23% / -53.02% / 720. By the registered rule no paper
+shadow book is proposed for any of the six.
