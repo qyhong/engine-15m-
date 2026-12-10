@@ -9983,3 +9983,76 @@ The vol label (descriptive, no bar): correct 46.97% of 12,861 calls; realised hi
 **What follows.** The card is shown forward as registered, with its record and both baselines beside it, labelled
 NOT passed; the file's `regime_rule.history_check` carries this result. Nothing was tuned after the result and no
 second definition was tried. A different label, score or definition of "correct" is a new hypothesis.
+
+## H170. PENDULUM on the six FX majors, always-on and range-only, history (registered 10 Dec 2026, 14:09 UTC, before any H170 number was computed)
+
+**Why.** The owner, 10 Dec 2026, after H166 (the engine's main rule lost on all six pairs): "if it is not in trend
+or momemtum. We should try pendulum strategy that we have for range market." PENDULUM is the AI Trading bot's
+range trader (`eth-signal-bot/scripts/trio_book.py`, rules frozen there on 20 Sep 2026 for ETH/BTC/SOL/LINK). This is a
+history test only: no book, no signal, no page, no send.
+
+**Disclosed.** Known before this was written: H166's result on these six pairs (above); the PENDULUM code and its
+pre-registration text (read today); the first two rows of the EURUSD bar file (its header, 2019). Not known: any
+PENDULUM number on any FX pair, and how much of the time each pair spends in each regime. Expected, not measured:
+the regime's MOMENTUM labels need a 5-day move of 8%, a threshold set on crypto, so FX may almost never leave
+"range"; if so the two variants are nearly the same book and the primary question has no room to be answered.
+
+**Data.** The six 15-minute files H166 built and graded (`research/out/h166_fx_majors/data/`, read only), USDJPY from
+`data/usdjpy_15m.csv` as the reference (reported, not graded). 1H, 4H and 1D bars by `data.resample`, joined with the
+`data.htf_on_15` rule (a higher bar is seen only once it has closed). Trading window 2020-01-01 to 2026-12-10 (the
+bars of 2019 warm the regime up); split at the window's middle date.
+
+**The rule (the bot's, ported as written; no number tuned here).**
+- Signal on each newly closed 4H bar: Stoch-RSI %K (`stoch_k`: Wilder RSI 14, stoch 14, SMA 3, on the last 300 closed
+  4H closes, as the bot fetches) crossing up through 20 = LONG (`prev < 20 <= now`); crossing down through 80 = SHORT
+  (`prev > 80 >= now`).
+- Entry at the last closed 1H close at the hourly pass that first sees the bar (the bot's cron pass, 12 minutes past).
+- ATR = simple mean of the last 14 true ranges of the 4H bars. Stop 2.0 x ATR; Target 1 at 1.5 x ATR takes 50% of the
+  original size; Target 2 at 3.0 x ATR takes the rest; the stop never moves (no trail).
+- Managed on closed 1H bars that closed after the entry: liquidation check, then the stop, then the targets (a bar
+  that touches both books the stop). Time stop: closed at the 1H close once 20 4H bars have closed since entry.
+- One position per pair; 48 hours without a new entry on the pair after a close.
+- Sizing, the bot's own: risk 20% of the book's equity to the stop, notional capped at 3x equity (`RISK_FRAC`,
+  `MAX_LEV`). On FX the stop is a fraction of a percent, so the 3x cap is expected to bind on nearly every trade
+  (about 1% of equity at risk per trade); the share of capped trades is reported.
+- One $10,000 book per pair (the bot's three-open limit across symbols does not apply to one-pair books).
+- Cost 0.0001 of notional per side on every fill (H166's FX cost; the bot's crypto cost is 0.0010). Profit and loss by
+  the bot's arithmetic on the quoted price (for USDCAD, USDCHF, USDJPY that is a small approximation, disclosed).
+
+**The regime (Mind 15's own reading, not the bot's fetch).** `indicators.regime_daily` on the pair's own daily bars,
+last CLOSED daily bar. Trend = TREND_UP, TREND_DOWN, MOMENTUM_UP, MOMENTUM_DOWN (`regime_trust.TREND_LABELS`);
+range = everything else with a label (RANGE and TRANSITION). No label yet = no entry in variant B.
+
+**Two graded variants.**
+- **A, always-on:** every signal, no regime gate, no regime exit.
+- **B, range-only:** a signal is taken only while the pair is in range; an open trade is closed at the 1H close after 2
+  consecutive daily bars in trend (the bot's regime exit, with this range definition).
+
+**Reported only, not graded** (the bot's exact books, for the record of the port): PENDULUM-strict (gate: label RANGE
+exactly, as the bot; exit after 2 daily bars not RANGE) and BASELINE-strict (no gate; the same exit, which the bot keeps
+on its control). And A's trades split by the regime at entry (trades, average result per trade), and the share of the
+window each pair spent in each label.
+
+**Read-outs per pair and variant** (H166's columns): gain % (end marked equity against $10,000), worst fall % (largest
+peak-to-trough fall of the hourly marked equity), closed trades; first half and second half (equity at the middle date
+is the second half's base); gain at 2.2x costs; buy-and-hold of the pair over the window (reported only); the share of
+50 placebo draws beaten. **Placebo:** the same book with the %K signal series moved in time by a random whole number of
+4H bars (a circular shift of at least 30 bars, seed 7, 50 draws): the same number and mix of signals, the same gate,
+stops, targets and costs, only the timing against price destroyed. Win rate and average result per trade reported only.
+
+**What "passes" means, per pair and variant, all four (H166's bar):** (1) gain above 0 over the whole window; (2) gain
+above 0 in BOTH halves; (3) gain above 0 at 2.2x costs; (4) beats at least 90% of the 50 placebo draws.
+
+**Primary question: does range-only beat always-on?** Read per pair as B's gain % against A's, and B's average result
+per trade against A's (a losing rule gated to fewer trades loses less without being better, so gain alone does not
+answer it). "Beats" = B's gain is higher on all 6 pairs AND B's average per trade is higher on at least 5 of 6.
+Higher on 5 of 6 by gain = "leaning, not told apart from luck" (5 of 6 by chance: about 1 in 9). Anything else =
+"range-only did not beat always-on". If B differs from A on fewer than 5% of A's trades on a pair, that pair is called
+"no room" and said so.
+
+**Multiplicity.** 2 graded variants x 6 pairs = 12 graded readings (plus 2 reported-only books x 6); one passing by
+luck would be unremarkable. A pass would be reported to the owner as a candidate for a paper-only forward test, with
+its count; nothing more.
+
+**Never.** No result here adds anything to a book, the page, the signals, the vault, Telegram or any member surface.
+The bot's files are read, never changed. History can reject, never prove; nothing here is, or can become, a proven edge.
