@@ -10056,3 +10056,38 @@ its count; nothing more.
 
 **Never.** No result here adds anything to a book, the page, the signals, the vault, Telegram or any member surface.
 The bot's files are read, never changed. History can reject, never prove; nothing here is, or can become, a proven edge.
+
+**Result (10 Dec 2026, 14:13 UTC; `research/out/h170_fx_pendulum/report.md`, `research/h170_fx_pendulum.py`, window
+2020-01-01 to 2026-12-10).** **No pair passes in either variant (0 of 12 graded readings).** Gain / worst fall / trades:
+- A, always-on: EURUSD +1.88% / -25.58% / 407; GBPUSD -0.04% / -22.81% / 393; AUDUSD -42.73% / -49.61% / 402; USDCAD
+  -53.21% / -54.41% / 404; USDCHF -26.61% / -45.58% / 401; NZDUSD -26.06% / -43.07% / 391.
+- B, range-only: EURUSD -0.32% / -26.79% / 356; GBPUSD +4.08% / -25.29% / 353; AUDUSD -15.06% / -40.61% / 353; USDCAD
+  -35.00% / -37.16% / 353; USDCHF -27.97% / -41.57% / 355; NZDUSD -31.11% / -39.70% / 345.
+
+The two above zero (A on EURUSD, B on GBPUSD) fail the other three conditions: the second half lost (-18.63%, -6.73%),
+2.2x costs lost (-24.01%, -19.29%), and they beat 76% and 80% of the placebo draws (bar: 90%). No book in either
+variant has both halves above zero; all twelve lose at 2.2x costs (-19.29% to -65.04%); the most any beats of its
+placebo draws is 80%. Buy and hold: -19.42% to +10.11%. Reference USDJPY (not graded): A -30.96% / -36.74% / 395,
+B -38.39% / -42.88% / 339.
+
+**Primary question: range-only did not beat always-on.** B's gain is higher on 3 of 6 pairs (GBPUSD, AUDUSD, USDCAD)
+and lower on 3 (EURUSD, USDCHF, NZDUSD); the average result per trade splits the same way, 3 of 6. There was room: the
+pairs spent 82.6% to 85.1% of the window in range (15% to 17% in TREND_*, none in MOMENTUM_*: no pair had a 5-day move of 8%
+with ATR expanding), and B changes 19% to 27% of A's trades on every pair. Reported only: A's trades entered in trend
+average worse per trade than those entered in range on all six pairs (-0.025R to -0.177R against -0.100R to +0.016R),
+but the range entries by themselves are at or below zero on five of six, so leaving the trend entries out does not
+make a rule that earns. The 3x cap bound on 100% of trades (about 1% of equity at risk each), as expected.
+
+**Reported only, the bot's exact books.** PENDULUM-strict (label RANGE only, 45% to 49% of the time; 225 to 251
+trades): -23.00% to +5.71%, two of six above zero at base cost (AUDUSD +5.71%, NZDUSD +0.98%; USDJPY +2.05% as
+reference), all below zero at 2.2x costs. BASELINE-strict: -50.52% to -17.17%. Not graded, no placebo run on them.
+
+**The port.** The four rule functions are copied from trio_book.py and compared with the bot's own (lifted from its
+file by name) on 493 4H bars of EURUSD, 130 with a signal: 0 mismatches in signal, ATR and levels; constants equal.
+Mind 15's `regime_daily` against the bot's `_label_at` on 273 daily bars: 2 mismatches (the bot seeds its EMA200 inside
+its last 320 bars). No sample of the bot's own PENDULUM trades exists on this laptop (its fills are on its box), so no
+trade-by-trade comparison with its record was made. Differences by necessity are listed in the report (FX bars cut on
+UTC with short bars around the weekend, one pair per book, cost 0.0001, fills at the level with no gap slippage).
+
+**What it changes.** Nothing. By the registered rule nothing is proposed: no pair, no variant. History rejected the
+rule as registered on these pairs; it proves nothing about the rule elsewhere.
