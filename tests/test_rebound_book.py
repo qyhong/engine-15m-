@@ -1004,7 +1004,7 @@ def test_a_state_file_written_by_main_loads_and_every_book_goes_on_as_on_main(tm
     now = json.loads(json.dumps(sst, default=float))
     # (26 Nov 2026: the trailing-stop Setups book b_trail_setups is a second book main's file does not hold. Like
     # b_rebound it starts flat at the first new bar, and every book that was in the file goes on as it did.)
-    assert set(fx["at_700"]["books"]) | {rb.NAME, "b_trail_setups", "b_no_forced", "b_trail_tw", "b_trail_ema10", "m_year", "m_year_trail"} == set(now["books"])   # + 27 Nov, 1-2 Dec
+    assert set(fx["at_700"]["books"]) | {rb.NAME, "b_trail_setups", "b_no_forced", "b_trail_tw", "b_trail_ema10", "m_year", "m_year_trail", "t_main_live", "t_main_no_ms"} == set(now["books"])   # + 27 Nov, 1-2 Dec, 9 Dec (the main-book twins)
     for name, want in fx["at_700"]["books"].items():             # b_targets first of all
         assert differences(want, now["books"][name]) == [], name
     assert differences(fx["at_700"]["groups"], now["groups"]) == []
@@ -1019,7 +1019,7 @@ def test_a_state_file_written_by_main_loads_and_every_book_goes_on_as_on_main(tm
     ls_nf = late.pop("b_no_forced")["BTCUSDT"]
     ls_tw = late.pop("b_trail_tw")["BTCUSDT"]
     ls_e10 = late.pop("b_trail_ema10")["BTCUSDT"]
-    for nm in ("m_year", "m_year_trail"):                                       # H125: start flat at the same bar
+    for nm in ("m_year", "m_year_trail", "t_main_live", "t_main_no_ms"):                                       # H125: start flat at the same bar
         assert late.pop(nm)["BTCUSDT"]["ms"] == ls["ms"]
     assert late == (fx["at_700"].get("late_starts") or {})
     t420 = shadows._ms(prep["times"][420])

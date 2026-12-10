@@ -369,7 +369,7 @@ def test_a_prep_without_the_voices_is_skipped_not_raised():
     assert len([s for s in said if rt.NAME in s]) == 1
     order = [r["book"] for r in shadows.scoreboard({"crypto": view})["rows"]]             # (H117's and H125's guarded books go on;
     head = list(shadows.CHALLENGERS) + list(shadows.FOLLOWERS)                            # their order: other tests re-sort the registry)
-    assert order[:len(head)] == head and sorted(order[len(head):]) == ["b_rebound", "m_year", "m_year_trail"]
+    assert order[:len(head)] == head and sorted(order[len(head):]) == ["b_rebound", "m_year", "m_year_trail", "t_main_live", "t_main_no_ms"]   # + v5.2.19: the main-book twins
 
 
 # ------------------------------------------------------------------ the scoreboard and the verdict words

@@ -1063,4 +1063,12 @@ max DD 79%); momentum -100%; random -95% +- spread. Waiting for the owner's revi
   control"). `m_centred_trail`'s twin on the Lead as it stood before v5.2.17 (`engine15/old_lead_mind.py`), to see
   forward whether ETH's longs do better on the old Lead. Changes nothing live; paper only, never the page's Setups, the
   signals or the vault. Read with `research/h152_read.py`: no verdict before 30 closed joined ETH longs, or 8 Jun 2027.
+- **think15-v5.2.19: four paper twins, the forward tests H154, H155 and H156** (9 Dec 2026; owner: "Make sure to test
+  all the 65", then "Yes build it"). `t_main_live` (a fresh copy of the main book on gold, silver, BTC and ETH) against
+  `t_main_no_ft` (gold and silver without the fast trend, H138 undone) and `t_main_no_ms` (BTC and ETH without the
+  monthly band, H141 F3 undone), in `engine15/twin_main.py`; `m_centred_trail` against `m_nocap_trail` (no 40% trust
+  cap), in `engine15/nocap_mind.py`. All start flat at their first live bar. Changes nothing live; paper only, never
+  the page's Setups, the signals or the vault. The verdict rules are in research/HYPOTHESES.md and were written before
+  the books existed; nothing is read before 30 closed trades on both sides of a pair, and "ahead of its twin" would
+  not be a proven edge.
 

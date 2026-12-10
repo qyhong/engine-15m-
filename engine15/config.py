@@ -17,14 +17,21 @@ ESTATE = os.environ.get("ENGINE15_ESTATE", os.path.join(os.path.dirname(ROOT), "
 LIBRARY_JSON = os.path.join(ESTATE, "research", "local", "library", "strategy_library.json")
 
 # Said once in the journal (each market group's next entry) after "version" changes (live.step_group).
-VERSION_NOTE = ("think15-v5.2.18: nothing live changes. A second paper mind (m_old_lead_trail, H152) runs the trailing-stop "
-                "rule on BTC and ETH with the Lead as it stood before v5.2.17, beside the paper mind on the centred "
-                "Lead, to see forward whether ETH does better on the old one. It never reaches members. No verdict "
-                "before 30 closed ETH longs that pass its bar. The engine's own decisions, entries and Lead do not "
-                "change.")
+VERSION_NOTE = ("think15-v5.2.19: nothing live changes. Four paper books start, each a twin that differs in one thing, to "
+                "test forward three rules that are already live: a fresh copy of the main book on gold, silver, BTC and "
+                "ETH (t_main_live); the same without the fast trend on gold and silver (t_main_no_ft, H154); the same "
+                "without the monthly-average band on BTC and ETH (t_main_no_ms, H155); and the centred trail mind with "
+                "no 40% trust cap (m_nocap_trail, H156). All start flat now and never reach members. No verdict before "
+                "30 closed trades on both sides of a pair. The engine's own decisions, entries and Lead do not change.")
 
 CFG = {
-    "version": "think15-v5.2.18",     # v5.2.18 (8 Dec 2026): adds the H152 paper shadow m_old_lead_trail (engine15/
+    "version": "think15-v5.2.19",     # v5.2.19 (9 Dec 2026): adds four paper books, the forward tests H154-H156 (owner:
+                                      #   "Yes build it"): t_main_live, t_main_no_ft, t_main_no_ms (engine15/twin_main.py:
+                                      #   fresh copies of the main book, run_book as live.py calls it) and m_nocap_trail
+                                      #   (engine15/nocap_mind.py: m_centred_trail with no trust cap in its own mixing).
+                                      #   Changes nothing live: no constant, no reading, no book the page, the signals or
+                                      #   the vault read.
+                                      # v5.2.18 (8 Dec 2026): adds the H152 paper shadow m_old_lead_trail (engine15/
                                       #   old_lead_mind.py: m_centred_trail's twin on the pre-v5.2.17 Lead) and the opening
                                       #   Lead kept in both paper minds' own records. Changes nothing live: no constant, no
                                       #   reading, no book the page, the signals or the vault read.

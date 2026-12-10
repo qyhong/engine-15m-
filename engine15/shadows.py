@@ -204,6 +204,24 @@ try:
     MINDS[old_lead_mind.NAME] = {"title": old_lead_mind.TITLE, "module": old_lead_mind, "label": old_lead_mind.LABEL}
 except Exception:                                                # ... nor on this one
     pass
+try:
+    # H156 (registered 9 Dec 2026; owner: "Yes build it"): m_centred_trail's twin with NO trust cap in its own mixing
+    # (engine15/nocap_mind.py). After m_centred_trail, whose work it reuses. NOT passed, paper only; the live engine,
+    # the Setups page, the signals and the vault never read it.
+    from . import nocap_mind  # noqa: E402  (it imports shadows only inside its functions)
+    MINDS[nocap_mind.NAME] = {"title": nocap_mind.TITLE, "module": nocap_mind, "label": nocap_mind.LABEL}
+except Exception:                                                # ... nor on this one
+    pass
+try:
+    # H154, H155 (registered 9 Dec 2026; owner: "Yes build it"): three fresh paper copies of the MAIN book
+    # (engine15/twin_main.py; backtest.run_book as live.py calls it, not run() here): t_main_live, and its twins with
+    # the fast trend off (gold, silver) and the monthly band off (BTC, ETH). NOT passed, paper only; the live engine,
+    # the Setups page, the signals and the vault never read them.
+    from . import twin_main  # noqa: E402  (it imports shadows only inside its functions)
+    for _b in twin_main.BOOKS:
+        MINDS[_b.NAME] = {"title": _b.TITLE, "module": _b, "label": _b.LABEL}
+except Exception:                                                # ... nor on these
+    pass
 TARGET_COLS =["fib_1h_dir", "fib_1h_t1_px", "fib_1h_t2_px", "fib_4h_dir", "fib_4h_t1_px", "fib_4h_t2_px",
                "reach_24h_med_pct"]
 TRADE_COLS = ["t_in_ms", "t_out_ms", "i_in", "i_out", "side", "p_in", "p_out", "why_in", "why_out", "pnl_pct",

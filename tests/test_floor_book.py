@@ -225,4 +225,4 @@ def test_a_failure_in_the_follower_leaves_every_other_book_as_it_was(monkeypatch
     # (H117: b_rebound, a guarded book of its own, is not touched by the follower's failure either)
     order = [r["book"] for r in shadows.scoreboard({"crypto": view})["rows"]]   # (the guarded books' order: other tests re-sort the registry)
     assert order[:len(shadows.CHALLENGERS)] == list(shadows.CHALLENGERS)
-    assert sorted(order[len(shadows.CHALLENGERS):]) == ["b_rebound", "m_year", "m_year_trail"]
+    assert sorted(order[len(shadows.CHALLENGERS):]) == ["b_rebound", "m_year", "m_year_trail", "t_main_live", "t_main_no_ms"]   # + v5.2.19: the main-book twins

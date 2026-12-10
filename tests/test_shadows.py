@@ -368,7 +368,7 @@ def test_two_steps_equal_one_long_step(tmp_path):
         else:
             assert not len(joined)
     # (H117, 24 Nov 2026: b_rebound, a guarded book of BTC and ETH only, is in a crypto group's view as well; H125: m_year ...)
-    assert set(view["books"]) == set(shadows.CHALLENGERS) | set(shadows.FOLLOWERS) | {"b_rebound", "m_year", "m_year_trail"}
+    assert set(view["books"]) == set(shadows.CHALLENGERS) | set(shadows.FOLLOWERS) | {"b_rebound", "m_year", "m_year_trail", "t_main_live", "t_main_no_ms"}
     # through the files: state written atomically, trades journaled, a third step with nothing new is a no-op
     path = str(tmp_path / "shadow_state.json")
     shadows.save_state(two, path)
@@ -379,7 +379,7 @@ def test_two_steps_equal_one_long_step(tmp_path):
     board = shadows.scoreboard({"crypto": view2})
     order = [r["book"] for r in board["rows"]]                    # (the shadow minds' order follows the registry, which other tests re-sort)
     head = list(shadows.CHALLENGERS) + list(shadows.FOLLOWERS)
-    assert order[:len(head)] == head and set(order[len(head):]) == {"b_rebound", "m_year", "m_year_trail"}
+    assert order[:len(head)] == head and set(order[len(head):]) == {"b_rebound", "m_year", "m_year_trail", "t_main_live", "t_main_no_ms"}
     assert board["buy_and_hold"]["assets"] == 1
 
 

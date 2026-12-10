@@ -9,6 +9,9 @@ Versions since v5.2.10 (one line each; the detail is in the sections below and i
 - v5.2.16 (7 Dec): BTC and ETH main books size by the stop and open no short just above a monthly average (H141 F1+F3).
 - v5.2.17 (8 Dec): BTC and ETH on the centred Lead (H133 swap; read on 8 Mar 2027).
 - v5.2.18 (8 Dec): the H152 paper shadow `m_old_lead_trail` (ETH on the old Lead); nothing live changes.
+- v5.2.19 (9 Dec; built, see `/data/mind15/DEPLOYED.json` for whether it is live): four paper twins for H154-H156
+  (`t_main_live`, `t_main_no_ft`, `t_main_no_ms` in `engine15/twin_main.py`; `m_nocap_trail` in `engine15/nocap_mind.py`);
+  nothing live changes. They add about 0.5 s to a step on the laptop (measured 0.48 s: crypto 0.46, metals 0.02).
 The paragraphs below were written at v5.2.10 and are kept as they were.
 
 
@@ -492,6 +495,14 @@ See the task tables and the dated status notes at the end of `docs/CHARTER.md`.
   **H152 (ETH on the old Lead, paper):** `m_old_lead_trail` beside `m_centred_trail` since think15-v5.2.18. 8 Mar 2027
   look, no verdict; read at 30 closed OLD ETH joins or 8 Jun 2027:
   `py -3 research/h152_read.py data/shadow_state.json` (read only).
+  **H154-H156 (the twins, paper):** since think15-v5.2.19 `t_main_live` against `t_main_no_ft` (gold, silver: the fast
+  trend) and `t_main_no_ms` (BTC, ETH: the monthly band), and `m_centred_trail` against `m_nocap_trail` (the 40% cap).
+  Each starts flat at its first live bar. Read at 30 closed trades on BOTH sides of a pair and 10 days apart (H155 also
+  20 decisions the band held back), or "too few to read" on 9 Jun 2027. The trades are in
+  `out/live/shadow_trades_<book>_<MARKET>.csv`; what no file holds is in each book's record in `data/shadow_state.json`
+  (`twin`: sessions, flat sessions, held-back decisions by reason, each day's last position and marked equity;
+  `twin_main`: the worst fall of a group's summed equity; `nocap`: sessions in which one card held more than 40%).
+  The read scripts (`research/h155_twin_read.py` and the like) are NOT written yet.
 - **Bars note (15 Nov 2026):** `data.load("BTCUSDT"/"ETHUSDT")` returns Binance SPOT 15m bars (the stored bar matches the
   spot kline exactly); funding comes from the USD-M perpetual. The perpetual's own klines are fetched by
   `sources/cryptox.py` for the spot-vs-perp card.

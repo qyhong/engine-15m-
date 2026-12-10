@@ -29,6 +29,10 @@ over the same days.
 Since think15-v5.2.18 (H152): engine15/old_lead_mind.py is this mind with other intercepts and runs through `advance`
 and `odds` here; the readings-times-weights both need are taken once a step (`_linear`, SHARE); and each book's own
 "mind" record keeps every setup's opening Lead and R (`note_setups`) for research/h152_read.py.
+
+Since think15-v5.2.19 (H156): engine15/nocap_mind.py is this mind with the trust cap left out of its own mixing. `odds`
+has the switch `cap` (default True: the cap as CFG["trust_cap"] sets it, exactly as before), and `advance` lets a mind
+module bring its own odds (`mind_odds`). Nothing changes for this mind or for m_old_lead_trail.
 """
 import hashlib
 import time
@@ -111,11 +115,15 @@ def _linear(prep, assets, n, r0, models, keys, share=None):
     return lin, speaks
 
 
-def odds(prep, assets, n, cache=None, window=WINDOW, intercepts=None, share=None):
+def odds(prep, assets, n, cache=None, window=WINDOW, intercepts=None, share=None, cap=True, info=None):
     """The mind's odds for every market at sessions r0 .. n-1, r0 = max(n - window, the first row with a model).
     cache: {fit_key: training mean as a list} kept between steps. intercepts: None = the centred ones (`centre`, at
     each refit's training-average reading); or f(W) -> W for a mind that sets them without that average
-    (engine15/old_lead_mind.py). share: see _linear. -> (r0, {asset: (n - r0, 3)})."""
+    (engine15/old_lead_mind.py). share: see _linear.
+    cap (H156): True, the default, mixes exactly as the live engine does (both model.cap_shares calls under
+    CFG["trust_cap"]); False skips both calls, so the shares stay as learned (the learner's floor is untouched): only
+    engine15/nocap_mind.py asks for that. info: a dict that receives {asset: the largest share one card holds in each
+    row's final mixing}; it changes nothing. -> (r0, {asset: (n - r0, 3)})."""
     missing = [k for k in NEEDS if k not in prep]
     if missing:
         raise KeyError("the prep has no %s" % ", ".join(missing))
@@ -156,13 +164,17 @@ def odds(prep, assets, n, cache=None, window=WINDOW, intercepts=None, share=None
         votes = np.array([1.0 if v in cfg["voting"] else 0.0 for v in model.VOICE_NAMES])
         trust = trust * votes
         trust = trust / trust.sum(axis=1, keepdims=True)
-    trust = model.cap_shares(trust, cfg.get("trust_cap"))
+    if cap:
+        trust = model.cap_shares(trust, cfg.get("trust_cap"))
     out = {}
     for a in assets:
         w = trust * speaks_of[a]
         tot = w.sum(axis=1, keepdims=True)
         w = np.where(tot > 0, w / np.where(tot > 0, tot, 1.0), trust)
-        w = model.cap_shares(w, cfg.get("trust_cap"))
+        if cap:
+            w = model.cap_shares(w, cfg.get("trust_cap"))
+        if info is not None:
+            info[a] = np.asarray(w, dtype=float).max(axis=1)
         out[a] = model.mix(probs[a], w)
     if intercepts is None:
         for k in [k for k in cache if k not in set(keys)]:       # only the averages the window still needs
@@ -231,7 +243,8 @@ def advance(prep, group, assets, lo, n, sst, cfg=None, mains_before=None, log=No
     """Advance the mind's book on BTC and ETH to session n-1 (changes only sst["books"][NAME], its start record and
     sst["centred_mind"]["xbar"]). A market seen for the first time starts flat at session lo. -> {(NAME, asset): trades}
     mind: None = this module's mind; or a module built the same way with intercepts of its own (old_lead_mind: NAME,
-    HYPOTHESIS, ASSETS, RULE, YARD, intercepts(cfg) -> f(W)); it keeps no cache and writes only its own book."""
+    HYPOTHESIS, ASSETS, RULE, YARD, intercepts(cfg) -> f(W)); it keeps no cache and writes only its own book. A mind
+    module with `mind_odds(prep, over, n, sst, share) -> (r0, {asset: odds})` brings its own odds instead (nocap_mind)."""
     from . import data, shadows                                  # shadows imports this module: late import
     from .config import CFG
     NAME, HYPOTHESIS, ASSETS, RULE, YARD = ((globals() if mind is None else vars(mind))[k]
@@ -253,6 +266,8 @@ def advance(prep, group, assets, lo, n, sst, cfg=None, mains_before=None, log=No
         cache = mem.get("xbar") if isinstance(mem.get("xbar"), dict) else {}
         r0, od = odds(prep, over, n, cache=cache, share=SHARE)
         mem["xbar"] = cache
+    elif hasattr(mind, "mind_odds"):
+        r0, od = mind.mind_odds(prep, over, n, sst, SHARE)
     else:
         r0, od = odds(prep, over, n, intercepts=mind.intercepts(prep["cfg"]), share=SHARE)
     books = sst.setdefault("books", {}).setdefault(NAME, {})

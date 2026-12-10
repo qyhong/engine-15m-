@@ -2573,6 +2573,18 @@
 "zh-TW": "主規則（v5），全新副本",
 "zh-CN": "主规则（v5），全新副本"
 },
+"Main-book twin on the live rule (H154, H155): a fresh copy of the main book from flat": {
+"zh-TW": "主帳本對照組，採用現行規則（H154、H155）：主帳本的全新副本，從空倉開始",
+"zh-CN": "主账本对照组，采用现行规则（H154、H155）：主账本的全新副本，从空仓开始"
+},
+"Main-book twin without the fast trend (H154): the gold and silver main book as it ran before that rule": {
+"zh-TW": "主帳本對照組，不含快速趨勢（H154）：黃金與白銀主帳本，按該規則之前的方式運行",
+"zh-CN": "主账本对照组，不含快速趋势（H154）：黄金与白银主账本，按该规则之前的方式运行"
+},
+"Main-book twin without the monthly band (H155): the [[0]] and [[1]] main book with shorts allowed near a monthly average": {
+"zh-TW": "主帳本對照組，不含月線區間（H155）：[[0]] 和 [[1]] 主帳本，允許在月均線附近做空",
+"zh-CN": "主账本对照组，不含月线区间（H155）：[[0]] 和 [[1]] 主账本，允许在月均线附近做空"
+},
 "Malaysia’s first spot bitcoin ETF gives retail investors a Shariah-compliant way to buy in": {
 "zh-TW": "馬來西亞首檔現貨比特幣 ETF 為散戶提供符合伊斯蘭教法的投資管道",
 "zh-CN": "马来西亚首只现货比特币 ETF 为散户提供符合伊斯兰教法的投资渠道"
@@ -2952,6 +2964,10 @@
 "No verdict before [[0]] closed forward trades per coin": {
 "zh-TW": "每個幣累積 [[0]] 筆已平倉的前瞻交易之前不給評定",
 "zh-CN": "每个币累计 [[0]] 笔已平仓的前瞻交易之前不给评定"
+},
+"No-cap mind (H156): the centred trail rule on [[0]] and [[1]] with no trust cap": {
+"zh-TW": "無上限心智（H156）：在 [[0]] 和 [[1]] 上採用居中的移動停損規則，不設信任上限",
+"zh-CN": "无上限心智（H156）：在 [[0]] 和 [[1]] 上采用居中的移动止损规则，不设信任上限"
 },
 "Non-Farm Employment Change": {
 "zh-TW": "非農就業人數變化",
