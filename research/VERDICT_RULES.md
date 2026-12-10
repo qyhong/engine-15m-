@@ -489,3 +489,10 @@ largest trades; trades entered after 21 Nov 2026 shown separately; the worst fal
 live main books' record on the six trailing markets since v5.2.8, labelled as a different rule (wait for a signal after
 a trail exit); the history replay (-$47,444 against +$187,617 to each live start; -$48,808 against +$329,439 over
 2020-2026). A pass is written "ahead on N live trades, in one market spell (dates)", never as an edge.
+
+**Reading (10 Dec 2026, 04:55 UTC; the 00:00 UTC step's state; `research/out/b_trail_second_check/check_20261210.md`).**
+144 closed trades, so this is the second and the last check (B). Verdict: "ahead: even the low end of the range is
+positive" (net +$9,407.22, 90% range +$5.84 to +$124.82 a trade). Yardstick: condition 1 NOT met (-$429.14 against the
+fresh main copy), condition 2 NOT met (2 of 8), condition 3 met. Row 2 of E applies: no extension; the keep-or-withdraw
+question on the v5.2.8 trail of the six markets goes to the owner with the figures. "Ahead on 144 live trades, in one
+market spell (11 Nov to 9 Dec 2026)", never an edge.
