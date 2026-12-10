@@ -1,0 +1,279 @@
+{
+ "registered": "H168, research/HYPOTHESES.md",
+ "version": "think15-v5.2.21",
+ "bars_folder": "C:\\Ai Dataset\\engine-15m\\.claude\\worktrees\\agent-ae13e7a1aa591b038\\data\\fx_majors",
+ "run_utc": "2026-12-10T14:32:02Z",
+ "horizon_daily_bars": 20,
+ "pairs": {
+  "EURUSD": {
+   "bars_first": "2019-01-01 22:00:00+00:00",
+   "bars_last": "2026-12-10 05:45:00+00:00",
+   "calls": 2144,
+   "correct_pct": 63.67,
+   "persistence_pct": 57.37,
+   "base_rate_pct": 75.89,
+   "base_rate_class": "range",
+   "realised_share_pct": {
+    "up": 11.29,
+    "down": 12.83,
+    "range": 75.89
+   },
+   "label_share_pct": {
+    "up": 8.26,
+    "down": 7.42,
+    "range": 84.33
+   }
+  },
+  "GBPUSD": {
+   "bars_first": "2019-01-01 22:00:00+00:00",
+   "bars_last": "2026-12-10 05:45:00+00:00",
+   "calls": 2143,
+   "correct_pct": 66.96,
+   "persistence_pct": 60.85,
+   "base_rate_pct": 77.41,
+   "base_rate_class": "range",
+   "realised_share_pct": {
+    "up": 11.76,
+    "down": 10.83,
+    "range": 77.41
+   },
+   "label_share_pct": {
+    "up": 8.35,
+    "down": 6.58,
+    "range": 85.07
+   }
+  },
+  "AUDUSD": {
+   "bars_first": "2019-01-01 22:00:00+00:00",
+   "bars_last": "2026-12-10 05:45:00+00:00",
+   "calls": 2144,
+   "correct_pct": 64.83,
+   "persistence_pct": 58.91,
+   "base_rate_pct": 76.03,
+   "base_rate_class": "range",
+   "realised_share_pct": {
+    "up": 11.1,
+    "down": 12.87,
+    "range": 76.03
+   },
+   "label_share_pct": {
+    "up": 7.93,
+    "down": 8.49,
+    "range": 83.58
+   }
+  },
+  "USDCAD": {
+   "bars_first": "2019-01-01 22:00:00+00:00",
+   "bars_last": "2026-12-10 05:45:00+00:00",
+   "calls": 2144,
+   "correct_pct": 62.73,
+   "persistence_pct": 56.53,
+   "base_rate_pct": 73.6,
+   "base_rate_class": "range",
+   "realised_share_pct": {
+    "up": 14.6,
+    "down": 11.8,
+    "range": 73.6
+   },
+   "label_share_pct": {
+    "up": 9.7,
+    "down": 7.32,
+    "range": 82.98
+   }
+  },
+  "USDCHF": {
+   "bars_first": "2019-01-01 22:00:00+00:00",
+   "bars_last": "2026-12-10 05:45:00+00:00",
+   "calls": 2144,
+   "correct_pct": 66.88,
+   "persistence_pct": 61.71,
+   "base_rate_pct": 78.78,
+   "base_rate_class": "range",
+   "realised_share_pct": {
+    "up": 9.7,
+    "down": 11.52,
+    "range": 78.78
+   },
+   "label_share_pct": {
+    "up": 5.36,
+    "down": 9.51,
+    "range": 85.12
+   }
+  },
+  "NZDUSD": {
+   "bars_first": "2019-01-01 22:00:00+00:00",
+   "bars_last": "2026-12-10 05:45:00+00:00",
+   "calls": 2142,
+   "correct_pct": 64.89,
+   "persistence_pct": 59.76,
+   "base_rate_pct": 75.63,
+   "base_rate_class": "range",
+   "realised_share_pct": {
+    "up": 9.85,
+    "down": 14.52,
+    "range": 75.63
+   },
+   "label_share_pct": {
+    "up": 5.18,
+    "down": 11.39,
+    "range": 83.43
+   }
+  }
+ },
+ "all": {
+  "calls": 12861,
+  "correct_pct": 64.99,
+  "persistence_pct": 59.19,
+  "base_rate_pct": 76.22,
+  "base_rate_class": "range",
+  "realised_share_pct": {
+   "up": 11.38,
+   "down": 12.39,
+   "range": 76.22
+  },
+  "label_share_pct": {
+   "up": 7.46,
+   "down": 8.45,
+   "range": 84.08
+  }
+ },
+ "halves": {
+  "split_day": "2023-06-07",
+  "first": {
+   "calls": 6437,
+   "correct_pct": 65.7,
+   "persistence_pct": 60.28,
+   "base_rate_pct": 76.84,
+   "base_rate_class": "range",
+   "realised_share_pct": {
+    "up": 10.64,
+    "down": 12.52,
+    "range": 76.84
+   },
+   "label_share_pct": {
+    "up": 6.56,
+    "down": 10.08,
+    "range": 83.36
+   }
+  },
+  "second": {
+   "calls": 6424,
+   "correct_pct": 64.29,
+   "persistence_pct": 58.09,
+   "base_rate_pct": 75.61,
+   "base_rate_class": "range",
+   "realised_share_pct": {
+    "up": 12.13,
+    "down": 12.27,
+    "range": 75.61
+   },
+   "label_share_pct": {
+    "up": 8.37,
+    "down": 6.82,
+    "range": 84.81
+   }
+  }
+ },
+ "bootstrap": {
+  "blocks": 108,
+  "draws": 2000,
+  "seed": 7,
+  "card_minus_persistence_pts": [
+   4.47,
+   7.28
+  ],
+  "card_minus_base_rate_pts": [
+   -13.51,
+   -9.12
+  ],
+  "score_hi_minus_lo_pts": [
+   -23.1,
+   -14.21
+  ]
+ },
+ "legs": {
+  "1_low_end_of_card_minus_persistence_above_0": true,
+  "2_low_end_of_card_minus_base_rate_above_0": false,
+  "3_above_both_baselines_in_each_half": false
+ },
+ "score": {
+  "at_or_above_50": {
+   "calls": 8245,
+   "correct_pct": 58.33
+  },
+  "below_50": {
+   "calls": 4616,
+   "correct_pct": 76.91
+  },
+  "buckets": [
+   {
+    "score": "0-24",
+    "calls": 2565,
+    "correct_pct": 79.26
+   },
+   {
+    "score": "25-49",
+    "calls": 2051,
+    "correct_pct": 73.96
+   },
+   {
+    "score": "50-74",
+    "calls": 4409,
+    "correct_pct": 52.35
+   },
+   {
+    "score": "75-100",
+    "calls": 3836,
+    "correct_pct": 65.2
+   }
+  ]
+ },
+ "by_label": {
+  "up": {
+   "calls": 960,
+   "correct_pct": 7.81,
+   "realised": {
+    "up": 75,
+    "down": 148,
+    "range": 737
+   }
+  },
+  "down": {
+   "calls": 1087,
+   "correct_pct": 7.36,
+   "realised": {
+    "up": 145,
+    "down": 80,
+    "range": 862
+   }
+  },
+  "range": {
+   "calls": 10814,
+   "correct_pct": 75.86,
+   "realised": {
+    "up": 1244,
+    "down": 1366,
+    "range": 8204
+   }
+  }
+ },
+ "vol_label": {
+  "calls": 12861,
+  "correct_pct": 46.97,
+  "realised_high_pct": 45.1,
+  "note": "descriptive: the call is today's reading said again; no pass bar"
+ },
+ "summary": {
+  "passes": false,
+  "calls": 12861,
+  "correct_pct": 64.99,
+  "persistence_pct": 59.19,
+  "base_rate_pct": 76.22,
+  "base_rate_class": "range",
+  "score_informative": false,
+  "window": [
+   "2020-01-01",
+   "2026-11-11"
+  ]
+ }
+}

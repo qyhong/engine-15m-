@@ -9,6 +9,8 @@ Versions since v5.2.10 (one line each; the detail is in the sections below and i
 - v5.2.16 (7 Dec): BTC and ETH main books size by the stop and open no short just above a monthly average (H141 F1+F3).
 - v5.2.17 (8 Dec): BTC and ETH on the centred Lead (H133 swap; read on 8 Mar 2027).
 - v5.2.18 (8 Dec): the H152 paper shadow `m_old_lead_trail` (ETH on the old Lead); nothing live changes.
+- v5.2.21 (10 Dec; NOT deployed, NOT installed: branch only): the six FX majors' paper books and regime card
+  (H167, H168; `engine15/fx_majors.py`, a process of its own; section "FX majors" below). Nothing live changes.
 - v5.2.20 (10 Dec; see `/data/mind15/DEPLOYED.json` for whether it is live): the v5.2.8 trail comes off the six main books
   (`trail_stop` and `trail_wait_signal` emptied; owner "Ok withdraq" after the b_trail second check,
   research/out/b_trail_second_check/check_20261210.md). The fast trend (v5.2.15) acts only under the trail wait, so it
@@ -470,6 +472,67 @@ Plan, contract and order: `docs/TRAIL_SWITCH_PLAN.md`; the forward read: H119.
   CL and BZ 17 Dec). Add each switch seen to `SEEN`. The stored bars carry the past switches' steps unadjusted (the
   owner chose to leave history as it is, 28 Nov).
 - Tests: `tests/test_cards6.py`, `tests/test_rolls.py`.
+
+## FX majors: paper books and regime card (think15-v5.2.21, 10 Dec 2026; paper only, NOT passed; NOT installed yet)
+
+Owner, 10 Dec 2026: "Yes. But put it up at the page also" (the six pairs as paper books) and "For the fx pairs.
+Identify what regime they are at. Can minds15 have the decision cards that give core scoring on the regime and it is
+correct". Registered as H167 (books) and H168 (card) before any number. H166's history says the books lose (all six
+down 53% to 77%, 2020 to 2026); H168's card did NOT pass its history check (correct 64.99% of 12,861 calls against
+59.19% for persistence and 76.22% for always saying "range"; the score points the wrong way). Both run forward
+because the owner asked, labelled NOT passed.
+
+- What it is: `engine15/fx_majors.py` (+ `engine15/fx_regime.py`). EURUSD, GBPUSD, AUDUSD, USDCAD, USDCHF, NZDUSD are
+  in NO market group: the live step, page.json, setups.json, the signals, the vault feed, the members' view and
+  scoreboard.json never see them (tests/test_fx_majors.py). One $10,000 book a pair, `backtest.run_book` on
+  `live.asset_cfg("USDJPY")` as H166 ran it, flat at the first step's last bar; a regime card per pair.
+- It writes only: `data/fx_majors/` (bars `<pair>_15m.csv`, `brain.npz`, `lat_X_<PAIR>.f64`; about 200 MB),
+  `data/fx_majors_state.json` (books, regime calls and grades), `out/live/fx_trades_<PAIR>.csv`,
+  `out/live/fx_majors.json` + `fx_majors.zh.json`, and a copy of those two in `MIND15_SETUPS_WEB_DIR`
+  (/var/www/aitrading-m15, mode 0644, temp file then rename, as setups.json). The AI Trading session adds the nginx
+  route and the page. page.json is unchanged: `CFG["fx_majors"]["page_key"]` (OFF) would copy the file under a
+  `fx_majors` key in `export.merge`.
+- Commands: `py -3 -m engine15 fx-seed [--rebuild-bars] [--force]` (once, by hand), `fx-step [--no-fetch] [--now]`
+  (the timer's), `fx-status` (reads only). fx-step waits up to 150 s while the live step runs (page.json older than
+  the last close), then skips; one run at a time (`data/fx_majors.lock`); it stops itself after 420 s.
+- Cost, measured on the laptop on 10 Dec: seed 747 s (about 3.5 GB of memory at its peak); a step with new bars 31 s
+  (bars 8, readings 21, books and card 1); a step with no new bar 9 s; a weekly refit adds about 7 s to one step.
+  One process, one thread. Not measured on the box.
+- How it thinks: the engine's own code on one group of six with the fx group's voting cards, carried forward bar by
+  bar. Three differences from a full-history group, all registered in H167: a reading sees the last 800 to 890 days of
+  bars (the weekly trend score and a few long-memory readings differ), the voices refit on a fixed weekly grid, and
+  trust started even 240 days before the seed.
+- RESEED when: a reading file, `evidence.FEATURES`, the voices or a learning constant changes (fx-step then fails
+  with "run fx-seed --force" and the file goes stale: the books and the regime record are kept, only the brain is
+  rebuilt), or the stored bars lose a session. `fx-seed --force` never touches `data/fx_majors_state.json`.
+- Yahoo: one request a pair a step while the FX week is open, none at the weekend, no retry. A failed request keeps
+  the stored bars; a bar that never arrives makes no trade. A session exists only when all six pairs have its bar.
+- Reads: no verdict on a book before 30 closed trades of that pair or 10 Jun 2027 (the file carries
+  `book.range90_usd` and `book.verdict`, the scoreboard's method); the card's forward read at 360 graded calls pooled
+  or 10 Jun 2027. The first graded calls arrive about four weeks after the first step.
+
+**Install on the box (not done; needs the owner's word and a normal deploy of this version first).** As root, after
+`tools/deploy.sh` has put v5.2.21 on the box (FULL test suite first: config.py is a money file):
+
+    # 1. the bars' history (only if /data/kronos/data/markets_fx holds the six pairs; else copy the six csv files
+    #    from the laptop's research/out/h166_fx_majors/data into /data/mind15/data/fx_majors/, owner mind15)
+    install -d -o mind15 -g mind15 /data/mind15/data/fx_majors
+    # 2. the seed, once, at low priority, NOT within 15 minutes of 00/04/08/12/16/20 UTC (about 15 to 25 minutes)
+    cd /data/mind15 && sudo -u mind15 env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 nice -n 19 \
+        /data/venv/bin/python -W ignore -m engine15 fx-seed
+    # 3. one step by hand, and a look at the file
+    sudo -u mind15 env MIND15_SETUPS_WEB_DIR=/var/www/aitrading-m15 nice -n 19 \
+        /data/venv/bin/python -W ignore -m engine15 fx-step
+    sudo -u mind15 /data/venv/bin/python -m engine15 fx-status
+    ls -l /var/www/aitrading-m15/fx_majors.json /var/www/aitrading-m15/fx_majors.zh.json
+    # 4. the timer
+    install -m 0644 tools/server/units/mind15-fx.service tools/server/units/mind15-fx.timer /etc/systemd/system/
+    systemctl daemon-reload && systemctl enable --now mind15-fx.timer
+    journalctl -u mind15-fx.service -n 20 --no-pager
+
+UNDO: `systemctl disable --now mind15-fx.timer`; the files stay and nothing else reads them. The seed needs about
+4 GB of free memory and 200 MB of disk; check `free -g` and `df -h /data` first.
+Tests: `tests/test_fx_majors.py`. New wording for the Chinese phrase book appears in out/live/zh_missing.json.
 
 ## Chinese maps for the website (28-29 Nov 2026)
 

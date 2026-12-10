@@ -14,6 +14,8 @@
   shadow              the paper shadow books of registered hypotheses (H1: CPI follow-through)
   scorecard           grade every trade on direction, entry, speed, exit and risk (engine15/scorecard.py)
   kronos-backfill     import the estate's Kronos forecast ledger as live reads
+  fx-seed | fx-step | fx-status   the six FX majors' paper books and regime card, a process of their own
+                      (engine15/fx_majors.py; H167, H168; paper only, NOT passed)
 """
 import json
 import sys
@@ -70,6 +72,9 @@ def main(argv):
     elif cmd == "scorecard":
         from . import scorecard
         scorecard.main(argv[1:])
+    elif cmd in ("fx-seed", "fx-step", "fx-status"):
+        from . import fx_majors
+        sys.exit(fx_majors.main(argv))
     elif cmd == "kronos-backfill":
         from . import livefeeds
         from .config import CFG

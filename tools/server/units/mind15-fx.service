@@ -1,0 +1,39 @@
+[Unit]
+Description=Mind 15: the six FX majors' paper books and regime card (H167, H168; paper only, NOT passed)
+RequiresMountsFor=/data
+
+[Service]
+Type=oneshot
+User=mind15
+Group=mind15
+WorkingDirectory=/data/mind15
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=HOME=/var/lib/mind15
+Environment=XDG_CACHE_HOME=/var/lib/mind15/.cache
+Environment=MIND15_SETUPS_WEB_DIR=/var/www/aitrading-m15
+# one thread and the lowest priority: the live engine's step always goes first
+Environment=OMP_NUM_THREADS=1
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=MKL_NUM_THREADS=1
+ExecStart=/data/venv/bin/python -W ignore -m engine15 fx-step
+Nice=19
+IOSchedulingClass=idle
+CPUWeight=10
+# fx-step stops itself after 420 s; this is the hard stop behind it
+TimeoutStartSec=600
+# sandbox: it may write only its own data, the out folder and the site's folder; it reads no env file and no secret
+ReadWritePaths=/data/mind15/data /data/mind15/out -/var/www/aitrading-m15 /var/lib/mind15
+InaccessiblePaths=-/data/mind15/secrets -/etc/mind15 -/etc/ait-engine -/var/lib/ait-vault -/etc/aitrading-auth -/var/lib/aitrading-auth -/data/aitrading/backups -/etc/letsencrypt
+UMask=0002
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+LockPersonality=yes

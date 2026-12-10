@@ -34,7 +34,7 @@ def _run(rows, cfg, strong, ms=None, lo=1, hi=None, state=None, unit=0.5):
 
 
 def test_only_btc_and_eth_and_the_version():
-    assert CFG["version"] == "think15-v5.2.20"
+    assert CFG["version"] == "think15-v5.2.21"
     assert CFG["size_by_stop"] == ("BTCUSDT", "ETHUSDT") and CFG["monthly_support"] == ("BTCUSDT", "ETHUSDT")
     for a in ("BTCUSDT", "ETHUSDT"):
         c = live.asset_cfg(a, CFG)

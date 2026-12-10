@@ -9950,3 +9950,36 @@ comes first; then the same three legs with the same bootstrap.
 **Never.** NOT passed until it passes; shown as such. A pass on history would mean the label described the next 20
 days better than two naive guesses did in this sample; it would not be a proven edge and it says nothing about
 whether any book earns money from it. Whatever the result, it changes no book, no vote and nothing members see.
+
+### H168 results on history (10 Dec 2026, 14:32 UTC, run on the laptop in seconds; `research/h168_fx_regime.py`; `research/out/h168_fx_regime/report.md` + `results.json`; bars: the six H166 files, 1 Jan 2019 to 10 Dec 2026)
+
+**The card does NOT pass on history.** 12,861 calls (daily bars 1 Jan 2020 to 11 Nov 2026, six pairs pooled).
+
+| | Calls | Card correct | Persistence | Base rate (always "range") |
+|---|---|---|---|---|
+| All | 12,861 | 64.99% | 59.19% | 76.22% |
+| First half (before 7 Jun 2023) | 6,437 | 65.70% | 60.28% | 76.84% |
+| Second half | 6,424 | 64.29% | 58.09% | 75.61% |
+
+- Leg 1, card minus persistence: +4.47 to +7.28 points. Yes.
+- Leg 2, card minus base rate: -13.51 to -9.12 points. No.
+- Leg 3, above both baselines in each half: no (below the base rate in both halves).
+- Per pair (reported, not graded): the card is 5 to 6 points above persistence and 11 to 12 points below the base
+  rate on every one of the six.
+
+**The score is not informative, and it points the wrong way.** Calls scored 50 or more: 8,245, correct 58.33%; below
+50: 4,616, correct 76.91%; difference -23.10 to -14.21 points. By bucket: 0-24 79.26%, 25-49 73.96%, 50-74 52.35%,
+75-100 65.20%.
+
+**Why, in the counts.** The next 20 daily bars were a range 76.2% of the time, up 11.4%, down 12.4%. The card said
+"range" on 84.1% of days and was right on 75.86% of those, which is the base rate. It said "up" on 960 days and the
+next 20 bars were up on 75 of them (7.81%); "down" on 1,087 days, down on 80 (7.36%). After an "up" label the next 20
+bars were more often down (148) than up (75), and after a "down" label more often up (145) than down (80). So on this
+sample a trend label did not describe the next 20 days: it described the days behind it, and the low scores
+(TRANSITION, which the card calls "range") are the calls that were most often right.
+
+The vol label (descriptive, no bar): correct 46.97% of 12,861 calls; realised high on 45.10%.
+
+**What follows.** The card is shown forward as registered, with its record and both baselines beside it, labelled
+NOT passed; the file's `regime_rule.history_check` carries this result. Nothing was tuned after the result and no
+second definition was tried. A different label, score or definition of "correct" is a new hypothesis.

@@ -17,14 +17,21 @@ ESTATE = os.environ.get("ENGINE15_ESTATE", os.path.join(os.path.dirname(ROOT), "
 LIBRARY_JSON = os.path.join(ESTATE, "research", "local", "library", "strategy_library.json")
 
 # Said once in the journal (each market group's next entry) after "version" changes (live.step_group).
-VERSION_NOTE = ("think15-v5.2.20: the trailing stop comes off the six main books (BTC, ETH, gold, silver, WTI, Brent); "
-                "they hold each trade to its stop or a flip again, and after any exit the 4-session mandate applies. The "
-                "owner's decision on 10 Dec 2026 after the B trail second check: trailing made less than holding over the "
-                "same month on 5 of these 6 markets (-$840.84 in all), as it did on history. A trade already open keeps "
-                "its stop where it is now. The members' BTC/ETH book (b_trail_setups) does not change.")
+VERSION_NOTE = ("think15-v5.2.21: adds six paper books and one card outside the market groups (owner, 10 Dec 2026: 'put it up "
+                "at the page also'; 'Identify what regime they are at'): the FX majors EURUSD, GBPUSD, AUDUSD, USDCAD, "
+                "USDCHF, NZDUSD on the main rule under USDJPY's settings (H167; history, H166, says they lose) and their "
+                "regime card with a 0-100 score and a graded record (H168). A process of their own (engine15/fx_majors.py), "
+                "their own file out/live/fx_majors.json. NOT passed, paper only. Nothing in this market group's rules, "
+                "readings or books changed.")
 
 CFG = {
-    "version": "think15-v5.2.20",     # v5.2.20 (10 Dec 2026): trail_stop and trail_wait_signal emptied: the v5.2.8 trail
+    "version": "think15-v5.2.21",     # v5.2.21 (10 Dec 2026): adds the six FX majors as paper books of their own and
+                                      #   their regime card (H167, H168; owner: "put it up at the page also", "Identify
+                                      #   what regime they are at"): engine15/fx_majors.py and fx_regime.py, a separate
+                                      #   process and file (out/live/fx_majors.json), constants in CFG["fx_majors"] at
+                                      #   the end of this file. Changes nothing live: no constant, no reading, no book
+                                      #   the page, the signals or the vault read.
+                                      # v5.2.20 (10 Dec 2026): trail_stop and trail_wait_signal emptied: the v5.2.8 trail
                                       #   comes off the six main books (owner, 10 Dec: "Ok withdraq", after the b_trail
                                       #   second check, research/out/b_trail_second_check/check_20261210.md). Main books
                                       #   only: b_targets, b_trail_setups, the signals and the vault feed do not read these.
@@ -293,6 +300,35 @@ CFG["voting_by_group"] = {
               "rates", "owner"),
     "energy": ("oilvol", "regime", "setups", "oilspread", "fib", "mavg", "levels", "kama", "candles", "trendq",
                "owner"),
+}
+
+
+# v5.2.21 (10 Dec 2026; H167, H168; owner: "Yes. But put it up at the page also", "For the fx pairs. Identify what
+# regime they are at"). The six FX majors as PAPER books and their regime card, run by engine15/fx_majors.py in a
+# process of its own (`py -3 -m engine15 fx-step`), OUTSIDE "universes": they are in no market group, so they never
+# reach page.json's markets, setups.json, the signals, the vault feed, the members' view or the main scoreboard row.
+# NOT passed: H166 found all six losing on history under this very rule. One key, read by fx_majors.py only (no
+# reading file names it, so it never rebuilds the reading cache):
+#   pairs / yahoo     the six pairs and Yahoo's chart symbols for their live 15m bars
+#   rules_of          the market whose live main-book settings every pair trades under (live.asset_cfg)
+#   voting_group      the market group whose voting cards the six vote with (voting_for)
+#   first_bar         the first stored day; the start of the 90-day grid of window starts
+#   window_days       a reading sees at least this many days of bars (and less than window_days + window_grid_days);
+#                     CPU: the whole history costs about 90 s a step for the six, 800 days about 18 s (H167)
+#   learn_days        trust starts even this many days before the seed (live.LEARN_DAYS)
+#   page_key          True = export.py also puts the file's content under page.json's "fx_majors" key. OFF: the AI
+#                     Trading session reads the separate file; switch it on only with that session's word.
+CFG["fx_majors"] = {
+    "pairs": ("EURUSD", "GBPUSD", "AUDUSD", "USDCAD", "USDCHF", "NZDUSD"),
+    "yahoo": {"EURUSD": "EURUSD=X", "GBPUSD": "GBPUSD=X", "AUDUSD": "AUDUSD=X", "USDCAD": "CAD=X", "USDCHF": "CHF=X",
+              "NZDUSD": "NZDUSD=X"},
+    "rules_of": "USDJPY",
+    "voting_group": "fx",
+    "first_bar": "2019-01-01",
+    "window_days": 800,
+    "window_grid_days": 90,
+    "learn_days": 240,
+    "page_key": False,
 }
 
 

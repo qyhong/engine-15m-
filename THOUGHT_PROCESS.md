@@ -6,6 +6,13 @@ A 15-minute thinking engine. Paper only. First written for BTC and ETH (`think15
 ## Now (11 Nov 2026; updated 16 Nov 2026 at think15-v5.2.2; the live version is `CFG["version"]`, v5.2.18 on 9 Dec 2026,
 and every change after v5.2.6 is in `VERSION_NOTE` in engine15/config.py)
 
+- **FX majors on paper (think15-v5.2.21, 10 Dec 2026; NOT passed):** EURUSD, GBPUSD, AUDUSD, USDCAD, USDCHF and
+  NZDUSD get a $10,000 paper book each on the main rule under USDJPY's settings (H167) and a regime card (H168:
+  trend, volatility, a 0-100 score, graded after 20 daily bars against two naive guesses). They are not markets of
+  the engine: `engine15/fx_majors.py` runs as its own process and writes `out/live/fx_majors.json`; no group, no
+  Setups, no signal, no vault. The owner asked for them ("Yes. But put it up at the page also"). History says the
+  books lose (H166) and the card did not pass its history check (it was right less often than always saying
+  "range"); both are shown with that said. Nothing live changes.
 - **Markets:** crypto (BTC, ETH), metals (gold, silver), USDJPY, S&P 500 (cash hours), oil (WTI, Brent).
   Each group is thought about separately (its own voices, trust and odds); each market has its own
   $10,000 book. Fees a side: crypto 0.10%, gold 0.02%, silver 0.03%, USDJPY 0.01%, S&P 0.02%, oil 0.04%.

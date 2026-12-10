@@ -245,6 +245,13 @@ def merge(fragments, order):
         page["rl_lab"] = rl_lab.block(log=lambda *_: None)
     except Exception:
         page["rl_lab"] = None
+    try:                                                           # v5.2.21 (H167, H168): the six FX majors' paper
+        from .config import CFG, OUT_DIR                           # books and regime card live in their own file
+        if (CFG.get("fx_majors") or {}).get("page_key"):           # (fx_majors.py). The switch is OFF; ON copies that
+            with open(os.path.join(OUT_DIR, "live", "fx_majors.json"), encoding="utf-8") as fh:   # file under one
+                page["fx_majors"] = json.load(fh)                  # key, read only. OFF adds no key at all.
+    except Exception:
+        page["fx_majors"] = None
     return page
 
 

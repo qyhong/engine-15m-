@@ -57,8 +57,21 @@ with `monthly_support` off (H141 F3 undone, H155). `engine15/nocap_mind.py`: `m_
 flat at their first live bar, write only their own keys in `data/shadow_state.json` and never reach the page's Setups, the
 signals or the vault. If `live.step_group`'s `run_book` call changes, change `twin_main.TwinBook.book_call` with it
 (tests/test_twin_main.py fails until then). No verdict before 30 closed trades on both sides of a pair, or 9 Jun 2027.
-The engine version is `CFG["version"]` in `engine15/config.py` (think15-v5.2.20 on 10 Dec 2026: the v5.2.8 trail is off the six main books again, owner's
-decision after the b_trail second check); what each version changed
+The six FX majors (think15-v5.2.21, 10 Dec 2026; owner: "Yes. But put it up at the page also"; paper only, NOT passed)
+are NOT among the eight markets: EURUSD, GBPUSD, AUDUSD, USDCAD, USDCHF, NZDUSD are in no `CFG["universes"]` group, so
+the live step, page.json's markets, setups.json, the signals, the vault feed and the scoreboard never see them.
+`engine15/fx_majors.py` runs as a process of its own (`py -3 -m engine15 fx-step`, timer `mind15-fx.timer`, five minutes
+after each close, nice 19): a $10,000 book a pair on the main rule under USDJPY's settings (H167; H166's history says
+these books lose) and a regime card per pair (`engine15/fx_regime.py`, H168: trend, vol, a 0-100 score, and its
+correct % beside two baselines; it did NOT pass its history check). It writes `out/live/fx_majors.json`, its own state
+(`data/fx_majors_state.json`, `data/fx_majors/`) and `out/live/fx_trades_<PAIR>.csv`; it patches `extdata.MARKETS`
+and `data.path_for` in its own process only. Its thinking is carried bar by bar on an 800 to 890 day window: after a
+change to a reading file or a learning constant it refuses to step until `fx-seed --force` is run (HANDOFF.md). The
+page.json key is a switch that is OFF (`CFG["fx_majors"]["page_key"]`). No verdict before 30 closed trades of a pair,
+or 10 Jun 2027.
+The engine version is `CFG["version"]` in `engine15/config.py` (think15-v5.2.21 on 10 Dec 2026: the six FX majors' paper
+books and regime card, nothing live changes; v5.2.20, the same day: the v5.2.8 trail is off the six main books again,
+owner's decision after the b_trail second check); what each version changed
 is in `VERSION_NOTE` there and in THOUGHT_PROCESS.md "Now". It runs on the Singapore box, not on this laptop (HANDOFF.md).
 `out/live/scoreboard.json` judges every book on live trades only.
 Hypotheses are registered in `research/HYPOTHESES.md` before they are graded.
