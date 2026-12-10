@@ -10091,3 +10091,59 @@ UTC with short bars around the weekend, one pair per book, cost 0.0001, fills at
 
 **What it changes.** Nothing. By the registered rule nothing is proposed: no pair, no variant. History rejected the
 rule as registered on these pairs; it proves nothing about the rule elsewhere.
+
+
+## H169. The top forward books on the six FX majors, history: do `b_trail`, `b_targets`, `b_ema20_1h_t1`, `b_sma20_1h_t1` earn on EURUSD, GBPUSD, AUDUSD, USDCAD, USDCHF, NZDUSD after costs? (registered 10 Dec 2026, 14:10 UTC, before any H169 number was computed)
+
+**Why.** The owner, 10 Dec 2026: "Try our top 5 engine and book strategy on the fx market and see whether it is
+working." The five forward books with the most live closed-trade profit (30+ trades each) are `b_trail` (+$10,121,
+148 trades), `main` (+$8,220, 62), `b_targets` (+$4,973, 74), `b_ema20_1h_t1` (+$4,685, 71) and `b_sma20_1h_t1`
+(+$4,335, 76). `main` was read on the six pairs as H166 (all six lost). This entry reads the other four.
+
+**Disclosed, known before this was written.** H166's result (the main book under USDJPY's live rules lost 53% to 77%
+on every pair, and lost in both halves on five of six). H36's history (8 markets pooled, 2020-26: every exit variant
+made less than holding; the two moving-average trails and the tight trail lost money). The four books were picked for
+their forward profit on the engine's own eight markets, mostly BTC and ETH, over a few weeks: that is selection on
+another market and a short window, and says nothing about FX. USDJPY's live main rule (H166's graded book) already
+takes half at Target 1, moves the stop to entry and closes the rest at Target 2, so `b_targets` on these pairs is
+expected to land near H166's rows; it is not an independent test. No H169 number existed when this was written: no
+shadow book had been run on any of the six pairs.
+
+**Data, window, engine: H166's.** The six pairs' 15-minute bars are the files H166 built and graded
+(`research/out/h166_fx_majors/data/`, read only, their SHA-256 written to the results); the same single group of six
+(`fxmaj`, the `fx` group's voting cards, birth 2020-01-01, weekly refits, closed bars only, `backtest.prepare` through
+H166's own `prepare_group`); the same window (first session with odds to the six files' last shared session, 2020-01-01
+to 2026-12-10 05:45 UTC in H166) and the same middle date. Engine: the code on `main` at 8067cd9, think15-v5.2.20. H166
+ran on v5.2.19; v5.2.20 only empties `trail_stop` / `trail_wait_signal` for six non-FX main books, which no shadow book
+and no FX market reads. **Check written into the run:** the script replays H166's own main book on every pair first and
+compares gain and trades with H166's `results.json`; if any pair differs, the report says so at its top and the
+comparison with H166 is void.
+
+**The books.** Each book is `shadows.run` called as `shadows.run_challenger` calls it live, with the book's own rule
+dict read from `shadows.CHALLENGERS` at run time (expected: `b_trail` `{"trail": True}`; `b_targets` `{"targets": True,
+"early": True}`; `b_ema20_1h_t1` `{"ma_trail": "1h ema20", "ma_arm": "t1"}`; `b_sma20_1h_t1` `{"ma_trail": "1h sma20",
+"ma_arm": "t1"}`; the dicts used are written to the results), the main book's own inputs (`shadows.book_inputs`), the
+readings from `shadows.aux_from_ev`, and no engine file changed. Every pair trades under USDJPY's shadow-book settings,
+`shadows.asset_cfg("USDJPY", cfg)`: cost 0.0001 a side, leverage cap 100, no fill delay, no early fill (so `early` does
+nothing, as on live USDJPY). That is H166's cost and size. One $10,000 paper book per book and pair, flat at the
+window's first session. USDJPY's own group is replayed beside it with the same four books as the reference, not graded.
+
+**Read-outs per book and pair** (H166's, every one reported for all seven markets): gain %, worst fall % (largest
+peak-to-trough fall of the marked equity), closed trades (distinct entries); the same for each half; the year from
+2025-11-11; gain at 1.5x and 2.2x costs (the fee per side multiplied, as `run_book`'s `cost_mult` does); buy and hold;
+the share of 50 shifted-odds draws the book beats (seed 7, so the same 50 shifts per pair as H166, each run through the
+same book); win rate (reported only). H166's main-book row is printed beside each pair.
+
+**What "passes" means, per book and pair, all four (H166's bar, unchanged):** (1) gain above 0 over the whole window;
+(2) gain above 0 in BOTH halves; (3) gain above 0 at 2.2x costs; (4) the book beats at least 90% of the 50 shifted-odds
+draws. A book and pair that passes may be proposed to the owner as a PAPER shadow book (forward only); one that fails
+is reported with its numbers and not proposed. "Better than H166's main row" is reported and is not a pass.
+
+**Multiplicity.** 4 books x 6 pairs = 24 graded cells (28 with the USDJPY reference, which is not graded), on top of
+H166's six. The cells are not independent: four books share one set of odds and entries per pair, and the six pairs
+share the dollar. One or two passing cells out of 24 would be unremarkable and is read as luck unless the same book
+passes on most pairs; no cell is picked out afterwards as "the one that works".
+
+**Never.** No result here adds a pair or a book to the page's Setups, the signals, the vault, Telegram sends or any
+member surface. Paper shadow books need the owner's word; anything beyond paper needs it again. The replay can reject,
+never prove; nothing here is, or can become, a proven edge.
