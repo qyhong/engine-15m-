@@ -9848,3 +9848,105 @@ draws: GBPUSD 96%, USDCHF 90%, NZDUSD 86%, EURUSD 56%, USDCAD 34%, AUDUSD 18% (r
 shifted draws but loses money has timing in its odds that does not survive this book). Buy and hold over the same
 window: -19.25% to +10.12%. Reference USDJPY (not graded): -4.23% / -53.02% / 720. By the registered rule no paper
 shadow book is proposed for any of the six.
+
+## H167. The six FX majors as forward paper books: the main rule under USDJPY's live settings, from flat (registered 10 Dec 2026, 14:20 UTC, before the books were built or any forward number of them existed)
+
+**Why.** The owner, 10 Dec 2026, after H166's result: "Yes. But put it up at the page also" (paper-only FX books, shown
+on the page). The standing order of 9 Dec stays: "Shadow first: paper books and history test only, no member/vault
+feed, no live sends."
+
+**Disclosed.** History already said these books lose: H166 (10 Dec 2026, engine think15-v5.2.19, 2020-01-01 to
+2026-12-10) found all six pairs down 53% to 77% under exactly this rule, and by H166's own registered rule no paper
+book was to be proposed. They are started on the owner's word, against that result. Seen before this was written: H166's
+numbers, and two engineering measurements made today on the six pairs' bars that are not results of any book or of
+H168: how long the readings take to compute (86 to 97 s for all six over the whole history on the laptop; 18 s over
+800 days) and how many of the 437 readings change when only the last 400/550/800 days of bars are read (13/6/9; the
+weekly trend score `tr_1w` always; the others on at most 4% of the last 400 sessions at 800 days).
+
+**The books.** EURUSD, GBPUSD, AUDUSD, USDCAD, USDCHF, NZDUSD; one $10,000 paper book each; the main book's rule,
+`backtest.run_book` called as H166 called it with `live.asset_cfg("USDJPY")`'s fields (cost 0.0001 a side, leverage
+cap 100, the stop to entry and half out at Target 1, the rest at Target 2, risk per trade as configured, no fill
+delay, no total-risk cap across books, as in H166). Each book starts FLAT at the last closed bar of its first live
+step; nothing before counts. Closed bars only.
+
+**The thinking.** The engine's own code, as H166: the six form one group of their own (`fxmaj`) with the `fx` group's
+voting cards, learning only from the six since 2020-01-01 (`train_floor`), weekly refits (every 672 sessions, on a
+fixed grid counted from the first session of 2020), trust by `model.trust_path`'s rule, no Kronos, order-book or news
+readings. Three stated differences from a market group of the live engine, all for CPU (the box is a burstable
+t2.xlarge and the main step must not slow): (1) it runs in a process of its own, outside `CFG["universes"]`, about five
+minutes after each close; (2) every reading of a pair is computed from at most the last 800 to 890 days of the six
+pairs' bars (the bars from a fixed 90-day grid of start dates; before March 2021, from the first stored bar), in the
+training rows and in the live rows alike, so the weekly trend score and a few long-memory readings differ from what a
+full-history group would read; (3) trust starts even 240 days before the seed and is then carried forward bar by bar,
+and the refit grid does not move with the calendar day. Live bars: Yahoo's 15-minute chart (EURUSD=X, GBPUSD=X,
+AUDUSD=X, CAD=X, CHF=X, NZDUSD=X) on top of the Dukascopy history H166 built; a session counts only when all six pairs
+have its bar (the group's common index, as in every group); a pair whose feed is behind holds the whole group back,
+and no trade is made on a bar that is not stored.
+
+**Verdict rule, per pair (forward only).** Nothing is read before 30 closed trades of that pair (a trade closed in
+parts counts once, `reports.per_entry`), or 10 Jun 2027 if that comes first. Then the scoreboard's existing method on
+that pair's forward trades (`reports._stats`: mean result per trade with its 90% range; "ahead" when the low end is
+above zero, "behind" when the high end is below zero, else "undecided"), with the by-day range beside it
+(`reports.by_day`). Until then the numbers are descriptive. Six pairs: one "ahead" among six would be unremarkable;
+"ahead" would not be a proven edge (one sample, a few months, against a history that says the opposite).
+
+**Never.** NOT passed, paper only. The six pairs do not appear in `setups.json`, the signals, the vault feed, the
+members' view, the main scoreboard row or `page.json` (their own file `out/live/fx_majors.json`; a `page.json` key
+exists as a switch that is OFF). Anything beyond paper needs the owner's word in this project.
+
+## H168. The FX regime card: is the regime label of the six majors "correct", and does its 0-100 core score mean anything? (registered 10 Dec 2026, 14:20 UTC, before the card was run on any bar or any accuracy number was computed)
+
+**Why.** The owner, 10 Dec 2026: "For the fx pairs. Identify what regime they are at. Can minds15 have the decision
+cards that give core scoring on the regime and it is correct". "Correct" needs a definition written before the answer.
+
+**Disclosed.** Nothing of this card has been computed on these pairs: no label, no score, no accuracy. Known: the
+engine's regime card votes for the `fx` group, and its rating there (research/out/card_rating_fx.md) is a
+direction-accuracy rating of the reading as a voice, not of the label as a forecast of the regime. The expectation,
+written here so it can be held against the result: a trailing 20-day label will find it hard to beat "the next 20
+days are a range", because a range is what most 20-day windows are.
+
+**The readings (the engine's own, closed bars only).** Per pair, on its own stored 15-minute bars: `regime`
+(`indicators.regime_daily` on the UTC daily bars of the 15m store, the short Sunday bar included, as USDJPY's live
+reading has it), the 20-bar efficiency ratio `rg_er` it is made from, and `vol_rank` ((ATR14 of the 1h chart) / close
+ranked over the last 2,880 15m bars), all as `evidence.build_one` computes them. Code: `engine15/fx_regime.py`.
+
+**The call, one per closed daily bar D.**
+- trend: "up" for TREND_UP or MOMENTUM_UP, "down" for TREND_DOWN or MOMENTUM_DOWN, "range" for RANGE or TRANSITION
+  (H108's buckets, with the side).
+- vol: "high" when `vol_rank` at the day's last 15m close is 0.5 or more, else "low" (H108's split).
+- core score, 0 to 100: TREND_* 50 + 50 x clip((er - 0.35) / 0.35, 0, 1); MOMENTUM_* 100; RANGE 50 + 50 x
+  clip((0.20 - er) / 0.20, 0, 1); TRANSITION 50 x clip((0.35 - er) / 0.15, 0, 1). So 50 or more is a clear trend or a
+  clear range by the engine's own thresholds (0.35, 0.20), below 50 is "range for want of a trend".
+
+**"Correct".** Horizon N = 20 daily bars. With c[k] the close of daily bar k: f = |c[D+N] - c[D]| / (the sum of the
+absolute daily changes from D+1 to D+N), the same efficiency ratio on the NEXT 20 bars. Realised regime: "up" when
+f >= 0.35 and c[D+N] > c[D]; "down" when f >= 0.35 and c[D+N] < c[D]; else "range". The call of bar D is correct when
+its trend label equals the realised regime. A call is graded only once bar D+N has closed. The vol label is graded for
+description only (realised "high" when `vol_rank` at the last 15m close of bar D+N is 0.5 or more; the call is today's
+reading said again, so it is its own persistence baseline and has no pass bar).
+
+**Baselines (trend label, the same calls).** PERSISTENCE: the realised regime of the 20 bars that just ended
+(c[D-N] to c[D], same formula) said again. BASE RATE: always the most frequent realised class of the calls being
+scored (chosen with hindsight inside the sample, so the strongest constant guess).
+
+**History check.** The six pairs' stored history (Dukascopy from 2019 with Yahoo's last weeks on top, as H166 built
+it), every daily bar D from 2020-01-01 that has a label and whose bar D+20 has closed; the six pairs pooled. Every
+constant above is fixed here; nothing is tuned or picked on any part of the sample, so there is no tuning part, and
+the chronological split (at the middle call date) is a stability check. Uncertainty: a block bootstrap over time, the
+sample's dates cut into consecutive blocks of 20 daily bars, the same blocks for all six pairs (calls overlap and the
+pairs move together), 2,000 resamples, seed 7, the base-rate class re-chosen in every resample; the interval is the
+2.5th to the 97.5th percentile.
+**Pass bar on history, all three:** (1) accuracy minus persistence's accuracy: the interval's low end above 0;
+(2) accuracy minus the base rate: the interval's low end above 0; (3) in each half, accuracy above both baselines.
+**The score, its own yes or no (not part of the pass):** calls scored 50 or more are more often correct than calls
+scored below 50, the bootstrap interval of the difference having its low end above 0. Per-pair numbers are reported
+and not graded (six pairs).
+
+**Forward read.** From the first live day every closed daily bar's call is written once, as that bar's close knew
+it, and graded when its 20 bars have closed; the page shows correct % with the number of graded calls beside
+both baselines over the same calls. Descriptive until 360 graded calls pooled (60 a pair) or 10 Jun 2027, whichever
+comes first; then the same three legs with the same bootstrap.
+
+**Never.** NOT passed until it passes; shown as such. A pass on history would mean the label described the next 20
+days better than two naive guesses did in this sample; it would not be a proven edge and it says nothing about
+whether any book earns money from it. Whatever the result, it changes no book, no vote and nothing members see.
