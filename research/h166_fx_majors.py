@@ -43,6 +43,17 @@ def _patch_markets():
     for p in PAIRS:
         extdata.MARKETS[p] = {"name": p, "yahoo": YAHOO[p], "session": "fx", "decimals": 5}
     extdata.DUKA_DIR = STORE
+    # The sources reload a market's bars through data.load(asset) -> data.path_for (engine15/sources/structure.py),
+    # so the six pairs are read from this study's folder there too; every other file stays in data/.
+    if not getattr(data.path_for, "_h166", False):
+        base = data.path_for
+
+        def path_for(asset):
+            if asset in PAIRS and data.DATA_DIR != BARS_DIR:
+                return os.path.join(BARS_DIR, "%s_15m.csv" % asset.lower())
+            return base(asset)
+        path_for._h166 = True
+        data.path_for = path_for
 
 
 def _with_bars_dir(fn):
