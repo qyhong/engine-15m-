@@ -27,6 +27,27 @@ GROUPS = (("metals", METALS), ("crypto", COINS))
 BY = dict((b.NAME, b) for b in tw.BOOKS)
 ON, NO_FT, NO_MS = BY["t_main_live"], BY["t_main_no_ft"], BY["t_main_no_ms"]
 CORE = ("pos", "idle", "qty", "entry", "stop", "eq", "why_in", "pending", "fees")
+SIX = ("BTCUSDT", "ETHUSDT", "XAUUSD", "XAGUSD", "WTI", "BRENT")
+
+
+@pytest.fixture(autouse=True)
+def _trail_as_in_v5_2_19(monkeypatch):
+    """think15-v5.2.20 took the trail (and with it the fast trend) off the main books. These tests keep the twins'
+    mechanics checked under the v5.2.19 rule, where every one of their differences acts; the shipped v5.2.20 case is
+    test_shipped_v5_2_20_no_trail_so_no_ft_has_nothing_to_drop below."""
+    monkeypatch.setitem(CFG, "trail_stop", SIX)
+    monkeypatch.setitem(CFG, "trail_wait_signal", SIX)
+
+
+def test_shipped_v5_2_20_no_trail_so_no_ft_has_nothing_to_drop(monkeypatch):
+    assert CFG["version"] == "think15-v5.2.20"
+    monkeypatch.setitem(CFG, "trail_stop", ())                            # the values in engine15/config.py
+    monkeypatch.setitem(CFG, "trail_wait_signal", ())                     # (live.asset_cfg reads the global CFG)
+    for a in METALS:
+        c = live.asset_cfg(a, CFG)
+        assert c["trail_stop"] is False and c["fast_trend"] is False      # H154's rule no longer acts live
+    for a in COINS:
+        assert live.asset_cfg(a, CFG)["monthly_support"] is True          # H155's still does
 
 
 def four(n=700, birth=100):

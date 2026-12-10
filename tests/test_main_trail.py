@@ -204,7 +204,20 @@ def test_a_trade_already_running_comes_under_the_rule_at_the_first_step():
 
 
 # ------------------------------------------------------------------ which markets, and what the page says
-def test_six_markets_trail_and_the_two_target_markets_do_not():
+def test_v5_2_20_no_main_book_trails_any_more():
+    """think15-v5.2.20 (owner, 10 Dec 2026, after the b_trail second check): the trail is off the six main books."""
+    assert CFG["trail_stop"] == () and CFG["trail_wait_signal"] == ()
+    assert CFG["version"] == "think15-v5.2.20"
+    for a in SIX + ("USDJPY", "SPX"):
+        c = live.asset_cfg(a, CFG)
+        assert c["trail_stop"] is False and c["trail_wait"] is False and c["trail_wait_max"] is None
+        assert c["fast_trend"] is False
+
+
+def test_six_markets_trail_and_the_two_target_markets_do_not(monkeypatch):
+    # the v5.2.8 rule as it stood until v5.2.19 (the code stays; UNDO puts the six back)
+    monkeypatch.setitem(CFG, "trail_stop", SIX)
+    monkeypatch.setitem(CFG, "trail_wait_signal", SIX)
     assert CFG["trail_stop"] == SIX and CFG["trail_wait_signal"] == SIX
     assert not set(CFG["trail_stop"]) & set(CFG["be_t1"]) and set(CFG["trail_wait_signal"]) <= set(CFG["trail_stop"])
     for a in SIX:
@@ -213,7 +226,7 @@ def test_six_markets_trail_and_the_two_target_markets_do_not():
     for a in ("USDJPY", "SPX"):
         c = live.asset_cfg(a, CFG)
         assert c["trail_stop"] is False and c["trail_wait"] is False and c["be_t1"] is True
-    assert CFG["version"] == "think15-v5.2.19" and CFG["idle_max"] == 4
+    assert CFG["idle_max"] == 4
     assert CFG["trail_wait_max"] == {"XAUUSD": 96, "XAGUSD": 96}                   # v5.2.14, owner: at most 24 hours
     for a in SIX:
         assert live.asset_cfg(a, CFG)["trail_wait_max"] == CFG["trail_wait_max"].get(a)
@@ -335,7 +348,10 @@ def test_fast_trend_resumes_exactly_across_any_cut():
         assert list(b["reason"][cut:]) == list(whole["reason"][cut:]), cut
 
 
-def test_fast_trend_only_gold_and_silver():
+def test_fast_trend_only_gold_and_silver(monkeypatch):
+    # under the v5.2.19 rule (v5.2.20 took the trail off, and the fast trend acts only under the trail wait)
+    monkeypatch.setitem(CFG, "trail_stop", SIX)
+    monkeypatch.setitem(CFG, "trail_wait_signal", SIX)
     assert CFG["fast_trend_reentry"] == ("XAUUSD", "XAGUSD")
     for a in ("XAUUSD", "XAGUSD"):
         assert live.asset_cfg(a, CFG)["fast_trend"] is True

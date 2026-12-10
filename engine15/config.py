@@ -17,15 +17,18 @@ ESTATE = os.environ.get("ENGINE15_ESTATE", os.path.join(os.path.dirname(ROOT), "
 LIBRARY_JSON = os.path.join(ESTATE, "research", "local", "library", "strategy_library.json")
 
 # Said once in the journal (each market group's next entry) after "version" changes (live.step_group).
-VERSION_NOTE = ("think15-v5.2.19: nothing live changes. Four paper books start, each a twin that differs in one thing, to "
-                "test forward three rules that are already live: a fresh copy of the main book on gold, silver, BTC and "
-                "ETH (t_main_live); the same without the fast trend on gold and silver (t_main_no_ft, H154); the same "
-                "without the monthly-average band on BTC and ETH (t_main_no_ms, H155); and the centred trail mind with "
-                "no 40% trust cap (m_nocap_trail, H156). All start flat now and never reach members. No verdict before "
-                "30 closed trades on both sides of a pair. The engine's own decisions, entries and Lead do not change.")
+VERSION_NOTE = ("think15-v5.2.20: the trailing stop comes off the six main books (BTC, ETH, gold, silver, WTI, Brent); "
+                "they hold each trade to its stop or a flip again, and after any exit the 4-session mandate applies. The "
+                "owner's decision on 10 Dec 2026 after the B trail second check: trailing made less than holding over the "
+                "same month on 5 of these 6 markets (-$840.84 in all), as it did on history. A trade already open keeps "
+                "its stop where it is now. The members' BTC/ETH book (b_trail_setups) does not change.")
 
 CFG = {
-    "version": "think15-v5.2.19",     # v5.2.19 (9 Dec 2026): adds four paper books, the forward tests H154-H156 (owner:
+    "version": "think15-v5.2.20",     # v5.2.20 (10 Dec 2026): trail_stop and trail_wait_signal emptied: the v5.2.8 trail
+                                      #   comes off the six main books (owner, 10 Dec: "Ok withdraq", after the b_trail
+                                      #   second check, research/out/b_trail_second_check/check_20261210.md). Main books
+                                      #   only: b_targets, b_trail_setups, the signals and the vault feed do not read these.
+                                      # v5.2.19 (9 Dec 2026): adds four paper books, the forward tests H154-H156 (owner:
                                       #   "Yes build it"): t_main_live, t_main_no_ft, t_main_no_ms (engine15/twin_main.py:
                                       #   fresh copies of the main book, run_book as live.py calls it) and m_nocap_trail
                                       #   (engine15/nocap_mind.py: m_centred_trail with no trust cap in its own mixing).
@@ -184,23 +187,26 @@ CFG = {
     # the close, live from the next bar, never looser; a stop-out there is "TRAIL". A trade already running comes
     # under the rule at the first step. Adopted on the owner's call, not on a passed test: every tight trail lost
     # against holding on history (H36). The shadow "main" copy keeps holding as the forward comparison.
-    "trail_stop": ("BTCUSDT", "ETHUSDT", "XAUUSD", "XAGUSD", "WTI", "BRENT"),
+    # v5.2.20 (owner, 10 Dec 2026: "Ok withdraq"): WITHDRAWN on all six. At the b_trail second check (VERDICT_RULES.md
+    # section 11) trailing was behind the fresh hold copy on 5 of these 6 markets, -$840.84 in all (only BTC ahead).
+    # UNDO: put the six back here and in trail_wait_signal, and bump the version.
+    "trail_stop": (),
     # Markets listed here (they must be in trail_stop too): after a "TRAIL" exit the forced entry of the mandate is
     # off; the book stays flat until one side clears the entry bar (theta_enter, or the counter-bias bar). An exit at
     # the entry stop or on a flip keeps the 4-session mandate. A NEW rule: no book has run it forward (the B trail
     # shadow re-enters by the mandate), and no study has read a tight trail without the forced re-entry.
-    "trail_wait_signal": ("BTCUSDT", "ETHUSDT", "XAUUSD", "XAGUSD", "WTI", "BRENT"),
+    "trail_wait_signal": (),            # v5.2.20: withdrawn with trail_stop
     # v5.2.14 (owner, 3 Dec 2026): the wait after a trail exit lasts at most this many flat sessions (15-minute bars the
     # market trades; 96 = 24 hours), then the 4-session mandate is back. Gold and silver had sat flat from 23 Nov (the
     # metals' Lead seldom reaches the 5-pt bar). Owner: "Although no force entry. However the cooling period should not
     # more than 24 hours". H137 replays it. A market not named here keeps the open-ended wait.
-    "trail_wait_max": {"XAUUSD": 96, "XAGUSD": 96},
+    "trail_wait_max": {"XAUUSD": 96, "XAGUSD": 96},   # v5.2.20: inert (only read under the trail wait)
     # v5.2.15 (owner, 7 Dec 2026: "Make B+C live"; H138 variant BC): on these markets (only those under the trail wait)
     # the faster trend (backtest.fast_trend_of: price vs a rising / falling 4h EMA20) ends the wait after a trail exit
     # on its side at once, and no new position (ENTER, FORCED, FLIP) is opened against it. History, gold and silver
     # pooled: +52.5R vs -31.4R for v5.2.14, both halves ahead, worst fall -62.8%; at 0.05% a side the first two halves
     # still lose. Owner, 6 Dec: "i do not see the gold and silver always flat are a good move".
-    "fast_trend_reentry": ("XAUUSD", "XAGUSD"),
+    "fast_trend_reentry": ("XAUUSD", "XAGUSD"),   # v5.2.20: inert (live.asset_cfg sets fast_trend only under the trail wait)
     # v5.2.16 (owner, 7 Dec 2026: "Where if take a shorting stance and far stop loss. The loss will be huge"; "Make F1+F3
     # live"; H141). size_by_stop: these main books size a new trade so a stop-out loses about risk_per_trade (never above
     # 1x; crypto was always 1x, so a 10% stop lost 10%). monthly_support: no new short while the close is in the 3% band

@@ -57,7 +57,8 @@ with `monthly_support` off (H141 F3 undone, H155). `engine15/nocap_mind.py`: `m_
 flat at their first live bar, write only their own keys in `data/shadow_state.json` and never reach the page's Setups, the
 signals or the vault. If `live.step_group`'s `run_book` call changes, change `twin_main.TwinBook.book_call` with it
 (tests/test_twin_main.py fails until then). No verdict before 30 closed trades on both sides of a pair, or 9 Jun 2027.
-The engine version is `CFG["version"]` in `engine15/config.py` (think15-v5.2.19 on 9 Dec 2026); what each version changed
+The engine version is `CFG["version"]` in `engine15/config.py` (think15-v5.2.20 on 10 Dec 2026: the v5.2.8 trail is off the six main books again, owner's
+decision after the b_trail second check); what each version changed
 is in `VERSION_NOTE` there and in THOUGHT_PROCESS.md "Now". It runs on the Singapore box, not on this laptop (HANDOFF.md).
 `out/live/scoreboard.json` judges every book on live trades only.
 Hypotheses are registered in `research/HYPOTHESES.md` before they are graded.

@@ -9,7 +9,11 @@ Versions since v5.2.10 (one line each; the detail is in the sections below and i
 - v5.2.16 (7 Dec): BTC and ETH main books size by the stop and open no short just above a monthly average (H141 F1+F3).
 - v5.2.17 (8 Dec): BTC and ETH on the centred Lead (H133 swap; read on 8 Mar 2027).
 - v5.2.18 (8 Dec): the H152 paper shadow `m_old_lead_trail` (ETH on the old Lead); nothing live changes.
-- v5.2.19 (9 Dec; built, see `/data/mind15/DEPLOYED.json` for whether it is live): four paper twins for H154-H156
+- v5.2.20 (10 Dec; see `/data/mind15/DEPLOYED.json` for whether it is live): the v5.2.8 trail comes off the six main books
+  (`trail_stop` and `trail_wait_signal` emptied; owner "Ok withdraq" after the b_trail second check,
+  research/out/b_trail_second_check/check_20261210.md). The fast trend (v5.2.15) acts only under the trail wait, so it
+  is inert too, and `t_main_no_ft` now matches `t_main_live` (H154 has no live rule left to test). Main books only.
+- v5.2.19 (9 Dec; live 10 Dec 04:34 UTC): four paper twins for H154-H156
   (`t_main_live`, `t_main_no_ft`, `t_main_no_ms` in `engine15/twin_main.py`; `m_nocap_trail` in `engine15/nocap_mind.py`);
   nothing live changes. They add about 0.5 s to a step on the laptop (measured 0.48 s: crypto 0.46, metals 0.02).
 The paragraphs below were written at v5.2.10 and are kept as they were.
