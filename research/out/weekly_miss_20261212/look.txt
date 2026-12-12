@@ -1,0 +1,92 @@
+
+== BTCUSDT by day: price, mean Lead, share of steps short-leaning, strong (|Lead|>=5) calls n / right on 24h sign
+2026-11-27  59860.94 lead  -4.1 (min  -9.2 max  -1.7) strong  25 up   0 right  24 TREND_DOWN
+2026-11-28  59370.10 lead  -5.6 (min  -8.5 max  -3.7) strong  63 up   0 right  37 TREND_DOWN
+2026-11-29  59915.74 lead  -4.0 (min  -8.4 max  +0.8) strong  25 up   0 right   8 TREND_DOWN
+2026-11-30  59769.99 lead  -5.2 (min  -9.4 max  -0.9) strong  53 up   0 right   3 TREND_DOWN
+2026-12-01  59581.40 lead  -3.6 (min  -6.2 max  +0.3) strong  30 up   0 right  30 TREND_DOWN
+2026-12-02  59039.04 lead  -4.7 (min  -6.7 max  -2.8) strong  35 up   0 right  35 TREND_DOWN
+2026-12-03  53056.16 lead  -9.0 (min -14.5 max  -3.5) strong  85 up   0 right  79 TREND_DOWN
+2026-12-04  45844.20 lead  -8.3 (min -12.0 max  -5.6) strong  96 up   0 right  96 MOMENTUM_DOWN
+2026-12-05  42845.80 lead  -5.5 (min  -8.0 max  -3.1) strong  63 up   0 right  30 MOMENTUM_DOWN
+2026-12-06  46345.75 lead  -3.7 (min  -7.5 max  +0.7) strong  21 up   0 right   0 MOMENTUM_DOWN
+2026-12-07  47660.01 lead  -4.5 (min  -8.0 max  +1.0) strong  48 up   0 right  22 MOMENTUM_DOWN
+2026-12-08  47571.33 lead  -3.3 (min  -7.3 max  -0.5) strong  17 up   0 right   1 MOMENTUM_DOWN
+2026-12-09  50568.21 lead  +0.6 (min  -2.4 max  +3.5) strong   0 up   0 right   0 MOMENTUM_DOWN
+2026-12-10  47017.34 lead  -1.4 (min  -3.1 max  +1.5) strong   0 up   0 right   0 MOMENTUM_UP
+2026-12-11  46943.42 lead  -1.0 (min  -2.6 max  +0.4) strong   0 up   0 right   0 MOMENTUM_UP
+2026-12-12  47582.67 lead  -0.1 (min  -0.5 max  +0.4) strong   0 up   0 right   0 TREND_DOWN
+episodes: [('UP', '10 Nov 13:15', 2, '0%'), ('DOWN', '10 Nov 15:45', 4, '0%'), ('DOWN', '12 Nov 15:00', 1452, '64%')]
+
+== ETHUSDT by day: price, mean Lead, share of steps short-leaning, strong (|Lead|>=5) calls n / right on 24h sign
+2026-11-27   1660.94 lead  -4.4 (min  -8.8 max  +0.6) strong  30 up   0 right  30 TREND_DOWN
+2026-11-28   1647.45 lead  -5.3 (min  -6.9 max  -3.6) strong  69 up   0 right  52 TREND_DOWN
+2026-11-29   1653.75 lead  -5.1 (min -11.7 max  -1.6) strong  34 up   0 right   3 TREND_DOWN
+2026-11-30   1667.83 lead  -4.1 (min  -7.8 max  -1.9) strong  26 up   0 right   0 TREND_DOWN
+2026-12-01   1661.66 lead  -3.8 (min  -7.3 max  +0.4) strong  31 up   0 right  30 TREND_DOWN
+2026-12-02   1648.72 lead  -4.9 (min  -8.3 max  -1.5) strong  51 up   0 right  45 TREND_DOWN
+2026-12-03   1620.81 lead  -8.7 (min -13.8 max  -2.5) strong  82 up   0 right  62 TREND_DOWN
+2026-12-04   1428.70 lead  -6.7 (min -10.1 max  -2.3) strong  85 up   0 right  85 TREND_DOWN
+2026-12-05   1322.32 lead  -5.2 (min  -7.7 max  -3.1) strong  53 up   0 right  23 TREND_DOWN
+2026-12-06   1432.08 lead  -3.5 (min  -7.4 max  -1.4) strong  18 up   0 right   0 TREND_DOWN
+2026-12-07   1451.92 lead  -4.4 (min  -8.3 max  +0.9) strong  50 up   0 right  50 MOMENTUM_DOWN
+2026-12-08   1437.78 lead  -3.7 (min  -6.7 max  -0.4) strong  33 up   0 right  28 TREND_DOWN
+2026-12-09   1514.45 lead  +0.1 (min  -2.8 max  +3.8) strong   0 up   0 right   0 TREND_DOWN
+2026-12-10   1449.02 lead  -1.2 (min  -3.7 max  +2.1) strong   0 up   0 right   0 TRANSITION
+2026-12-11   1446.67 lead  -1.5 (min  -3.6 max  +0.3) strong   0 up   0 right   0 TRANSITION
+2026-12-12   1462.17 lead  +0.5 (min  +0.1 max  +1.0) strong   0 up   0 right   0 TRANSITION
+episodes: [('DOWN', '10 Nov 13:15', 25, '16%'), ('DOWN', '12 Nov 13:15', 633, '56%'), ('UP', '23 Nov 14:45', 1, '0%'), ('DOWN', '23 Nov 17:45', 765, '65%')]
+
+== WTI by day: price, mean Lead, share of steps short-leaning, strong (|Lead|>=5) calls n / right on 24h sign
+2026-11-20     83.62 lead  +1.9 (min  -0.3 max  +4.0) strong   0 up   0 right   0 TRANSITION
+2026-11-23     80.25 lead  +0.7 (min  -1.1 max  +2.3) strong   0 up   0 right   0 TRANSITION
+2026-11-24     81.69 lead  +0.4 (min  -0.8 max  +1.7) strong   0 up   0 right   0 TRANSITION
+2026-11-25     84.15 lead  +1.7 (min  -0.7 max  +4.1) strong   0 up   0 right   0 TRANSITION
+2026-11-26     84.94 lead  +1.4 (min  -0.4 max  +3.1) strong   0 up   0 right   0 TRANSITION
+2026-11-27     83.10 lead  +0.0 (min  -1.4 max  +1.6) strong   0 up   0 right   0 TRANSITION
+2026-11-30     82.51 lead  +1.1 (min  -1.6 max  +2.8) strong   0 up   0 right   0 TRANSITION
+2026-12-01     86.33 lead  +3.3 (min  +1.1 max  +5.2) strong   3 up   3 right   3 TRANSITION
+2026-12-02     87.44 lead  +2.9 (min  +0.4 max  +6.1) strong  10 up  10 right   0 TRANSITION
+2026-12-03     84.36 lead  +1.3 (min  -0.6 max  +2.8) strong   0 up   0 right   0 RANGE
+2026-12-04     83.07 lead  +2.0 (min  +0.8 max  +3.2) strong   0 up   0 right   0 TRANSITION
+2026-12-07     81.23 lead  +1.7 (min  -0.2 max  +4.3) strong   0 up   0 right   0 TRANSITION
+2026-12-08     82.28 lead  +1.2 (min  +0.4 max  +2.2) strong   0 up   0 right   0 RANGE
+2026-12-09     82.35 lead  +1.7 (min  -0.2 max  +3.8) strong   0 up   0 right   0 RANGE
+2026-12-10     81.37 lead  +1.2 (min  -0.1 max  +2.6) strong   0 up   0 right   0 RANGE
+2026-12-11     76.95 lead  +1.8 (min  -0.1 max  +3.4) strong   0 up   0 right   0 TRANSITION
+episodes: [('UP', '01 Dec 19:15', 13, '23%')]
+
+== BRENT by day: price, mean Lead, share of steps short-leaning, strong (|Lead|>=5) calls n / right on 24h sign
+2026-11-20     89.87 lead  +1.5 (min  -0.3 max  +4.1) strong   0 up   0 right   0 TRANSITION
+2026-11-23     86.72 lead  +0.1 (min  -1.3 max  +1.5) strong   0 up   0 right   0 TRANSITION
+2026-11-24     88.50 lead  +0.3 (min  -1.0 max  +1.9) strong   0 up   0 right   0 TRANSITION
+2026-11-25     90.82 lead  +1.6 (min  -0.5 max  +3.5) strong   0 up   0 right   0 TRANSITION
+2026-11-26     91.67 lead  +1.4 (min  -0.1 max  +3.8) strong   0 up   0 right   0 TRANSITION
+2026-11-27     90.45 lead  -0.1 (min  -1.9 max  +1.7) strong   0 up   0 right   0 TRANSITION
+2026-11-30     88.03 lead  +1.1 (min  -1.1 max  +3.3) strong   0 up   0 right   0 TRANSITION
+2026-12-01     92.00 lead  +3.1 (min  +0.8 max  +5.8) strong  10 up  10 right  10 TRANSITION
+2026-12-02     93.01 lead  +3.3 (min  +1.1 max  +6.3) strong   8 up   8 right   0 TRANSITION
+2026-12-03     90.15 lead  +1.5 (min  +0.0 max  +3.5) strong   0 up   0 right   0 RANGE
+2026-12-04     91.44 lead  +1.6 (min  -0.3 max  +4.5) strong   0 up   0 right   0 TRANSITION
+2026-12-07     89.44 lead  +1.1 (min  -0.7 max  +3.0) strong   0 up   0 right   0 RANGE
+2026-12-08     90.72 lead  +0.6 (min  -0.9 max  +2.3) strong   0 up   0 right   0 RANGE
+2026-12-09     88.13 lead  +1.4 (min  +0.4 max  +2.7) strong   0 up   0 right   0 RANGE
+2026-12-10     89.59 lead  +2.2 (min  +0.4 max  +3.9) strong   0 up   0 right   0 RANGE
+2026-12-11     82.74 lead  +0.6 (min  -0.8 max  +2.2) strong   0 up   0 right   0 RANGE
+episodes: [('UP', '01 Dec 19:15', 18, '55%')]
+
+== which votes pushed the strong calls, and the Lead before and after the 8 Dec centring (v5.2.17, 11:35 UTC)
+BTCUSDT crash 3 Dec to the low strong 224 right 92% mean 24h move -8.7% pulls [('levels', -5.03), ('breadth', -0.81), ('momentum', -0.45), ('meanrev', -0.44), ('regime', -0.41), ('cbprem', -0.29), ('trend', -0.26), ('pullback', -0.17)]
+BTCUSDT bounce after the low strong 106 right 22% mean 24h move +2.4% pulls [('levels', -4.18), ('regime', -0.46), ('breadth', -0.43), ('momentum', -0.27), ('meanrev', -0.17), ('flow', -0.16)]
+BTCUSDT 2 days before mean Lead -4.58 share |Lead|>=5: 45% n 192
+BTCUSDT 2 days after mean Lead -0.55 share |Lead|>=5: 0% n 192
+BTCUSDT since mean Lead -0.76 share |Lead|>=5: 0% n 366
+BTCUSDT AS PUBLISHED: week strong 217 right 56% | 30 days strong 1452 right 64%
+BTCUSDT low 2026-12-05 13:00 41328.11 high after 2026-12-09 17:15 50968.02 bounce +23.3%
+ETHUSDT crash 3 Dec to the low strong 200 right 85% mean 24h move -6.1% pulls [('levels', -4.87), ('breadth', -0.81), ('meanrev', -0.39), ('regime', -0.34), ('momentum', -0.33), ('trend', -0.24), ('flow', -0.22), ('cbprem', -0.21), ('pullback', -0.19)]
+ETHUSDT bounce after the low strong 121 right 64% mean 24h move +0.9% pulls [('levels', -4.26), ('breadth', -0.42), ('regime', -0.42), ('momentum', -0.26), ('meanrev', -0.17), ('pullback', -0.16)]
+ETHUSDT 2 days before mean Lead -4.67 share |Lead|>=5: 53% n 192
+ETHUSDT 2 days after mean Lead -0.75 share |Lead|>=5: 0% n 192
+ETHUSDT since mean Lead -0.92 share |Lead|>=5: 0% n 366
+ETHUSDT AS PUBLISHED: week strong 211 right 75% | 30 days strong 1399 right 61%
+ETHUSDT low 2026-12-05 13:15 1274.41 high after 2026-12-09 15:45 1532.0 bounce +20.2%
