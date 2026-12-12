@@ -10169,3 +10169,102 @@ odds that does not survive the book and its costs, as in H166). Reference USDJPY
 -69.93% / 1537; `b_targets` -4.23% / -53.02% / 720; `b_ema20_1h_t1` -35.24% / -64.31% / 877; `b_sma20_1h_t1` +1.49% /
 -65.09% / 872 (first half +32.12%, second -23.18%, -63.79% at 2.2x costs: it would not pass either). By the registered
 rule no paper shadow book is proposed for any book on any of the six pairs.
+
+## H171. Rally fire drill: what a sudden strong rise has cost the live books on all eight markets together (registered 12 Dec 2026, 07:30 UTC, before any H171 number was computed; descriptive, no verdict)
+
+**Why.** The owner, 12 Dec 2026 ("B": all ten tasks). The forward profit comes almost only from shorts (the best paper
+book `b_trail`: 136 shorts +$12,794, 23 longs -$184) made in a one-way fall (BTC 73.7k on 10 Nov to 41.3k on 5 Dec
+2026). Nobody has measured what a sudden strong rise costs the whole group at once. H66 read turns and sudden rallies
+on the BTC/ETH Setups book only; H113 the Lead after capitulation lows; H143/H144/H145 tried a brake, a falling-market
+filter and a higher short bar (all failed); H148 drew bad years of the members' longs; H163 is H66's forward re-run.
+New here: all eight markets at once, both books that matter, and the joint damage.
+
+**Disclosed, known before this was written.** H66 (BTC/ETH `b_targets`, 24-hour rallies of 5% while short: the paper
+book lost in 93% of 505 episodes, median -4.5%, worst -41%; it turned long within the day in 26%; it sold again into
+the move in 24%). `b_trail`'s history replay (research/out/b_trail_history, v5.2.4: 8 markets, -$47,444 of $80,000,
+worst fall -75%) and H36 (every exit variant made less than holding): in history the trail book LOSES, so this drill
+is run on books whose long record is poor, and their forward profit is three to four weeks of one market mood. The
+laptop's bars end on 16 Nov 2026 (the S&P on 14 Nov), so the fall of 10 Nov to 5 Dec 2026 itself is NOT in the replay.
+No H171 number existed when this was written: no book had been run for it and no rally had been counted.
+
+**Data, window, engine (fixed now).** The eight markets' 15-minute bars and source files in the main checkout's `data/`
+folder (read only; their SHA-256 written to the results), from the first session with odds (birth 2020-01-01; about
+Feb 2020, the S&P about Jan 2021) to each group's last shared bar. Engine: the code at this commit's parent (think15-
+v5.2.21), weekly refits walked forward from the birth, closed bars only. The four groups metals, fx, index and energy
+are prepared by `backtest.prepare` as H166/H169 did (the group's own voting cards; the index's own horizon). Crypto is
+prepared as `leanprep.prepare_live` forms the live odds since v5.2.17 (the centred Lead, `centred_prior`), on evidence
+built from the bars (`evidence.build`), with a private fits folder; no evidence store exists on the laptop. This is a
+history replay with today's engine, in-sample for every choice the engine has made since: a warm-up and post-mortem
+material, never validation.
+
+**The books (as live).** Per market one $10,000 paper book each of: (1) the live Setups book: `b_trail_setups`
+(`{"trail": True, "early": True}`) on BTCUSDT and ETHUSDT, `b_targets` (`{"targets": True, "early": True}`) on XAUUSD,
+XAGUSD, USDJPY, SPX, WTI, BRENT; (2) `b_trail` (`{"trail": True}`) on all eight. Each is `shadows.run` called as
+`shadows.run_challenger` calls it live (`shadows.asset_cfg` for cost, leverage cap, fill delay and early fill; the rule
+dicts read from `shadows.CHALLENGERS` at run time and written to the results). No engine file is changed. The members'
+vault filter (longs only, the Lead bar) is NOT applied: this is the paper book, both sides. **Check written into the
+run:** USDJPY's `b_trail` and `b_targets` must give H169's reference rows (-61.36% / 1537 trades; -4.23% / 720 trades;
+the same bars and rule); if they differ the report says so at its top.
+
+**A "big rally", per market, fixed now.** On the market's own 15-minute closes `c`, with `rise(t)` = `c[t]` over the
+lowest close of the trailing window (the bars of the last 7 calendar days up to `t`, and never before the end of the
+previous episode) minus 1:
+- **Size X (HINDSIGHT in its level, bars only):** the 99th percentile of `rise` over all the market's bars in the
+  window, computed with the plain 7-day trailing low. One number per market, written to the results before any book is
+  read. It makes a "big rally" equally rare on every market (about 1 bar in 100).
+- **Trigger T (no hindsight in its timing):** the first bar after the previous episode with `rise(T) >= X`.
+- **Start S (HINDSIGHT):** the bar of that trailing lowest close. Nobody knows S when it happens.
+- **End E (HINDSIGHT):** the bar of the highest close between T and the first later bar that closes `X/2` or more
+  below the highest close since S, and at most 30 calendar days after S.
+- The next episode is looked for after the bar that ended this one.
+- **Second speed, "sudden":** the same with a 24-hour window, its own 99th percentile, and at most 7 days. Reported
+  beside the 7-day ("swing") speed; the swing speed is the main one.
+- **Milder cut, reported only:** the 97.5th percentile, swing speed.
+- **The no-hindsight alarm (the only form a rule idea may use):** the same trigger with X replaced, at each bar, by the
+  99th percentile of `rise` over that market's bars BEFORE it (at least 365 days of bars first; the bars start in
+  2019). Measures for it are taken from the alarm bar onward only.
+- **The mirror (yardstick):** big falls by the same rules on the falling side, read against the book's longs.
+
+**Measures, per episode and book** (percent of the book's own marked equity at S, so the long losing record does not
+shrink late episodes; R where a trade's own risk is known):
+1. What the book held at S and at T (short, flat, long).
+2. Open profit at S: the open trade's marked result at S's close (R and % of equity).
+3. Recent profit: the book's marked equity change over the 30 and the 7 calendar days before S.
+4. Cost: the book's change S to E and its lowest point inside (and both from T); the market's own rise S to E; trades
+   closed inside (sum R), stop-outs, NEW shorts opened inside.
+5. Given back: for episodes with a positive 30-day profit, the lowest point's loss as a share of that profit; the share
+   of episodes giving back half or more, and all or more.
+6. Time to turn: hours from S and from T to the first bar the book is not short, and to the first long; the share that
+   never left the short side inside the episode.
+7. Splits: each half of the window; the episodes "after a fall" (the market's 30-day change before S below zero AND
+   the book short at S): the case that looks like today.
+
+**Joint measures (the new part).**
+8. Breadth: for each episode, how many of the eight markets had an own episode overlapping its S..E (itself counted);
+   the share of all time with 0, 1, 2, 3+ markets inside an episode; the largest number at once and when.
+9. The group in an episode: the eight books of one kind, each reset to $10,000 at S, summed: the group's change S to E
+   and its lowest point, per episode; medians and the worst, by breadth.
+10. The group's worst falls, whatever caused them: the group index (each 15-minute step the plain mean of the eight
+    books' % changes; a market with no bar counts 0) for the eight Setups books and for the eight `b_trail` books: the
+    largest peak-to-trough fall, and the ten worst non-overlapping 7-day and 30-day falls, each with the number of
+    markets inside a rally episode during it, the number inside a big-fall (mirror) episode, the eight markets' own
+    price changes, and how many books were short at its start.
+
+**Reading lines (fixed now; sentences, not passes).**
+- L1, joint or single: of the group's ten worst 30-day falls (each book kind), the count that had 3 or more markets
+  inside a rally episode. 5 or more: "the group's worst months came with joint rallies"; 2 or fewer: "they did not: the
+  worst months were not joint rallies"; else "mixed".
+- L2, does the book step aside: of the episodes where the book is short at T, the share not short within 24 hours of
+  T. 50% or more: "it usually steps aside within a day"; under 25%: "it usually stays short"; else "sometimes".
+- L3, cost against recent profit: of the episodes with a positive 30-day profit and a short at S, the share whose
+  lowest point gave back half or more of it. 50% or more: "a big rally has usually taken back at least half of the
+  month's profit"; under 25%: "it usually has not"; else "about as often as not".
+- L4, rally against the mirror: median book change S to E, rallies met short against big falls met long. A gap under
+  0.5 points: "about the same"; else the worse side is named.
+Each line is read for the swing speed, per book kind, all eight markets pooled, and reported per market beside it.
+
+**What this is not.** Descriptive only: no pass, no fail, and no result here changes a book, a size, the page, the
+signals, the vault or any member surface. 8 markets x 2 books x 2 speeds x 2 sides are many cells that share odds and
+entries; none is picked out afterwards as "the one". Rule ideas that come out of it are registered separately before
+they are tested, and may use only the no-hindsight alarm. The replay can reject, never prove; nothing here is, or can
+become, a proven edge.
