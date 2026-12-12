@@ -10755,3 +10755,44 @@ the engine's own `shadows.run`, stopped at each halving and resumed from its sta
 
 **What this is not.** History only, with today's engine on years it was built on. It can reject, never prove. No engine file,
 page, signal, vault or member surface changes, and nothing here is, or can become, a proven edge.
+
+### H176 results (12 Dec 2026)
+
+**Does NOT pass: four of the six cells. Dropped, nothing is built.** Halving the other markets' shorts after an alarm was
+better than leaving them alone, but halving the same number at random times usually did better still. The gain comes from
+holding smaller bets in books that lose, not from the alarm. `research/h176_cross_alarm.py`, tables in
+`research/out/h176_cross_alarm/report.md`.
+
+**Check first: passed.** The eight books without the rule gave H171's gain, worst fall and trades, the group -30.21% and
+-57.31%, and all 386 alarms, market by market.
+
+| Half | 1. Group as it is / with the rule | 2. Largest fall as it is / with the rule | 3. Random draws 5% / median / 95%; rule better than |
+|---|---|---|---|
+| first | -7.57% / -1.42%: yes | -40.92% / -38.22%: yes | -4.25 / +1.16 / +6.92%; 22.1%: **NO** |
+| second | -29.11% / -25.38%: yes | -35.23% / -31.16%: yes | -24.85 / -21.36 / -17.87%; 3.2%: **NO** |
+
+- Halving at random beat leaving the books alone in 99.5% (first half) and 100.0% (second) of the 5,000 draws, as the
+  registration warned. On the largest fall the rule was better than 32.0% and 15.2% of the draws (reported only).
+- **How often:** 227 of the 386 alarms halved something: 503 halvings in 136 calendar weeks. Books: BTC 115, ETH 96, WTI 66,
+  Brent 54, silver 53, gold 43, JPY 43, S&P 33. Set off by: gold 125, JPY 106, silver 99, ETH 66, Brent 42, S&P 24, BTC 21,
+  WTI 20. 63 were on the alarm's twin. No halving was dropped in any draw.
+- **Each halving:** 63% helped their trade, median +0.51% of the book, mean +0.16%. Twins: 79%, mean +0.58%; the others 61%,
+  +0.10%. The year 2025 was negative (-20.5% summed over trades).
+- **By week:** the group's log gain is +11.6% over 136 weeks, 90% range +1.2 to +21.9; the best week brings 1.9. In each half
+  alone the range includes zero (-0.3 to +13.3; -2.7 to +13.3).
+- **H171's ten worst 30-day falls:** seven smaller, one unchanged, two slightly deeper. Only March to April 2020 changed much
+  (-14.73% to -7.69%); the other nine moved by 2 points or less.
+- **Variant A (twins left out; description):** 448 halvings, -5.11% and -25.68% in the two halves, better than 4.3% and 4.0%
+  of its own draws. **Variant B (close instead; description, no draws):** 912 closings, +4.02% in the first half, -30.72% in
+  the second, which is worse than no rule there, with a deeper fall (-36.45%).
+- The fast arithmetic equals the engine's own resumed books to 5e-14.
+
+**Deviations.** (1) Run on the server, not the laptop (owner's word). (2) The readings come from the live engine's reading cache,
+read only, instead of being rebuilt; its live-only readings (news, order book, Kronos, open interest) were emptied, as in
+H171. (3) Engine v5.2.23, H171 ran v5.2.21. The check above shows that none of the three changed a book. Registered from the
+start: gold, silver and oil act one bar later; nothing from 9 Nov 2026 on enters the verdict. After the run only the report's
+wording was changed (the plain-words part and one more decimal), no number.
+
+**Read with care.** One history, today's engine on years it was built on. The draws keep the number of halvings, the year and
+the weekday, not the market's mood, so "random did better" says the alarm picked worse moments than chance; it does not say
+why. Closing had no draws, so its first-half gain says nothing about the alarm.

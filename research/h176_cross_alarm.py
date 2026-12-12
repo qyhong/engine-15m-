@@ -498,7 +498,17 @@ def cmd_run():
     write_report(res)
 
 
-WORDS = ""
+WORDS = """
+**In plain words.** Halving the other markets' shorts after an alarm was better than leaving them alone, in both halves. But
+halving the same number of shorts at random times was better than leaving them alone too, in at least 99.5% of the draws,
+and it usually helped MORE than waiting for an alarm: the rule beat only 22% of the random draws in the first half and 3%
+in the second, where 95% was needed. So the gain comes from holding smaller bets in books that lose, not from the alarm.
+
+**The ten worst months.** The rule made seven of them smaller, one was unchanged and two were slightly deeper. Only one
+changed much (March to April 2020, -14.7% to -7.7%); the other nine moved by 2 points or less.
+
+**Twins left out (variant A).** 448 halvings instead of 503, and weaker: it beat 4% of its own random draws in each half.
+"""
 
 
 def write_report(o):
@@ -531,7 +541,7 @@ def write_report(o):
     for n, r in (("Rule", P), ("A", A)):
         d = r["draws_better_than_base_pct"]
         L.append("")
-        L.append("%s: halving at random was better than leaving the books alone in %.0f%% of the draws in the first half and %.0f%% in the second. %d halvings found no place in %d draws. The fast arithmetic equals the engine's own resumed book to %.1e." % (
+        L.append("%s: halving at random was better than leaving the books alone in %.1f%% of the draws in the first half and %.1f%% in the second. %d halvings found no place in %d draws. The fast arithmetic equals the engine's own resumed book to %.1e." % (
             n, d["h1_chg"], d["h2_chg"], r["halvings_dropped_in_all_draws"], o["draws"], r["engine_check_max_gap"]))
     L += ["", "B per book (closings, change of the book's equity at the end of the window against no rule): " + ", ".join("%s %d, %+.1f%%" % (SHORT[m], x[0], x[1]) for m, x in B["per_book_closings_and_end_equity_change_pct"].items()) + "."]
     t = P["acted"]
