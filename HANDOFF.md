@@ -576,7 +576,7 @@ See the task tables and the dated status notes at the end of `docs/CHARTER.md`.
   `out/live/shadow_trades_<book>_<MARKET>.csv`; what no file holds is in each book's record in `data/shadow_state.json`
   (`twin`: sessions, flat sessions, held-back decisions by reason, each day's last position and marked equity;
   `twin_main`: the worst fall of a group's summed equity; `nocap`: sessions in which one card held more than 40%).
-  **The reads of H153 to H165, H167 and H168** (12 Dec 2026): `research/forward_reads_h153.py`, one section each, read
+  **The reads of H153 to H165, H167, H168 and H172** (12 Dec 2026): `research/forward_reads_h153.py`, one section each, read
   only. On the box: `cd /data/mind15 && nice -n 19 /data/venv/bin/python - < research/forward_reads_h153.py` from a
   laptop copy (add `--only H154,H155` after the `-`). Before its date a read prints only "not due (N of M), about DATE".
   H160's placebo draws are a script of their own, `research/h160_placebo_forward.py` (`--gate` any time; `--study H84

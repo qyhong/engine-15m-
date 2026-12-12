@@ -100,7 +100,7 @@ def test_the_quoted_words_still_stand_in_their_registration():
     for hid, rows in f.QUOTES.items():
         for _line, words in rows:
             assert words in blocks[hid], (hid, words)
-    assert set(f.QUOTES) == set(h for h, _f in f.SECTIONS) == set("H%d" % k for k in list(range(153, 166)) + [167, 168])
+    assert set(f.QUOTES) == set(h for h, _f in f.SECTIONS) == set("H%d" % k for k in list(range(153, 166)) + [167, 168, 172])
 
 
 def test_the_copied_numbers_are_the_engines_own():
@@ -147,7 +147,7 @@ def test_nothing_is_due_in_december_and_nothing_but_counts_is_printed(w):
     for b in ("b_targets", "b_trend30", "b_wait_stop", "b_trail_setups", "b_trail_ema10"):
         w.start(b, t)
         w.many(b, "BTCUSDT", 15, t, r=5.0)
-    for b in ("t_main_live", "t_main_no_ft", "t_main_no_ms", "m_centred_trail", "m_nocap_trail"):
+    for b in ("t_main_live", "t_main_no_ft", "t_main_no_ms", "m_centred_trail", "m_nocap_trail", "m_dial_trail"):
         w.start(b, ms("2026-12-10"))
         w.many(b, "BTCUSDT", 2, ms("2026-12-10"), r=5.0)
         w.many(b, "XAUUSD", 2, ms("2026-12-10"), r=5.0)
@@ -327,6 +327,39 @@ def test_h156_days_apart_are_rebuilt_from_the_trades_and_a_cap_that_never_acted_
     assert f.h156(w.src("2027-06-09"))[0].verdict == "the cap has not acted"
     w.trade(NO, "ETHUSDT", ms("2027-02-01"), hold=DAY)
     assert f.h156(w.src("2027-06-09"))[0].verdict == "too few to read"
+
+
+# ------------------------------------------------------------------ H172
+DIAL = "m_dial_trail"
+
+
+def dialled(w, r_dial, r_twin, n=30, below=5):
+    w.start(DIAL, T10, f.CRYPTO)
+    w.trade(CAP, "BTCUSDT", T10 - DAY, r=-99.0)                      # before the dial's first bar: never paired
+    w.many(DIAL, "BTCUSDT", n, T10, r=r_dial)
+    w.many(CAP, "BTCUSDT", n, T10, r=r_twin)
+    for a in f.CRYPTO:
+        w.book(DIAL, a, dial={"sessions": 100, "below_one": below})
+
+
+@pytest.mark.parametrize("a, b, word", [(noisy(1.0), 0.2, "the dial is ahead"), (noisy(0.2), 1.0, "the dial is behind"),
+                                        (noisy(0.5), 0.5, "no difference shown")])
+def test_h172_the_words(w, a, b, word):
+    dialled(w, a, b)
+    (o,) = f.h172(w.src("2027-01-12"))
+    assert o.status == "due" and o.verdict == word and "99" not in " ".join(o.lines)
+
+
+def test_h172_waits_for_30_a_side_then_12_june(w):
+    dialled(w, noisy(1.0), 0.2, n=29)
+    silent(f.h172(w.src("2027-01-12"))[0])
+    silent(f.h172(w.src("2027-06-11"))[0])
+    assert f.h172(w.src("2027-06-12"))[0].verdict == "too few to read"
+
+
+def test_h172_a_dial_that_never_acted_is_an_answer(w):
+    dialled(w, 1.0, 1.0, below=0)
+    assert f.h172(w.src("2027-01-12"))[0].verdict == "the dial has not acted"
 
 
 # ------------------------------------------------------------------ H157

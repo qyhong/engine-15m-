@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """The forward reads registered on 9 and 10 Dec 2026: H153 to H165, H167 and H168 (research/HYPOTHESES.md), one section
-each. READ ONLY, paper only. The models are research/h152_read.py and research/forward_reads.py.
+each, and H172 (12 Dec 2026). READ ONLY, paper only. The models are research/h152_read.py and research/forward_reads.py.
 
     py -3 research/forward_reads_h153.py [--only H154,H155] [--live-dir DIR] [--state FILE] [--journal DIR]
                                          [--root REPO] [--now "YYYY-MM-DD HH:MM"]
@@ -97,7 +97,8 @@ QUOTES = {
     "H165": [(9783, "at 60 closed trades.** The first server"), (9791, "means 30 CLOSED followable trades**")],
     "H167": [(9886, "Nothing is read before 30 closed trades of that pair")],
     "H168": [(9947, "Descriptive until 360 graded calls pooled (60 a pair) or 10 Jun 2027")],
-}
+    "H172": [(10493, 'No verdict before BOTH `m_dial_trail` and `m_centred_trail` have 30 closed trades from the'),
+             (10496, 'the 90% range of the mean daily d (mean +/- 1.645 x sd / sqrt(n)): "the dial is ahead"')]}
 
 
 # =====================================================================================
@@ -1649,9 +1650,44 @@ def h168_verdict(o, done, end):
 
 
 # =====================================================================================
+# H172
+# =====================================================================================
+D12JUN = ms("2027-06-12")
+
+
+def h172(src):
+    """The registration asks for 30 closed trades a side and no days apart; a dial that never went below 1 is an answer."""
+    o = Out("H172", "BTC and ETH: the confidence dial (m_dial_trail) against its twin without it (m_centred_trail), in R")
+    DIAL, TWIN = "m_dial_trail", "m_centred_trail"
+    starts = dict((a, src.first_bar(DIAL, a)) for a in CRYPTO)
+    if None in starts.values():
+        return [o.cannot("no first live bar of %s in the state (late_starts)" % DIAL)]
+    dial, twin = [[t for t in src.trades(b, CRYPTO) if t["t_in"] >= starts[t["asset"]]] for b in (DIAL, TWIN)]
+    counts = "closed trades %d and %d of 30" % (len(dial), len(twin))
+    st, cut = due_at([nth_close(dial, NEED), nth_close(twin, NEED)], src.now, D12JUN)
+    if st == "wait":
+        return [o.not_due(counts, eta(min(len(dial), len(twin)), NEED, min(starts.values()), src.now) + ", 2027-06-12 at the latest")]
+    rec = [src.book(DIAL, a).get("dial") or {} for a in CRYPTO]
+    acted = sum(int(r.get("below_one") or 0) for r in rec)
+    if all(r.get("sessions") for r in rec) and not acted:
+        return [o.few("the dial never went below 1 (%s)" % counts, "the dial has not acted")]
+    if st == "few":
+        return [o.few(counts + " by 12 Jun 2027")]
+    dial, twin = before(dial, cut), before(twin, cut)
+    if any(t["r"] is None for t in dial + twin):
+        return [o.cannot("a closed trade without R in %s or %s" % (DIAL, TWIN))]
+    text, word = twin_words(daily_d(dial, twin, "r"), "R", "the dial is ahead", "the dial is behind")
+    o.say("read at %s UTC: %s" % (utc(cut), text))
+    twin_beside(o, ((DIAL, dial), (TWIN, twin)), CRYPTO, min(starts.values()), cut, "R", "r")
+    n = sum(int(r.get("sessions") or 0) for r in rec)
+    o.say("  sessions with the dial below 1 (its whole record): %s" % ("-" if not n else "%.0f%%" % (100.0 * acted / n)))
+    return [o.result(word)]
+
+
+# =====================================================================================
 SECTIONS = (("H153", h153), ("H154", h154), ("H155", h155), ("H156", h156), ("H157", h157), ("H158", h158), ("H159", h159),
             ("H160", h160), ("H161", h161), ("H162", h162), ("H163", h163), ("H164", h164), ("H165", h165), ("H167", h167),
-            ("H168", h168))
+            ("H168", h168), ("H172", h172))
 
 
 def run(src, only=None):
@@ -1668,7 +1704,7 @@ def run(src, only=None):
 
 
 def report(outs, now):
-    L = ["Forward reads H153 to H165, H167 and H168 at %s UTC (read only, paper; nothing here is a proven edge)" % utc(now)]
+    L = ["Forward reads H153 to H165, H167, H168 and H172 at %s UTC (read only, paper; nothing here is a proven edge)" % utc(now)]
     for hid, _f2 in SECTIONS:
         mine = [o for o in outs if o.hid == hid]
         if not mine:
