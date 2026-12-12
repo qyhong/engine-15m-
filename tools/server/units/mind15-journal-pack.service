@@ -1,0 +1,32 @@
+[Unit]
+Description=Mind 15: gzip the journal's day files older than 14 days (lossless, checked; engine15/journal_files.py)
+RequiresMountsFor=/data
+
+[Service]
+Type=oneshot
+User=mind15
+Group=mind15
+WorkingDirectory=/data/mind15
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/data/venv/bin/python -m engine15.journal_files pack --keep 14 --dir /data/mind15/journal
+Nice=19
+IOSchedulingClass=idle
+CPUWeight=10
+TimeoutStartSec=1800
+# sandbox: it may write only in the journal; secrets and the vault's files are out of reach
+ReadWritePaths=/data/mind15/journal
+InaccessiblePaths=-/data/mind15/secrets -/etc/mind15 -/etc/ait-engine -/etc/aitrading-auth -/var/lib/aitrading-auth -/var/lib/ait-vault -/etc/letsencrypt
+UMask=0002
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+LockPersonality=yes

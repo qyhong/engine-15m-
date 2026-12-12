@@ -45,6 +45,10 @@
 "zh-TW": "模型在最近 [[1]] 個月的驗證淨夏普比率低於 [[0]]（「不造成傷害」）的種子，改持每日 [[2]] 日動能部位（做多或做空），而不是空手",
 "zh-CN": "模型在最近 [[1]] 个月的验证净夏普比率低于 [[0]]（“不造成伤害”）的种子，改持每日 [[2]] 日动量仓位（做多或做空），而不是空仓"
 },
+"A side is judged once it has [[0]] trades, like a book": {
+"zh-TW": "單邊滿 [[0]] 筆交易才評判，與帳本相同",
+"zh-CN": "单边满 [[0]] 笔交易才评判，与账本相同"
+},
 "A wallet stops at [[0]] or [[1]]": {
 "zh-TW": "錢包在 [[0]] 或 [[1]] 停止",
 "zh-CN": "钱包在 [[0]] 或 [[1]] 停止"
@@ -901,6 +905,10 @@
 "zh-TW": "在 [[0]] 平倉（多個代理或風險管理器在 [[1]]-[[2]]-[[3]] [[4]]:[[5]] UTC 收盤時轉為空手或反手）：[[6]]，[[7]] USD，已扣除 [[8]] USD 手續費以及 [[9]] USD 價差、滑價與資金費率",
 "zh-CN": "在 [[0]] 平仓（多个智能体或风险管理器在 [[1]]-[[2]]-[[3]] [[4]]:[[5]] UTC 收盘时转为空仓或反手）：[[6]]，[[7]] USD，已扣除 [[8]] USD 手续费以及 [[9]] USD 点差、滑点与资金费率"
 },
+"Closed live trades split by side": {
+"zh-TW": "已平倉的實時交易，按多空分開",
+"zh-CN": "已平仓的实时交易，按多空分开"
+},
 "CoinShares Sees Bitcoin Stuck Between [[0]] and [[1]] Until Inflation Eases": {
 "zh-TW": "CoinShares 認為通膨降溫之前，比特幣將困在 [[0]] 與 [[1]] 之間",
 "zh-CN": "CoinShares 认为通胀降温之前，比特币将困在 [[0]] 与 [[1]] 之间"
@@ -924,6 +932,10 @@
 "Comex Gold Settles [[0]] Lower at [[1]]": {
 "zh-TW": "Comex 黃金收在 [[1]]，下跌 [[0]]",
 "zh-CN": "Comex 黄金收在 [[1]]，下跌 [[0]]"
+},
+"Confidence-dial mind (H172): the centred trail rule on [[0]] and [[1]], its Lead turned down while its recent strong calls were mostly wrong": {
+"zh-TW": "信心調節心智（H172）：在 [[0]] 和 [[1]] 上採用居中的移動停損規則，當近期的強烈判斷多數錯誤時，調低其領先值",
+"zh-CN": "信心调节心智（H172）：在 [[0]] 和 [[1]] 上采用居中的移动止损规则，当近期的强烈判断多数错误时，调低其领先值"
 },
 "Confluence": {
 "zh-TW": "共振",
@@ -1625,6 +1637,10 @@
 "zh-TW": "公允價值缺口 / 訂單塊",
 "zh-CN": "公允价值缺口 / 订单块"
 },
+"Fair value gap / order block (retired [[0]])": {
+"zh-TW": "公允價值缺口／訂單塊（已於 [[0]] 停用）",
+"zh-CN": "公允价值缺口／订单块（已于 [[0]] 停用）"
+},
 "Fair value gap, [[0]]: price came back into a bearish zone [[1]] to [[2]] and the [[3]]:[[4]] bar held it at [[5]]: SHORT [[6]], stop [[7]], T1 (impulse extreme) [[8]], T2 ([[9]] / extreme + [[10]]) [[11]], half at T1, the rest at T2, stop to entry after T1": {
 "zh-TW": "公允價值缺口，[[0]]：價格回到看跌區 [[1]] 至 [[2]]，[[3]]:[[4]] 的 K 線在 [[5]] 守住該區：做空 [[6]]，停損 [[7]]，T1（推動段極值）[[8]]，T2（[[9]] / 極值 + [[10]]）[[11]]，一半在 T1 出場，其餘在 T2 出場，到達 T1 後停損移至進場價",
 "zh-CN": "公允价值缺口，[[0]]：价格回到看跌区 [[1]] 至 [[2]]，[[3]]:[[4]] 的 K 线在 [[5]] 守住该区：做空 [[6]]，止损 [[7]]，T1（推动段极值）[[8]]，T2（[[9]] / 极值 + [[10]]）[[11]]，一半在 T1 出场，其余在 T2 出场，到达 T1 后止损移至入场价"
@@ -1728,6 +1744,10 @@
 "French Bonds Underperform After S&P Action": {
 "zh-TW": "S&P 採取行動後，法國公債表現落後",
 "zh-CN": "S&P 采取行动后，法国国债表现落后"
+},
+"From daily moves": {
+"zh-TW": "依每日漲跌計算",
+"zh-CN": "按每日涨跌计算"
 },
 "From the H37 hedged long-short study (exploration, development data only)": {
 "zh-TW": "來自 H37 對沖多空研究（探索性質，僅用開發資料）",
@@ -1932,6 +1952,14 @@
 "Google wants to make you the star of your own AI slop movies": {
 "zh-TW": "Google 想讓你成為自己 AI 粗製濫造電影的主角",
 "zh-CN": "Google 想让你成为自己 AI 粗制滥造电影的主角"
+},
+"Graded on the odds as they were published at each close, not on what today's version would say": {
+"zh-TW": "依每次收盤時發布的機率評分，而非現行版本的重算結果",
+"zh-CN": "按每次收盘时发布的概率评分，而非现行版本的重算结果"
+},
+"Grades per horizon ([[0]], [[1]], the main [[2]]) on the odds today's version gives for those days": {
+"zh-TW": "各預測期間的評分（[[0]]、[[1]]、主要的 [[2]]），依現行版本對當時給出的機率計算",
+"zh-CN": "各预测周期的评分（[[0]]、[[1]]、主要的 [[2]]），按现行版本对当时给出的概率计算"
 },
 "Greenback": {
 "zh-TW": "美元",
@@ -3233,6 +3261,10 @@
 "zh-TW": "未平倉",
 "zh-CN": "未平仓"
 },
+"Open Setups trades that move together count as one bet": {
+"zh-TW": "同漲同跌的未平倉交易算作一注",
+"zh-CN": "同涨同跌的未平仓交易算作一注"
+},
 "Open interest": {
 "zh-TW": "未平倉量",
 "zh-CN": "未平仓量"
@@ -3688,6 +3720,10 @@
 "Result: stopped, exit [[0]], [[1]], [[2]] USD after [[3]] USD fees": {
 "zh-TW": "結果：停損出場，出場價 [[0]]，[[1]]，扣除 [[3]] USD 手續費後 [[2]] USD",
 "zh-CN": "结果：止损出场，出场价 [[0]]，[[1]]，扣除 [[3]] USD 手续费后 [[2]] USD"
+},
+"Retired [[0]]-[[1]]-[[2]] [[3]]:[[4]] UTC (owner): it lost on [[5]] live trades, before costs too, and [[6]] of [[7]] markets lost": {
+"zh-TW": "已於 [[0]]-[[1]]-[[2]] [[3]]:[[4]] UTC 停用（擁有者決定）：[[5]] 筆實時交易虧損，未計成本也虧損，[[7]] 個市場中有 [[6]] 個虧損",
+"zh-CN": "已于 [[0]]-[[1]]-[[2]] [[3]]:[[4]] UTC 停用（所有者决定）：[[5]] 笔实时交易亏损，未计成本也亏损，[[7]] 个市场中有 [[6]] 个亏损"
 },
 "Retired [[0]]-[[1]]-[[2]] [[3]]:[[4]] UTC (owner): the post-mortem and a test of [[5]] improved versions (H41) found no edge before costs on [[6]]-[[7]] history": {
 "zh-TW": "已於 [[0]]-[[1]]-[[2]] [[3]]:[[4]] UTC 退役（擁有者）：事後檢討與對 [[5]] 個改良版本的測試（H41）在 [[6]]-[[7]] 的歷史上未發現扣除成本前的領先",
@@ -4193,6 +4229,10 @@
 "zh-TW": "策略：p10_round",
 "zh-CN": "策略：p10_round"
 },
+"Strategy: p10_round (retired [[0]]-[[1]]-[[2]])": {
+"zh-TW": "策略：p10_round（已於 [[0]]-[[1]]-[[2]] 停用）",
+"zh-CN": "策略：p10_round（已于 [[0]]-[[1]]-[[2]] 停用）"
+},
 "Strategy: p11_release": {
 "zh-TW": "策略：p11_release",
 "zh-CN": "策略：p11_release"
@@ -4232,6 +4272,10 @@
 "Strategy: p8_fvg": {
 "zh-TW": "策略：p8_fvg",
 "zh-CN": "策略：p8_fvg"
+},
+"Strategy: p8_fvg (retired [[0]]-[[1]]-[[2]])": {
+"zh-TW": "策略：p8_fvg（已於 [[0]]-[[1]]-[[2]] 停用）",
+"zh-CN": "策略：p8_fvg（已于 [[0]]-[[1]]-[[2]] 停用）"
 },
 "Strategy: p9_cascade": {
 "zh-TW": "策略：p9_cascade",
@@ -6717,6 +6761,10 @@
 "zh-TW": "[命中率 %，宣稱領先的命中率 %，宣稱領先的判斷次數]",
 "zh-CN": "[命中率 %，声称领先的命中率 %，声称领先的判断次数]"
 },
+"[market, market, correlation of daily moves, same side]": {
+"zh-TW": "[市場, 市場, 每日漲跌相關性, 是否同向]",
+"zh-CN": "[市场, 市场, 每日涨跌相关性, 是否同向]"
+},
 "a US high-impact release is due within [[0]] hours (calendar from [[1]] only) more often before big [[2]]-hour moves down (lift at least [[3]], placebo pass [[4]])": {
 "zh-TW": "[[0]] 小時內將有美國重大數據公布（日曆僅自 [[1]] 起），較常出現在 [[2]] 小時大跌之前（提升度至少 [[3]]，安慰劑測試通過 [[4]]）",
 "zh-CN": "[[0]] 小时内将有美国重大数据公布（日历仅自 [[1]] 起），较常出现在 [[2]] 小时大跌之前（提升度至少 [[3]]，安慰剂测试通过 [[4]]）"
@@ -6848,6 +6896,10 @@
 "a proxy for activity not direction": {
 "zh-TW": "是活躍度的代理指標，而非方向",
 "zh-CN": "是活跃度的代理指标，而非方向"
+},
+"a readout, no limit is enforced": {
+"zh-TW": "僅供參考，不設限制",
+"zh-CN": "仅供参考，不设限制"
 },
 "a risk-off rotation": {
 "zh-TW": "避險式輪動",

@@ -54,7 +54,7 @@ def _utc(ms):
 
 
 def _blank():
-    return {"last_ms": None, "sessions": 0, "flat": 0, "reasons": {}, "days": {}, "entry_pnl": 0.0,
+    return {"last_ms": None, "sessions": 0, "flat": 0, "reasons": {}, "reason_days": {}, "days": {}, "entry_pnl": 0.0,
             "t_in_ms": None, "stop0": None, "qty0": None}
 
 
@@ -214,10 +214,16 @@ class TwinBook(object):
         meta["sessions"] = int(meta["sessions"]) + int(n - start)
         meta["flat"] = int(meta["flat"]) + int((held == 0).sum())
         seen = dict(meta.get("reasons") or {})
-        for w in reason:
+        by_day = dict((w, dict(v)) for w, v in (meta.get("reason_days") or {}).items())   # since v5.2.22 (H155 needs the day)
+        for k, w in enumerate(reason):
             if isinstance(w, str) and w.startswith(WATCHED):
                 seen[w] = int(seen.get(w, 0)) + 1
-        meta["reasons"] = seen
+                day, v = str(pd.Timestamp(int(tms[start + k]), unit="ms", tz="UTC"))[:10], by_day.setdefault(w, {})
+                v[day] = int(v.get(day, 0)) + 1
+        for v in by_day.values():
+            for d in sorted(v)[:-DAYS_KEPT]:
+                del v[d]
+        meta["reasons"], meta["reason_days"] = seen, by_day
         days = dict(meta.get("days") or {})
         for k in range(start, n):                                    # the day's last session wins
             days[str(pd.Timestamp(int(tms[k]), unit="ms", tz="UTC"))[:10]] = [int(held[k - start]),

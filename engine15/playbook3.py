@@ -128,12 +128,16 @@ RULES = {
 # Retired books (owner's word): no trade entered at or after the stamp counts; the record before it is kept as is
 # (as playbook.RETIRED). p10_round: owner "Post-mortem, then retire" (19 Nov 2026) after 120 live trades, -$2,018,
 # -0.14R a trade even before costs (research/out/p10_postmortem.md); its history had no edge before costs either.
-RETIRED = {"p10_round": "2026-11-19 04:00"}
+# p8_fvg: owner "B" (12 Dec 2026, all ten tasks; task 10 "Retire a losing strategy") after 158 live trades, -$2,720,
+# -0.17R a trade (research/out/p8_postmortem.md): an EARLY retirement, 42 trades short of H13's own finish line of 200.
+RETIRED = {"p10_round": "2026-11-19 04:00", "p8_fvg": "2026-12-12 14:00"}
+RETIRED_WHY = {"p10_round": "the post-mortem found no pull toward round numbers even before costs, live as on 2019-2026 history.",
+               "p8_fvg": "it lost on 158 live trades, before costs too, and 4 of 6 markets lost."}
 
 BOOKS = {
     "p6_vwap": {"title": "VWAP reversion / reclaim", "hypothesis": "H11", "registered": REGISTERED, "assets": ASSETS},
     "p7_session": {"title": "Session plays", "hypothesis": "H12", "registered": REGISTERED, "assets": ("XAUUSD", "USDJPY")},
-    "p8_fvg": {"title": "Fair value gap / order block", "hypothesis": "H13", "registered": REGISTERED, "assets": ASSETS},
+    "p8_fvg": {"title": "Fair value gap / order block (retired 12 Dec 2026)", "hypothesis": "H13", "registered": REGISTERED, "assets": ASSETS},
     "p9_cascade": {"title": "Crypto liquidation cascades", "hypothesis": "H14", "registered": REGISTERED, "assets": CRYPTO},
     "p10_round": {"title": "Round-number magnets (retired 19 Nov 2026)", "hypothesis": "H15", "registered": REGISTERED, "assets": ASSETS},
     "p11_release": {"title": "Release-day trades beyond CPI", "hypothesis": "H16", "registered": REGISTERED, "assets": ASSETS},
@@ -1044,8 +1048,7 @@ def page_block(rows):
             note = ("Paper only. FOUND in the history (playbook2 session breakdown), so it is graded forward only, from %s."
                     % facts["registered"])
         if book in RETIRED:
-            note = ("Retired %s UTC (owner): the post-mortem found no pull toward round numbers even before costs, live as on "
-                    "2019-2026 history. No new trades; the live record is kept." % RETIRED[book])
+            note = "Retired %s UTC (owner): %s No new trades; the live record is kept." % (RETIRED[book], RETIRED_WHY[book])
         out[book] = {"title": facts["title"], "hypothesis": facts["hypothesis"], "registered": facts["registered"],
                      "rule": rule_text(book), "open": live,
                      "recent": [dict((k, r[k]) for k in ("asset", "side", "entry_utc", "entry", "exit_utc", "exit", "why_out",

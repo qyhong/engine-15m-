@@ -69,8 +69,13 @@ and `data.path_for` in its own process only. Its thinking is carried bar by bar 
 change to a reading file or a learning constant it refuses to step until `fx-seed --force` is run (HANDOFF.md). The
 page.json key is a switch that is OFF (`CFG["fx_majors"]["page_key"]`). No verdict before 30 closed trades of a pair,
 or 10 Jun 2027.
-The engine version is `CFG["version"]` in `engine15/config.py` (think15-v5.2.21 on 10 Dec 2026: the six FX majors' paper
-books and regime card, nothing live changes; v5.2.20, the same day: the v5.2.8 trail is off the six main books again,
+`engine15/dial_mind.py` (think15-v5.2.22, 12 Dec 2026; H172; owner: "Paper copy first"): `m_dial_trail` is
+`m_centred_trail` with a confidence dial, its Lead turned down (never below a quarter) while its own recent strong calls
+were graded wrong more often than right. History says "not shown to help"; paper only, NOT passed, the same limits as
+the twins above. No verdict before 30 closed trades in both books, or 12 Jun 2027.
+The engine version is `CFG["version"]` in `engine15/config.py` (think15-v5.2.23 on 12 Dec 2026: the news card
+reads the feed's tags again, H175, no vote; v5.2.22, the same day: `m_dial_trail`, `p8_fvg` retired, the report card and
+the packed journal, nothing live changes; v5.2.21: the six FX majors' paper books and regime card; v5.2.20, the same day: the v5.2.8 trail is off the six main books again,
 owner's decision after the b_trail second check); what each version changed
 is in `VERSION_NOTE` there and in THOUGHT_PROCESS.md "Now". It runs on the Singapore box, not on this laptop (HANDOFF.md).
 `out/live/scoreboard.json` judges every book on live trades only.
@@ -85,6 +90,10 @@ never from your own view of the market:
   Fields: `decision` (a sentence), `action`, `position`, `odds`, `edge_pts`, `cards` (the ten
   cards: reading, pull, trust), `voices`, `for_long`, `for_short`, `data` (every reading),
   `graded_now`, `levels`, `econ_next`, `raw` (live feeds). `journal/<day>.md` is the same for reading.
+- Days older than two weeks are packed as `journal/<day>.jsonl.gz` (`engine15/journal_files.py`); `journal.read_day` and
+  `journal_files.open_day` take both forms. Read the journal through them.
+- `out/live/page.json` `learning` grades odds RECOMPUTED by today's mind; `learning.as_published` grades the odds the page
+  showed at the time. For "how often was it right", quote `as_published`.
 - `journal/replay/`: days rendered from the history replay on request (`py -3 -m engine15 journal DATE`).
 - `out/live/page.json`: the latest state as the web tab sees it.
 - `py -3 -m engine15 ask now | why ETH | cards BTC | today | learning` prints ready answers.

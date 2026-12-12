@@ -357,6 +357,16 @@ def scoreboard(playbook_rows=None, log=print):
         out["a_alloc"] = book_alloc.block(playbook_rows)           # forward books. Read only, NOT passed; never stops this
     except Exception as e:
         log("book allocator: %r" % (e,))
+    try:                                                           # longs and shorts apart, and how many independent bets
+        from . import report_card                                  # the open Setups trades are (report_card.py; owner, 12
+        out["sides"] = report_card.sides(live_dir, playbook_rows)  # Dec 2026). Read only; they never stop the scoreboard
+    except Exception as e:
+        log("sides: %r" % (e,))
+    try:
+        from . import report_card
+        out["real_bets"] = report_card.bets_block(live_dir)
+    except Exception as e:
+        log("real bets: %r" % (e,))
     tmp = SCOREBOARD_JSON + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(out, fh)
@@ -495,7 +505,8 @@ def horizon_skill_block(live_path=None):
                     row.setdefault(h, {})[d] = [s.get("hit_pct"), s.get("edge_hit_pct"), s.get("edge_calls", 0)]
             mk[a] = row
     return {"updated_utc": doc.get("updated_utc"), "fields": "[hit %, claimed-edge hit %, claimed-edge calls]",
-            "markets": mk, "note": "Forward grades per horizon (1h, 4h, the main 24h). 50% is a coin flip."}
+            "markets": mk, "note": "Grades per horizon (1h, 4h, the main 24h) on the odds today's version gives for those days. "
+                                    "50% is a coin flip."}
 
 
 def ideas_block(limit=8):

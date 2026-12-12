@@ -213,6 +213,15 @@ try:
 except Exception:                                                # ... nor on this one
     pass
 try:
+    # H172 (registered 12 Dec 2026; owner: "Paper copy first"): m_centred_trail's twin whose Lead is turned down while
+    # its own recent strong calls were graded wrong more often than right (engine15/dial_mind.py). After
+    # m_centred_trail, whose work it reuses. NOT passed, paper only; the live engine, the Setups page, the signals and
+    # the vault never read it.
+    from . import dial_mind  # noqa: E402  (it imports shadows only inside its functions)
+    MINDS[dial_mind.NAME] = {"title": dial_mind.TITLE, "module": dial_mind, "label": dial_mind.LABEL}
+except Exception:                                                # ... nor on this one
+    pass
+try:
     # H154, H155 (registered 9 Dec 2026; owner: "Yes build it"): three fresh paper copies of the MAIN book
     # (engine15/twin_main.py; backtest.run_book as live.py calls it, not run() here): t_main_live, and its twins with
     # the fast trend off (gold, silver) and the monthly band off (BTC, ETH). NOT passed, paper only; the live engine,

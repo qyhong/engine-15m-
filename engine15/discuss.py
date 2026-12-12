@@ -18,19 +18,18 @@ Two ways, both reading the journal the engine itself wrote (journal/<day>.jsonl)
 Inside the Claude desktop app no key is needed: open this folder in a session and ask;
 CLAUDE.md tells the session how to read the journal.
 """
-import glob
 import json
 import os
 import sys
 
-from . import journal, policy
+from . import journal, journal_files, policy
 from .config import JOURNAL_DIR, OUT_DIR
 
 CHAT_MODEL = os.environ.get("ENGINE15_CHAT_MODEL", "claude-opus-5-5")
 
 
 def days():
-    return sorted(os.path.basename(p)[:-6] for p in glob.glob(os.path.join(JOURNAL_DIR, "*.jsonl")))
+    return [d for d, _p in journal_files.day_files(JOURNAL_DIR)]
 
 
 def latest(asset=None, when=None):

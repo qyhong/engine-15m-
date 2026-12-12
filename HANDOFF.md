@@ -9,6 +9,16 @@ Versions since v5.2.10 (one line each; the detail is in the sections below and i
 - v5.2.16 (7 Dec): BTC and ETH main books size by the stop and open no short just above a monthly average (H141 F1+F3).
 - v5.2.17 (8 Dec): BTC and ETH on the centred Lead (H133 swap; read on 8 Mar 2027).
 - v5.2.18 (8 Dec): the H152 paper shadow `m_old_lead_trail` (ETH on the old Lead); nothing live changes.
+- v5.2.23 (12 Dec; see `/data/mind15/DEPLOYED.json`): `livefeeds.news` reads the feed's `assets` and `group` (it looked
+  for `coins`, dropped on 16 Nov). No vote, nothing live changes; scores recorded 16 Nov to the deploy mixed every
+  market and are not graded. The count starts again on 13 Dec (H175, due about 13 Mar 2027). livefeeds.py signs the
+  reading cache, so its first step rebuilt it.
+- v5.2.22 (12 Dec; live 09:06 UTC): owner's ten tasks ("B"). The paper mind `m_dial_trail` (H172,
+  `engine15/dial_mind.py`); `p8_fvg` retired from 14:00 UTC (early: 158 of H13's 200 trades;
+  research/out/p8_postmortem.md); `engine15/report_card.py` (`learning.as_published` on the page, `sides` and `real_bets`
+  in scoreboard.json; keeps `out/live/published_<group>.csv`); `engine15/journal_files.py` and the box timer
+  `mind15-journal-pack` (02:39 UTC: days older than 14 are gzipped after a SHA-256 check; undo one day with `gunzip`);
+  the records the H155 and H164 reads need. Nothing live changes.
 - v5.2.21 (10 Dec; live 16:19 UTC, FX timer installed 16:38 UTC): the six FX majors' paper books and regime card
   (H167, H168; `engine15/fx_majors.py`, a process of its own; section "FX majors" below). Nothing live changes.
 - v5.2.20 (10 Dec; see `/data/mind15/DEPLOYED.json` for whether it is live): the v5.2.8 trail comes off the six main books
@@ -569,7 +579,15 @@ See the task tables and the dated status notes at the end of `docs/CHARTER.md`.
   `out/live/shadow_trades_<book>_<MARKET>.csv`; what no file holds is in each book's record in `data/shadow_state.json`
   (`twin`: sessions, flat sessions, held-back decisions by reason, each day's last position and marked equity;
   `twin_main`: the worst fall of a group's summed equity; `nocap`: sessions in which one card held more than 40%).
-  The read scripts (`research/h155_twin_read.py` and the like) are NOT written yet.
+  **The reads of H153 to H165, H167, H168 and H172** (12 Dec 2026): `research/forward_reads_h153.py`, one section each, read
+  only. On the box: `cd /data/mind15 && nice -n 19 /data/venv/bin/python - < research/forward_reads_h153.py` from a
+  laptop copy (add `--only H154,H155` after the `-`). Before its date a read prints only "not due (N of M), about DATE".
+  H160's placebo draws are a script of their own, `research/h160_placebo_forward.py` (`--gate` any time; `--study H84
+  --out DIR` is refused before its date). H164 Part A reads `research/out/h164_wallet_bands.json` (history only, written
+  12 Dec 2026): it must be on the box on 1 Jun 2027. **Data gaps found by writing them:** (1) H164 Part B: the year's worst fall, kept since
+  v5.2.22 as `dd["worst"]` (nothing had been counted before it). (2) H155: the day of each held-back decision, kept since
+  v5.2.22 as `twin.reason_days` (0 of 20 before it). (3) Open, H154: the worst fall is one running number, so run that
+  read on its own day.
 - **Bars note (15 Nov 2026):** `data.load("BTCUSDT"/"ETHUSDT")` returns Binance SPOT 15m bars (the stored bar matches the
   spot kline exactly); funding comes from the USD-M perpetual. The perpetual's own klines are fetched by
   `sources/cryptox.py` for the spot-vs-perp card.

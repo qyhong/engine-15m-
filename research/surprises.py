@@ -33,6 +33,7 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import discovery_lib as L  # noqa: E402
 
+from engine15 import journal_files  # noqa: E402
 from engine15.config import CFG, JOURNAL_DIR, OUT_DIR as ENGINE_OUT  # noqa: E402
 
 TOP_Q = 0.98            # a surprise: top 2% of absolute move in ATR units
@@ -138,8 +139,8 @@ def load_trades(asset, index):
 
 def load_journal():
     rows = []
-    for p in sorted(glob.glob(os.path.join(JOURNAL_DIR, "*.jsonl"))):
-        with open(p, encoding="utf-8") as fh:
+    for _day, p in journal_files.day_files(JOURNAL_DIR):
+        with journal_files.open_day(p) as fh:
             for line in fh:
                 try:
                     d = json.loads(line)

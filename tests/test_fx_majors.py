@@ -32,7 +32,7 @@ F, V = len(evidence.FEATURES), len(model.VOICE_NAMES)
 
 # ------------------------------------------------------------------ outside the market groups
 def test_version_and_switch():
-    assert CFG["version"] == "think15-v5.2.21"
+    assert CFG["version"] == "think15-v5.2.23"
     assert CFG["fx_majors"]["page_key"] is False                    # the page.json key is OFF
     assert CFG["fx_majors"]["rules_of"] == "USDJPY" and len(PAIRS) == 6
 

@@ -40,7 +40,7 @@ def _trail_as_in_v5_2_19(monkeypatch):
 
 
 def test_shipped_v5_2_20_no_trail_so_no_ft_has_nothing_to_drop(monkeypatch):
-    assert CFG["version"] == "think15-v5.2.21"
+    assert CFG["version"] == "think15-v5.2.23"
     monkeypatch.setitem(CFG, "trail_stop", ())                            # the values in engine15/config.py
     monkeypatch.setitem(CFG, "trail_wait_signal", ())                     # (live.asset_cfg reads the global CFG)
     for a in METALS:
@@ -249,6 +249,12 @@ def test_the_rules_act_in_the_on_book_and_never_in_its_twin(monkeypatch):
     for a in COINS:
         assert sum(k for w, k in words(ON.NAME, a).items() if w.startswith("near_monthly_support")) > 0
         assert not any("monthly" in w for w in words(NO_MS.NAME, a)) and not any("fast_trend" in w for w in words(ON.NAME, a))
+    for name, per in sst["books"].items():                           # each held-back decision is filed under its UTC day
+        for st in per.values():
+            m = st.get(tw.META)
+            if m:
+                assert dict((w, sum(v.values())) for w, v in m["reason_days"].items()) == m["reasons"]
+                assert all(d in m["days"] for v in m["reason_days"].values() for d in v)
     differ = [a for a in ON.ASSETS
               if list(closed[(ON.NAME, a)].t_out_ms) != list(closed[((NO_FT if a in METALS else NO_MS).NAME, a)].t_out_ms)]
     assert differ                                                    # so the pair does come apart in this fixture

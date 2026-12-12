@@ -1,0 +1,24 @@
+{
+ "hypothesis": "H164 Part A: written before any forward wallet was walked",
+ "draws": 10000,
+ "seed": 20261209164,
+ "cell": "S2 (100% per coin), fee 0.05% a side",
+ "source": "research/out/h73_wallet_real_fees/results.json",
+ "books": {
+  "b_targets": {
+   "months": 80,
+   "q05_pct": -60.94349689142518,
+   "q95_pct": 137.24554518276037
+  },
+  "b_trend30": {
+   "months": 80,
+   "q05_pct": -45.11558260725884,
+   "q95_pct": 191.23527300091283
+  },
+  "b_wait_stop": {
+   "months": 80,
+   "q05_pct": -44.45204611597429,
+   "q95_pct": 148.82558975412417
+  }
+ }
+}

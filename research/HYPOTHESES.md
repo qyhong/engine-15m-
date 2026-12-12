@@ -404,6 +404,10 @@ are positive. Otherwise retire it.
 
 **Why it may be nothing:** about zero before costs, -0.2R after, on thousands of trades.
 
+**Retired 12 Dec 2026, before this rule's finish line** (owner: "B", task 10). 158 of the 200 trades asked for: average
+-0.171R, -$2,720 net (about -$641 before fees), profit factor 0.67, 4 of 6 markets negative. The rule itself was not
+read; no entry counts from 12 Dec 2026 14:00 UTC (research/out/p8_postmortem.md).
+
 ---
 
 ---
@@ -10170,6 +10174,345 @@ odds that does not survive the book and its costs, as in H166). Reference USDJPY
 -65.09% / 872 (first half +32.12%, second -23.18%, -63.79% at 2.2x costs: it would not pass either). By the registered
 rule no paper shadow book is proposed for any book on any of the six pairs.
 
+## H174. The silent cards: do the order book, the AI candle forecast, long/short positioning, the liquidation proxy, spot ETF flows and the news say anything about the next 4 and 24 hours? (registered 12 Dec 2026, 07:24 UTC, before any hit rate or correlation of these six cards with returns was computed in this task)
+
+**Why.** Owner, 12 Dec 2026 (task list "B"): "Grade the silent cards: order book, liquidations, long/short and the AI
+candle forecast have no say yet. Check they are recording, then set a grading date." Six BTC/ETH cards have no vote
+because the card rating (`research/rate_cards.py`, 11 Nov 2026) had nothing to rate them on: `book`, `kronos` (shown
+as `candle_forecast`) and `news` are live only ("no history yet"), `liq` barely speaks ("no history yet"), `lsratio`
+and `etf` had "too little history" for that method (it needs rows in both halves of 2020-2026). PAPER ONLY. Nothing
+here changes a vote, a constant, a book, the page, the signals or the vault.
+
+**What had been seen when this was written (disclosure).** The recording audit of this task, on the box, read only:
+row counts, first and last stamps, gaps, runs of equal values and the share of closes with a reading, per file. No
+reading was joined to a price or a return. From earlier work: H39 graded a different transform of the same Binance
+global long/short ratio (`ls_global_z90`, daily, horizons 1/7/30 days) and left ETF flows untested; the forecast job
+keeps its own forward scorecard on the forecast's own horizon (not read for this). The choice of reading per card
+below was made from the cards' definitions and from coverage (the 1h forecast is recorded at 82% of closes, the 15m
+one at 25%), not from any result.
+
+**Recording audit (box, 12 Dec 2026 07:20 UTC; engine think15-v5.2.21).**
+| Card | File Mind 15 keeps | Since | Interval | Gaps | Rebuildable at each close without looking ahead |
+|---|---|---|---|---|---|
+| `book` | `data/live_<coin>.csv` (`ob_imb_05`, `ob_imb_2`, `ob_wall`), the binned profile with its fetch time `t` in `data/raw/book_<coin>_<day>.jsonl`, and `raw.book` in the journal | 10 Nov 2026 13:00 | every 15m close, read about 75 s after it | 51 before 20 Nov (longest 12 h, 15 Nov; restarts and the move to the box), 0 since 1 Dec; 182 of 3,005 closes missing since 11 Nov | yes (the value is the one the live step saw; the profile carries its own time) |
+| `candle_forecast` | `data/live_<coin>.csv` (`kr_ret_15m_raw`, `kr_up_15m`, `kr_ret_1h_raw`, `kr_up_1h`); `raw.kronos` in the journal holds `origin_t` and `fresh` | live since 10 Nov 2026 13:00 (rows from 5 Nov are a backfill from the forecast ledger) | every 15m close | 1h: recorded at 82% of closes; 15m: 96% until 16 Nov, 23-32% since (see fault 1) | partly from Mind 15's files (only forecasts that were ready at the step are kept); wholly from the forecast job's own ledger `/data/aitrading/forecast/ledger/forecasts.jsonl` (every forecast with `origin_t` and `generated_utc`, since 5 Nov; another session's file, its retention is not ours) |
+| `lsratio` | `data/sources/lsratio_<coin>.csv` (Binance snapshots at their own stamp; known-at = stamp + 5 min by rule) | 11 Oct 2026 14:45 | 15m | none (5,923 rows, no hole) | yes |
+| `liq` | `data/sources/liq_oi_<coin>.csv` + the 15m bars | 11 Oct 2026 15:00 | 15m | one, 1 h 45 min (5 Dec 00:15) | yes |
+| `etf` | `data/sources/etf_btc.csv`, `etf_eth.csv` (Farside daily table) | BTC 11 Jan 2024 (732 days), ETH 23 Jul 2024 (600 days) | one row per US trading day | none (the missing weekdays are US holidays) | yes by rule (flow of date D known from 12:00 UTC of D+1), but the file holds no fetch time and the history is the table as downloaded in Nov 2026: later corrections by the publisher are not visible |
+| `news` | `data/live_<coin>.csv` (`news_score`, `news_heat`); the eight heaviest headlines in `raw.news` in the journal | 10 Nov 2026 13:00 | every 15m close | as `book` | the SCORE is recorded as the step saw it; it cannot be recomputed (only 8 headlines kept, without tags; `news.json` holds about 70 hours). See fault 2 |
+
+No cleanup deletes any of these: the box has no cron job, logrotate touches only `/data/mind15/*.log`, the source
+files are only ever extended. One risk: `/data` is 85% full (3.8 GB free) and the journal grows by about 54 MB a day.
+Faults found (fixes described in the results block; none changes this registration):
+1. The 15m forecast for the candle that just closed is usually published after the live step has read
+   `forecasts.json` (the step runs about 75 s after the close, the forecast file is written 4 to 5 minutes after), and
+   `livefeeds.kronos` keeps a 15m forecast only when its origin is this close. So about 3 in 4 of the 15m forecasts
+   are not in Mind 15's files, and the 1h forecast is missing at most top-of-hour closes.
+2. `livefeeds.news` looks for a headline's `coins` tag; `news.json` has carried `assets` and `group` instead since
+   16 Nov 2026. Every headline of every market (oil, gold, the yen) therefore counts at half weight for BTC and ETH,
+   the two coins get the same score (identical in every row since the week of 16 Nov), and `news_heat` sits at 1.0
+   in two thirds of the rows. What is graded below is that recorded number, named for what it is.
+
+**Coins.** BTCUSDT and ETHUSDT (these are crypto-only cards).
+
+**The reading graded, one per card (fixed now).** The value the engine itself holds for the 15m row, never recomputed
+with later knowledge: live cards from `data/live_<coin>.csv` as written at the step; source cards from the module's
+own `features()` (its known-at rules).
+- `book`: `ob_imb_2` (bids minus asks over their sum within 2% of the price; plus = more bids).
+- `candle_forecast`: `kr_ret_1h_raw` (the 1h forecast's median end against the last close), carried forward at most
+  3 closes exactly as `evidence.py` carries it.
+- `lsratio`: `ls_global_24h` (24-hour change of ln global account long/short ratio).
+- `liq`: `lq_4h` at the 4h horizon; at the 24h horizon the day's sum of its six `lq_4h` values (the marks 04:00 to
+  24:00 UTC). Only non-zero values are graded (zero = no event).
+- `etf`: `etf_1d` (the last reported day's net flow in units of its own 30-day swing).
+- `news`: `news_score` as recorded (see fault 2).
+For the source cards 0.0 is "no read" and is not graded; for the live cards a missing value is not graded.
+
+**When a reading is observed.** 4h horizon: at the six 15m closes a day on the 4-hour marks (00, 04, 08, 12, 16, 20
+UTC). 24h horizon: at the 00:00 UTC close only (one a day, so the 24h returns do not overlap). `etf`, both horizons:
+at the 12:00 UTC close at which a flow day first counts as known (one per reported trading day).
+
+**The return.** ln(close at t + 15 min + H / close at t + 15 min), H = 4 h and 24 h, on the engine's 15m bars, where t
+is the observed close. It starts one bar after the reading, because the live feeds are read about 75 s after the
+close and must not be graded on a price they already saw. A missing bar at either end: not graded.
+
+**The statistic (one for all six).** Spearman rank correlation between reading and return over a coin's graded
+observations; the card's number R is the mean of BTC's and ETH's. Its p-value is two-sided from 10,000 permutations of
+whole UTC days of returns against the readings (seed 174; the same permutation for both coins, observations matched
+by their hour slot), p = (1 + draws with |R*| >= |R|) / 10,001. Days are the unit: rows inside a day and the two coins
+are not counted as independent. Either sign may pass (a card that reads against the move is still a reading).
+Reported beside, never the rule: each coin's own correlation, R in each half of the days, the number of observations,
+the share of readings above zero, how often sign(reading) matched the move, and the share of up moves.
+
+**Minimum data, in independent days (fixed now).**
+- `book`, `candle_forecast`, `lsratio`, `news`: 90 UTC days with a graded 24h observation (on either coin).
+- `liq`: 60 UTC days with a graded non-zero day sum.
+- `etf`: 250 graded flow days on each coin.
+Earliest dates this is reached, if recording has no further gap (the reader prints the exact count):
+`lsratio` about 11 Jan 2027; `candle_forecast` and `book` and `news` about 10 to 14 Feb 2027; `liq` when its 60th
+event day is graded (the reader gives the pace; not known today); `etf` is past its minimum today (732 and 600 flow
+days on file), so its read is made once, now, on all recorded history, and is a look at history, not a forward read.
+At 90 days a 24h correlation must be about 0.30 or larger in size to pass, so only a strong relation can; a weaker
+one stays "no say". Each card is read ONCE, by `research/h174_silent_cards.py`, at the first run on or after the day
+its minimum is reached, on every graded day up to then; nothing is printed for it before (the reader prints only
+"recorded N days, due on DATE"). A card that does not pass gets one second and last read at twice its minimum, at
+half the line below; `etf` gets none (a forward re-read of ETF flows would be a new registration).
+
+**Multiple testing.** Six cards at two horizons are 12 tests. A card passes at a horizon only if p < 0.05 / 12 =
+0.0042 AND R has the same sign in the first and the second half of its graded days. With 12 tests on no relation at
+all, one would show p < 0.05 nearly half the time: such a result is written "not passed", not "close".
+
+**What follows.** A pass: I ask the owner whether to start a PAPER mind (a `shadows.MINDS` entry, forward only, never
+the page's Setups, the signals or the vault) that gives that card a say; nothing else follows, and no vote in the live
+engine changes without a new registration and the owner's word. No pass: the card keeps no say and keeps being
+recorded. A recording fault found here is reported with its fix; fixing it is its own change.
+
+**Never.** No constant, list or version changes from this. The live cards have one month of one market spell behind
+them; a pass is written "passed H174's line on N days (dates)", never as an edge, and nothing here is or can become a
+proven edge.
+
+### H174 results (12 Dec 2026, 07:34 UTC: the one read that was due, `etf`; `research/h174_silent_cards.py`, commit 4e02be6, on a copy of the box's files taken at 07:29 UTC)
+
+**`etf`: not passed at either horizon. The card keeps no say and keeps being recorded; no further read is registered.**
+A look at history, not a forward read. Line: p < 0.0042 and the same sign in both halves.
+| Horizon | Days (first to last) | Graded, BTC + ETH | R | p | R, first / second half | BTC, ETH | Above zero | Sign matched the move | Up moves | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 4h | 723 (26 Jan 2024 to 11 Dec 2026) | 723 + 578 | +0.004 | 0.9031 | -0.004 / +0.013 | +0.006, +0.003 | 54.4% | 51.3% | 45.4% | not passed |
+| 24h | 722 (26 Jan 2024 to 10 Dec 2026) | 722 + 577 | +0.039 | 0.2474 | +0.019 / +0.038 | +0.062, +0.016 | 54.4% | 50.9% | 52.0% | not passed |
+What it can and cannot say: with this many days only a correlation of roughly 0.11 or more in size would have passed, so
+a weaker relation is not ruled out; nothing here points to one.
+
+**The other five were not graded** (the reader printed only this; the same counts came from the box through stdin at 07:36 UTC):
+`book` 27 days, due 13 Feb 2027; `candle_forecast` 28, due 12 Feb 2027; `lsratio` 60, due 11 Jan 2027; `liq` 38 event
+days of 60, about 17 Jan 2027 at the pace so far; `news` 27, due 13 Feb 2027 (but see fault 2).
+
+**Fault 1, the 15m forecasts that are missing. Checked again: the cause is the folder Mind 15 reads, not a late
+forecast.** The registration says the forecast file is written 4 to 5 minutes after the close. That is true only of the
+copy in the web folder, the one Mind 15 is set to read (`ENGINE15_KRONOS=/var/www/aitrading`, HANDOFF.md:146; read at
+`engine15/livefeeds.py:222`). The forecast job writes its own `/data/aitrading/forecast/out/forecasts.json` right after
+making the forecast and copies it to the web folder at most once in 5 minutes (`PUSH_GAP = 300`, the job's
+`fj/config.py:119`). Over 750 closes since 4 Dec: own file written 48 s after the close (middle value; 61 s at the 95th
+percentile), Mind 15's live reads at 99 s (92 to 118), web copy at 177 s (30 to 350). The own file was ready before the step 750
+times of 750; the web copy 199 times, and whether it was ready explains 747 of the 750 recorded or missing forecasts.
+`livefeeds.kronos` then rightly drops the older one (`livefeeds.py:230-234`). Recorded since 17 Nov: 26% of the 15m
+forecasts. The 1h forecast at the 4-hour marks is the fresh one only 32% of the time; otherwise the graded value is
+the one made an hour earlier, carried forward as registered.
+- Fix, least invasive (proposed, not built): nothing is lost today, the job's ledger holds every forecast with its
+  `origin_t` and `generated_utc`. A small recorder outside `engine15/` (for example `tools/server/forecast_keeper.py` on a
+  timer of its own, like `state_copies.py`) reads only the ledger's new lines and appends `origin_t`, timeframe,
+  `generated_utc`, the time it saw the line, the median end and the share of paths up for BTC and ETH to a file of Mind
+  15's own. No reading file, no cache rebuild, no engine restart, and H174's graded number stays what it is.
+- Fix of the cause (owner's word; better after `candle_forecast` is read): set `ENGINE15_KRONOS` to
+  `/data/aitrading/forecast/out`. One setting and one restart, no code and no cache rebuild. It changes the recorded
+  forecasts (nearly all fresh) and the news file's timing from that moment, so before the read it would mix two
+  versions of the graded number; it also ties Mind 15 to another session's private folder, so that session must agree.
+
+**Fault 2, the news tag.** `engine15/livefeeds.py:290-291` reads `it.get("coins")` and gives an untagged headline half
+weight. None of the 164 rows in today's `news.json` has `coins`; all have `assets` and `group` (the feed's rows changed
+on 16 Nov with its market feeds, the job's `fj/news.py:96-101`). So every headline gets 0.5: BTC's and ETH's scores
+are equal in every row since 16 Nov but one (10 Dec, two reads seconds apart), and oil, gold and currency headlines
+were 62% of the weight at this check. `news_heat` at 1.0 in about two thirds of the rows is partly older: it was 48% before
+the change. Metals and index list `news` among their voting cards, but the live step reads no news for them
+(`engine15/live.py:636-638`), so it is silent there and this fault reaches no vote.
+- Fix: `research/out/h174_silent_cards/fix_news_tag.patch` (`git apply`; with its test; NOT applied). A headline that
+  names the coin counts 1.0, a crypto headline that names none 0.5, everything else 0, in both row shapes.
+- Consequences. `livefeeds.py` is one of the reading cache's files (`engine15/evcache.py:176`), so the deploy rebuilds the
+  cache for about 15 minutes: the book ages, exits wait, and past 30 minutes the vault stops joining. The recorded `news_score` and
+  `news_heat` mean something else from that moment, and the rows before it cannot be recomputed. H174's `news` read
+  would then have to be registered again with its 90 days counted from the fix; left alone, the read on 13 Feb 2027
+  grades a score that is mostly not about the coin.
+
+**Deviations.** None from the rule. Choices the registration left open, written in the reader before the read: the rows
+of 5 to 10 Nov filled in from the ledger are not graded; with an odd number of days the middle one is in the second
+half; a read takes every graded day up to the run; the line is 0.05 / 12 = 0.004167 itself.
+
+## H173. Oil is the weakest market: which cards push WTI and Brent the wrong way, and does taking out their standing lean help? (registered 12 Dec 2026, 07:30 UTC, before any H173 number was computed)
+
+**Why.** The page's learning panel says energy was right on 45.7% of 5,670 decided calls in 30 days and 37.9% in 7 days,
+the weakest group. Since 20 Nov the live Lead on oil leaned mildly UP almost every day (daily means about +0.5 to +3.3
+points) while WTI fell from 83.6 to 77.0 and Brent from 89.9 to 82.7. The owner, asked today, approved the task ("B": all
+ten; this one: "Oil is the weakest market: 46% right over 30 days. Find which cards mislead it.").
+
+**Seen before this was written (disclosure).** (1) The 3 Dec diagnosis (research/out/diag_metals_oil/): live, the Support
+and resistance card (`levels`) leaned up on 100% of oil rows and the WTI-Brent curve card (`oilspread`) down on 100%.
+(2) H133's description of oil up to 30 Nov 2026, which already ran the change of part 2: in history `levels` leaned up
+on 98% of oil sessions (median +17 points); centred, every trail setup went from -52.4R to -98.0R, the all-call right
+rate from 51.07% to 49.47% (first half) and 50.45% to 49.86% (second half), and calls of 5 points or more nearly
+vanished. So part 2 is expected to FAIL. It is registered all the same, because it is the first suspect and the fix that
+went live on BTC and ETH, and because H133 only described it: no clustered ranges, contract switches left in, and no
+forward days. (3) Of today's numbers only the two facts in "Why" and the first and last WTI rows of the slim file. No
+H173 number exists.
+
+**Data.** LIVE AS PUBLISHED: research/out/weekly_miss_20261212/slim.jsonl.gz, every journal entry 10 Nov to 12 Dec 2026
+(each card's pull in Lead points, its trust, its own up and down odds). The page's `learning` grades odds RECOMPUTED by
+today's mind, so its 45.7% is not expected to be reproduced from the published calls; both are shown and named.
+HISTORY: the engine's own readings and weekly fits for the energy group replayed on the laptop from the 12 Dec server
+backup's bars and source files (the box's reading cache is not on the laptop, so it is rebuilt by the engine's own code;
+the rebuild is checked against H133's energy figures before anything is read). Grade: the engine's own (first touch of
+1.5 x the 1-hour ATR within 96 bars; "decided" = up or down), and beside it the sign of the move 96 bars later.
+Contract switches are not adjusted in the bars (engine15/rolls.py): a call is LEFT OUT when the call's bar or the bar
+that grades it is within 1 business day of a seen or forecast switch (`rolls.near_switch`); the figures with those calls
+left in are shown beside, deciding nothing.
+Segments, fixed now: first half 1 Jan 2020 to 7 Jun 2023, second half 8 Jun 2023 to 9 Nov 2026 (H133's cut), forward
+10 Nov to 12 Dec 2026 (the engine's live days). Overlapping 15-minute calls are not independent: every range is a 90%
+bootstrap range over whole calendar weeks (history) or whole UTC days (the forward days), 2,000 draws, seed 173.
+
+**Part 1, descriptive (nothing passes).** For WTI and Brent, each of the eleven voting cards of the energy group
+(`voting_for("energy")`), and every other card that had any trust live:
+- live as published: mean pull in Lead points, share of steps it pulled up, mean trust, and how often the card's own
+  lean (its up odds minus its down odds) had the right sign, by week and in two halves of the forward days;
+- history (the replay): mean lean, share of sessions leaning up, the standing part of the lean (the up-minus-down
+  weights times the training-average readings, the amount centring removes), mean trust, the right rate of its own
+  sign in each half and in the forward days, and the Lead's all-call right rate with that one card left out of the mix
+  (trust not relearned);
+- the Lead itself: mean, share of steps up, right rate, for up calls and down calls apart, each segment.
+Reading lines, fixed now. "A standing lean" = a card whose own lean is on one side on at least 90% of sessions in the
+first half, the second half and the forward days alike. "Misleads oil, and stable" = its own-sign right rate is below
+50% with the top of the range below 50% in BOTH halves and its point figure below 50% in the forward days. A card that
+is below 50% in the forward days only is "wrong lately, not stable": the forward days are one fall of one market
+(about 8%), which is one event and not thirty.
+
+**Part 2, the one change judged: the centred Lead on energy** (what CFG["centred_prior_groups"] = ("crypto", "energy")
+would do; `model.centre_intercepts` at every weekly refit on that refit's own training average, trust learned on the
+centred cards' own calls, the mixing unchanged; exactly H133's variant). Compared with the Lead as it is.
+Costs: the right rate has none; the book is the trail Setups rule per market (`h130.book`, H133's book) with the
+engine's own cost a side for WTI and Brent, in R.
+PASS only if ALL of these hold, in the first half AND in the second half:
+1. the centred Lead's all-call right rate (decided calls, WTI and Brent pooled, switch calls left out) is above the
+   uncentred one, and the 90% week-bootstrap range of the paired difference (centred minus as-is, the same calls) is
+   wholly above zero;
+2. the trail Setups book's summed R on the centred Lead is not below its summed R on the Lead as it is.
+Otherwise "not shown to help". The forward days (centred replayed beside the Lead as it is, and the published calls)
+are shown beside and decide nothing. A pass would be a reason to ASK the owner, not a change: nothing in engine15/ is
+touched, nothing live changes, and a pass would not be a proven edge (history looked at many times; one principled
+change, its direction already seen in H133).
+
+**Not done.** No other fix is tried or tuned here (leaving `levels` out, a cap, a filter): the leave-one-out column of
+part 1 is a description, and any change it suggests is a new hypothesis, registered first.
+
+### H173 results (12 Dec 2026; research/h173_oil_cards.py, research/out/h173_oil_cards/; laptop)
+
+The rebuilt readings and fits give H133's oil figures back exactly (calls, right rates, setups, summed R, both Leads).
+
+**Part 1.** Right rates are each card's own sign, WTI and Brent pooled, switch calls out; first half / second half / forward.
+"Misleads oil, and stable": **no card**, pooled or on either market. Lowest in history: `regime` 48.5% (46.4-50.5) / 49.8% /
+55.7%, `mavg` 48.7% (47.0-50.4) / 50.4% / 58.3%; highest: `levels` 53.2% / 50.7% / 51.1%. "A standing lean": **`levels`
+only**, up on 95% / 100% / 100% of sessions, its standing part +16.7 / +16.9 / +13.9 points. It scores best because it always
+says up (oil went up first 51.8% / 50.7% / 51.1%), and the Lead without it is right less often in both halves (-1.86 points,
+-3.44 to -0.39; -0.71, -2.57 to +1.05). `oilspread` leans down on 100% of forward sessions but was split even in history
+(standing part about 0.3 points): today's curve, not a built-in lean. "Wrong lately, not stable": `oilspread` (48.9%
+replayed, 50.4% as published) and `kama` on WTI alone. The Lead itself: 51.2% (49.8-52.7) / 50.6% (49.1-52.2) / 49.5%
+(41.5-57.9): no better than always saying up.
+
+**Part 2.** 1. The centred Lead's right rate minus the Lead as it is: first half **-1.87 points (-3.34 to -0.44)**, second half
+**-0.27 (-1.82 to +1.21)**: fails in both. 2. The trail Setups book: first half +31.2R -> +7.9R, second half -85.5R -> -107.8R:
+fails in both. **Verdict: "not shown to help".** Forward, deciding nothing: +1.89 points (-8.95 to +11.99); the book is the same on
+both Leads (+5.7R, 43 setups), because all 43 were forced entries whose side the trend chose, not the Lead.
+
+**The page's 45.7%** (found after the first run, description only). The same sum here is 46.0% of 5,670. Its "30 days" is 2,880
+stored sessions, which for oil reaches back to 23 Oct: 2,080 of the calls are older than the engine's first oil call (11 Nov)
+and were 40.6% right; those since, 49.1%. As published: 49.1% of 3,543 (switch calls out: 50.2%, 42.2-59.1).
+
+Deviations: the forward days' two halves are cut at 26 Nov (not registered; fixed before any result); the reading lines are
+read pooled with each market beside, silent sessions counted; the published odds are rounded to three decimals; published oil
+calls start 11 Nov, not 10 Nov. Nothing live changes and nothing is proposed. History looked at many times; not a proven edge.
+
+## H172. A confidence dial: shrink the Lead while the engine's recent strong calls were graded wrong more often than right (registered 12 Dec 2026, 07:30 UTC, before any H172 code existed or any H172 number, on history or live, was computed)
+
+**Why.** research/out/weekly_miss_20261212/report.md: after the 5 Dec low the Lead stayed short through a 23% bounce,
+and into those days its strong calls went from about 90% right to 22% (BTC). The owner, 12 Dec 2026, approved the task
+described to him as "Confidence dial: if its recent 'sure' calls were wrong, it trusts itself less. Paper copy first."
+
+**Known before registering.** That report (the motivating episode, 5 to 9 Dec, lies AFTER the history span below, so
+history does not contain it); H150 (strong calls of the centred Lead right 53.91% / 55.90% by halves, holdout 51.90%);
+H133 (the centred trail book: every setup -12.6R on 30 Nov's span); H113 (the Lead turns slowly after a capitulation
+low); H145 (shorts lose on history). The constants below were reasoned by hand on the report's rough account of 5 to 9
+Dec (a two-day memory makes the dial about 0.7 on 8 Dec and 0.5 on 9 Dec there); no dial was run on any bar. Whether
+wrong strong calls are followed by more wrong ones on history is NOT known; if they are not, the dial only removes
+trades at random.
+
+**How it differs from what exists.** The trust learner (model.trust_path, leanprep.trust_tail; H42, H43, H132, H156)
+moves say BETWEEN cards on every graded call's log-loss with a 10-day half-life; the mixed Lead keeps its full size
+whichever card holds the say. H108 (`m_regime_trust`) keeps that same card trust per regime bucket. H109 (`b_learn`)
+picks an EXIT rule by the entry's market state; H110 (`a_alloc`) splits a wallet between books. H150 / H153 ask
+whether the Lead's strong calls are skill, once, over years. The weekly "overconfident" alarm (telegram_notify) only
+tells the owner, after two weeks. None of them changes the SIZE of the mixed Lead from the Lead's own recent strong
+calls. H172 does only that: one number k per coin, 0.25 to 1, multiplying the Lead after the mixing.
+
+**The Lead.** The centred Lead of BTCUSDT and ETHUSDT (the live one since v5.2.17), built as H133 builds it
+(research/h133_centred_prior.py: the weekly fits, `centred_probs`, `odds_of`). Lead = (P(up) - P(down)) x 100.
+
+**The primary rule (every constant fixed now).** Per coin, at each 15-minute close s:
+- A **strong call** is a session whose centred Lead (before any dial) is at or beyond 5 points either way. The dial
+  always grades the UNDIALLED Lead, so it can come back while it is down.
+- Overlap: a run of strong calls is one opinion, not hundreds. Only **one call a UTC day** is counted for a coin: the
+  first strong call of that day (by the bar's open time).
+- Its **grade** is the engine's own (labels.triple_barrier: 1.5 x the 1-hour ATR14, 96 sessions). It is used only from
+  session t = call + res on, the bar at which the grader knows it (never earlier). A call graded NEITHER counts for
+  nothing. Right = the call's side is the grade.
+- **Time-decayed score.** R(s) = the sum, over this coin's counted calls graded right and known by s, of
+  0.5 ^ ((s - t) / 192) (a two-day half-life); W(s) the same for those graded wrong.
+- **The dial.** k(s) = 1 when R + W < 2.0 (too little recent evidence) or W <= R; otherwise
+  k = max(0.25, 2 x R / (R + W)). So k falls below 1 only while the recent counted calls were wrong more often than
+  right, and returns as right ones arrive or the wrong ones age out.
+- **The dialled odds.** Lead' = k x Lead: P(up)' = P(up) - (1 - k) x Lead / 2, P(down)' = P(down) + (1 - k) x Lead / 2
+  (in probability units), P(neither) unchanged. Nothing else of the engine changes.
+
+**Two variants, description only (they decide nothing, whatever they show).** A "pair": the same rule with R and W
+summed over both coins' counted calls (one k for the pair). B "slow": the primary with a five-day half-life (480).
+
+**The books.** The trail Setups rule (`b_trail_setups`, {"trail": True, "early": True}; shadows.run through
+h130.book, as H133) on BTC and ETH: BASE on the centred Lead, DIAL on the dialled one. Costs as the engine charges
+(shadows.asset_cfg); every setup in its own R. Members' joined longs = long setups whose opening Lead, as that book
+carries it (the dialled one in DIAL), is at least 5.0 (BTC) / 3.0 (ETH).
+
+**The span.** Each coin from its first session with odds to **2026-11-24 04:30 UTC**, the last row of the only
+evidence store on the laptop (the earlier studies ran on the server to 30 Nov; this one may not reach the server, so
+six days are missing and that is said in the report). Halves as H133: by entry time, first half before 2023-06-08,
+second from then; holdout from 2025-11-11, printed, decides nothing. Reproduction check: BASE's trades against H133's
+committed `trades_centred_*.csv` (entries before the span's end, same entry bar and side). Under 99% matched = "not
+H133's Lead" and no verdict is read.
+
+**Pass condition (the primary rule only; all four).**
+1. DIAL's total R (every setup, both coins) is above BASE's in the first half AND in the second half.
+2. Paired by UTC calendar week of the exit (both coins summed): d = DIAL - BASE. In 10,000 resamples of the weeks
+   (with replacement, seed 20261212172) the mean d is at or below zero in at most 5%.
+3. DIAL's worst fall (h126.fall_r, exit order, both coins) is no deeper than BASE's by more than 3.0R.
+4. DIAL's joined longs total R is not more than 3.0R below BASE's in either half (the members' side is not hurt).
+Pass = **"helped on history"**. Anything else = **"not shown to help"**, said point by point. Never "proven": history
+has been read many times, and the centring rule and the trail rule were both chosen with it in view.
+Description beside it: the share of sessions with k below 1; the counted calls' hit rate when made at k below 1
+against at k = 1 (the premise itself); each coin; both variants; the holdout; trade counts.
+Code: research/h172_confidence_dial.py (written after this registration), run on the laptop.
+
+**The paper copy, whatever history says (owner: "Paper copy first").** A shadow mind `m_dial_trail`, the twin of
+`m_centred_trail`: that mind's odds (centred_mind.odds, the cap as live) with the primary dial applied per coin, the
+same trail rule, BTC and ETH, $10,000 each. The dial is recomputed every step from the mind's own 12,000-row window
+(62 half-lives; no state of its own beyond its book). It starts flat at its first live bar, writes only its own keys
+in data/shadow_state.json and never reaches the page's Setups, the signals or the vault. NOT passed, paper only.
+**Forward reading rule.** No verdict before BOTH `m_dial_trail` and `m_centred_trail` have 30 closed trades from the
+dial mind's first bar, or 12 Jun 2027 ("too few to read" then; if the dial never went below 1, "the dial has not
+acted", which is an answer). Verdict as H156: per UTC day d = DIAL's summed R on trades closed that day - CENTRED's;
+the 90% range of the mean daily d (mean +/- 1.645 x sd / sqrt(n)): "the dial is ahead" (low end above zero), "behind"
+(high end below zero), else "no difference shown". It changes nothing by itself; a dial on the live Lead is a new
+engine version on the owner's word.
+
+### H172 results on history (12 Dec 2026, run on the laptop; `research/h172_confidence_dial.py`; `research/out/h172_confidence_dial/report.md` + `results.json`; span to 2026-11-24 04:30 UTC)
+
+**Verdict by the registered rule: "not shown to help"** (one of the four pass conditions holds). Reproduction: BASE's 3,758
+trades are H133's, 100% matched on entry bar and side.
+1. Total R above BASE in both halves: **no.** h1 +4.7R against +16.7R; h2 -17.7R against -30.4R.
+2. Paired weeks at most 5% at or below zero: **no.** 49.3% (356 weeks, 63 differ; +0.8R in all).
+3. Worst fall not deeper by more than 3R: **yes.** -82.8R against -92.0R.
+4. Joined longs not more than 3R below BASE in either half: **no.** h1 +24.1R against +28.0R; h2 +42.0R against +44.5R.
+
+All setups: DIAL -12.9R (3,734 trades), BASE -13.7R (3,758); holdout +4.9R against +2.7R. The premise is not shown: counted
+calls made with the dial below 1 were right 50.6% (233) against 53.8% (2,303) at 1, a gap of -3.2 points with a 90% range
+of -9.6 to +3.2; h1 48.0% against 55.0%, h2 58.9% against 52.4%. The dial was below 1 on 10.2% (BTC) / 12.0% (ETH) of
+sessions. Variants, description only: pair -1.6R; slow +14.8R (holdout -3.1R, behind BASE).
+The paper copy `m_dial_trail` is built as registered whatever this says (`engine15/dial_mind.py`, `shadows.MINDS`): NOT
+passed, paper only; it starts flat at its first live bar once deployed.
+
 ## H171. Rally fire drill: what a sudden strong rise has cost the live books on all eight markets together (registered 12 Dec 2026, 07:30 UTC, before any H171 number was computed; descriptive, no verdict)
 
 **Why.** The owner, 12 Dec 2026 ("B": all ten tasks). The forward profit comes almost only from shorts (the best paper
@@ -10311,3 +10654,28 @@ were added after the first read. (5) The alarm was read at fixed 1- and 7-day ho
 **Shaky.** S, E and X are hindsight; X is dominated by 2020-21 on BTC, ETH and oil (BTC's +23% of December is not a "swing"
 rally); falls are read at closes only; no range or significance test; the live books learn over 240 days, the replay
 over the whole past.
+
+## H175. The news card, counted again from its fix: does the news score of BTC's and ETH's own headlines say anything about the next 4 and 24 hours? (registered 12 Dec 2026, before the fix was live and before any reading of the fixed score existed)
+
+**Why.** H174's audit, fault 2: since 16 Nov 2026 the news feed's rows carry `assets` and `group`, not `coins`, and
+`livefeeds.news` still looked for `coins`. Every headline of every market counted at half weight for both coins, so the
+recorded `news_score` was mostly about oil, gold, shares and the yen, and the same for BTC and ETH. The owner, 12 Dec
+2026, asked to choose between fixing it now (with the count started again) and leaving it: "C" (the fix, and H176).
+
+**The fix (think15-v5.2.23).** A headline that names the coin (`assets`) counts fully, whatever its group; a headline
+of the group "Crypto" that names no market counts half; any other headline does not count. Rows with the old `coins`
+key count as they always did. The word lists, the 12-hour window, the half-life and the card's "no vote" are unchanged.
+
+**What replaces what.** H174's read of `news` is withdrawn UNREAD: no correlation, hit rate or return was ever computed
+on the old score, and none will be. This read takes its place among H174's 12 tests, so the line does not change.
+
+**The read.** Everything as H174 registered it for `news` (reading `news_score` as the step recorded it, BTCUSDT and
+ETHUSDT, the 4-hour marks and the 00:00 UTC close, returns that start one bar after the reading, the mean rank
+correlation, whole-day permutations, p < 0.05 / 12 = 0.0042 AND the same sign in both halves, either sign), with one
+change: only closes from **13 Dec 2026 00:00 UTC** on are graded. If the fix goes live later than that, the first 00:00
+UTC close after it counts instead, and the date is corrected here before any read. Minimum **90 UTC days** with a graded
+24h observation: about **13 Mar 2027**. Read once by `research/h174_silent_cards.py`; if it does not pass, one second and
+last read at 180 days and half the line.
+
+**What follows.** As H174: a pass is a reason to ASK the owner about a paper mind, nothing else. No pass: the card keeps
+no say. Nothing here is or can become a proven edge.

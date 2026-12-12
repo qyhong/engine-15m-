@@ -17,15 +17,18 @@ ESTATE = os.environ.get("ENGINE15_ESTATE", os.path.join(os.path.dirname(ROOT), "
 LIBRARY_JSON = os.path.join(ESTATE, "research", "local", "library", "strategy_library.json")
 
 # Said once in the journal (each market group's next entry) after "version" changes (live.step_group).
-VERSION_NOTE = ("think15-v5.2.21: adds six paper books and one card outside the market groups (owner, 10 Dec 2026: 'put it up "
-                "at the page also'; 'Identify what regime they are at'): the FX majors EURUSD, GBPUSD, AUDUSD, USDCAD, "
-                "USDCHF, NZDUSD on the main rule under USDJPY's settings (H167; history, H166, says they lose) and their "
-                "regime card with a 0-100 score and a graded record (H168). A process of their own (engine15/fx_majors.py), "
-                "their own file out/live/fx_majors.json. NOT passed, paper only. Nothing in this market group's rules, "
-                "readings or books changed.")
+VERSION_NOTE = ("think15-v5.2.23: the news card of BTC and ETH reads the feed's tags again (owner, 12 Dec 2026: 'C'). Since 16 "
+                "Nov 2026 it had counted every market's headlines at half weight for both coins. The card has no vote: no "
+                "odds, no trade and no book change. Its 90-day count starts again (H175).")
 
 CFG = {
-    "version": "think15-v5.2.21",     # v5.2.21 (10 Dec 2026): adds the six FX majors as paper books of their own and
+    "version": "think15-v5.2.23",     # v5.2.23 (12 Dec 2026; owner: "C"): livefeeds.news reads "assets" and "group" (the
+                                      #   feed dropped "coins" on 16 Nov). The news card has no vote: nothing else changes.
+                                      # v5.2.22 (12 Dec 2026; owner: "B", the ten tasks): the paper mind m_dial_trail
+                                      #   (H172, dial_mind.py), p8_fvg retired (H13), report_card.py (published hit rates,
+                                      #   sides, real bets), journal_files.py (old days packed). Changes nothing live: no
+                                      #   constant, no reading, no book the page's Setups, the signals or the vault read.
+                                      # v5.2.21 (10 Dec 2026): adds the six FX majors as paper books of their own and
                                       #   their regime card (H167, H168; owner: "put it up at the page also", "Identify
                                       #   what regime they are at"): engine15/fx_majors.py and fx_regime.py, a separate
                                       #   process and file (out/live/fx_majors.json), constants in CFG["fx_majors"] at
