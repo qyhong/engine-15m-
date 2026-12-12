@@ -933,6 +933,10 @@
 "zh-TW": "Comex 黃金收在 [[1]]，下跌 [[0]]",
 "zh-CN": "Comex 黄金收在 [[1]]，下跌 [[0]]"
 },
+"Confidence-dial mind (H172): the centred trail rule on [[0]] and [[1]], its Lead turned down while its recent strong calls were mostly wrong": {
+"zh-TW": "信心調節心智（H172）：在 [[0]] 和 [[1]] 上採用居中的移動停損規則，當近期的強烈判斷多數錯誤時，調低其領先值",
+"zh-CN": "信心调节心智（H172）：在 [[0]] 和 [[1]] 上采用居中的移动止损规则，当近期的强烈判断多数错误时，调低其领先值"
+},
 "Confluence": {
 "zh-TW": "共振",
 "zh-CN": "共振"
