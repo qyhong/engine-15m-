@@ -27,7 +27,7 @@ at or above the 10th on both. The members trade about 75 times a year, so the fi
 
 The fall from the best point (advice item 1, docs/RISK_RECOMMENDATIONS_20261208.md; 8 Dec 2026): drawdown_update sums
 the copy's joined trades' R in close order (each trade counted once, marked "dd" in "settled") and keeps only the running
-sum, its peak (from 0 at the start of the watch), the count and the level reached ("dd" in the state). Cards, each once
+sum, its peak (from 0 at the start of the watch), the worst fall, the count and the level reached ("dd" in the state). Cards, each once
 per crossing: DD_WARN (15R) below the best, DD_TRIP (20R: the proposed vault breaker, docs/MAX_DD_BREAKER_PROPOSAL.md,
 would trip now), and "recovered" when the fall is back under DD_BACK (10R) after either. A jump past both in one check
 sends the 20R card only. Paper copy only, never the members' real results; the breaker itself is not built here (it
@@ -175,11 +175,12 @@ def update(prev, setups, feed, bands, now_utc=None):
 
 def drawdown_update(st):
     """-> card or None. Counts the copy's joined settled trades not counted yet (close order) into st["dd"]: running
-    sum of R, its peak (from 0) and the level reached (0, DD_WARN or DD_TRIP). One card per crossing; read only."""
+    sum of R, its peak (from 0), the worst fall and the level reached (0, DD_WARN or DD_TRIP). One card per crossing; read only."""
     if not isinstance(st, dict):
         return None
     d = st.get("dd") if isinstance(st.get("dd"), dict) else {}
     d = st["dd"] = {"cum": float(d.get("cum", 0.0)), "peak": float(d.get("peak", 0.0)), "n": int(d.get("n", 0)),
+                    "worst": float(d.get("worst", 0.0)),         # the deepest fall so far, in R (H164 Part B reads it)
                     "level": d.get("level", 0) if d.get("level") in (0, DD_WARN, DD_TRIP) else 0}
     new = sorted((x for x in st.get("settled", []) if x.get("joined") and not x.get("dd")
                   and isinstance(x.get("r"), (int, float))),
@@ -191,6 +192,7 @@ def drawdown_update(st):
         d["peak"] = max(d["peak"], d["cum"])
         d["n"] += 1
         worst = max(worst, d["peak"] - d["cum"])
+    d["worst"] = round(max(d["worst"], worst), 4)
     fall = d["peak"] - d["cum"]
     nums = (fall, d["peak"], d["cum"], d["n"])
     if d["level"] != DD_TRIP and worst >= DD_TRIP:

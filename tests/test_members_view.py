@@ -123,7 +123,18 @@ def test_fall_warns_at_15r_then_trips_at_20r_each_once():
     assert len(cards) == 1 and "20R breaker would trip now" in cards[0] and st["dd"]["level"] == 20.0
     st, cards = _fall_run([-2.0, 3.0, -3.0], st)        # deeper, bouncing, never back under 10R: no repeat
     assert cards == []
-    assert st["dd"]["n"] == 26 and set(st["dd"]) == {"cum", "peak", "n", "level"}
+    assert st["dd"]["n"] == 26 and set(st["dd"]) == {"cum", "peak", "n", "level", "worst"}
+    assert st["dd"]["worst"] == 22.0                     # the deepest point, best +3 to -19
+
+
+def test_the_worst_fall_is_kept_after_the_fall_is_won_back_and_by_a_state_without_it():
+    st, _ = _fall_run([2.0, -5.0])
+    st, _ = _fall_run([9.0], st)                         # a new best: nothing below it now
+    assert st["dd"]["worst"] == 5.0 and st["dd"]["peak"] == st["dd"]["cum"] == 6.0
+    st, _ = _fall_run([-3.0], st)
+    assert st["dd"]["worst"] == 5.0
+    old = {"settled": [], "dd": {"cum": 0.0, "peak": 0.0, "n": 0, "level": 0}}      # as the server holds it on 12 Dec 2026
+    assert mv.drawdown_update(old) is None and old["dd"]["worst"] == 0.0
 
 
 def test_fall_recovers_under_10r_and_can_warn_again():

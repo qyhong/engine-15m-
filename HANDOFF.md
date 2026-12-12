@@ -574,11 +574,10 @@ See the task tables and the dated status notes at the end of `docs/CHARTER.md`.
   laptop copy (add `--only H154,H155` after the `-`). Before its date a read prints only "not due (N of M), about DATE".
   H160's placebo draws are a script of their own, `research/h160_placebo_forward.py` (`--gate` any time; `--study H84
   --out DIR` is refused before its date). H164 Part A reads `research/out/h164_wallet_bands.json` (history only, written
-  12 Dec 2026): it must be on the box on 1 Jun 2027. **Data gaps to close in the engine:** (1) H164 Part B:
-  `members_view.drawdown_update` keeps the running sum and the peak, not the worst fall, and `settled` keeps 300 setups
-  (full about May 2027), so the year's worst fall is lost by 8 Dec 2027 unless `dd["worst"]` is kept from now; the reader
-  already reads that key. (2) H155: the day of the 20th decision held back by the monthly band is not kept (the reader
-  reads `twin.reason_days` if it ever is). (3) H154: the worst fall is one running number, so run the read on its day.
+  12 Dec 2026): it must be on the box on 1 Jun 2027. **Data gaps found by writing them:** (1) H164 Part B: the year's worst fall, kept since
+  v5.2.22 as `dd["worst"]` (nothing had been counted before it). (2) H155: the day of each held-back decision, kept since
+  v5.2.22 as `twin.reason_days` (0 of 20 before it). (3) Open, H154: the worst fall is one running number, so run that
+  read on its own day.
 - **Bars note (15 Nov 2026):** `data.load("BTCUSDT"/"ETHUSDT")` returns Binance SPOT 15m bars (the stored bar matches the
   spot kline exactly); funding comes from the USD-M perpetual. The perpetual's own klines are fetched by
   `sources/cryptox.py` for the spot-vs-perp card.
