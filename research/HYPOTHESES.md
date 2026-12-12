@@ -10385,3 +10385,30 @@ change, its direction already seen in H133).
 
 **Not done.** No other fix is tried or tuned here (leaving `levels` out, a cap, a filter): the leave-one-out column of
 part 1 is a description, and any change it suggests is a new hypothesis, registered first.
+
+### H173 results (12 Dec 2026; research/h173_oil_cards.py, research/out/h173_oil_cards/; laptop)
+
+The rebuilt readings and fits give H133's oil figures back exactly (calls, right rates, setups, summed R, both Leads).
+
+**Part 1.** Right rates are each card's own sign, WTI and Brent pooled, switch calls out; first half / second half / forward.
+"Misleads oil, and stable": **no card**, pooled or on either market. Lowest in history: `regime` 48.5% (46.4-50.5) / 49.8% /
+55.7%, `mavg` 48.7% (47.0-50.4) / 50.4% / 58.3%; highest: `levels` 53.2% / 50.7% / 51.1%. "A standing lean": **`levels`
+only**, up on 95% / 100% / 100% of sessions, its standing part +16.7 / +16.9 / +13.9 points. It scores best because it always
+says up (oil went up first 51.8% / 50.7% / 51.1%), and the Lead without it is right less often in both halves (-1.86 points,
+-3.44 to -0.39; -0.71, -2.57 to +1.05). `oilspread` leans down on 100% of forward sessions but was split even in history
+(standing part about 0.3 points): today's curve, not a built-in lean. "Wrong lately, not stable": `oilspread` (48.9%
+replayed, 50.4% as published) and `kama` on WTI alone. The Lead itself: 51.2% (49.8-52.7) / 50.6% (49.1-52.2) / 49.5%
+(41.5-57.9): no better than always saying up.
+
+**Part 2.** 1. The centred Lead's right rate minus the Lead as it is: first half **-1.87 points (-3.34 to -0.44)**, second half
+**-0.27 (-1.82 to +1.21)**: fails in both. 2. The trail Setups book: first half +31.2R -> +7.9R, second half -85.5R -> -107.8R:
+fails in both. **Verdict: "not shown to help".** Forward, deciding nothing: +1.89 points (-8.95 to +11.99); the book is the same on
+both Leads (+5.7R, 43 setups), because all 43 were forced entries whose side the trend chose, not the Lead.
+
+**The page's 45.7%** (found after the first run, description only). The same sum here is 46.0% of 5,670. Its "30 days" is 2,880
+stored sessions, which for oil reaches back to 23 Oct: 2,080 of the calls are older than the engine's first oil call (11 Nov)
+and were 40.6% right; those since, 49.1%. As published: 49.1% of 3,543 (switch calls out: 50.2%, 42.2-59.1).
+
+Deviations: the forward days' two halves are cut at 26 Nov (not registered; fixed before any result); the reading lines are
+read pooled with each market beside, silent sessions counted; the published odds are rounded to three decimals; published oil
+calls start 11 Nov, not 10 Nov. Nothing live changes and nothing is proposed. History looked at many times; not a proven edge.
