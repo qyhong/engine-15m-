@@ -10654,3 +10654,28 @@ were added after the first read. (5) The alarm was read at fixed 1- and 7-day ho
 **Shaky.** S, E and X are hindsight; X is dominated by 2020-21 on BTC, ETH and oil (BTC's +23% of December is not a "swing"
 rally); falls are read at closes only; no range or significance test; the live books learn over 240 days, the replay
 over the whole past.
+
+## H175. The news card, counted again from its fix: does the news score of BTC's and ETH's own headlines say anything about the next 4 and 24 hours? (registered 12 Dec 2026, before the fix was live and before any reading of the fixed score existed)
+
+**Why.** H174's audit, fault 2: since 16 Nov 2026 the news feed's rows carry `assets` and `group`, not `coins`, and
+`livefeeds.news` still looked for `coins`. Every headline of every market counted at half weight for both coins, so the
+recorded `news_score` was mostly about oil, gold, shares and the yen, and the same for BTC and ETH. The owner, 12 Dec
+2026, asked to choose between fixing it now (with the count started again) and leaving it: "C" (the fix, and H176).
+
+**The fix (think15-v5.2.23).** A headline that names the coin (`assets`) counts fully, whatever its group; a headline
+of the group "Crypto" that names no market counts half; any other headline does not count. Rows with the old `coins`
+key count as they always did. The word lists, the 12-hour window, the half-life and the card's "no vote" are unchanged.
+
+**What replaces what.** H174's read of `news` is withdrawn UNREAD: no correlation, hit rate or return was ever computed
+on the old score, and none will be. This read takes its place among H174's 12 tests, so the line does not change.
+
+**The read.** Everything as H174 registered it for `news` (reading `news_score` as the step recorded it, BTCUSDT and
+ETHUSDT, the 4-hour marks and the 00:00 UTC close, returns that start one bar after the reading, the mean rank
+correlation, whole-day permutations, p < 0.05 / 12 = 0.0042 AND the same sign in both halves, either sign), with one
+change: only closes from **13 Dec 2026 00:00 UTC** on are graded. If the fix goes live later than that, the first 00:00
+UTC close after it counts instead, and the date is corrected here before any read. Minimum **90 UTC days** with a graded
+24h observation: about **13 Mar 2027**. Read once by `research/h174_silent_cards.py`; if it does not pass, one second and
+last read at 180 days and half the line.
+
+**What follows.** As H174: a pass is a reason to ASK the owner about a paper mind, nothing else. No pass: the card keeps
+no say. Nothing here is or can become a proven edge.

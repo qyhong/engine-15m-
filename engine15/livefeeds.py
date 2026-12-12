@@ -273,7 +273,8 @@ def score_headline(title):
 
 def news(asset, now_s=None, path=None):
     """-> (reads, items): a time-decayed score of the last 12 hours' headlines for this coin.
-    Headlines tagged with this coin count fully, untagged crypto headlines half, others not."""
+    Headlines tagged with this coin count fully, untagged crypto headlines half, others not (since v5.2.23 also on the
+    feed's rows since 16 Nov 2026, which carry "assets" and "group"; the score recorded in between mixed every market)."""
     now_s = now_s or time.time()
     coin = asset.replace("USDT", "")
     try:
@@ -287,8 +288,11 @@ def news(asset, now_s=None, path=None):
         age = now_s - it.get("t", 0)
         if not 0 <= age <= NEWS_WINDOW_S:
             continue
-        coins = it.get("coins") or []
-        w = 1.0 if coin in coins else 0.5 if not coins else 0.0
+        if "coins" in it:                                          # the feed's rows until 16 Nov 2026: crypto headlines only
+            tags, crypto = it["coins"] or [], True
+        else:                                                      # since then: page ids, and the feed's kind
+            tags, crypto = it.get("assets") or [], it.get("group") == "Crypto"
+        w = 1.0 if coin in tags or asset in tags else 0.5 if crypto and not tags else 0.0
         if w == 0.0:
             continue
         s = score_headline(it.get("title", ""))

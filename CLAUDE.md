@@ -73,9 +73,9 @@ or 10 Jun 2027.
 `m_centred_trail` with a confidence dial, its Lead turned down (never below a quarter) while its own recent strong calls
 were graded wrong more often than right. History says "not shown to help"; paper only, NOT passed, the same limits as
 the twins above. No verdict before 30 closed trades in both books, or 12 Jun 2027.
-The engine version is `CFG["version"]` in `engine15/config.py` (think15-v5.2.22 on 12 Dec 2026: `m_dial_trail`, `p8_fvg`
-retired, the report card and the packed journal, nothing live changes; v5.2.21: the six FX majors' paper books and
-regime card; v5.2.20, the same day: the v5.2.8 trail is off the six main books again,
+The engine version is `CFG["version"]` in `engine15/config.py` (think15-v5.2.23 on 12 Dec 2026: the news card
+reads the feed's tags again, H175, no vote; v5.2.22, the same day: `m_dial_trail`, `p8_fvg` retired, the report card and
+the packed journal, nothing live changes; v5.2.21: the six FX majors' paper books and regime card; v5.2.20, the same day: the v5.2.8 trail is off the six main books again,
 owner's decision after the b_trail second check); what each version changed
 is in `VERSION_NOTE` there and in THOUGHT_PROCESS.md "Now". It runs on the Singapore box, not on this laptop (HANDOFF.md).
 `out/live/scoreboard.json` judges every book on live trades only.

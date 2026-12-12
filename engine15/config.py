@@ -17,15 +17,14 @@ ESTATE = os.environ.get("ENGINE15_ESTATE", os.path.join(os.path.dirname(ROOT), "
 LIBRARY_JSON = os.path.join(ESTATE, "research", "local", "library", "strategy_library.json")
 
 # Said once in the journal (each market group's next entry) after "version" changes (live.step_group).
-VERSION_NOTE = ("think15-v5.2.22: nothing live changes in how the eight markets are read or traded. Adds the paper mind "
-                "m_dial_trail (H172: a confidence dial on the centred Lead of BTC and ETH; its history test says 'not shown "
-                "to help'; NOT passed, paper only; owner, 12 Dec 2026: 'B', 'Paper copy first'). Retires the paper book "
-                "p8_fvg (H13) from 12 Dec 2026 14:00 UTC. New on the page's files: hit rates of the odds as they were "
-                "published, longs and shorts scored apart, and how many separate bets the open trades are. Old journal "
-                "days are packed (gzip); every reader takes both forms.")
+VERSION_NOTE = ("think15-v5.2.23: the news card of BTC and ETH reads the feed's tags again (owner, 12 Dec 2026: 'C'). Since 16 "
+                "Nov 2026 it had counted every market's headlines at half weight for both coins. The card has no vote: no "
+                "odds, no trade and no book change. Its 90-day count starts again (H175).")
 
 CFG = {
-    "version": "think15-v5.2.22",     # v5.2.22 (12 Dec 2026; owner: "B", the ten tasks): the paper mind m_dial_trail
+    "version": "think15-v5.2.23",     # v5.2.23 (12 Dec 2026; owner: "C"): livefeeds.news reads "assets" and "group" (the
+                                      #   feed dropped "coins" on 16 Nov). The news card has no vote: nothing else changes.
+                                      # v5.2.22 (12 Dec 2026; owner: "B", the ten tasks): the paper mind m_dial_trail
                                       #   (H172, dial_mind.py), p8_fvg retired (H13), report_card.py (published hit rates,
                                       #   sides, real bets), journal_files.py (old days packed). Changes nothing live: no
                                       #   constant, no reading, no book the page's Setups, the signals or the vault read.

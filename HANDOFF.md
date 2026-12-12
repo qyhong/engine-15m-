@@ -9,13 +9,16 @@ Versions since v5.2.10 (one line each; the detail is in the sections below and i
 - v5.2.16 (7 Dec): BTC and ETH main books size by the stop and open no short just above a monthly average (H141 F1+F3).
 - v5.2.17 (8 Dec): BTC and ETH on the centred Lead (H133 swap; read on 8 Mar 2027).
 - v5.2.18 (8 Dec): the H152 paper shadow `m_old_lead_trail` (ETH on the old Lead); nothing live changes.
-- v5.2.22 (12 Dec; see `/data/mind15/DEPLOYED.json`): owner's ten tasks ("B"). The paper mind `m_dial_trail` (H172,
+- v5.2.23 (12 Dec; see `/data/mind15/DEPLOYED.json`): `livefeeds.news` reads the feed's `assets` and `group` (it looked
+  for `coins`, dropped on 16 Nov). No vote, nothing live changes; scores recorded 16 Nov to the deploy mixed every
+  market and are not graded. The count starts again on 13 Dec (H175, due about 13 Mar 2027). livefeeds.py signs the
+  reading cache, so its first step rebuilt it.
+- v5.2.22 (12 Dec; live 09:06 UTC): owner's ten tasks ("B"). The paper mind `m_dial_trail` (H172,
   `engine15/dial_mind.py`); `p8_fvg` retired from 14:00 UTC (early: 158 of H13's 200 trades;
   research/out/p8_postmortem.md); `engine15/report_card.py` (`learning.as_published` on the page, `sides` and `real_bets`
   in scoreboard.json; keeps `out/live/published_<group>.csv`); `engine15/journal_files.py` and the box timer
   `mind15-journal-pack` (02:39 UTC: days older than 14 are gzipped after a SHA-256 check; undo one day with `gunzip`);
-  the records the H155 and H164 reads need. Nothing live changes. Open: the news card reads a tag the feed dropped on
-  16 Nov (research/out/h174_silent_cards/fix_news_tag.patch, not applied: it restarts H174's news count; owner's call).
+  the records the H155 and H164 reads need. Nothing live changes.
 - v5.2.21 (10 Dec; live 16:19 UTC, FX timer installed 16:38 UTC): the six FX majors' paper books and regime card
   (H167, H168; `engine15/fx_majors.py`, a process of its own; section "FX majors" below). Nothing live changes.
 - v5.2.20 (10 Dec; see `/data/mind15/DEPLOYED.json` for whether it is live): the v5.2.8 trail comes off the six main books

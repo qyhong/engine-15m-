@@ -40,7 +40,7 @@ def _trail_as_in_v5_2_19(monkeypatch):
 
 
 def test_shipped_v5_2_20_no_trail_so_no_ft_has_nothing_to_drop(monkeypatch):
-    assert CFG["version"] == "think15-v5.2.22"
+    assert CFG["version"] == "think15-v5.2.23"
     monkeypatch.setitem(CFG, "trail_stop", ())                            # the values in engine15/config.py
     monkeypatch.setitem(CFG, "trail_wait_signal", ())                     # (live.asset_cfg reads the global CFG)
     for a in METALS:

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """h174_silent_cards -- H174's reader: do the six silent BTC/ETH cards say anything about the next 4 and 24 hours?
 READ ONLY. PAPER ONLY. The rule is research/HYPOTHESES.md, "## H174. The silent cards"; nothing is decided here.
+`news` is read under "## H175": the same rule, counted only from the close at which its score was fixed (NEWS_FROM).
 
 For every card it prints "recorded N days, due on DATE". The registered numbers (rank correlation, p-value, halves,
 hit rate) are computed and printed ONLY for a card that has reached its minimum and has not been read yet. A read is
@@ -30,6 +31,7 @@ COINS = ("BTCUSDT", "ETHUSDT")
 BAR, HOUR, DAY = 900000, 3600000, 86400000                  # ms
 HORIZONS = (("4h", 4 * HOUR), ("24h", 24 * HOUR))
 LIVE_FROM = int(pd.Timestamp("2026-11-10 13:00", tz="UTC").timestamp() * 1000)   # first row the live step wrote (bar open)
+NEWS_FROM = int(pd.Timestamp("2026-12-13 00:00", tz="UTC").timestamp() * 1000)   # H175: the first close graded since the tag fix
 DRAWS, SEED = 10000, 174
 TESTS = 12
 LINE = 0.05 / TESTS                                         # 0.0042
@@ -197,7 +199,8 @@ def live_readings(data_dir, coin, opens, now_ms):
     f = f[f.index >= LIVE_FROM].reindex(opens[opens >= LIVE_FROM])
     f["kr_ret_1h_raw"] = f["kr_ret_1h_raw"].ffill(limit=3)
     t4, t24 = marks(LIVE_FROM, now_ms, 4 * HOUR), marks(LIVE_FROM, now_ms, DAY)
-    return dict((card, {"4h": pick(f[CARDS[card][0]], t4), "24h": pick(f[CARDS[card][0]], t24)})
+    since = lambda card, t: t[t >= (NEWS_FROM if card == "news" else LIVE_FROM)]   # noqa: E731
+    return dict((card, {"4h": pick(f[CARDS[card][0]], since(card, t4)), "24h": pick(f[CARDS[card][0]], since(card, t24))})
                 for card in ("book", "candle_forecast", "news"))
 
 

@@ -121,7 +121,19 @@ def test_the_live_cards_start_with_the_step_and_carry_the_hourly_forecast_three_
     got = h.live_readings(str(tmp_path), "BTCUSDT", opens, mark + 5 * h.HOUR)
     assert got["candle_forecast"]["4h"][mark] == 0.02
     assert np.isnan(got["candle_forecast"]["4h"][mark + 4 * h.HOUR])
-    assert min(got["book"]["4h"]) == mark and got["news"]["4h"][mark] == 0.0
+    assert min(got["book"]["4h"]) == mark
+
+
+def test_the_news_card_counts_only_from_its_fix(tmp_path):
+    """H175: no score from before the tag fix is ever graded, the first one is the 00:00 UTC close of 13 Dec 2026."""
+    first = int(pd.Timestamp("2026-12-13 00:00", tz="UTC").timestamp() * 1000)
+    opens = np.arange(first - 2 * h.DAY, first + 2 * h.DAY, h.BAR, dtype="int64")
+    pd.DataFrame({"ts_ms": opens, "kr_ret_1h_raw": 0.01, "ob_imb_2": 0.1,
+                  "news_score": np.where(opens + h.BAR < first, 9.0, 0.2)}).to_csv(tmp_path / "live_btcusdt.csv", index=False)
+    got = h.live_readings(str(tmp_path), "BTCUSDT", opens, first + 2 * h.DAY)
+    for k in ("4h", "24h"):
+        assert min(got["news"][k]) == first and set(got["news"][k].values()) == {0.2}
+        assert min(t for t, v in got["book"][k].items() if v == 0.1) < first
 
 
 def test_end_to_end_on_a_made_up_data_folder(tmp_path, capsys):
@@ -144,4 +156,5 @@ def test_end_to_end_on_a_made_up_data_folder(tmp_path, capsys):
     out = capsys.readouterr().out
     assert "lsratio: recorded 37 days, due on 2027-02-01" in out   # 3 Nov (the first 24h change) to 9 Dec
     assert "book: recorded 29 days, due on 2027-02-09" in out      # 11 Nov to 9 Dec
+    assert "news: recorded 0 days, due on " in out                 # its count starts on 13 Dec (H175)
     assert "DUE" not in out and " p " not in out and "R " not in out
