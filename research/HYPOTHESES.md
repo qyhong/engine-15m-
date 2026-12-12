@@ -10679,3 +10679,79 @@ last read at 180 days and half the line.
 
 **What follows.** As H174: a pass is a reason to ASK the owner about a paper mind, nothing else. No pass: the card keeps
 no say. Nothing here is or can become a proven edge.
+
+## H176. The cross-market rally alarm: when one market jumps, halve the shorts still open on the other markets (registered 12 Dec 2026, 10:00 UTC, before any H176 code existed or any H176 number was computed)
+
+**Why.** The owner, 12 Dec 2026, yes to testing H171's first rule idea ("when one market jumps, shrink the down bets on the
+others"). H171 found that a sudden rally met short costs a book about 6% in about a day and that the loss is taken before
+that market's own alarm rings. So the only shorts an alarm can still help are those on the OTHER markets.
+
+**Disclosed, known before this was written (all of H171; the same agent writes this).** Setups books: short at S in 228 of
+405 sudden rallies, 86% lost, median -5.75%, of which -5.75% before the trigger and -0.46% after it. With 3+ markets in a
+sudden rally (115 episodes, 25 separate stretches) the group lost in 68%, median -2.46%, worst -8.84% (March 2020). The
+sudden no-hindsight alarm: 386 alarms with 7 days of bars after them (gold 77, silver 81, ETH 56, USDJPY 49, Brent 43,
+BTC 33, WTI 32, S&P 15); the alarm market's price went on in 57% of the next 7 days, median +0.80%; that market's own
+short lost a median 2.28% in them. Group: index -30.2%, largest fall -57.3% (Aug 2020 to Nov 2026), worst 30 days -15.7%;
+the worst months were mostly choppy. 7 of 8 Setups books lose over the history, so shrinking ANY bet tends to help: "better
+than doing nothing" is nearly empty, which is why the control below decides. H111 (halving the second trade of a pair, a
+same-side cap) was no better than halving at random, and the books are on the same side 5 or more at a time 77% of the
+time. H143 to H145 (a brake, a falling-market filter, a higher short bar) failed. The look at 10 Nov to 12 Dec 2026 (BTC
++23% from 5 Dec, the replayed group -7.0% in four days) is known too, and it is the reason the owner asked: **it stays
+out of the verdict; no bar from 9 Nov 2026 on is read in H176.** Not known: no change of any OTHER market's book after an
+alarm, and no halved or closed short, had been computed.
+
+**Books and bars (fixed now).** H171's eight Setups books (`b_trail_setups` on BTCUSDT and ETHUSDT, `b_targets` on the other
+six), H171's bars, odds and group index (each 15-minute step the plain mean of the eight books' % changes; a book not
+started or a shut market counts 0). Without the rule they must give H171's numbers exactly (gain, worst fall, trades per
+book; group index -30.21%, largest fall -57.3%); this is checked first and printed at the top of the report.
+**Window of the verdict:** 5 Feb 2020 to 9 Nov 2026 00:00 UTC. **First half** to Monday 26 Jun 2023 00:00 UTC, **second half**
+from there. The group index starts at 1 in each half.
+
+**The alarm (H171's, unchanged).** On each market's own 15-minute closes: the close over the lowest close of the last 24
+hours reaches the 99th percentile of that same measure over all of that market's bars BEFORE it (at least 365 days of them
+first). After an alarm the market is quiet until H171's episode has ended (a close half the bar's size below the highest
+close, or 7 days after the low). It rings when that bar closes.
+
+**The rule (primary; one).** When the alarm rings on any one of the eight markets, every short that is open at that moment on
+any OTHER of the eight books is **halved**.
+- *Why halve and not close:* it is the owner's word ("shrink"); the book's stops, targets, flips and next entries stay
+  exactly as they were, so only size is tested; and a closed book would soon be forced into a new trade by the
+  must-be-positioned rule, which would test something else.
+- *When:* at the open of that market's next bar (the first bar that opens at or after the alarm bar's close; for a shut
+  market that is its next session). Gold, silver, WTI and Brent fill one bar later, as all their orders do in the engine
+  (`fill_delay` = 1). Cost: the book's own `cost_side` on the half that is bought back. A short that its own stop, target
+  or flip has ended by then is left alone.
+- *How long:* for the rest of that trade. Nothing is added back. A trade is halved at most once, however many alarms ring.
+- *New shorts are NOT held back* (the owner's second idea, not tested here): a short opened after the alarm is full size.
+- The alarm market's own short is not touched, unless another market's alarm rings too. Longs are never touched.
+- **The twins count as "other"** (gold/silver, WTI/Brent, BTC/ETH): the owner said "the others", and a twin's short is the
+  one most likely to be hit next. Most of any effect may be just that, so variant A below leaves them out.
+
+**The control that decides: the same number of halvings at other times.** 5,000 draws, seed 176. The rule's halvings are kept
+in their calendar weeks (Monday 00:00 UTC, by the alarm's time), because joint rallies come in stretches (H171: 115
+episodes were 25). In each draw every such week is moved as one block to another week of the same cell, weeks drawn without
+replacement; cells = calendar years, 2023 cut at the middle. Each halving keeps its book, its weekday and its time. If that
+book has no open, not yet halved short then, it takes a random such close in the drawn week, else in the nearest week of
+the cell that has one. So every draw has the same number of halvings per book and per year, at the same costs, with the
+same clustering, at times that have nothing to do with an alarm. A halving that finds no place is dropped and counted.
+
+**Pass: all three, in BOTH halves (six cells, all needed).**
+1. The group's result net of costs with the rule is not worse than the books as they are.
+2. The group's largest fall inside that half is shallower.
+3. The group's result is better than that of at least 95% of the random draws of that half.
+The rank of the largest fall among the draws is reported beside 3 and does not count (one event a half is too lumpy to
+judge on). **No pass: the idea is dropped, nothing is built.** A pass is a reason to ASK the owner about a paper book,
+nothing else.
+
+**Two variants, described only (they can neither pass nor rescue the primary).** A: the same with the twin market left out
+(an alarm on gold does not touch silver, and so on), with its own matched draws. B: close in place of halve, same
+moments, the book's own rules deciding from then on; no draws.
+
+**Also reported, description only.** How often it acted, per book, per alarm market, per year, twin or not; the effect of each
+halving on its trade (share helped, median, sum); the group's gain by calendar week and how much of it the best week
+brings; a 90% range of the group's log gain from resampling whole acted weeks (10,000 draws, seed 176); the ten worst
+30-day falls of H171 with and without the rule. A check in the code: the halved books from the fast arithmetic must equal
+the engine's own `shadows.run`, stopped at each halving and resumed from its state, to 1e-6 of equity.
+
+**What this is not.** History only, with today's engine on years it was built on. It can reject, never prove. No engine file,
+page, signal, vault or member surface changes, and nothing here is, or can become, a proven edge.
