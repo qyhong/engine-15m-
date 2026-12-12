@@ -1071,4 +1071,10 @@ max DD 79%); momentum -100%; random -95% +- spread. Waiting for the owner's revi
   the page's Setups, the signals or the vault. The verdict rules are in research/HYPOTHESES.md and were written before
   the books existed; nothing is read before 30 closed trades on both sides of a pair, and "ahead of its twin" would
   not be a proven edge.
-
+- **think15-v5.2.22: the owner's ten tasks** (12 Dec 2026; owner: "B", all ten of the list offered). (1) The week's
+  misses: one late short after the 5 Dec low (research/out/weekly_miss_20261212/). (2) Old journal days are packed.
+  (3) H171, a rally fire drill, descriptive, reported in research/HYPOTHESES.md. (4) H172, a confidence dial: not shown
+  to help on history; its paper copy `m_dial_trail` runs. (5) H173, oil card by card: no card misleads oil in a stable
+  way, and the centred Lead on energy made it worse. (6) H174, the silent cards: ETF flows did not pass; the other five
+  have grading dates from 11 Jan to about 13 Feb 2027. (7, 8) Longs and shorts scored apart, real bets counted.
+  (9) Readers for H153-H165, H167 and H168. (10) `p8_fvg` retired before its finish line. Nothing live changes.

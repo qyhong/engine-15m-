@@ -6,6 +6,10 @@ A 15-minute thinking engine. Paper only. First written for BTC and ETH (`think15
 ## Now (11 Nov 2026; updated 16 Nov 2026 at think15-v5.2.2; the live version is `CFG["version"]`, v5.2.18 on 9 Dec 2026,
 and every change after v5.2.6 is in `VERSION_NOTE` in engine15/config.py)
 
+- **The confidence dial on paper (think15-v5.2.22, 12 Dec 2026; H172; NOT passed):** `m_dial_trail` is the centred
+  trail mind on BTC and ETH whose Lead is turned down, to no less than a quarter, while its own recent strong calls
+  were graded wrong more often than right. On 2020-2026 history it was not shown to help, and a wrong patch did not
+  clearly foretell more wrong calls. The owner asked for a paper copy first. Nothing live changes.
 - **FX majors on paper (think15-v5.2.21, 10 Dec 2026; NOT passed):** EURUSD, GBPUSD, AUDUSD, USDCAD, USDCHF and
   NZDUSD get a $10,000 paper book each on the main rule under USDJPY's settings (H167) and a regime card (H168:
   trend, volatility, a 0-100 score, graded after 20 daily bars against two naive guesses). They are not markets of

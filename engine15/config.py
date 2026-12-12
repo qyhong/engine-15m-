@@ -17,15 +17,19 @@ ESTATE = os.environ.get("ENGINE15_ESTATE", os.path.join(os.path.dirname(ROOT), "
 LIBRARY_JSON = os.path.join(ESTATE, "research", "local", "library", "strategy_library.json")
 
 # Said once in the journal (each market group's next entry) after "version" changes (live.step_group).
-VERSION_NOTE = ("think15-v5.2.21: adds six paper books and one card outside the market groups (owner, 10 Dec 2026: 'put it up "
-                "at the page also'; 'Identify what regime they are at'): the FX majors EURUSD, GBPUSD, AUDUSD, USDCAD, "
-                "USDCHF, NZDUSD on the main rule under USDJPY's settings (H167; history, H166, says they lose) and their "
-                "regime card with a 0-100 score and a graded record (H168). A process of their own (engine15/fx_majors.py), "
-                "their own file out/live/fx_majors.json. NOT passed, paper only. Nothing in this market group's rules, "
-                "readings or books changed.")
+VERSION_NOTE = ("think15-v5.2.22: nothing live changes in how the eight markets are read or traded. Adds the paper mind "
+                "m_dial_trail (H172: a confidence dial on the centred Lead of BTC and ETH; its history test says 'not shown "
+                "to help'; NOT passed, paper only; owner, 12 Dec 2026: 'B', 'Paper copy first'). Retires the paper book "
+                "p8_fvg (H13) from 12 Dec 2026 14:00 UTC. New on the page's files: hit rates of the odds as they were "
+                "published, longs and shorts scored apart, and how many separate bets the open trades are. Old journal "
+                "days are packed (gzip); every reader takes both forms.")
 
 CFG = {
-    "version": "think15-v5.2.21",     # v5.2.21 (10 Dec 2026): adds the six FX majors as paper books of their own and
+    "version": "think15-v5.2.22",     # v5.2.22 (12 Dec 2026; owner: "B", the ten tasks): the paper mind m_dial_trail
+                                      #   (H172, dial_mind.py), p8_fvg retired (H13), report_card.py (published hit rates,
+                                      #   sides, real bets), journal_files.py (old days packed). Changes nothing live: no
+                                      #   constant, no reading, no book the page's Setups, the signals or the vault read.
+                                      # v5.2.21 (10 Dec 2026): adds the six FX majors as paper books of their own and
                                       #   their regime card (H167, H168; owner: "put it up at the page also", "Identify
                                       #   what regime they are at"): engine15/fx_majors.py and fx_regime.py, a separate
                                       #   process and file (out/live/fx_majors.json), constants in CFG["fx_majors"] at

@@ -404,6 +404,10 @@ are positive. Otherwise retire it.
 
 **Why it may be nothing:** about zero before costs, -0.2R after, on thousands of trades.
 
+**Retired 12 Dec 2026, before this rule's finish line** (owner: "B", task 10). 158 of the 200 trades asked for: average
+-0.171R, -$2,720 net (about -$641 before fees), profit factor 0.67, 4 of 6 markets negative. The rule itself was not
+read; no entry counts from 12 Dec 2026 14:00 UTC (research/out/p8_postmortem.md).
+
 ---
 
 ---

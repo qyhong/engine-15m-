@@ -207,7 +207,7 @@ def test_a_trade_already_running_comes_under_the_rule_at_the_first_step():
 def test_v5_2_20_no_main_book_trails_any_more():
     """think15-v5.2.20 (owner, 10 Dec 2026, after the b_trail second check): the trail is off the six main books."""
     assert CFG["trail_stop"] == () and CFG["trail_wait_signal"] == ()
-    assert CFG["version"] == "think15-v5.2.21"
+    assert CFG["version"] == "think15-v5.2.22"
     for a in SIX + ("USDJPY", "SPX"):
         c = live.asset_cfg(a, CFG)
         assert c["trail_stop"] is False and c["trail_wait"] is False and c["trail_wait_max"] is None
