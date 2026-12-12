@@ -10266,3 +10266,58 @@ recorded. A recording fault found here is reported with its fix; fixing it is it
 **Never.** No constant, list or version changes from this. The live cards have one month of one market spell behind
 them; a pass is written "passed H174's line on N days (dates)", never as an edge, and nothing here is or can become a
 proven edge.
+
+### H174 results (12 Dec 2026, 07:34 UTC: the one read that was due, `etf`; `research/h174_silent_cards.py`, commit 4e02be6, on a copy of the box's files taken at 07:29 UTC)
+
+**`etf`: not passed at either horizon. The card keeps no say and keeps being recorded; no further read is registered.**
+A look at history, not a forward read. Line: p < 0.0042 and the same sign in both halves.
+| Horizon | Days (first to last) | Graded, BTC + ETH | R | p | R, first / second half | BTC, ETH | Above zero | Sign matched the move | Up moves | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 4h | 723 (26 Jan 2024 to 11 Dec 2026) | 723 + 578 | +0.004 | 0.9031 | -0.004 / +0.013 | +0.006, +0.003 | 54.4% | 51.3% | 45.4% | not passed |
+| 24h | 722 (26 Jan 2024 to 10 Dec 2026) | 722 + 577 | +0.039 | 0.2474 | +0.019 / +0.038 | +0.062, +0.016 | 54.4% | 50.9% | 52.0% | not passed |
+What it can and cannot say: with this many days only a correlation of roughly 0.11 or more in size would have passed, so
+a weaker relation is not ruled out; nothing here points to one.
+
+**The other five were not graded** (the reader printed only this; the same counts came from the box through stdin at 07:36 UTC):
+`book` 27 days, due 13 Feb 2027; `candle_forecast` 28, due 12 Feb 2027; `lsratio` 60, due 11 Jan 2027; `liq` 38 event
+days of 60, about 17 Jan 2027 at the pace so far; `news` 27, due 13 Feb 2027 (but see fault 2).
+
+**Fault 1, the 15m forecasts that are missing. Checked again: the cause is the folder Mind 15 reads, not a late
+forecast.** The registration says the forecast file is written 4 to 5 minutes after the close. That is true only of the
+copy in the web folder, the one Mind 15 is set to read (`ENGINE15_KRONOS=/var/www/aitrading`, HANDOFF.md:146; read at
+`engine15/livefeeds.py:222`). The forecast job writes its own `/data/aitrading/forecast/out/forecasts.json` right after
+making the forecast and copies it to the web folder at most once in 5 minutes (`PUSH_GAP = 300`, the job's
+`fj/config.py:119`). Over 750 closes since 4 Dec: own file written 48 s after the close (middle value; 61 s at the 95th
+percentile), Mind 15's live reads at 99 s (92 to 118), web copy at 177 s (30 to 350). The own file was ready before the step 750
+times of 750; the web copy 199 times, and whether it was ready explains 747 of the 750 recorded or missing forecasts.
+`livefeeds.kronos` then rightly drops the older one (`livefeeds.py:230-234`). Recorded since 17 Nov: 26% of the 15m
+forecasts. The 1h forecast at the 4-hour marks is the fresh one only 32% of the time; otherwise the graded value is
+the one made an hour earlier, carried forward as registered.
+- Fix, least invasive (proposed, not built): nothing is lost today, the job's ledger holds every forecast with its
+  `origin_t` and `generated_utc`. A small recorder outside `engine15/` (for example `tools/server/forecast_keeper.py` on a
+  timer of its own, like `state_copies.py`) reads only the ledger's new lines and appends `origin_t`, timeframe,
+  `generated_utc`, the time it saw the line, the median end and the share of paths up for BTC and ETH to a file of Mind
+  15's own. No reading file, no cache rebuild, no engine restart, and H174's graded number stays what it is.
+- Fix of the cause (owner's word; better after `candle_forecast` is read): set `ENGINE15_KRONOS` to
+  `/data/aitrading/forecast/out`. One setting and one restart, no code and no cache rebuild. It changes the recorded
+  forecasts (nearly all fresh) and the news file's timing from that moment, so before the read it would mix two
+  versions of the graded number; it also ties Mind 15 to another session's private folder, so that session must agree.
+
+**Fault 2, the news tag.** `engine15/livefeeds.py:290-291` reads `it.get("coins")` and gives an untagged headline half
+weight. None of the 164 rows in today's `news.json` has `coins`; all have `assets` and `group` (the feed's rows changed
+on 16 Nov with its market feeds, the job's `fj/news.py:96-101`). So every headline gets 0.5: BTC's and ETH's scores
+are equal in every row since 16 Nov but one (10 Dec, two reads seconds apart), and oil, gold and currency headlines
+were 62% of the weight at this check. `news_heat` at 1.0 in about two thirds of the rows is partly older: it was 48% before
+the change. Metals and index list `news` among their voting cards, but the live step reads no news for them
+(`engine15/live.py:636-638`), so it is silent there and this fault reaches no vote.
+- Fix: `research/out/h174_silent_cards/fix_news_tag.patch` (`git apply`; with its test; NOT applied). A headline that
+  names the coin counts 1.0, a crypto headline that names none 0.5, everything else 0, in both row shapes.
+- Consequences. `livefeeds.py` is one of the reading cache's files (`engine15/evcache.py:176`), so the deploy rebuilds the
+  cache for about 15 minutes: the book ages, exits wait, and past 30 minutes the vault stops joining. The recorded `news_score` and
+  `news_heat` mean something else from that moment, and the rows before it cannot be recomputed. H174's `news` read
+  would then have to be registered again with its 90 days counted from the fix; left alone, the read on 13 Feb 2027
+  grades a score that is mostly not about the coin.
+
+**Deviations.** None from the rule. Choices the registration left open, written in the reader before the read: the rows
+of 5 to 10 Nov filled in from the ledger are not graded; with an odd number of days the middle one is in the second
+half; a read takes every graded day up to the run; the line is 0.05 / 12 = 0.004167 itself.

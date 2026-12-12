@@ -38,7 +38,7 @@ CARDS = {"book": ("ob_imb_2", 90, True), "candle_forecast": ("kr_ret_1h_raw", 90
          "lsratio": ("ls_global_24h", 90, True), "liq": ("lq_4h", 60, True),
          "etf": ("etf_1d", 250, False), "news": ("news_score", 90, True)}
 # reads already made (their numbers are in research/HYPOTHESES.md, "H174 results"): card -> (date, passed at a horizon)
-READS = {}
+READS = {"etf": ("2026-12-12", False)}
 
 
 # ------------------------------------------------------------------ the statistic

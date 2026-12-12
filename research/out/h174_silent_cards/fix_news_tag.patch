@@ -1,0 +1,55 @@
+diff --git a/engine15/livefeeds.py b/engine15/livefeeds.py
+index 0da7301..85d7ab8 100644
+--- a/engine15/livefeeds.py
++++ b/engine15/livefeeds.py
+@@ -287,8 +287,11 @@ def news(asset, now_s=None, path=None):
+         age = now_s - it.get("t", 0)
+         if not 0 <= age <= NEWS_WINDOW_S:
+             continue
+-        coins = it.get("coins") or []
+-        w = 1.0 if coin in coins else 0.5 if not coins else 0.0
++        if "coins" in it:                                          # the feed's rows until 16 Nov 2026: crypto headlines only
++            tags, crypto = it["coins"] or [], True
++        else:                                                      # since then: page ids, and the feed's kind
++            tags, crypto = it.get("assets") or [], it.get("group") == "Crypto"
++        w = 1.0 if coin in tags or asset in tags else 0.5 if crypto and not tags else 0.0
+         if w == 0.0:
+             continue
+         s = score_headline(it.get("title", ""))
+diff --git a/tests/test_news_tags.py b/tests/test_news_tags.py
+new file mode 100644
+index 0000000..e51e136
+--- /dev/null
++++ b/tests/test_news_tags.py
+@@ -0,0 +1,31 @@
++# -*- coding: utf-8 -*-
++"""livefeeds.news reads both shapes of the feed's rows: "coins" (until 16 Nov 2026) and "assets" + "group" (since).
++A headline that names the coin counts fully, a crypto headline that names none counts half, any other not at all."""
++import json
++
++import pytest
++
++from engine15 import livefeeds
++
++NOW = 1_800_000_000
++
++
++def weights(tmp_path, asset, rows):
++    items = [dict(r, t=NOW, title="t%d" % i, source="s", url="u") for i, r in enumerate(rows)]
++    (tmp_path / "news.json").write_text(json.dumps({"items": items}), encoding="utf-8")
++    _reads, kept = livefeeds.news(asset, now_s=NOW, path=str(tmp_path))
++    return dict((k["title"], k["weight"]) for k in kept)
++
++
++@pytest.mark.parametrize("asset,want", [("BTCUSDT", {"t0": 1.0, "t2": 0.5, "t3": 1.0}),
++                                        ("ETHUSDT", {"t1": 1.0, "t2": 0.5})])
++def test_rows_with_assets_and_group(tmp_path, asset, want):
++    assert weights(tmp_path, asset, [
++        {"assets": ["BTCUSDT"], "group": "Crypto"}, {"assets": ["ETHUSDT"], "group": "Crypto"},
++        {"assets": [], "group": "Crypto"}, {"assets": ["BTCUSDT", "SPX"], "group": "Markets"},
++        {"assets": ["WTI", "BRENT"], "group": "Markets"}, {"assets": [], "group": "Markets"}]) == want
++
++
++def test_the_old_rows_with_coins_count_as_before(tmp_path):
++    rows = [{"coins": ["BTC"]}, {"coins": ["ETH"]}, {"coins": []}]
++    assert weights(tmp_path, "BTCUSDT", rows) == {"t0": 1.0, "t2": 0.5}
