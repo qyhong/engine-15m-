@@ -22,6 +22,7 @@ Per coin and per card, over the sessions where the card leaned (lean != 0) and t
 The same numbers for the engine's own Lead (edge_pts) are the yardstick, and `drift` is what "always down" scored.
 """
 import glob
+import gzip
 import json
 import os
 import sys
@@ -94,9 +95,9 @@ def _stats(rows):
 def main(jdir):
     px = dict((c, {}) for c in COINS)                           # coin -> {session time: price}
     sess = dict((c, []) for c in COINS)                         # coin -> [(t, day, edge, action, {card: (lean, trust, pull)})]
-    files = sorted(glob.glob(os.path.join(jdir, "20??-??-??.jsonl")))
-    for f in files:
-        with open(f, encoding="utf-8") as fh:
+    files = sorted(glob.glob(os.path.join(jdir, "20??-??-??.jsonl")) + glob.glob(os.path.join(jdir, "20??-??-??.jsonl.gz")))
+    for f in files:                                             # a day over two weeks old is packed (engine15/journal_files.py)
+        with (gzip.open(f, "rt", encoding="utf-8") if f.endswith(".gz") else open(f, encoding="utf-8")) as fh:
             for line in fh:
                 coin = next((c for c in COINS if '"asset": "%s"' % c in line[:200]), None)
                 if coin is None:

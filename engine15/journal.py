@@ -17,7 +17,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-from . import labels, model, policy
+from . import journal_files, labels, model, policy
 from .config import JOURNAL_DIR, OUT_DIR
 from .evidence import CARDS, FEATURES
 from .indicators import label_of
@@ -461,10 +461,10 @@ def render_day(date, entries):
 
 
 def read_day(date, out_dir=None):
-    path = os.path.join(out_dir or JOURNAL_DIR, "%s.jsonl" % date)
-    if not os.path.exists(path):
+    path = journal_files.day_file(out_dir or JOURNAL_DIR, date)        # an old day may be packed (<day>.jsonl.gz)
+    if path is None:
         return []
-    with open(path, encoding="utf-8") as fh:
+    with journal_files.open_day(path) as fh:
         return [json.loads(line) for line in fh if line.strip()]
 
 

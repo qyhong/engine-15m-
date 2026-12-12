@@ -26,6 +26,7 @@ import os
 import re
 import time
 
+from . import journal_files
 from .config import CFG, DATA_DIR, JOURNAL_DIR
 
 NEITHER, UP, DOWN = 0, 1, 2                                           # the grades of engine15/labels.py
@@ -37,7 +38,6 @@ BIN_WORDS = ("under 45", "45-50", "50-55", "55-60", "60+")
 MIN_IND = 100                                                         # a verdict needs this many calls that do not overlap in time
 Z95 = 1.96                                                            # 95% interval
 AGREE, AGREE_EXACT = 0.95, 0.85                                       # the re-grade must match graded_now on this share of closes
-DAY_FILE = re.compile(r"^(\d{4}-\d{2}-\d{2})\.jsonl$")
 _DEC = json.JSONDecoder()
 
 
@@ -104,16 +104,7 @@ def parse_line(raw):
 
 def day_files(journal_dir, start=None, end=None):
     """The LIVE day files in [start, end] (YYYY-MM-DD, inclusive), newest first. Never journal/replay/."""
-    out = []
-    try:
-        names = os.listdir(journal_dir)
-    except OSError:
-        return out
-    for n in names:
-        m = DAY_FILE.match(n)
-        if m and (start is None or m.group(1) >= start) and (end is None or m.group(1) <= end):
-            out.append((m.group(1), os.path.join(journal_dir, n)))
-    return sorted(out, reverse=True)
+    return journal_files.day_files(journal_dir, start, end)[::-1]
 
 
 def read_calls(journal_dir, start=None, end=None, budget_s=None):
@@ -125,7 +116,7 @@ def read_calls(journal_dir, start=None, end=None, budget_s=None):
             cut = True
             break
         try:
-            with open(path, "rb") as fh:
+            with journal_files.open_day(path, "rb") as fh:
                 for raw in fh:
                     got = parse_line(raw) if raw.strip() else None
                     if got is None:

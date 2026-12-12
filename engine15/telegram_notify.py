@@ -277,7 +277,7 @@ NAMES = {"main": "Main engine", "b_trail": "B trail (shadow)", "b_targets": "B t
          "y_4h": "4h yardstick", "y_1d": "Daily yardstick", "m_swing_1h": "1h swing mind", "m_swing_4h": "4h swing mind",
          "p5_rlq": "P5 RL agent", "p6_mtrend": "P6 RL momentum", "p6_p4trend": "P6 control (RL)", "p7_rvbear": "P7 BTC/ETH pair",
          "p4_h30spot": "P4 rule A", "p4_h31trail": "P4 rule B", "p1_liqhunt": "P1 liquidity hunt (retired)",
-         "p3_orb": "P3 opening range", "p6_vwap": "P6 VWAP", "p7_session": "P7 session", "p8_fvg": "P8 fair-value gap",
+         "p3_orb": "P3 opening range", "p6_vwap": "P6 VWAP", "p7_session": "P7 session", "p8_fvg": "P8 fair-value gap (retired)",
          "p10_round": "P10 round numbers (retired)", "p11_release": "P11 release", "p12_orb_us": "P12 US opening range",
          "p5_squeeze": "P5 squeeze", "f_floor_33_3r": "Floor 1/3 (shadow)",
          "p9_rebound_a": "Capitulation long A (NOT passed)", "p9_rebound_b": "Capitulation long B (NOT passed)"}

@@ -217,6 +217,16 @@ def merge(fragments, order):
                 tot[k] += fragments[g]["learning"][span].get(k, 0)
         page["learning"][span] = _rates(tot)
         page["learning"][span]["by_market"] = dict((g, fragments[g]["learning"][span]) for g in have)
+    page["learning"].pop("as_published", None)
+    parts = dict((g, fragments[g]["learning"]["as_published"]) for g in have if fragments[g]["learning"].get("as_published"))
+    if parts:                                                      # report_card.py: only groups that have the record
+        from .report_card import PUBLISHED_NOTE
+        pub = {"note": PUBLISHED_NOTE}
+        for span in ("last_7_days", "last_30_days"):
+            pub[span] = _rates(dict((k, sum(p[span].get(k, 0) for p in parts.values()))
+                                    for k in ("right", "wrong", "neither", "edge_calls", "edge_right")))
+            pub[span]["by_market"] = dict((g, p[span]) for g, p in parts.items())
+        page["learning"]["as_published"] = pub
     page["generated_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     page["portfolio"] = portfolio(page["assets"])                  # all books together: long, short, risk to all stops
     page.pop("shadows", None)                                      # the challenger books, every market in one block
@@ -271,6 +281,13 @@ def write_page(store, state, entries, out_dir, group="crypto", shadows=None):
     group's challenger books (shadows.step); when absent the last written view is kept."""
     os.makedirs(out_dir, exist_ok=True)
     frag = build_page(store, state, entries)
+    try:                                                           # the hit rates of the odds AS PUBLISHED, beside the
+        from . import report_card                                  # ones above, which re-grade past days on today's mind
+        rows, n = report_card.note_published(report_card.published_path(out_dir, group), entries), len(store["times"])
+        frag["learning"]["as_published"] = dict((k, _rates(report_card.grade_published(store, rows, max(0, n - d * 96), n)))
+                                                for k, d in (("last_7_days", 7), ("last_30_days", 30)))
+    except Exception as e:
+        print("as published: %r" % (e,))
     if shadows is None:
         try:
             with open(os.path.join(out_dir, "page_%s.json" % group), encoding="utf-8") as fh:

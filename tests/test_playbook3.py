@@ -508,8 +508,8 @@ def test_retirement_drops_only_entries_from_the_stamp_on(monkeypatch):
     """Bars past the stamp: the retired book's rows are exactly the unretired rows entered before the stamp,
     unchanged; the other books are untouched; the title and the page say retired."""
     assert pb.RETIRED.get("p10_round") and "(retired 19 Nov 2026)" in pb.BOOKS["p10_round"]["title"]
-    bars = {"BTCUSDT": walk("2026-06-01", 96 * 180, seed=5),
-            "XAUUSD": walk("2026-06-01", 96 * 180, seed=6, asset="XAUUSD", vol=0.0015)}
+    bars = {"BTCUSDT": walk("2026-06-01", 96 * 205, seed=5),
+            "XAUUSD": walk("2026-06-01", 96 * 205, seed=6, asset="XAUUSD", vol=0.0015)}
     for a, x in (("BTCUSDT", 350.0), ("XAUUSD", 40.0)):                      # prices where the round numbers are near
         bars[a][["open", "high", "low", "close"]] *= x
     for book, stamp in dict(pb.RETIRED).items():
