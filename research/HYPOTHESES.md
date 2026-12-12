@@ -10492,3 +10492,19 @@ acted", which is an answer). Verdict as H156: per UTC day d = DIAL's summed R on
 the 90% range of the mean daily d (mean +/- 1.645 x sd / sqrt(n)): "the dial is ahead" (low end above zero), "behind"
 (high end below zero), else "no difference shown". It changes nothing by itself; a dial on the live Lead is a new
 engine version on the owner's word.
+
+### H172 results on history (12 Dec 2026, run on the laptop; `research/h172_confidence_dial.py`; `research/out/h172_confidence_dial/report.md` + `results.json`; span to 2026-11-24 04:30 UTC)
+
+**Verdict by the registered rule: "not shown to help"** (one of the four pass conditions holds). Reproduction: BASE's 3,758
+trades are H133's, 100% matched on entry bar and side.
+1. Total R above BASE in both halves: **no.** h1 +4.7R against +16.7R; h2 -17.7R against -30.4R.
+2. Paired weeks at most 5% at or below zero: **no.** 49.3% (356 weeks, 63 differ; +0.8R in all).
+3. Worst fall not deeper by more than 3R: **yes.** -82.8R against -92.0R.
+4. Joined longs not more than 3R below BASE in either half: **no.** h1 +24.1R against +28.0R; h2 +42.0R against +44.5R.
+
+All setups: DIAL -12.9R (3,734 trades), BASE -13.7R (3,758); holdout +4.9R against +2.7R. The premise is not shown: counted
+calls made with the dial below 1 were right 50.6% (233) against 53.8% (2,303) at 1, a gap of -3.2 points with a 90% range
+of -9.6 to +3.2; h1 48.0% against 55.0%, h2 58.9% against 52.4%. The dial was below 1 on 10.2% (BTC) / 12.0% (ETH) of
+sessions. Variants, description only: pair -1.6R; slow +14.8R (holdout -3.1R, behind BASE).
+The paper copy `m_dial_trail` is built as registered whatever this says (`engine15/dial_mind.py`, `shadows.MINDS`): NOT
+passed, paper only; it starts flat at its first live bar once deployed.
