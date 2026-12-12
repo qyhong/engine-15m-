@@ -10268,3 +10268,46 @@ signals, the vault or any member surface. 8 markets x 2 books x 2 speeds x 2 sid
 entries; none is picked out afterwards as "the one". Rule ideas that come out of it are registered separately before
 they are tested, and may use only the no-hindsight alarm. The replay can reject, never prove; nothing here is, or can
 become, a proven edge.
+
+### H171 results (12 Dec 2026; `research/h171_rally_drill.py`, `research/out/h171_rally_drill/report.md` + `results.json` + `episodes_swing.csv`)
+
+**Descriptive: no pass, no fail, and nothing live changes.** The check written into the run holds: USDJPY gives H169's rows
+exactly (`b_trail` -61.36% / 1537 trades, `b_targets` -4.23% / 720). Window Feb-Apr 2020 (S&P 12 Jan 2021) to 16 Nov 2026
+(S&P 13 Nov). In this history the books lose: 7 of 8 Setups books and 8 of 8 `b_trail` books end below $10,000.
+
+| Line (7-day speed, pooled) | Setups books | `b_trail` |
+|---|---|---|
+| L1, worst ten 30-day falls with 3+ markets in a rally | 3 of 10: mixed | 3 of 10: mixed |
+| L2, short at T, not short within 24 h | 48% of 23: sometimes | 41% of 27: sometimes |
+| L3, short at S in 30-day profit, half or more given back | 81% of 37: a big rally has usually taken back at least half of the month's profit | 84% of 43: the same |
+| L4, median S to E: rallies met short / falls met long | -4.34% (56) / -3.44% (65): rallies met short are the worse side | -5.81% (58) / -0.08% (57): rallies met short are the worse side |
+
+- **One book, sudden rally (24 h), short at S:** Setups 228 of 405 episodes, 86% lost, median -5.75%, worst -37.5%;
+  `b_trail` 235, 88%, -6.57%, -37.5%. The loss falls before T (median S to T -5.75% / -6.42%), not after (T to E -0.46% /
+  -0.66%). At this speed L4 reads "about the same" for both kinds.
+- **All eight together:** 3 or more markets were inside a 7-day rally 2.5% of the time. 3+ sudden rallies at once (115
+  episodes, 25 separate stretches): the Setups group lost in 68%, median -2.46%, worst -8.84%; `b_trail` 68%, -1.99%, -8.43%.
+  3+ swing rallies (33 episodes, only 9 stretches): median +0.59% / +0.12% (the oil books were long). Most at once: 7
+  (sudden, 9 Apr 2025).
+- **The group's worst falls:** group index -57.3% (Setups, Aug 2020 to Nov 2026), -62.0% (`b_trail`): slow. In all ten
+  worst 30-day falls both the shorts and the longs lost. The joint-rally case is 18 Mar to 17 Apr 2020, right after the
+  crash with six of six running books short: -14.7% (Setups), -14.4% (`b_trail`); its first week -12.4% / -13.9%.
+- **The no-hindsight alarm, sudden, book short:** next 7 days median -2.28% / -3.02% (140 / 137 alarms; at any time short
+  -0.67% / -0.96%), mean -2.27% / -1.54% (-0.47% both). Swing: 25 / 22 cases, means -2.51% / +2.47%. Weak and mixed.
+- **Yardsticks added after the first read:** any 30-day window has 3+ markets in a rally 16% of the time (L1 reads against
+  that); on any day short and in profit the same books gave back half or more in 57% over the same lengths of time (L3's
+  81% / 84% also picks the low S by hindsight).
+
+**Extra look, NOT registered (the 12 Dec server backup, 10 Nov to 12 Dec 2026, replay):** Setups group +12.2%, `b_trail`
++15.5%; from 5 Dec BTC rose 23% and ETH 19% with the replayed books short (-19.0%, -17.7%), the group fell 7.0% by 9 Dec.
+
+**Deviations.** (1) The engine ran from a worktree on a private copy of the main checkout's data files (hashes equal). (2)
+Crypto's evidence was built by `evidence.build` in pieces into a private store (`leanprep.prepare_live(root=...)`), live
+reads empty for every group in the registered run (history has none). (3) The sizes were written to a private file before
+any book was read and then into `results.json`. (4) The yardsticks above, the split of the loss at T and the 3+ stretches
+were added after the first read. (5) The alarm was read at fixed 1- and 7-day horizons; it was not made for the milder cut.
+(6) Books run from 1 Jan 2020, episodes from the first session with odds; a book that has not started counts $10,000 flat.
+
+**Shaky.** S, E and X are hindsight; X is dominated by 2020-21 on BTC, ETH and oil (BTC's +23% of December is not a "swing"
+rally); falls are read at closes only; no range or significance test; the live books learn over 240 days, the replay
+over the whole past.
