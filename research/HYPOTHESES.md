@@ -10321,3 +10321,67 @@ the change. Metals and index list `news` among their voting cards, but the live 
 **Deviations.** None from the rule. Choices the registration left open, written in the reader before the read: the rows
 of 5 to 10 Nov filled in from the ledger are not graded; with an odd number of days the middle one is in the second
 half; a read takes every graded day up to the run; the line is 0.05 / 12 = 0.004167 itself.
+
+## H173. Oil is the weakest market: which cards push WTI and Brent the wrong way, and does taking out their standing lean help? (registered 12 Dec 2026, 07:30 UTC, before any H173 number was computed)
+
+**Why.** The page's learning panel says energy was right on 45.7% of 5,670 decided calls in 30 days and 37.9% in 7 days,
+the weakest group. Since 20 Nov the live Lead on oil leaned mildly UP almost every day (daily means about +0.5 to +3.3
+points) while WTI fell from 83.6 to 77.0 and Brent from 89.9 to 82.7. The owner, asked today, approved the task ("B": all
+ten; this one: "Oil is the weakest market: 46% right over 30 days. Find which cards mislead it.").
+
+**Seen before this was written (disclosure).** (1) The 3 Dec diagnosis (research/out/diag_metals_oil/): live, the Support
+and resistance card (`levels`) leaned up on 100% of oil rows and the WTI-Brent curve card (`oilspread`) down on 100%.
+(2) H133's description of oil up to 30 Nov 2026, which already ran the change of part 2: in history `levels` leaned up
+on 98% of oil sessions (median +17 points); centred, every trail setup went from -52.4R to -98.0R, the all-call right
+rate from 51.07% to 49.47% (first half) and 50.45% to 49.86% (second half), and calls of 5 points or more nearly
+vanished. So part 2 is expected to FAIL. It is registered all the same, because it is the first suspect and the fix that
+went live on BTC and ETH, and because H133 only described it: no clustered ranges, contract switches left in, and no
+forward days. (3) Of today's numbers only the two facts in "Why" and the first and last WTI rows of the slim file. No
+H173 number exists.
+
+**Data.** LIVE AS PUBLISHED: research/out/weekly_miss_20261212/slim.jsonl.gz, every journal entry 10 Nov to 12 Dec 2026
+(each card's pull in Lead points, its trust, its own up and down odds). The page's `learning` grades odds RECOMPUTED by
+today's mind, so its 45.7% is not expected to be reproduced from the published calls; both are shown and named.
+HISTORY: the engine's own readings and weekly fits for the energy group replayed on the laptop from the 12 Dec server
+backup's bars and source files (the box's reading cache is not on the laptop, so it is rebuilt by the engine's own code;
+the rebuild is checked against H133's energy figures before anything is read). Grade: the engine's own (first touch of
+1.5 x the 1-hour ATR within 96 bars; "decided" = up or down), and beside it the sign of the move 96 bars later.
+Contract switches are not adjusted in the bars (engine15/rolls.py): a call is LEFT OUT when the call's bar or the bar
+that grades it is within 1 business day of a seen or forecast switch (`rolls.near_switch`); the figures with those calls
+left in are shown beside, deciding nothing.
+Segments, fixed now: first half 1 Jan 2020 to 7 Jun 2023, second half 8 Jun 2023 to 9 Nov 2026 (H133's cut), forward
+10 Nov to 12 Dec 2026 (the engine's live days). Overlapping 15-minute calls are not independent: every range is a 90%
+bootstrap range over whole calendar weeks (history) or whole UTC days (the forward days), 2,000 draws, seed 173.
+
+**Part 1, descriptive (nothing passes).** For WTI and Brent, each of the eleven voting cards of the energy group
+(`voting_for("energy")`), and every other card that had any trust live:
+- live as published: mean pull in Lead points, share of steps it pulled up, mean trust, and how often the card's own
+  lean (its up odds minus its down odds) had the right sign, by week and in two halves of the forward days;
+- history (the replay): mean lean, share of sessions leaning up, the standing part of the lean (the up-minus-down
+  weights times the training-average readings, the amount centring removes), mean trust, the right rate of its own
+  sign in each half and in the forward days, and the Lead's all-call right rate with that one card left out of the mix
+  (trust not relearned);
+- the Lead itself: mean, share of steps up, right rate, for up calls and down calls apart, each segment.
+Reading lines, fixed now. "A standing lean" = a card whose own lean is on one side on at least 90% of sessions in the
+first half, the second half and the forward days alike. "Misleads oil, and stable" = its own-sign right rate is below
+50% with the top of the range below 50% in BOTH halves and its point figure below 50% in the forward days. A card that
+is below 50% in the forward days only is "wrong lately, not stable": the forward days are one fall of one market
+(about 8%), which is one event and not thirty.
+
+**Part 2, the one change judged: the centred Lead on energy** (what CFG["centred_prior_groups"] = ("crypto", "energy")
+would do; `model.centre_intercepts` at every weekly refit on that refit's own training average, trust learned on the
+centred cards' own calls, the mixing unchanged; exactly H133's variant). Compared with the Lead as it is.
+Costs: the right rate has none; the book is the trail Setups rule per market (`h130.book`, H133's book) with the
+engine's own cost a side for WTI and Brent, in R.
+PASS only if ALL of these hold, in the first half AND in the second half:
+1. the centred Lead's all-call right rate (decided calls, WTI and Brent pooled, switch calls left out) is above the
+   uncentred one, and the 90% week-bootstrap range of the paired difference (centred minus as-is, the same calls) is
+   wholly above zero;
+2. the trail Setups book's summed R on the centred Lead is not below its summed R on the Lead as it is.
+Otherwise "not shown to help". The forward days (centred replayed beside the Lead as it is, and the published calls)
+are shown beside and decide nothing. A pass would be a reason to ASK the owner, not a change: nothing in engine15/ is
+touched, nothing live changes, and a pass would not be a proven edge (history looked at many times; one principled
+change, its direction already seen in H133).
+
+**Not done.** No other fix is tried or tuned here (leaving `levels` out, a cap, a filter): the leave-one-out column of
+part 1 is a description, and any change it suggests is a new hypothesis, registered first.
