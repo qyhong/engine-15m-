@@ -10169,3 +10169,100 @@ odds that does not survive the book and its costs, as in H166). Reference USDJPY
 -69.93% / 1537; `b_targets` -4.23% / -53.02% / 720; `b_ema20_1h_t1` -35.24% / -64.31% / 877; `b_sma20_1h_t1` +1.49% /
 -65.09% / 872 (first half +32.12%, second -23.18%, -63.79% at 2.2x costs: it would not pass either). By the registered
 rule no paper shadow book is proposed for any book on any of the six pairs.
+
+## H174. The silent cards: do the order book, the AI candle forecast, long/short positioning, the liquidation proxy, spot ETF flows and the news say anything about the next 4 and 24 hours? (registered 12 Dec 2026, 07:24 UTC, before any hit rate or correlation of these six cards with returns was computed in this task)
+
+**Why.** Owner, 12 Dec 2026 (task list "B"): "Grade the silent cards: order book, liquidations, long/short and the AI
+candle forecast have no say yet. Check they are recording, then set a grading date." Six BTC/ETH cards have no vote
+because the card rating (`research/rate_cards.py`, 11 Nov 2026) had nothing to rate them on: `book`, `kronos` (shown
+as `candle_forecast`) and `news` are live only ("no history yet"), `liq` barely speaks ("no history yet"), `lsratio`
+and `etf` had "too little history" for that method (it needs rows in both halves of 2020-2026). PAPER ONLY. Nothing
+here changes a vote, a constant, a book, the page, the signals or the vault.
+
+**What had been seen when this was written (disclosure).** The recording audit of this task, on the box, read only:
+row counts, first and last stamps, gaps, runs of equal values and the share of closes with a reading, per file. No
+reading was joined to a price or a return. From earlier work: H39 graded a different transform of the same Binance
+global long/short ratio (`ls_global_z90`, daily, horizons 1/7/30 days) and left ETF flows untested; the forecast job
+keeps its own forward scorecard on the forecast's own horizon (not read for this). The choice of reading per card
+below was made from the cards' definitions and from coverage (the 1h forecast is recorded at 82% of closes, the 15m
+one at 25%), not from any result.
+
+**Recording audit (box, 12 Dec 2026 07:20 UTC; engine think15-v5.2.21).**
+| Card | File Mind 15 keeps | Since | Interval | Gaps | Rebuildable at each close without looking ahead |
+|---|---|---|---|---|---|
+| `book` | `data/live_<coin>.csv` (`ob_imb_05`, `ob_imb_2`, `ob_wall`), the binned profile with its fetch time `t` in `data/raw/book_<coin>_<day>.jsonl`, and `raw.book` in the journal | 10 Nov 2026 13:00 | every 15m close, read about 75 s after it | 51 before 20 Nov (longest 12 h, 15 Nov; restarts and the move to the box), 0 since 1 Dec; 182 of 3,005 closes missing since 11 Nov | yes (the value is the one the live step saw; the profile carries its own time) |
+| `candle_forecast` | `data/live_<coin>.csv` (`kr_ret_15m_raw`, `kr_up_15m`, `kr_ret_1h_raw`, `kr_up_1h`); `raw.kronos` in the journal holds `origin_t` and `fresh` | live since 10 Nov 2026 13:00 (rows from 5 Nov are a backfill from the forecast ledger) | every 15m close | 1h: recorded at 82% of closes; 15m: 96% until 16 Nov, 23-32% since (see fault 1) | partly from Mind 15's files (only forecasts that were ready at the step are kept); wholly from the forecast job's own ledger `/data/aitrading/forecast/ledger/forecasts.jsonl` (every forecast with `origin_t` and `generated_utc`, since 5 Nov; another session's file, its retention is not ours) |
+| `lsratio` | `data/sources/lsratio_<coin>.csv` (Binance snapshots at their own stamp; known-at = stamp + 5 min by rule) | 11 Oct 2026 14:45 | 15m | none (5,923 rows, no hole) | yes |
+| `liq` | `data/sources/liq_oi_<coin>.csv` + the 15m bars | 11 Oct 2026 15:00 | 15m | one, 1 h 45 min (5 Dec 00:15) | yes |
+| `etf` | `data/sources/etf_btc.csv`, `etf_eth.csv` (Farside daily table) | BTC 11 Jan 2024 (732 days), ETH 23 Jul 2024 (600 days) | one row per US trading day | none (the missing weekdays are US holidays) | yes by rule (flow of date D known from 12:00 UTC of D+1), but the file holds no fetch time and the history is the table as downloaded in Nov 2026: later corrections by the publisher are not visible |
+| `news` | `data/live_<coin>.csv` (`news_score`, `news_heat`); the eight heaviest headlines in `raw.news` in the journal | 10 Nov 2026 13:00 | every 15m close | as `book` | the SCORE is recorded as the step saw it; it cannot be recomputed (only 8 headlines kept, without tags; `news.json` holds about 70 hours). See fault 2 |
+
+No cleanup deletes any of these: the box has no cron job, logrotate touches only `/data/mind15/*.log`, the source
+files are only ever extended. One risk: `/data` is 85% full (3.8 GB free) and the journal grows by about 54 MB a day.
+Faults found (fixes described in the results block; none changes this registration):
+1. The 15m forecast for the candle that just closed is usually published after the live step has read
+   `forecasts.json` (the step runs about 75 s after the close, the forecast file is written 4 to 5 minutes after), and
+   `livefeeds.kronos` keeps a 15m forecast only when its origin is this close. So about 3 in 4 of the 15m forecasts
+   are not in Mind 15's files, and the 1h forecast is missing at most top-of-hour closes.
+2. `livefeeds.news` looks for a headline's `coins` tag; `news.json` has carried `assets` and `group` instead since
+   16 Nov 2026. Every headline of every market (oil, gold, the yen) therefore counts at half weight for BTC and ETH,
+   the two coins get the same score (identical in every row since the week of 16 Nov), and `news_heat` sits at 1.0
+   in two thirds of the rows. What is graded below is that recorded number, named for what it is.
+
+**Coins.** BTCUSDT and ETHUSDT (these are crypto-only cards).
+
+**The reading graded, one per card (fixed now).** The value the engine itself holds for the 15m row, never recomputed
+with later knowledge: live cards from `data/live_<coin>.csv` as written at the step; source cards from the module's
+own `features()` (its known-at rules).
+- `book`: `ob_imb_2` (bids minus asks over their sum within 2% of the price; plus = more bids).
+- `candle_forecast`: `kr_ret_1h_raw` (the 1h forecast's median end against the last close), carried forward at most
+  3 closes exactly as `evidence.py` carries it.
+- `lsratio`: `ls_global_24h` (24-hour change of ln global account long/short ratio).
+- `liq`: `lq_4h` at the 4h horizon; at the 24h horizon the day's sum of its six `lq_4h` values (the marks 04:00 to
+  24:00 UTC). Only non-zero values are graded (zero = no event).
+- `etf`: `etf_1d` (the last reported day's net flow in units of its own 30-day swing).
+- `news`: `news_score` as recorded (see fault 2).
+For the source cards 0.0 is "no read" and is not graded; for the live cards a missing value is not graded.
+
+**When a reading is observed.** 4h horizon: at the six 15m closes a day on the 4-hour marks (00, 04, 08, 12, 16, 20
+UTC). 24h horizon: at the 00:00 UTC close only (one a day, so the 24h returns do not overlap). `etf`, both horizons:
+at the 12:00 UTC close at which a flow day first counts as known (one per reported trading day).
+
+**The return.** ln(close at t + 15 min + H / close at t + 15 min), H = 4 h and 24 h, on the engine's 15m bars, where t
+is the observed close. It starts one bar after the reading, because the live feeds are read about 75 s after the
+close and must not be graded on a price they already saw. A missing bar at either end: not graded.
+
+**The statistic (one for all six).** Spearman rank correlation between reading and return over a coin's graded
+observations; the card's number R is the mean of BTC's and ETH's. Its p-value is two-sided from 10,000 permutations of
+whole UTC days of returns against the readings (seed 174; the same permutation for both coins, observations matched
+by their hour slot), p = (1 + draws with |R*| >= |R|) / 10,001. Days are the unit: rows inside a day and the two coins
+are not counted as independent. Either sign may pass (a card that reads against the move is still a reading).
+Reported beside, never the rule: each coin's own correlation, R in each half of the days, the number of observations,
+the share of readings above zero, how often sign(reading) matched the move, and the share of up moves.
+
+**Minimum data, in independent days (fixed now).**
+- `book`, `candle_forecast`, `lsratio`, `news`: 90 UTC days with a graded 24h observation (on either coin).
+- `liq`: 60 UTC days with a graded non-zero day sum.
+- `etf`: 250 graded flow days on each coin.
+Earliest dates this is reached, if recording has no further gap (the reader prints the exact count):
+`lsratio` about 11 Jan 2027; `candle_forecast` and `book` and `news` about 10 to 14 Feb 2027; `liq` when its 60th
+event day is graded (the reader gives the pace; not known today); `etf` is past its minimum today (732 and 600 flow
+days on file), so its read is made once, now, on all recorded history, and is a look at history, not a forward read.
+At 90 days a 24h correlation must be about 0.30 or larger in size to pass, so only a strong relation can; a weaker
+one stays "no say". Each card is read ONCE, by `research/h174_silent_cards.py`, at the first run on or after the day
+its minimum is reached, on every graded day up to then; nothing is printed for it before (the reader prints only
+"recorded N days, due on DATE"). A card that does not pass gets one second and last read at twice its minimum, at
+half the line below; `etf` gets none (a forward re-read of ETF flows would be a new registration).
+
+**Multiple testing.** Six cards at two horizons are 12 tests. A card passes at a horizon only if p < 0.05 / 12 =
+0.0042 AND R has the same sign in the first and the second half of its graded days. With 12 tests on no relation at
+all, one would show p < 0.05 nearly half the time: such a result is written "not passed", not "close".
+
+**What follows.** A pass: I ask the owner whether to start a PAPER mind (a `shadows.MINDS` entry, forward only, never
+the page's Setups, the signals or the vault) that gives that card a say; nothing else follows, and no vote in the live
+engine changes without a new registration and the owner's word. No pass: the card keeps no say and keeps being
+recorded. A recording fault found here is reported with its fix; fixing it is its own change.
+
+**Never.** No constant, list or version changes from this. The live cards have one month of one market spell behind
+them; a pass is written "passed H174's line on N days (dates)", never as an edge, and nothing here is or can become a
+proven edge.
