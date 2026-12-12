@@ -10412,3 +10412,83 @@ and were 40.6% right; those since, 49.1%. As published: 49.1% of 3,543 (switch c
 Deviations: the forward days' two halves are cut at 26 Nov (not registered; fixed before any result); the reading lines are
 read pooled with each market beside, silent sessions counted; the published odds are rounded to three decimals; published oil
 calls start 11 Nov, not 10 Nov. Nothing live changes and nothing is proposed. History looked at many times; not a proven edge.
+
+## H172. A confidence dial: shrink the Lead while the engine's recent strong calls were graded wrong more often than right (registered 12 Dec 2026, 07:30 UTC, before any H172 code existed or any H172 number, on history or live, was computed)
+
+**Why.** research/out/weekly_miss_20261212/report.md: after the 5 Dec low the Lead stayed short through a 23% bounce,
+and into those days its strong calls went from about 90% right to 22% (BTC). The owner, 12 Dec 2026, approved the task
+described to him as "Confidence dial: if its recent 'sure' calls were wrong, it trusts itself less. Paper copy first."
+
+**Known before registering.** That report (the motivating episode, 5 to 9 Dec, lies AFTER the history span below, so
+history does not contain it); H150 (strong calls of the centred Lead right 53.91% / 55.90% by halves, holdout 51.90%);
+H133 (the centred trail book: every setup -12.6R on 30 Nov's span); H113 (the Lead turns slowly after a capitulation
+low); H145 (shorts lose on history). The constants below were reasoned by hand on the report's rough account of 5 to 9
+Dec (a two-day memory makes the dial about 0.7 on 8 Dec and 0.5 on 9 Dec there); no dial was run on any bar. Whether
+wrong strong calls are followed by more wrong ones on history is NOT known; if they are not, the dial only removes
+trades at random.
+
+**How it differs from what exists.** The trust learner (model.trust_path, leanprep.trust_tail; H42, H43, H132, H156)
+moves say BETWEEN cards on every graded call's log-loss with a 10-day half-life; the mixed Lead keeps its full size
+whichever card holds the say. H108 (`m_regime_trust`) keeps that same card trust per regime bucket. H109 (`b_learn`)
+picks an EXIT rule by the entry's market state; H110 (`a_alloc`) splits a wallet between books. H150 / H153 ask
+whether the Lead's strong calls are skill, once, over years. The weekly "overconfident" alarm (telegram_notify) only
+tells the owner, after two weeks. None of them changes the SIZE of the mixed Lead from the Lead's own recent strong
+calls. H172 does only that: one number k per coin, 0.25 to 1, multiplying the Lead after the mixing.
+
+**The Lead.** The centred Lead of BTCUSDT and ETHUSDT (the live one since v5.2.17), built as H133 builds it
+(research/h133_centred_prior.py: the weekly fits, `centred_probs`, `odds_of`). Lead = (P(up) - P(down)) x 100.
+
+**The primary rule (every constant fixed now).** Per coin, at each 15-minute close s:
+- A **strong call** is a session whose centred Lead (before any dial) is at or beyond 5 points either way. The dial
+  always grades the UNDIALLED Lead, so it can come back while it is down.
+- Overlap: a run of strong calls is one opinion, not hundreds. Only **one call a UTC day** is counted for a coin: the
+  first strong call of that day (by the bar's open time).
+- Its **grade** is the engine's own (labels.triple_barrier: 1.5 x the 1-hour ATR14, 96 sessions). It is used only from
+  session t = call + res on, the bar at which the grader knows it (never earlier). A call graded NEITHER counts for
+  nothing. Right = the call's side is the grade.
+- **Time-decayed score.** R(s) = the sum, over this coin's counted calls graded right and known by s, of
+  0.5 ^ ((s - t) / 192) (a two-day half-life); W(s) the same for those graded wrong.
+- **The dial.** k(s) = 1 when R + W < 2.0 (too little recent evidence) or W <= R; otherwise
+  k = max(0.25, 2 x R / (R + W)). So k falls below 1 only while the recent counted calls were wrong more often than
+  right, and returns as right ones arrive or the wrong ones age out.
+- **The dialled odds.** Lead' = k x Lead: P(up)' = P(up) - (1 - k) x Lead / 2, P(down)' = P(down) + (1 - k) x Lead / 2
+  (in probability units), P(neither) unchanged. Nothing else of the engine changes.
+
+**Two variants, description only (they decide nothing, whatever they show).** A "pair": the same rule with R and W
+summed over both coins' counted calls (one k for the pair). B "slow": the primary with a five-day half-life (480).
+
+**The books.** The trail Setups rule (`b_trail_setups`, {"trail": True, "early": True}; shadows.run through
+h130.book, as H133) on BTC and ETH: BASE on the centred Lead, DIAL on the dialled one. Costs as the engine charges
+(shadows.asset_cfg); every setup in its own R. Members' joined longs = long setups whose opening Lead, as that book
+carries it (the dialled one in DIAL), is at least 5.0 (BTC) / 3.0 (ETH).
+
+**The span.** Each coin from its first session with odds to **2026-11-24 04:30 UTC**, the last row of the only
+evidence store on the laptop (the earlier studies ran on the server to 30 Nov; this one may not reach the server, so
+six days are missing and that is said in the report). Halves as H133: by entry time, first half before 2023-06-08,
+second from then; holdout from 2025-11-11, printed, decides nothing. Reproduction check: BASE's trades against H133's
+committed `trades_centred_*.csv` (entries before the span's end, same entry bar and side). Under 99% matched = "not
+H133's Lead" and no verdict is read.
+
+**Pass condition (the primary rule only; all four).**
+1. DIAL's total R (every setup, both coins) is above BASE's in the first half AND in the second half.
+2. Paired by UTC calendar week of the exit (both coins summed): d = DIAL - BASE. In 10,000 resamples of the weeks
+   (with replacement, seed 20261212172) the mean d is at or below zero in at most 5%.
+3. DIAL's worst fall (h126.fall_r, exit order, both coins) is no deeper than BASE's by more than 3.0R.
+4. DIAL's joined longs total R is not more than 3.0R below BASE's in either half (the members' side is not hurt).
+Pass = **"helped on history"**. Anything else = **"not shown to help"**, said point by point. Never "proven": history
+has been read many times, and the centring rule and the trail rule were both chosen with it in view.
+Description beside it: the share of sessions with k below 1; the counted calls' hit rate when made at k below 1
+against at k = 1 (the premise itself); each coin; both variants; the holdout; trade counts.
+Code: research/h172_confidence_dial.py (written after this registration), run on the laptop.
+
+**The paper copy, whatever history says (owner: "Paper copy first").** A shadow mind `m_dial_trail`, the twin of
+`m_centred_trail`: that mind's odds (centred_mind.odds, the cap as live) with the primary dial applied per coin, the
+same trail rule, BTC and ETH, $10,000 each. The dial is recomputed every step from the mind's own 12,000-row window
+(62 half-lives; no state of its own beyond its book). It starts flat at its first live bar, writes only its own keys
+in data/shadow_state.json and never reaches the page's Setups, the signals or the vault. NOT passed, paper only.
+**Forward reading rule.** No verdict before BOTH `m_dial_trail` and `m_centred_trail` have 30 closed trades from the
+dial mind's first bar, or 12 Jun 2027 ("too few to read" then; if the dial never went below 1, "the dial has not
+acted", which is an answer). Verdict as H156: per UTC day d = DIAL's summed R on trades closed that day - CENTRED's;
+the 90% range of the mean daily d (mean +/- 1.645 x sd / sqrt(n)): "the dial is ahead" (low end above zero), "behind"
+(high end below zero), else "no difference shown". It changes nothing by itself; a dial on the live Lead is a new
+engine version on the owner's word.
