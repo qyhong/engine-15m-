@@ -93,6 +93,13 @@ def test_grades_use_the_published_odds_and_count_like_the_page(tmp_path):
     assert rc.grade_published(store, {}, 0, 5)["right"] == 0
 
 
+def test_the_window_is_calendar_days_not_stored_sessions():
+    t = pd.date_range("2026-11-01", "2026-12-11", freq="15min", tz="UTC")
+    t = t[t.dayofweek < 5]                                                                       # closed at weekends
+    assert t[rc.days_back(t, 7)] == t[-1] - pd.Timedelta(days=7) + pd.Timedelta(minutes=15)
+    assert rc.days_back(t, 7) > len(t) - 7 * 96 and rc.days_back(t, 400) == 0
+
+
 def test_merge_sums_the_published_record_and_leaves_it_out_when_absent():
     L = dict(right=1, wrong=1, neither=0, edge_calls=0, edge_right=0)
     frag = lambda pub: {"assets": {}, "learning": dict({"last_7_days": L, "last_30_days": L, "trust": {}},   # noqa: E731

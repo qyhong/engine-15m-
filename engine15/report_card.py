@@ -205,6 +205,12 @@ def note_published(path, entries):
     return rows
 
 
+def days_back(times, days):
+    """The first session of the last `days` calendar days (the page's other windows count days * 96 stored sessions, which
+    on a market that closes at night or at weekends reaches much further back: H173, 30 "days" of oil were 50)."""
+    return int(times.searchsorted(times[-1] - np.timedelta64(int(days), "D"), side="right")) if len(times) else 0
+
+
 def grade_published(store, rows, lo, hi):
     """Counts over sessions lo .. hi-1, as export._learning counts them, on the published odds."""
     from . import labels

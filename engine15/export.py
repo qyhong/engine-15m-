@@ -284,7 +284,7 @@ def write_page(store, state, entries, out_dir, group="crypto", shadows=None):
     try:                                                           # the hit rates of the odds AS PUBLISHED, beside the
         from . import report_card                                  # ones above, which re-grade past days on today's mind
         rows, n = report_card.note_published(report_card.published_path(out_dir, group), entries), len(store["times"])
-        frag["learning"]["as_published"] = dict((k, _rates(report_card.grade_published(store, rows, max(0, n - d * 96), n)))
+        frag["learning"]["as_published"] = dict((k, _rates(report_card.grade_published(store, rows, report_card.days_back(store["times"], d), n)))
                                                 for k, d in (("last_7_days", 7), ("last_30_days", 30)))
     except Exception as e:
         print("as published: %r" % (e,))
