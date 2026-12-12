@@ -12,7 +12,13 @@ Versions since v5.2.10 (one line each; the detail is in the sections below and i
 - v5.2.23 (12 Dec; see `/data/mind15/DEPLOYED.json`): `livefeeds.news` reads the feed's `assets` and `group` (it looked
   for `coins`, dropped on 16 Nov). No vote, nothing live changes; scores recorded 16 Nov to the deploy mixed every
   market and are not graded. The count starts again on 13 Dec (H175, due about 13 Mar 2027). livefeeds.py signs the
-  reading cache, so its first step rebuilt it.
+  reading cache, so its first step rebuilt it: live 11:34 UTC, the vault book stood still from 11:30 to the 11:45 book,
+  sent by 12:01 UTC (that step 854 s). The four closed markets' caches were rebuilt the same hour with
+  `tools/server/prebuild_caches.py` (828 s, nice 19), so that their reopening does not hold up BTC and ETH; do that after
+  any weekend deploy that changes a signing file. The FX majors were seeded again (1,269 s, done 12:38 UTC).
+- H176 (12 Dec; owner: "C"): when one market jumps, halve the other markets' open shorts. NOT passed (4 of 6 cells): it
+  beat 22.1% and 3.2% of the same number of halvings at random times, where 95% was needed. Dropped, nothing built
+  (research/out/h176_cross_alarm/report.md).
 - v5.2.22 (12 Dec; live 09:06 UTC): owner's ten tasks ("B"). The paper mind `m_dial_trail` (H172,
   `engine15/dial_mind.py`); `p8_fvg` retired from 14:00 UTC (early: 158 of H13's 200 trades;
   research/out/p8_postmortem.md); `engine15/report_card.py` (`learning.as_published` on the page, `sides` and `real_bets`
